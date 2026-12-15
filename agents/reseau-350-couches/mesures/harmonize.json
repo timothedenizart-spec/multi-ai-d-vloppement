@@ -1,0 +1,12 @@
+{
+  "activation_mean_before": 1.071696480682918,
+  "activation_std_cv_before": 0.01984793643052596,
+  "dead_fraction_before": 0.5148212118585299,
+  "activation_mean_after": 1.1007326005186353,
+  "activation_std_cv_after": 0.0044940949564094635,
+  "dead_fraction_after": 0.5142501372515026,
+  "cross_layer_class_alignment": 0.09928271044855533,
+  "layers_rescaled": 334,
+  "seconds": 41.4,
+  "probe_size": 96
+}

@@ -1,0 +1,32 @@
+{
+  "protocol": "first pass: 96 sequences of 12, 60 single steps, 1200 test examples",
+  "tasks": {
+    "langue": {
+      "test_acc_before": 0.16,
+      "test_acc_after": 0.15,
+      "delta": -0.01,
+      "n_test": 100,
+      "sequences": 96,
+      "epochs": 60,
+      "seconds": 0.7
+    },
+    "compte": {
+      "test_acc_before": 0.57,
+      "test_acc_after": 0.64,
+      "delta": 0.07,
+      "n_test": 100,
+      "sequences": 96,
+      "epochs": 60,
+      "seconds": 0.6
+    },
+    "assoc": {
+      "test_acc_before": 0.34,
+      "test_acc_after": 0.32,
+      "delta": -0.02,
+      "n_test": 100,
+      "sequences": 96,
+      "epochs": 60,
+      "seconds": 0.7
+    }
+  }
+}

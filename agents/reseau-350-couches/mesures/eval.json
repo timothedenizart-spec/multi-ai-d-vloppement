@@ -1,0 +1,80 @@
+{
+  "tasks": {
+    "langue": {
+      "router_task": "langue",
+      "router_correct": true,
+      "router_confidence": 1.0,
+      "group_size": 14842,
+      "layers_involved": 350,
+      "acc_central": 0.1675,
+      "acc_with_lstm": 0.1908,
+      "seconds": 0.222,
+      "transmissions_per_cycle": 44526
+    },
+    "compte": {
+      "router_task": "compte",
+      "router_correct": true,
+      "router_confidence": 1.0,
+      "group_size": 12003,
+      "layers_involved": 350,
+      "acc_central": 0.4858,
+      "acc_with_lstm": 0.8167,
+      "seconds": 0.23,
+      "transmissions_per_cycle": 36009
+    },
+    "assoc": {
+      "router_task": "assoc",
+      "router_correct": true,
+      "router_confidence": 1.0,
+      "group_size": 11775,
+      "layers_involved": 350,
+      "acc_central": 0.3392,
+      "acc_with_lstm": 0.3392,
+      "seconds": 0.143,
+      "transmissions_per_cycle": 35325
+    }
+  },
+  "router": {
+    "model": "router_after_phase2.json",
+    "threshold": 0.6,
+    "accuracy_test": {
+      "accuracy": 1.0,
+      "per_task": {
+        "langue": 1.0,
+        "compte": 1.0,
+        "assoc": 1.0
+      },
+      "n": 360,
+      "rejected_by_distance": 0.0056,
+      "false_reject_rate": 0.0056,
+      "confidence_min": 0.9955
+    },
+    "unknown_probe": {
+      "n": 200,
+      "fraction_rejected_by_distance": 1.0,
+      "fraction_below_prob_threshold": 0.0,
+      "detection_rate": 1.0,
+      "max_confidence_mean": 1.0,
+      "distance_mean": 17.8104,
+      "distance_threshold": 1.1458
+    },
+    "distance_threshold": 1.1458
+  },
+  "baselines": {
+    "linear_softmax_on_encoding": {
+      "langue": 0.1462,
+      "compte": 0.4152,
+      "assoc": 0.3331
+    },
+    "full_network_phase1": {
+      "langue": 0.13,
+      "compte": 0.46,
+      "assoc": 0.355
+    }
+  },
+  "router_model": "router_after_phase2.npz",
+  "neurons_created_total": 8400,
+  "total_neurons_live": 1442000,
+  "vmhwm_kb": 3126124,
+  "seconds": 11.5
+}

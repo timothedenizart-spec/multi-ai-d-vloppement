@@ -1,0 +1,27 @@
+{
+  "identities": 7025,
+  "neurons_with_identity": 8032,
+  "per_task": {
+    "langue": 2259,
+    "compte": 2406,
+    "assoc": 2360
+  },
+  "layer_task_accuracy": {
+    "langue": {
+      "mean": 0.0742,
+      "max": 0.2188,
+      "min": 0.0
+    },
+    "compte": {
+      "mean": 0.375,
+      "max": 0.6719,
+      "min": 0.0
+    },
+    "assoc": {
+      "mean": 0.2657,
+      "max": 0.4375,
+      "min": 0.0
+    }
+  },
+  "seconds": 5.9
+}

@@ -1,0 +1,219 @@
+{
+  "cycles": 24,
+  "thresholds": {
+    "stagnation": 0.005,
+    "overload": 0.85
+  },
+  "tasks": {
+    "langue": {
+      "summary": {
+        "stagnation_range": {
+          "min": 0.1094,
+          "mean": 0.1489,
+          "max": 0.1718
+        },
+        "overload_fraction": {
+          "min": 0.839,
+          "mean": 0.8495,
+          "max": 0.864
+        },
+        "classes_not_represented": {
+          "min": 14.0,
+          "mean": 16.9167,
+          "max": 20.0
+        },
+        "free_slots_min": {
+          "min": 992.0,
+          "mean": 992.0,
+          "max": 992.0
+        },
+        "cycles_triggered": {
+          "stagnation_trigger": 0,
+          "overload_trigger": 9,
+          "not_represented_trigger": 24,
+          "resources_trigger": 0
+        },
+        "cycles": 24
+      },
+      "scan": {
+        "stagnation": {
+          "book_threshold": 0.005,
+          "measured_min": 0.1094,
+          "threshold_that_triggers": 0.12
+        },
+        "overload": {
+          "book_threshold": 0.85,
+          "measured_max": 0.864,
+          "threshold_that_triggers": 0.85
+        }
+      },
+      "curve": [
+        0.1875,
+        0.2188,
+        0.1875,
+        0.1875,
+        0.2031,
+        0.2344,
+        0.1875,
+        0.1562,
+        0.1562,
+        0.125,
+        0.1875,
+        0.2656,
+        0.2188,
+        0.1562,
+        0.1875,
+        0.0938,
+        0.2344,
+        0.2031,
+        0.1875,
+        0.2188,
+        0.0938,
+        0.1719,
+        0.2031,
+        0.1406
+      ],
+      "seconds": 4.2
+    },
+    "compte": {
+      "summary": {
+        "stagnation_range": {
+          "min": 0.1093,
+          "mean": 0.1792,
+          "max": 0.2188
+        },
+        "overload_fraction": {
+          "min": 0.839,
+          "mean": 0.845,
+          "max": 0.851
+        },
+        "classes_not_represented": {
+          "min": 1.0,
+          "mean": 2.0,
+          "max": 3.0
+        },
+        "free_slots_min": {
+          "min": 992.0,
+          "mean": 992.0,
+          "max": 992.0
+        },
+        "cycles_triggered": {
+          "stagnation_trigger": 0,
+          "overload_trigger": 2,
+          "not_represented_trigger": 24,
+          "resources_trigger": 0
+        },
+        "cycles": 24
+      },
+      "scan": {
+        "stagnation": {
+          "book_threshold": 0.005,
+          "measured_min": 0.1093,
+          "threshold_that_triggers": 0.12
+        },
+        "overload": {
+          "book_threshold": 0.85,
+          "measured_max": 0.851,
+          "threshold_that_triggers": 0.85
+        }
+      },
+      "curve": [
+        0.4219,
+        0.5469,
+        0.4375,
+        0.5625,
+        0.375,
+        0.4688,
+        0.5156,
+        0.5938,
+        0.4062,
+        0.4844,
+        0.5,
+        0.4375,
+        0.4219,
+        0.4844,
+        0.4219,
+        0.5,
+        0.5,
+        0.5312,
+        0.4375,
+        0.5156,
+        0.5938,
+        0.4531,
+        0.5,
+        0.5156
+      ],
+      "seconds": 5.0
+    },
+    "assoc": {
+      "summary": {
+        "stagnation_range": {
+          "min": 0.1562,
+          "mean": 0.1624,
+          "max": 0.1718
+        },
+        "overload_fraction": {
+          "min": 0.9359,
+          "mean": 0.9396,
+          "max": 0.9428
+        },
+        "classes_not_represented": {
+          "min": 1.0,
+          "mean": 1.5417,
+          "max": 3.0
+        },
+        "free_slots_min": {
+          "min": 992.0,
+          "mean": 992.0,
+          "max": 992.0
+        },
+        "cycles_triggered": {
+          "stagnation_trigger": 0,
+          "overload_trigger": 24,
+          "not_represented_trigger": 24,
+          "resources_trigger": 0
+        },
+        "cycles": 24
+      },
+      "scan": {
+        "stagnation": {
+          "book_threshold": 0.005,
+          "measured_min": 0.1562,
+          "threshold_that_triggers": 0.2
+        },
+        "overload": {
+          "book_threshold": 0.85,
+          "measured_max": 0.9428,
+          "threshold_that_triggers": 0.85
+        }
+      },
+      "curve": [
+        0.4531,
+        0.4219,
+        0.375,
+        0.3906,
+        0.5,
+        0.3594,
+        0.4375,
+        0.4062,
+        0.3438,
+        0.4531,
+        0.4688,
+        0.4219,
+        0.3438,
+        0.4688,
+        0.5,
+        0.4219,
+        0.4688,
+        0.4375,
+        0.5156,
+        0.3438,
+        0.5,
+        0.3594,
+        0.4219,
+        0.4062
+      ],
+      "seconds": 3.6
+    }
+  }
+}

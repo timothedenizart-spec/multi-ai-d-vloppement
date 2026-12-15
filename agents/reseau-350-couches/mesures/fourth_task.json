@@ -1,0 +1,321 @@
+{
+  "task": "paire",
+  "symbol": "Delta",
+  "data": {
+    "train": 12000,
+    "val": 2400,
+    "test": 2400
+  },
+  "router": {
+    "n": 120,
+    "distance_threshold": 1.1458,
+    "distance_mean": 0.9339,
+    "distance_min": 0.7654,
+    "rejected_fraction": 0.0583,
+    "mean_confidence": 0.9998,
+    "decisions": {
+      "langue": 0,
+      "compte": 120,
+      "assoc": 0
+    },
+    "verdict": "identite proposee"
+  },
+  "retention_before": {
+    "langue": {
+      "identity_alone": 0.1675,
+      "kept_rule": "wide_layer_mean",
+      "kept_rule_test": 0.1625
+    },
+    "compte": {
+      "identity_alone": 0.485,
+      "kept_rule": "gate",
+      "kept_rule_test": 0.7108
+    },
+    "assoc": {
+      "identity_alone": 0.3392,
+      "kept_rule": "gate",
+      "kept_rule_test": 0.345
+    }
+  },
+  "new_task": {
+    "budget": 12000,
+    "cycles": 60,
+    "identity_size_at_start": 0,
+    "predicted_classes_on_test": {
+      "17": 7,
+      "37": 1192,
+      "38": 1
+    },
+    "group_size": 10200,
+    "layers": 349,
+    "val_after": 0.0,
+    "test_after": 0.0,
+    "curve": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "seconds": 29.6,
+    "test_after_growth": 0.0
+  },
+  "growth_conditions": {
+    "summary": {
+      "stagnation_range": {
+        "min": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "overload_fraction": {
+        "min": 0.9838,
+        "mean": 0.9919,
+        "max": 0.9969
+      },
+      "classes_not_represented": {
+        "min": 2.0,
+        "mean": 2.0,
+        "max": 2.0
+      },
+      "free_slots_min": {
+        "min": 1000.0,
+        "mean": 1000.0,
+        "max": 1000.0
+      },
+      "cycles_triggered": {
+        "stagnation_trigger": 51,
+        "overload_trigger": 60,
+        "not_represented_trigger": 60,
+        "resources_trigger": 0
+      },
+      "cycles": 60
+    },
+    "scan": {
+      "stagnation": {
+        "book_threshold": 0.005,
+        "measured_min": 0.0,
+        "threshold_that_triggers": 0.005
+      },
+      "overload": {
+        "book_threshold": 0.85,
+        "measured_max": 0.9969,
+        "threshold_that_triggers": 0.85
+      }
+    },
+    "thresholds": {
+      "stagnation": 0.005,
+      "overload": 0.85
+    },
+    "first_cycles": [
+      {
+        "stagnation_range": null,
+        "stagnation_trigger": false,
+        "overload_fraction": 0.9915386103274798,
+        "overload_trigger": true,
+        "classes_not_represented": 2,
+        "not_represented_trigger": true,
+        "free_slots_min": 1000,
+        "resources_trigger": false,
+        "accuracy": 0.0,
+        "cycle": 0
+      },
+      {
+        "stagnation_range": null,
+        "stagnation_trigger": false,
+        "overload_fraction": 0.9923947482283934,
+        "overload_trigger": true,
+        "classes_not_represented": 2,
+        "not_represented_trigger": true,
+        "free_slots_min": 1000,
+        "resources_trigger": false,
+        "accuracy": 0.0,
+        "cycle": 1
+      },
+      {
+        "stagnation_range": null,
+        "stagnation_trigger": false,
+        "overload_fraction": 0.9914883082153965,
+        "overload_trigger": true,
+        "classes_not_represented": 2,
+        "not_represented_trigger": true,
+        "free_slots_min": 1000,
+        "resources_trigger": false,
+        "accuracy": 0.0,
+        "cycle": 2
+      }
+    ],
+    "last_cycles": [
+      {
+        "stagnation_range": 0.0,
+        "stagnation_trigger": true,
+        "overload_fraction": 0.9943633013827442,
+        "overload_trigger": true,
+        "classes_not_represented": 2,
+        "not_represented_trigger": true,
+        "free_slots_min": 1000,
+        "resources_trigger": false,
+        "accuracy": 0.0,
+        "cycle": 57
+      },
+      {
+        "stagnation_range": 0.0,
+        "stagnation_trigger": true,
+        "overload_fraction": 0.9930316230642556,
+        "overload_trigger": true,
+        "classes_not_represented": 2,
+        "not_represented_trigger": true,
+        "free_slots_min": 1000,
+        "resources_trigger": false,
+        "accuracy": 0.0,
+        "cycle": 58
+      },
+      {
+        "stagnation_range": 0.0,
+        "stagnation_trigger": true,
+        "overload_fraction": 0.9918945792207559,
+        "overload_trigger": true,
+        "classes_not_represented": 2,
+        "not_represented_trigger": true,
+        "free_slots_min": 1000,
+        "resources_trigger": false,
+        "accuracy": 0.0,
+        "cycle": 59
+      }
+    ]
+  },
+  "growth": {
+    "triggered": true,
+    "threshold_used": 0.005,
+    "layers_grown": 8,
+    "created": 64,
+    "created_meta": 64,
+    "group_size_after": 10264,
+    "curve_after": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "conditions_after": {
+      "stagnation_range": {
+        "min": null,
+        "mean": null,
+        "max": null
+      },
+      "overload_fraction": {
+        "min": 0.9837,
+        "mean": 0.9916,
+        "max": 0.9958
+      },
+      "classes_not_represented": {
+        "min": 2.0,
+        "mean": 2.0,
+        "max": 2.0
+      },
+      "free_slots_min": {
+        "min": 992.0,
+        "mean": 992.0,
+        "max": 992.0
+      },
+      "cycles_triggered": {
+        "stagnation_trigger": 0,
+        "overload_trigger": 8,
+        "not_represented_trigger": 8,
+        "resources_trigger": 0
+      },
+      "cycles": 8
+    },
+    "delta_test": 0.0
+  },
+  "identities": {
+    "created": 176,
+    "neurons": 177,
+    "total_identities": 9993,
+    "neurons_with_identity": 12220,
+    "symbol": "Delta"
+  },
+  "retention_after": {
+    "langue": {
+      "identity_alone": 0.1675,
+      "kept_rule": "wide_layer_mean",
+      "kept_rule_test": 0.1625
+    },
+    "compte": {
+      "identity_alone": 0.485,
+      "kept_rule": "gate",
+      "kept_rule_test": 0.7108
+    },
+    "assoc": {
+      "identity_alone": 0.3392,
+      "kept_rule": "gate",
+      "kept_rule_test": 0.345
+    }
+  },
+  "retention_delta": {
+    "langue": 0.0,
+    "compte": 0.0,
+    "assoc": 0.0
+  },
+  "neurons_created_total": 8464,
+  "live_neurons": 1442064,
+  "seconds": 48.9
+}

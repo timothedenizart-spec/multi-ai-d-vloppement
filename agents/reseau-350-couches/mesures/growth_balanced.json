@@ -1,0 +1,199 @@
+{
+  "mode": "book",
+  "thresholds_book": {
+    "stagnation": 0.005,
+    "overload": 0.85
+  },
+  "runs": {
+    "book": {
+      "val_checkpoints": {
+        "100": 0.6525,
+        "200": 0.6383,
+        "300": 0.6492,
+        "400": 0.6967
+      },
+      "val": 0.6967,
+      "test": 0.7008,
+      "train_acc_probe": 0.7267,
+      "gap_train_test": 0.0258,
+      "predicted_counts": {
+        "40": 608,
+        "41": 215,
+        "42": 377
+      },
+      "predicted_share": {
+        "40": 0.5067,
+        "41": 0.1792,
+        "42": 0.3142
+      },
+      "created": 2112,
+      "n_triggers": 66,
+      "triggers": [
+        {
+          "cycle": 6,
+          "created": 32,
+          "reasons": [
+            "surcharge",
+            "classe_non_representee"
+          ],
+          "stagnation": null,
+          "overload": 0.9565,
+          "group_size": 5188
+        },
+        {
+          "cycle": 12,
+          "created": 32,
+          "reasons": [
+            "surcharge",
+            "classe_non_representee"
+          ],
+          "stagnation": 0.2188,
+          "overload": 0.9766,
+          "group_size": 5220
+        },
+        {
+          "cycle": 18,
+          "created": 32,
+          "reasons": [
+            "surcharge",
+            "classe_non_representee"
+          ],
+          "stagnation": 0.2031,
+          "overload": 0.959,
+          "group_size": 5252
+        },
+        {
+          "cycle": 24,
+          "created": 32,
+          "reasons": [
+            "surcharge",
+            "classe_non_representee"
+          ],
+          "stagnation": 0.1562,
+          "overload": 0.962,
+          "group_size": 5284
+        },
+        {
+          "cycle": 30,
+          "created": 32,
+          "reasons": [
+            "surcharge",
+            "classe_non_representee"
+          ],
+          "stagnation": 0.25,
+          "overload": 0.9659,
+          "group_size": 5316
+        },
+        {
+          "cycle": 36,
+          "created": 32,
+          "reasons": [
+            "surcharge",
+            "classe_non_representee"
+          ],
+          "stagnation": 0.2656,
+          "overload": 0.9732,
+          "group_size": 5348
+        }
+      ],
+      "group_size": 7268,
+      "overload_max_seen": 0.9769,
+      "eps": 0.005,
+      "overload_threshold": 0.85,
+      "neurons_created_meta": 2112,
+      "seconds": 32.4
+    },
+    "raised": {
+      "val_checkpoints": {
+        "100": 0.6792,
+        "200": 0.7442,
+        "300": 0.7592,
+        "400": 0.775
+      },
+      "val": 0.775,
+      "test": 0.7483,
+      "train_acc_probe": 0.7742,
+      "gap_train_test": 0.0258,
+      "predicted_counts": {
+        "40": 454,
+        "41": 400,
+        "42": 346
+      },
+      "predicted_share": {
+        "40": 0.3783,
+        "41": 0.3333,
+        "42": 0.2883
+      },
+      "created": 352,
+      "n_triggers": 11,
+      "triggers": [
+        {
+          "cycle": 6,
+          "created": 32,
+          "reasons": [
+            "classe_non_representee"
+          ],
+          "stagnation": null,
+          "overload": 0.9798,
+          "group_size": 5186
+        },
+        {
+          "cycle": 12,
+          "created": 32,
+          "reasons": [
+            "classe_non_representee"
+          ],
+          "stagnation": 0.4844,
+          "overload": 0.9682,
+          "group_size": 5218
+        },
+        {
+          "cycle": 18,
+          "created": 32,
+          "reasons": [
+            "classe_non_representee"
+          ],
+          "stagnation": 0.2969,
+          "overload": 0.976,
+          "group_size": 5250
+        },
+        {
+          "cycle": 24,
+          "created": 32,
+          "reasons": [
+            "classe_non_representee"
+          ],
+          "stagnation": 0.3438,
+          "overload": 0.9762,
+          "group_size": 5282
+        },
+        {
+          "cycle": 30,
+          "created": 32,
+          "reasons": [
+            "classe_non_representee"
+          ],
+          "stagnation": 0.2969,
+          "overload": 0.9767,
+          "group_size": 5314
+        },
+        {
+          "cycle": 36,
+          "created": 32,
+          "reasons": [
+            "classe_non_representee"
+          ],
+          "stagnation": 0.3594,
+          "overload": 0.9823,
+          "group_size": 5346
+        }
+      ],
+      "group_size": 5506,
+      "overload_max_seen": 0.9848,
+      "eps": 0.005,
+      "overload_threshold": 1.03,
+      "neurons_created_meta": 352,
+      "seconds": 34.2
+    }
+  }
+}

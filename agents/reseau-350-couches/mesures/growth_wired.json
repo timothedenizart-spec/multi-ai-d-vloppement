@@ -1,0 +1,63 @@
+{
+  "task": "compte",
+  "cycles": 24,
+  "val_before": 0.3392,
+  "val_after": 0.2967,
+  "delta": -0.0425,
+  "neurons_created": 128,
+  "growth_events": [
+    {
+      "cycle": 6,
+      "created": 32,
+      "layers": 4,
+      "reasons": [
+        "classe_non_representee"
+      ],
+      "stagnation": null,
+      "overload": 0.8447,
+      "group_size": 12035
+    },
+    {
+      "cycle": 12,
+      "created": 32,
+      "layers": 4,
+      "reasons": [
+        "classe_non_representee"
+      ],
+      "stagnation": 0.1563,
+      "overload": 0.8491,
+      "group_size": 12067
+    },
+    {
+      "cycle": 18,
+      "created": 32,
+      "layers": 4,
+      "reasons": [
+        "classe_non_representee"
+      ],
+      "stagnation": 0.15619999999999995,
+      "overload": 0.8449,
+      "group_size": 12099
+    },
+    {
+      "cycle": 24,
+      "created": 32,
+      "layers": 4,
+      "reasons": [
+        "surcharge",
+        "classe_non_representee"
+      ],
+      "stagnation": 0.15619999999999995,
+      "overload": 0.8512,
+      "group_size": 12131
+    }
+  ],
+  "events": {
+    "added": 0,
+    "removed": 0,
+    "grown": 128
+  },
+  "stagnation_windows_min": 0.1406,
+  "groupId_before": 12131,
+  "seconds": 2.9
+}

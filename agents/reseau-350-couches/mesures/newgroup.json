@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "a_budget": {
+      "budget": 6000,
+      "checkpoints": [
+        {
+          "val": 0.0042,
+          "test": 0.0042,
+          "group_size": 5144,
+          "layers": 346,
+          "cycles": 60,
+          "train_batch_acc_last": 0.0,
+          "seconds": 5.1
+        },
+        {
+          "val": 0.005,
+          "test": 0.0042,
+          "group_size": 5144,
+          "layers": 346,
+          "cycles": 200,
+          "train_batch_acc_last": 0.0,
+          "seconds": 12.5
+        },
+        {
+          "val": 0.005,
+          "test": 0.0042,
+          "group_size": 5144,
+          "layers": 346,
+          "cycles": 400,
+          "train_batch_acc_last": 0.0,
+          "seconds": 17.0
+        }
+      ],
+      "build_seconds": null,
+      "curve_tail": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "b_rate": {
+      "runs": [
+        {
+          "val": 0.005,
+          "test": 0.0042,
+          "group_size": 5144,
+          "layers": 346,
+          "lr": 0.1,
+          "lr_effective": 34.6,
+          "train_batch_acc_last": 0.0,
+          "seconds": 6.2
+        },
+        {
+          "val": 0.005,
+          "test": 0.0042,
+          "group_size": 5144,
+          "layers": 346,
+          "lr": 0.03,
+          "lr_effective": 10.38,
+          "train_batch_acc_last": 0.0,
+          "seconds": 5.7
+        },
+        {
+          "val": 0.005,
+          "test": 0.0042,
+          "group_size": 5144,
+          "layers": 346,
+          "lr": 0.001,
+          "lr_effective": 0.35,
+          "train_batch_acc_last": 0.0,
+          "seconds": 4.8
+        }
+      ]
+    },
+    "c_seed": {
+      "created": 256,
+      "donors": 32,
+      "layers": 32,
+      "before": {
+        "val": 0.5175,
+        "test": 0.4958,
+        "group_size": 288,
+        "layers": 32
+      },
+      "after": {
+        "val": 0.5175,
+        "test": 0.4958,
+        "group_size": 288,
+        "layers": 32
+      },
+      "curve_tail": [
+        0.5781,
+        0.625,
+        0.5938,
+        0.4062,
+        0.5,
+        0.5,
+        0.5625,
+        0.5625,
+        0.4688,
+        0.5469
+      ],
+      "seconds": 1.2
+    }
+  },
+  "settings": {
+    "budget": 6000,
+    "lrs": [
+      0.1,
+      0.03,
+      0.001
+    ],
+    "cycles": [
+      60,
+      200,
+      400
+    ]
+  },
+  "start": {
+    "live_neurons": 1442064,
+    "created_neurons": 8464
+  },
+  "end": {
+    "live_neurons": 1442064,
+    "created_neurons": 8464,
+    "state_restored": true
+  }
+}

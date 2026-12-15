@@ -1,0 +1,52 @@
+{
+  "calibrated": {
+    "percentile": 99.5,
+    "threshold": 1.1458,
+    "false_reject_test": 0.0056,
+    "fourth_task_rejected": 0.0583
+  },
+  "sweep": [
+    {
+      "percentile": 99.5,
+      "threshold": 1.1453,
+      "false_reject_test": 0.0056,
+      "fourth_task_rejected": 0.0583
+    },
+    {
+      "percentile": 99.0,
+      "threshold": 1.0659,
+      "false_reject_test": 0.0111,
+      "fourth_task_rejected": 0.1083
+    },
+    {
+      "percentile": 95.0,
+      "threshold": 0.8254,
+      "false_reject_test": 0.0417,
+      "fourth_task_rejected": 0.9083
+    },
+    {
+      "percentile": 90.0,
+      "threshold": 0.7244,
+      "false_reject_test": 0.0778,
+      "fourth_task_rejected": 1.0
+    },
+    {
+      "percentile": 80.0,
+      "threshold": 0.6564,
+      "false_reject_test": 0.1278,
+      "fourth_task_rejected": 1.0
+    },
+    {
+      "percentile": 50.0,
+      "threshold": 0.541,
+      "false_reject_test": 0.3722,
+      "fourth_task_rejected": 1.0
+    }
+  ],
+  "distances": {
+    "val_median": 0.541,
+    "test_median": 0.5019,
+    "fourth_min": 0.7654,
+    "fourth_median": 0.9083
+  }
+}

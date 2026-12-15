@@ -1,0 +1,258 @@
+{
+  "tasks": {
+    "langue": {
+      "normalisation": {
+        "input_mean": 0.042553190141916275,
+        "input_std": 0.14360304176807404,
+        "feature_mu_absmean": 0.04255317151546478,
+        "feature_sd_range": [
+          9.999999974752427e-07,
+          0.026611825451254845
+        ]
+      },
+      "coverage": {
+        "sequences": 3333,
+        "examples": 39996,
+        "first_pass_sequences": 96,
+        "first_pass_examples": 1152,
+        "fit_sequences": 3333,
+        "guard_sequences": 666,
+        "guard_split": "validation split (books absent from train)"
+      },
+      "training": {
+        "epochs": 60,
+        "steps": 8340,
+        "examples_per_epoch": 39996,
+        "loss_first": 2.9791,
+        "loss_last": 3.0245,
+        "loss_curve": [
+          2.9791,
+          2.9498,
+          2.9666,
+          2.9809,
+          2.9901,
+          2.9987,
+          3.0045,
+          3.0105,
+          3.0153,
+          3.021
+        ]
+      },
+      "guard": {
+        "validation_before": 0.1486,
+        "validation_after": 0.1862,
+        "alpha": 1.5,
+        "applied": true,
+        "table": [
+          {
+            "alpha": 0.0,
+            "val_acc": 0.1486
+          },
+          {
+            "alpha": 0.25,
+            "val_acc": 0.1652
+          },
+          {
+            "alpha": 0.5,
+            "val_acc": 0.1727
+          },
+          {
+            "alpha": 0.75,
+            "val_acc": 0.1802
+          },
+          {
+            "alpha": 1.0,
+            "val_acc": 0.1832
+          },
+          {
+            "alpha": 1.5,
+            "val_acc": 0.1862
+          }
+        ]
+      },
+      "test_n": 7992,
+      "test_acc_before": 0.174,
+      "test_acc_after": 0.1846,
+      "delta": 0.0105,
+      "errors_fixed": 415,
+      "correct_broken": 331,
+      "first_pass": {
+        "test_acc_before": 0.174,
+        "test_acc_after": 0.1858,
+        "n_test": null
+      },
+      "seconds": 64.6
+    },
+    "compte": {
+      "normalisation": {
+        "input_mean": 0.042553190141916275,
+        "input_std": 0.16070373356342316,
+        "feature_mu_absmean": 0.04255300015211105,
+        "feature_sd_range": [
+          9.999999974752427e-07,
+          0.1858721673488617
+        ]
+      },
+      "coverage": {
+        "sequences": 3333,
+        "examples": 39996,
+        "first_pass_sequences": 96,
+        "first_pass_examples": 1152,
+        "fit_sequences": 3333,
+        "guard_sequences": 666,
+        "guard_split": "validation split (books absent from train)"
+      },
+      "training": {
+        "epochs": 60,
+        "steps": 8340,
+        "examples_per_epoch": 39996,
+        "loss_first": 0.9222,
+        "loss_last": 1.418,
+        "loss_curve": [
+          0.9222,
+          0.8651,
+          0.9024,
+          0.9555,
+          1.0282,
+          1.0967,
+          1.1623,
+          1.2249,
+          1.2958,
+          1.3579
+        ]
+      },
+      "guard": {
+        "validation_before": 0.3363,
+        "validation_after": 0.8829,
+        "alpha": 1.5,
+        "applied": true,
+        "table": [
+          {
+            "alpha": 0.0,
+            "val_acc": 0.3363
+          },
+          {
+            "alpha": 0.25,
+            "val_acc": 0.6982
+          },
+          {
+            "alpha": 0.5,
+            "val_acc": 0.8033
+          },
+          {
+            "alpha": 0.75,
+            "val_acc": 0.8498
+          },
+          {
+            "alpha": 1.0,
+            "val_acc": 0.8814
+          },
+          {
+            "alpha": 1.5,
+            "val_acc": 0.8829
+          }
+        ]
+      },
+      "test_n": 7992,
+      "test_acc_before": 0.5006,
+      "test_acc_after": 0.918,
+      "delta": 0.4174,
+      "errors_fixed": 3612,
+      "correct_broken": 276,
+      "first_pass": {
+        "test_acc_before": 0.5006,
+        "test_acc_after": 0.8948,
+        "n_test": null
+      },
+      "seconds": 54.3
+    },
+    "assoc": {
+      "normalisation": {
+        "input_mean": 0.042553190141916275,
+        "input_std": 0.1695372462272644,
+        "feature_mu_absmean": 0.042553167790174484,
+        "feature_sd_range": [
+          9.999999974752427e-07,
+          0.2349894642829895
+        ]
+      },
+      "coverage": {
+        "sequences": 3333,
+        "examples": 39996,
+        "first_pass_sequences": 96,
+        "first_pass_examples": 1152,
+        "fit_sequences": 3333,
+        "guard_sequences": 666,
+        "guard_split": "validation split (books absent from train)"
+      },
+      "training": {
+        "epochs": 60,
+        "steps": 8340,
+        "examples_per_epoch": 39996,
+        "loss_first": 1.6268,
+        "loss_last": 1.0375,
+        "loss_curve": [
+          1.6268,
+          1.161,
+          1.1268,
+          1.1095,
+          1.093,
+          1.0719,
+          1.064,
+          1.0646,
+          1.0577,
+          1.0474
+        ]
+      },
+      "guard": {
+        "validation_before": 0.5526,
+        "validation_after": 0.5526,
+        "alpha": 0.0,
+        "applied": false,
+        "table": [
+          {
+            "alpha": 0.0,
+            "val_acc": 0.5526
+          },
+          {
+            "alpha": 0.25,
+            "val_acc": 0.542
+          },
+          {
+            "alpha": 0.5,
+            "val_acc": 0.4595
+          },
+          {
+            "alpha": 0.75,
+            "val_acc": 0.3664
+          },
+          {
+            "alpha": 1.0,
+            "val_acc": 0.2117
+          },
+          {
+            "alpha": 1.5,
+            "val_acc": 0.0676
+          }
+        ]
+      },
+      "test_n": 7992,
+      "test_acc_before": 0.3466,
+      "test_acc_after": 0.3466,
+      "delta": 0.0,
+      "errors_fixed": 0,
+      "correct_broken": 0,
+      "first_pass": {
+        "test_acc_before": 0.3466,
+        "test_acc_after": 0.2878,
+        "n_test": null
+      },
+      "seconds": 55.6
+    }
+  },
+  "protocol": {
+    "sequences": "non-overlapping, full coverage",
+    "selection": "internal validation split of train",
+    "test": "entire test split"
+  }
+}

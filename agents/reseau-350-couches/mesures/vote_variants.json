@@ -1,0 +1,679 @@
+{
+  "tasks": {
+    "langue": {
+      "budget": 11115,
+      "group_size": 14842,
+      "identity_size": 5392,
+      "layers": 350,
+      "ref_identity_untrained": 0.1508,
+      "ref_identity_trained": 0.1508,
+      "val": {
+        "wide_layer_mean": 0.1675,
+        "wide_neuron_mean": 0.1575,
+        "agreement": 0.1663,
+        "gate": 0.16,
+        "subgroup": 0.16
+      },
+      "test": {
+        "wide_layer_mean": 0.1625,
+        "wide_neuron_mean": 0.1675,
+        "agreement": 0.1667,
+        "gate": 0.17,
+        "subgroup": 0.165
+      },
+      "delta_test_vs_identity_trained": {
+        "wide_layer_mean": 0.0117,
+        "wide_neuron_mean": 0.0167,
+        "agreement": 0.0158,
+        "gate": 0.0192,
+        "subgroup": 0.0142
+      },
+      "delta_test_vs_wide_layer_mean": {
+        "wide_layer_mean": 0.0,
+        "wide_neuron_mean": 0.005,
+        "agreement": 0.0042,
+        "gate": 0.0075,
+        "subgroup": 0.0025
+      },
+      "agreement": {
+        "mean_weight": 0.4168,
+        "negative_fraction": 0.05,
+        "voting": 15164
+      },
+      "gate": {
+        "n_voting": 9250,
+        "n_added": 10286,
+        "fraction_voting": 0.8993,
+        "val_acc_at_gate": 0.1663,
+        "curve": [
+          [
+            0,
+            0.1437
+          ],
+          [
+            250,
+            0.1425
+          ],
+          [
+            500,
+            0.1425
+          ],
+          [
+            750,
+            0.1425
+          ],
+          [
+            1000,
+            0.1425
+          ],
+          [
+            1250,
+            0.1425
+          ],
+          [
+            1500,
+            0.1425
+          ],
+          [
+            1750,
+            0.1425
+          ],
+          [
+            2000,
+            0.1425
+          ],
+          [
+            2250,
+            0.1425
+          ],
+          [
+            2500,
+            0.1425
+          ],
+          [
+            2750,
+            0.1425
+          ],
+          [
+            3000,
+            0.1425
+          ],
+          [
+            3250,
+            0.1425
+          ],
+          [
+            3500,
+            0.1425
+          ],
+          [
+            3750,
+            0.1425
+          ],
+          [
+            4000,
+            0.1437
+          ],
+          [
+            4250,
+            0.1437
+          ],
+          [
+            4500,
+            0.1437
+          ],
+          [
+            4750,
+            0.1437
+          ],
+          [
+            5000,
+            0.145
+          ],
+          [
+            5250,
+            0.1462
+          ],
+          [
+            5500,
+            0.1437
+          ],
+          [
+            5750,
+            0.145
+          ],
+          [
+            6000,
+            0.145
+          ],
+          [
+            6250,
+            0.145
+          ],
+          [
+            6500,
+            0.145
+          ],
+          [
+            6750,
+            0.1475
+          ],
+          [
+            7000,
+            0.1475
+          ],
+          [
+            7250,
+            0.1475
+          ],
+          [
+            7500,
+            0.1487
+          ],
+          [
+            7750,
+            0.15
+          ],
+          [
+            8000,
+            0.1512
+          ],
+          [
+            8250,
+            0.1487
+          ],
+          [
+            8500,
+            0.1562
+          ],
+          [
+            8750,
+            0.155
+          ],
+          [
+            9000,
+            0.1613
+          ],
+          [
+            9250,
+            0.1663
+          ],
+          [
+            9500,
+            0.1638
+          ],
+          [
+            9750,
+            0.1663
+          ],
+          [
+            10000,
+            0.165
+          ],
+          [
+            10250,
+            0.1625
+          ],
+          [
+            10286,
+            0.16
+          ]
+        ]
+      },
+      "subgroups": {
+        "sizes": [
+          1820,
+          3544,
+          2378,
+          2544
+        ],
+        "n_representatives": 5
+      },
+      "best_on_validation": "wide_layer_mean",
+      "seconds": 63.1
+    },
+    "compte": {
+      "budget": 8085,
+      "group_size": 12003,
+      "identity_size": 5131,
+      "layers": 350,
+      "ref_identity_untrained": 0.5858,
+      "ref_identity_trained": 0.5858,
+      "val": {
+        "wide_layer_mean": 0.2662,
+        "wide_neuron_mean": 0.3563,
+        "agreement": 0.5875,
+        "gate": 0.6088,
+        "subgroup": 0.235
+      },
+      "test": {
+        "wide_layer_mean": 0.3358,
+        "wide_neuron_mean": 0.485,
+        "agreement": 0.4875,
+        "gate": 0.7108,
+        "subgroup": 0.3142
+      },
+      "delta_test_vs_identity_trained": {
+        "wide_layer_mean": -0.25,
+        "wide_neuron_mean": -0.1008,
+        "agreement": -0.0983,
+        "gate": 0.125,
+        "subgroup": -0.2717
+      },
+      "delta_test_vs_wide_layer_mean": {
+        "wide_layer_mean": 0.0,
+        "wide_neuron_mean": 0.1492,
+        "agreement": 0.1517,
+        "gate": 0.375,
+        "subgroup": -0.0217
+      },
+      "agreement": {
+        "mean_weight": 0.2583,
+        "negative_fraction": 0.3267,
+        "voting": 10781
+      },
+      "gate": {
+        "n_voting": 7500,
+        "n_added": 8391,
+        "fraction_voting": 0.8938,
+        "val_acc_at_gate": 0.6462,
+        "curve": [
+          [
+            0,
+            0.6312
+          ],
+          [
+            250,
+            0.6375
+          ],
+          [
+            500,
+            0.605
+          ],
+          [
+            750,
+            0.5787
+          ],
+          [
+            1000,
+            0.5587
+          ],
+          [
+            1250,
+            0.5387
+          ],
+          [
+            1500,
+            0.5337
+          ],
+          [
+            1750,
+            0.5162
+          ],
+          [
+            2000,
+            0.505
+          ],
+          [
+            2250,
+            0.4963
+          ],
+          [
+            2500,
+            0.4938
+          ],
+          [
+            2750,
+            0.49
+          ],
+          [
+            3000,
+            0.49
+          ],
+          [
+            3250,
+            0.4925
+          ],
+          [
+            3500,
+            0.4975
+          ],
+          [
+            3750,
+            0.4975
+          ],
+          [
+            4000,
+            0.505
+          ],
+          [
+            4250,
+            0.5075
+          ],
+          [
+            4500,
+            0.5238
+          ],
+          [
+            4750,
+            0.5513
+          ],
+          [
+            5000,
+            0.5525
+          ],
+          [
+            5250,
+            0.5587
+          ],
+          [
+            5500,
+            0.5813
+          ],
+          [
+            5750,
+            0.6062
+          ],
+          [
+            6000,
+            0.6175
+          ],
+          [
+            6250,
+            0.6238
+          ],
+          [
+            6500,
+            0.6312
+          ],
+          [
+            6750,
+            0.63
+          ],
+          [
+            7000,
+            0.6288
+          ],
+          [
+            7250,
+            0.6325
+          ],
+          [
+            7500,
+            0.6462
+          ],
+          [
+            7750,
+            0.62
+          ],
+          [
+            8000,
+            0.6262
+          ],
+          [
+            8250,
+            0.5925
+          ],
+          [
+            8391,
+            0.5775
+          ]
+        ]
+      },
+      "subgroups": {
+        "sizes": [
+          2390,
+          1425,
+          2253,
+          2323
+        ],
+        "n_representatives": 5
+      },
+      "best_on_validation": "gate",
+      "seconds": 59.7
+    },
+    "assoc": {
+      "budget": 9090,
+      "group_size": 11775,
+      "identity_size": 4049,
+      "layers": 350,
+      "ref_identity_untrained": 0.3175,
+      "ref_identity_trained": 0.3175,
+      "val": {
+        "wide_layer_mean": 0.5162,
+        "wide_neuron_mean": 0.5387,
+        "agreement": 0.5012,
+        "gate": 0.545,
+        "subgroup": 0.4125
+      },
+      "test": {
+        "wide_layer_mean": 0.3275,
+        "wide_neuron_mean": 0.3392,
+        "agreement": 0.3183,
+        "gate": 0.345,
+        "subgroup": 0.2658
+      },
+      "delta_test_vs_identity_trained": {
+        "wide_layer_mean": 0.01,
+        "wide_neuron_mean": 0.0217,
+        "agreement": 0.0008,
+        "gate": 0.0275,
+        "subgroup": -0.0517
+      },
+      "delta_test_vs_wide_layer_mean": {
+        "wide_layer_mean": 0.0,
+        "wide_neuron_mean": 0.0117,
+        "agreement": -0.0092,
+        "gate": 0.0175,
+        "subgroup": -0.0617
+      },
+      "agreement": {
+        "mean_weight": 0.3785,
+        "negative_fraction": 0.1465,
+        "voting": 11002
+      },
+      "gate": {
+        "n_voting": 8000,
+        "n_added": 8146,
+        "fraction_voting": 0.9821,
+        "val_acc_at_gate": 0.5375,
+        "curve": [
+          [
+            0,
+            0.5012
+          ],
+          [
+            250,
+            0.5012
+          ],
+          [
+            500,
+            0.5012
+          ],
+          [
+            750,
+            0.5012
+          ],
+          [
+            1000,
+            0.5012
+          ],
+          [
+            1250,
+            0.5012
+          ],
+          [
+            1500,
+            0.5012
+          ],
+          [
+            1750,
+            0.5012
+          ],
+          [
+            2000,
+            0.5012
+          ],
+          [
+            2250,
+            0.5012
+          ],
+          [
+            2500,
+            0.5012
+          ],
+          [
+            2750,
+            0.5012
+          ],
+          [
+            3000,
+            0.5012
+          ],
+          [
+            3250,
+            0.5012
+          ],
+          [
+            3500,
+            0.5012
+          ],
+          [
+            3750,
+            0.5012
+          ],
+          [
+            4000,
+            0.5012
+          ],
+          [
+            4250,
+            0.5038
+          ],
+          [
+            4500,
+            0.5025
+          ],
+          [
+            4750,
+            0.505
+          ],
+          [
+            5000,
+            0.51
+          ],
+          [
+            5250,
+            0.5125
+          ],
+          [
+            5500,
+            0.5138
+          ],
+          [
+            5750,
+            0.5225
+          ],
+          [
+            6000,
+            0.5225
+          ],
+          [
+            6250,
+            0.5175
+          ],
+          [
+            6500,
+            0.5138
+          ],
+          [
+            6750,
+            0.52
+          ],
+          [
+            7000,
+            0.5212
+          ],
+          [
+            7250,
+            0.5212
+          ],
+          [
+            7500,
+            0.5225
+          ],
+          [
+            7750,
+            0.5238
+          ],
+          [
+            8000,
+            0.5375
+          ],
+          [
+            8146,
+            0.5375
+          ]
+        ]
+      },
+      "subgroups": {
+        "sizes": [
+          1255,
+          3928,
+          2137,
+          826
+        ],
+        "n_representatives": 5
+      },
+      "best_on_validation": "gate",
+      "seconds": 46.2
+    }
+  },
+  "protocol": {
+    "same_neurons_all_rules": true,
+    "same_budget": {
+      "langue": 11115,
+      "compte": 8085,
+      "assoc": 9090
+    },
+    "same_training_cycles": 24,
+    "selected_on": "validation, never on test",
+    "test_sample": "1200 examples per task, seed 23",
+    "tasks_done": [
+      "assoc",
+      "compte",
+      "langue"
+    ]
+  },
+  "retention": {
+    "langue": {
+      "identity_untrained": 0.1508,
+      "wide_first_pass_rule": 0.1625,
+      "best_rule": "wide_layer_mean",
+      "best_rule_test": 0.1625,
+      "delta_vs_identity_untrained": 0.0117,
+      "delta_vs_wide_first_pass_rule": 0.0
+    },
+    "compte": {
+      "identity_untrained": 0.5858,
+      "wide_first_pass_rule": 0.3358,
+      "best_rule": "gate",
+      "best_rule_test": 0.7108,
+      "delta_vs_identity_untrained": 0.125,
+      "delta_vs_wide_first_pass_rule": 0.375
+    },
+    "assoc": {
+      "identity_untrained": 0.3175,
+      "wide_first_pass_rule": 0.3275,
+      "best_rule": "gate",
+      "best_rule_test": 0.345,
+      "delta_vs_identity_untrained": 0.0275,
+      "delta_vs_wide_first_pass_rule": 0.0175
+    }
+  },
+  "identities_total": 9817,
+  "neurons_with_identity": 12043,
+  "neurons_created_total": 8400,
+  "vmhwm_kb": 3623616,
+  "seconds": 67.7
+}

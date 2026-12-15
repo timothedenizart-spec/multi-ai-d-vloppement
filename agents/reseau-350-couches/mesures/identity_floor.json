@@ -1,0 +1,18 @@
+{
+  "floor": 0.1,
+  "why": "chance on the 44-class joint output is 0.023 ; the weakest real task measured is 0.17 (langue), so 0.10 keeps every working task and blocks a dead one",
+  "removed_identities": 176,
+  "identities_before": {
+    "langue": 3545,
+    "compte": 3462,
+    "assoc": 2810
+  },
+  "identities_after": {
+    "langue": 3545,
+    "compte": 3462,
+    "assoc": 2810
+  },
+  "total_after": 9817,
+  "neurons_with_identity_after": 12043,
+  "net_state_untouched": 1442064
+}

@@ -1,0 +1,155 @@
+{
+  "label": "after_phase1",
+  "train": {
+    "history": [
+      {
+        "epoch": 0,
+        "reward": 0.3292,
+        "loss": 1.0992
+      },
+      {
+        "epoch": 20,
+        "reward": 1.0,
+        "loss": 0.0002
+      },
+      {
+        "epoch": 40,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 60,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 80,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 100,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 120,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 140,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 160,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 180,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 200,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 220,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 240,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 260,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 280,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 300,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 320,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 340,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 360,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 380,
+        "reward": 1.0,
+        "loss": 0.0
+      },
+      {
+        "epoch": 399,
+        "reward": 1.0,
+        "loss": 0.0
+      }
+    ],
+    "final_reward": 1.0,
+    "distance_threshold": 0.9079
+  },
+  "splits": {
+    "train": {
+      "accuracy": 1.0,
+      "per_task": {
+        "langue": 1.0,
+        "compte": 1.0,
+        "assoc": 1.0
+      },
+      "n": 360,
+      "rejected_by_distance": 0.0194
+    },
+    "val": {
+      "accuracy": 1.0,
+      "per_task": {
+        "langue": 1.0,
+        "compte": 1.0,
+        "assoc": 1.0
+      },
+      "n": 360,
+      "rejected_by_distance": 0.0333
+    },
+    "test": {
+      "accuracy": 1.0,
+      "per_task": {
+        "langue": 1.0,
+        "compte": 1.0,
+        "assoc": 1.0
+      },
+      "n": 360,
+      "rejected_by_distance": 0.0333
+    }
+  },
+  "unknown_probe": {
+    "max_confidence_mean": 1.0,
+    "fraction_below_prob_threshold": 0.0,
+    "fraction_rejected_by_distance": 1.0,
+    "distance_threshold": 0.9079,
+    "distance_mean": 17.7516,
+    "threshold": 0.6
+  },
+  "seconds": 2.3
+}

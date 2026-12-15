@@ -1,0 +1,94 @@
+{
+  "counts": {
+    "langue_train_y": 40000,
+    "langue_val_y": 8000,
+    "langue_test_y": 7998,
+    "compte_train_y": 40000,
+    "compte_val_y": 8000,
+    "compte_test_y": 7998,
+    "assoc_train_y": 40000,
+    "assoc_val_y": 8000,
+    "assoc_test_y": 7998
+  },
+  "seconds": 15.1,
+  "splits": {
+    "train": [
+      17489,
+      5711,
+      4650,
+      6099,
+      5097
+    ],
+    "val": [
+      2413,
+      14287
+    ],
+    "test": [
+      13951,
+      800,
+      18537
+    ]
+  },
+  "books": {
+    "17489": {
+      "title": "Les miserables, Tome I: Fantine",
+      "author": "Victor Hugo",
+      "genre": "roman",
+      "split": "train"
+    },
+    "5711": {
+      "title": "Germinal",
+      "author": "Emile Zola",
+      "genre": "roman",
+      "split": "train"
+    },
+    "4650": {
+      "title": "Candide, ou l'optimisme",
+      "author": "Voltaire",
+      "genre": "conte",
+      "split": "train"
+    },
+    "6099": {
+      "title": "Les Fleurs du mal",
+      "author": "Charles Baudelaire",
+      "genre": "poesie",
+      "split": "train"
+    },
+    "5097": {
+      "title": "Vingt mille lieues sous les mers",
+      "author": "Jules Verne",
+      "genre": "aventure",
+      "split": "train"
+    },
+    "2413": {
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert",
+      "genre": "roman",
+      "split": "val"
+    },
+    "14287": {
+      "title": "L'ile mysterieuse",
+      "author": "Jules Verne",
+      "genre": "aventure",
+      "split": "val"
+    },
+    "13951": {
+      "title": "Les trois mousquetaires",
+      "author": "Alexandre Dumas",
+      "genre": "roman",
+      "split": "test"
+    },
+    "800": {
+      "title": "Le tour du monde en quatre-vingts jours",
+      "author": "Jules Verne",
+      "genre": "aventure",
+      "split": "test"
+    },
+    "18537": {
+      "title": "Scenes de la vie de jeunesse",
+      "author": "Jules Sandeau",
+      "genre": "conte",
+      "split": "test"
+    }
+  }
+}

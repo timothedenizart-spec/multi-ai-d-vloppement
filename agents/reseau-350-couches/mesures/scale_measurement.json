@@ -1,0 +1,108 @@
+{
+  "machine": {
+    "memtotal_kb": 8126616,
+    "memavailable_kb": 7682716,
+    "memfree_kb": 5767908,
+    "swaptotal_kb": 0,
+    "cpu_count": 4,
+    "numpy": "2.5.5",
+    "layers": 350,
+    "dim_internal": 350,
+    "rss_after_allocation_kb": 2806272,
+    "vmhwm_kb": 4373512
+  },
+  "owner_scale_calculation": {
+    "neurons_requested": 350000000,
+    "bytes_reps_only": 490000000000,
+    "gigabytes_reps_only": 490.0
+  },
+  "candidate_scan": [
+    {
+      "n": 6144,
+      "cap": 7680,
+      "footprint_gb": 4.451,
+      "reps_gb": 3.763,
+      "rss_delta_gb": 4.338,
+      "alloc_seconds": 7.88,
+      "fits_3gb": false
+    },
+    {
+      "n": 5120,
+      "cap": 6400,
+      "footprint_gb": 3.709,
+      "reps_gb": 3.136,
+      "rss_delta_gb": 3.623,
+      "alloc_seconds": 0.55,
+      "fits_3gb": false
+    },
+    {
+      "n": 4608,
+      "cap": 5760,
+      "footprint_gb": 3.338,
+      "reps_gb": 2.822,
+      "rss_delta_gb": 3.26,
+      "alloc_seconds": 0.68,
+      "fits_3gb": false
+    },
+    {
+      "n": 4096,
+      "cap": 5120,
+      "footprint_gb": 2.968,
+      "reps_gb": 2.509,
+      "rss_delta_gb": 2.898,
+      "alloc_seconds": 0.41,
+      "fits_3gb": true
+    },
+    {
+      "n": 3584,
+      "cap": 4480,
+      "footprint_gb": 2.597,
+      "reps_gb": 2.195,
+      "rss_delta_gb": 2.511,
+      "alloc_seconds": 0.32,
+      "fits_3gb": true
+    },
+    {
+      "n": 3072,
+      "cap": 3840,
+      "footprint_gb": 2.226,
+      "reps_gb": 1.882,
+      "rss_delta_gb": 2.153,
+      "alloc_seconds": 0.31,
+      "fits_3gb": true
+    },
+    {
+      "n": 2560,
+      "cap": 3200,
+      "footprint_gb": 1.855,
+      "reps_gb": 1.568,
+      "rss_delta_gb": 1.794,
+      "alloc_seconds": 0.22,
+      "fits_3gb": true
+    },
+    {
+      "n": 2048,
+      "cap": 2560,
+      "footprint_gb": 1.484,
+      "reps_gb": 1.254,
+      "rss_delta_gb": 1.421,
+      "alloc_seconds": 0.17,
+      "fits_3gb": true
+    }
+  ],
+  "chosen": {
+    "n": 4096,
+    "cap": 5120,
+    "footprint_gb": 2.968,
+    "reps_gb": 2.509,
+    "rss_delta_gb": 2.898,
+    "alloc_seconds": 0.41,
+    "fits_3gb": true
+  },
+  "timing": {
+    "seconds_per_layer_cycle": 0.00321,
+    "phase1_layer_cycles": 10500,
+    "phase1_seconds_projected": 33.7,
+    "batch": 16
+  }
+}

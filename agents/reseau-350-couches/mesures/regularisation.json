@@ -1,0 +1,78 @@
+{
+  "arms": {
+    "dropout02": {
+      "arm": "dropout02",
+      "dropout": 0.2,
+      "gate_l2": 0.0,
+      "group_size": 5159,
+      "layers": 350,
+      "budget": 6000,
+      "cycles": 400,
+      "train_acc_probe": 0.5583,
+      "val": 0.5908,
+      "test": 0.55,
+      "gap_train_test": 0.0083,
+      "predicted_counts": {
+        "40": 1056,
+        "41": 144
+      },
+      "test_majority_rate": 0.5475,
+      "chance": 0.3333,
+      "curve_last": 0.609375,
+      "seconds": 27.8
+    },
+    "dropout05": {
+      "arm": "dropout05",
+      "dropout": 0.5,
+      "gate_l2": 0.0,
+      "group_size": 5159,
+      "layers": 350,
+      "budget": 6000,
+      "cycles": 400,
+      "train_acc_probe": 0.5525,
+      "val": 0.5892,
+      "test": 0.5475,
+      "gap_train_test": 0.005,
+      "chance": 0.3333,
+      "curve_last": 0.59375,
+      "seconds": 24.0
+    },
+    "gate_l2": {
+      "arm": "gate_l2",
+      "dropout": 0.0,
+      "gate_l2": 0.01,
+      "group_size": 5159,
+      "layers": 350,
+      "budget": 6000,
+      "cycles": 400,
+      "train_acc_probe": 0.5508,
+      "val": 0.5892,
+      "test": 0.5492,
+      "gap_train_test": 0.0017,
+      "chance": 0.3333,
+      "curve_last": 0.84375,
+      "seconds": 27.7
+    },
+    "zone": {
+      "arm": "zone",
+      "dropout": 0.0,
+      "gate_l2": 0.0,
+      "group_size": 6000,
+      "layers": 40,
+      "budget": 6000,
+      "cycles": 400,
+      "train_acc_probe": 0.0733,
+      "val": 0.0992,
+      "test": 0.0667,
+      "gap_train_test": 0.0067,
+      "chance": 0.3333,
+      "curve_last": 0.0625,
+      "seconds": 15.9
+    }
+  },
+  "task": "taille",
+  "zone": [
+    150,
+    190
+  ]
+}
