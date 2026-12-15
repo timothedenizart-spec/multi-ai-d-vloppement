@@ -1,0 +1,53 @@
+{
+ "apres_arret": {
+  "killed_during": "train_01",
+  "exitcode": -9,
+  "stages_ok_before_kill": [
+   "prepare_data",
+   "init_model",
+   "train_00"
+  ],
+  "ckpt_dirs_after_kill": [
+   "init_model",
+   "prepare_data",
+   "train_00",
+   "train_01"
+  ],
+  "trace_rows_after_kill": 3
+ },
+ "reprise": {
+  "exitcode": 0,
+  "stages_resumed": [
+   "prepare_data",
+   "train_00"
+  ],
+  "stages_relances_ou_faits": [
+   "init_model",
+   "train_01",
+   "train_02",
+   "train_03",
+   "val_final",
+   "test_final",
+   "export_model"
+  ],
+  "stages_ok_total": 9,
+  "statut_par_etape": {
+   "prepare_data": "ok",
+   "init_model": "ok",
+   "train_00": "ok",
+   "train_01": "ok",
+   "train_02": "ok",
+   "train_03": "ok",
+   "val_final": "ok",
+   "test_final": "ok",
+   "export_model": "ok"
+  },
+  "failed_stage": null,
+  "wall_total_s": 30.75622844696045,
+  "bpc_val": 4.229115105242125,
+  "bpc_test": 4.27014989692861,
+  "hash_final": "f4247f535f1dbe42933f889c924d97b650a0d9ce795a1ce309d93670e9a5891a",
+  "hash_attendu": "f4247f535f1dbe42933f889c924d97b650a0d9ce795a1ce309d93670e9a5891a",
+  "poids_identiques_attendu": true
+ }
+}

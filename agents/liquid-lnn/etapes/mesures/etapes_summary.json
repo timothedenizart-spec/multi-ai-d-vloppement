@@ -1,0 +1,13 @@
+{
+ "plan": "liquid_read4_etapes",
+ "run_dir": "/workspace/chats/b98f6ee4371aae295d3e9932/.work_etapes/read4",
+ "trace": "/workspace/chats/b98f6ee4371aae295d3e9932/.work_etapes/read4/trace.jsonl",
+ "stages_total": 17,
+ "stages_ok": 17,
+ "failed_stage": null,
+ "wall_total_s": 103.43917107582092,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 17
+}

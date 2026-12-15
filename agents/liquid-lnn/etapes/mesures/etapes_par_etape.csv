@@ -1,0 +1,18 @@
+stage_id,label,status,wall_s,compute_s,vmhwm,child_peak_rss,rss_start,rss_end,input_bytes,output_bytes,freed_bytes,alloc_bytes,note
+prepare_data,encodage BPE du corpus vers .npy,ok,4.8182,4.1277,409239552,409358336,42065920,349085696,0,23003057,0,23002408,encodage BPE du corpus (train/val/test) vers .npy
+init_model,"initialisation read4 (64/96), seed 1234",ok,4.145,2.988,389734400,390082560,42061824,389734400,0,570705,0,1679952,état initial modèle + AdamW + OneCycleLR + générateur
+train_00,entraînement pas 0..10,ok,7.9371,6.6254,494460928,494784512,42090496,464273408,0,1699215,570705,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_01,entraînement pas 10..20,ok,7.1943,5.9706,494178304,494391296,42110976,464142336,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_02,entraînement pas 20..30,ok,7.6783,6.512,494800896,494923776,42070016,464740352,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_03,entraînement pas 30..40,ok,6.5652,5.4628,493731840,493936640,41816064,464044032,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_04,entraînement pas 40..50,ok,6.8319,5.6429,494510080,494895104,42110976,464613376,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_05,entraînement pas 50..60,ok,8.2097,6.7714,494669824,494886912,42090496,464310272,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_06,entraînement pas 60..70,ok,7.2435,6.1969,494059520,494215168,42078208,464293888,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_07,entraînement pas 70..80,ok,6.2938,5.3181,494804992,495079424,42123264,464678912,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_08,entraînement pas 80..90,ok,6.2582,5.1698,495177728,495333376,42135552,464453632,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_09,entraînement pas 90..100,ok,6.3189,5.149,494645248,494915584,42147840,464695296,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_10,entraînement pas 100..110,ok,6.4959,5.3688,494600192,494927872,42037248,464314368,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+train_11,entraînement pas 110..120,ok,6.6192,5.4411,494669824,494792704,42156032,464580608,0,1699215,1699215,3884192,10 mises à jour réelles (poids+Adam+LR+générateur checkpoints)
+val_final,bpc validation final (30 lots),ok,3.855,3.1575,358199296,358199296,42016768,335077376,1699215,0,0,7411424,bpc = log2(perte) / caractères cibles
+test_final,bpc test final (30 lots),ok,4.2787,3.6112,357990400,357990400,41959424,336277504,1699215,0,0,7411424,bpc = log2(perte) / caractères cibles
+export_model,export des poids finaux,ok,2.3961,1.6423,313323520,315596800,41988096,313323520,1699215,564601,0,1119968,"poids finaux seuls, pour comparaison bit à bit"
