@@ -1,0 +1,35 @@
+{
+ "wall_s": 14.108005285263062,
+ "peak_rss_bytes": 695926784,
+ "teacher_train": {
+  "steps": 8,
+  "step": 8,
+  "loss_first": 4.4045515060424805,
+  "loss_last": 3.7026613354682922,
+  "loss_mean": 3.7026613354682922,
+  "lr_final": 3.0448186995485306e-05,
+  "tokens_seen": 32768
+ },
+ "student_train": {
+  "steps": 120,
+  "step": 120,
+  "loss_first": 0.45501813292503357,
+  "loss_last": 0.00039783689280739056,
+  "loss_mean": 0.01857794093860624,
+  "lr_final": 1e-05,
+  "tokens_seen": 245760
+ },
+ "bpc": 4.9745936786732425,
+ "export": {
+  "sha256": "7ad3ecbbe3bc7253afdb17247c01e714ad1e2e730f616fb9fb2fdc2df49fb1c0",
+  "bytes": 437248,
+  "tensor_count": 28
+ },
+ "cache_sha256": "e6ed0365585d9eecd51fb921e286e5a5abc740f9b82142e3e79bff1866896435",
+ "cache_raw_sha256": "6e979fda5b77a96b7f3eb301dad25b8b30dc33c028cc1f3970bd7ed19c827380",
+ "model_sha256": "7ad3ecbbe3bc7253afdb17247c01e714ad1e2e730f616fb9fb2fdc2df49fb1c0",
+ "rows": 8192,
+ "teacher_steps": 8,
+ "student_steps": 120,
+ "threads": 1
+}
