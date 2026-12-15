@@ -1,0 +1,13 @@
+{
+ "plan": "fusion_etapes_socle",
+ "run_dir": "/tmp/fusion_full_tmp/runs/socle",
+ "trace": "/tmp/fusion_full_tmp/runs/socle/trace.jsonl",
+ "stages_total": 9,
+ "stages_ok": 9,
+ "failed_stage": null,
+ "wall_total_s": 39.27259349822998,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 9
+}

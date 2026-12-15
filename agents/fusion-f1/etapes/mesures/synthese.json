@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-15 20:44:45",
+ "steps": 200,
+ "blocks": 4,
+ "seed": 0,
+ "lr": 0.2,
+ "batch": 24,
+ "seq_len": 128,
+ "gen_blocks": 2,
+ "gen_new": 16,
+ "arms": {
+  "socle": {
+   "params": 64224,
+   "invariance_bit_exact": true,
+   "weights_max_abs_diff": 0.0,
+   "eval_bpc_test_normal": 3.2179820835331134,
+   "eval_bpc_test_engine": 3.2179820835331134,
+   "eval_bpc_test_abs_diff": 0.0,
+   "gen_equal_tokens": true,
+   "normal_wall_s": 9.982720136642456,
+   "engine_wall_s": 39.567368268966675,
+   "normal_peak_rss_bytes": 539131904,
+   "engine_max_stage_peak_rss_bytes": 552157184
+  },
+  "fusion": {
+   "params": 79833,
+   "invariance_bit_exact": true,
+   "weights_max_abs_diff": 0.0,
+   "eval_bpc_test_normal": 3.0658150085662315,
+   "eval_bpc_test_engine": 3.0658150085662315,
+   "eval_bpc_test_abs_diff": 0.0,
+   "gen_equal_tokens": true,
+   "normal_wall_s": 34.43442511558533,
+   "engine_wall_s": 69.75772500038147,
+   "normal_peak_rss_bytes": 606064640,
+   "engine_max_stage_peak_rss_bytes": 613527552
+  }
+ }
+}
