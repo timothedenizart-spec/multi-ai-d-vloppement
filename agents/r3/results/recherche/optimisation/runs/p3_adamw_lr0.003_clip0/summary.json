@@ -1,0 +1,45 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "seed": 0,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 0,
+ "sched": "const",
+ "eval_at": [
+  60,
+  180,
+  600
+ ],
+ "log_every": 50,
+ "seconds": 180,
+ "name": "p3_adamw_lr0.003_clip0",
+ "opt": "adamw",
+ "lr": 0.003,
+ "params": 103424,
+ "steps": 8410,
+ "chars": 17223680,
+ "wall_s": 181.04,
+ "bpc_end": 2.685262713743508,
+ "bpc_ema_end": 2.6451687423131633,
+ "chars_per_s": 95137.2,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2785,
+   "bpc": 2.7711365320287107,
+   "bpc_ema": 2.7626240357459424
+  },
+  {
+   "t_s": 180,
+   "step": 8410,
+   "bpc": 2.685262713743508,
+   "bpc_ema": 2.6451687423131633
+  }
+ ],
+ "cpu_s": 179.9
+}

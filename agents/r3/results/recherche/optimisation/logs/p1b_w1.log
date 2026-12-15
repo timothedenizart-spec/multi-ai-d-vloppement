@@ -1,0 +1,2 @@
+{"name": "p1_adamw_lr0.03", "opt": "adamw", "lr": 0.03, "sched": "const", "batch": 32, "seq": 64, "hid": 128, "steps": 7880, "chars_per_s": 89093.1, "bpc_end": 3.016671920426821, "bpc_ema_end": 2.8531623818197334, "wall_s": 181.14, "cpu_s": 180.4}
+{"name": "p1_sgd_lr1", "opt": "sgd", "lr": 1.0, "sched": "const", "batch": 32, "seq": 64, "hid": 128, "steps": 6108, "chars_per_s": 68580.2, "bpc_end": 2.639309078419954, "bpc_ema_end": 2.514333642931773, "wall_s": 182.4, "cpu_s": 181.1}

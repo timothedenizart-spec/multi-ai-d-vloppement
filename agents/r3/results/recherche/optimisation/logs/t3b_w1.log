@@ -1,0 +1,1 @@
+{"name": "t3b_mid_s0", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 4000, "chars_per_s": 40913.1, "bpc_end": 2.6396921841066385, "bpc_ema_end": 2.523558949974817, "wall_s": 200.23, "cpu_s": 200.2}

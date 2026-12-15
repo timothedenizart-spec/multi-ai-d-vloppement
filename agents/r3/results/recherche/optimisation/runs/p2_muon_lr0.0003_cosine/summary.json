@@ -1,0 +1,45 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "seed": 0,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "cosine",
+ "eval_at": [
+  60,
+  180,
+  600
+ ],
+ "log_every": 50,
+ "seconds": 180,
+ "name": "p2_muon_lr0.0003_cosine",
+ "opt": "muon",
+ "lr": 0.0003,
+ "params": 103424,
+ "steps": 5984,
+ "chars": 12255232,
+ "wall_s": 181.46,
+ "bpc_end": 2.687315527327982,
+ "bpc_ema_end": 2.6909684245004204,
+ "chars_per_s": 67538.6,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2034,
+   "bpc": 2.8804840330199766,
+   "bpc_ema": 3.0043951682051806
+  },
+  {
+   "t_s": 180,
+   "step": 5984,
+   "bpc": 2.687315527327982,
+   "bpc_ema": 2.6909684245004204
+  }
+ ],
+ "cpu_s": 180.3
+}

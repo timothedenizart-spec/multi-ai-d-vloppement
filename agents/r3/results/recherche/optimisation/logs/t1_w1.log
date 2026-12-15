@@ -1,0 +1,2 @@
+{"name": "t1_sgd_s0", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 13492, "chars_per_s": 45743.9, "bpc_end": 2.539596174517011, "bpc_ema_end": 2.518235298676797, "wall_s": 604.05, "cpu_s": 604.0}
+{"name": "t1_sgd_s2", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 16824, "chars_per_s": 57250.9, "bpc_end": 2.5581593225843138, "bpc_ema_end": 2.5361464605146793, "wall_s": 601.83, "cpu_s": 601.8}

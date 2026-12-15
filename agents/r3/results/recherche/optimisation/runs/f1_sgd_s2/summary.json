@@ -1,0 +1,40 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 1.0,
+ "eval_at": [
+  60,
+  180,
+  420
+ ],
+ "log_every": 50,
+ "max_steps": 4000,
+ "seconds": 900,
+ "name": "f1_sgd_s2",
+ "opt": "sgd",
+ "lr": 1.0,
+ "sched": "cosine",
+ "seed": 2,
+ "params": 103424,
+ "steps": 4000,
+ "chars": 8192000,
+ "wall_s": 107.07,
+ "bpc_end": 2.664053168304166,
+ "bpc_ema_end": 2.544993090424299,
+ "chars_per_s": 76507.8,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2328,
+   "bpc": 2.724285906857694,
+   "bpc_ema": 2.5712436193430808
+  }
+ ],
+ "cpu_s": 105.9
+}

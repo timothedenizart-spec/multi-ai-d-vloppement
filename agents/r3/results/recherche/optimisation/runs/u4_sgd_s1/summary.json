@@ -1,0 +1,54 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "ema": true,
+ "ema_decay": 0.999,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "cosine",
+ "log_every": 100,
+ "max_steps": 1000000000,
+ "seconds": 240,
+ "eval_at": [
+  60,
+  120,
+  240
+ ],
+ "lr": 1.0,
+ "name": "u4_sgd_s1",
+ "seed": 1,
+ "opt": "sgd",
+ "data_path": "data3/train_bytes.bin",
+ "val_path": "data3/val_bytes.bin",
+ "params": 103424,
+ "steps": 8450,
+ "chars": 17305600,
+ "wall_s": 241.27,
+ "bpc_end": 2.42323876099979,
+ "bpc_ema_end": 2.4103921156007404,
+ "chars_per_s": 71728.3,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2625,
+   "bpc": 2.589417427352606,
+   "bpc_ema": 2.480897779183156
+  },
+  {
+   "t_s": 120,
+   "step": 4558,
+   "bpc": 2.5108110799449133,
+   "bpc_ema": 2.4370156748892438
+  },
+  {
+   "t_s": 240,
+   "step": 8450,
+   "bpc": 2.42323876099979,
+   "bpc_ema": 2.4103921156007404
+  }
+ ],
+ "cpu_s": 241.3
+}

@@ -1,0 +1,1 @@
+{"name": "t1_sgd_s1", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 13541, "chars_per_s": 45940.1, "bpc_end": 2.5397623384215193, "bpc_ema_end": 2.516684058161677, "wall_s": 603.65, "cpu_s": 603.6}

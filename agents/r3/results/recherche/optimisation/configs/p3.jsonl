@@ -1,0 +1,3 @@
+{"emb": 32, "hid": 128, "batch": 16, "seq": 64, "threads": 1, "seed": 0, "ema": true, "ema_decay": 0.998, "wd": 0.01, "clip": 1.0, "sched": "const", "eval_at": [60, 180, 600], "log_every": 50, "name": "p3_b16", "opt": "adamw", "lr": 0.003, "seconds": 180}
+{"emb": 32, "hid": 128, "batch": 64, "seq": 64, "threads": 1, "seed": 0, "ema": true, "ema_decay": 0.998, "wd": 0.01, "clip": 1.0, "sched": "const", "eval_at": [60, 180, 600], "log_every": 50, "name": "p3_b64", "opt": "adamw", "lr": 0.003, "seconds": 180}
+{"emb": 32, "hid": 128, "batch": 128, "seq": 64, "threads": 1, "seed": 0, "ema": true, "ema_decay": 0.998, "wd": 0.01, "clip": 1.0, "sched": "const", "eval_at": [60, 180, 600], "log_every": 50, "name": "p3_b128", "opt": "adamw", "lr": 0.003, "seconds": 180}

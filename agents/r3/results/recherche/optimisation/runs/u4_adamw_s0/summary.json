@@ -1,0 +1,54 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "ema": true,
+ "ema_decay": 0.999,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "cosine",
+ "log_every": 100,
+ "max_steps": 1000000000,
+ "seconds": 240,
+ "eval_at": [
+  60,
+  120,
+  240
+ ],
+ "lr": 0.003,
+ "name": "u4_adamw_s0",
+ "seed": 0,
+ "opt": "adamw",
+ "data_path": "data3/train_bytes.bin",
+ "val_path": "data3/val_bytes.bin",
+ "params": 103424,
+ "steps": 7292,
+ "chars": 14934016,
+ "wall_s": 241.13,
+ "bpc_end": 2.5786669208341597,
+ "bpc_ema_end": 2.583237202130076,
+ "chars_per_s": 61932.2,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 1417,
+   "bpc": 2.814801608549121,
+   "bpc_ema": 3.3522948883708117
+  },
+  {
+   "t_s": 120,
+   "step": 3008,
+   "bpc": 2.6626236485101944,
+   "bpc_ema": 2.716516533277416
+  },
+  {
+   "t_s": 240,
+   "step": 7292,
+   "bpc": 2.5786669208341597,
+   "bpc_ema": 2.583237202130076
+  }
+ ],
+ "cpu_s": 241.1
+}

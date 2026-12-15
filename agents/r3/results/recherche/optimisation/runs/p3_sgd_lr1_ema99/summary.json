@@ -1,0 +1,45 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "seed": 0,
+ "ema": true,
+ "ema_decay": 0.99,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "const",
+ "eval_at": [
+  60,
+  180,
+  600
+ ],
+ "log_every": 50,
+ "seconds": 180,
+ "name": "p3_sgd_lr1_ema99",
+ "opt": "sgd",
+ "lr": 1.0,
+ "params": 103424,
+ "steps": 7730,
+ "chars": 15831040,
+ "wall_s": 181.05,
+ "bpc_end": 2.6530691093458483,
+ "bpc_ema_end": 2.531238777921546,
+ "chars_per_s": 87439.6,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2172,
+   "bpc": 2.682381302079065,
+   "bpc_ema": 2.5639639233654723
+  },
+  {
+   "t_s": 180,
+   "step": 7730,
+   "bpc": 2.6530691093458483,
+   "bpc_ema": 2.531238777921546
+  }
+ ],
+ "cpu_s": 179.9
+}

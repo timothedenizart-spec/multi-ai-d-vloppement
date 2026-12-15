@@ -1,0 +1,2 @@
+t_s,step,chars,bpc,bpc_ema,eval_s
+42,2000,4096000,2.8351,2.8702,0

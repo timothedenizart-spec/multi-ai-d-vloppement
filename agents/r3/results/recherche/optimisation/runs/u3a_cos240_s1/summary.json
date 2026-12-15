@@ -1,0 +1,54 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "ema": true,
+ "ema_decay": 0.999,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "cosine",
+ "log_every": 100,
+ "max_steps": 1000000000,
+ "seconds": 240,
+ "eval_at": [
+  60,
+  120,
+  240
+ ],
+ "lr": 1.0,
+ "name": "u3a_cos240_s1",
+ "seed": 1,
+ "opt": "sgd",
+ "data_path": "data10/train_bytes.bin",
+ "val_path": "data10/val_bytes.bin",
+ "params": 103424,
+ "steps": 9268,
+ "chars": 18980864,
+ "wall_s": 241.17,
+ "bpc_end": 2.333891853403626,
+ "bpc_ema_end": 2.318145566179142,
+ "chars_per_s": 78703.3,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2504,
+   "bpc": 2.515549130316746,
+   "bpc_ema": 2.459465172245644
+  },
+  {
+   "t_s": 120,
+   "step": 4413,
+   "bpc": 2.423231724042992,
+   "bpc_ema": 2.3696391209841767
+  },
+  {
+   "t_s": 240,
+   "step": 9268,
+   "bpc": 2.333891853403626,
+   "bpc_ema": 2.318145566179142
+  }
+ ],
+ "cpu_s": 241.2
+}

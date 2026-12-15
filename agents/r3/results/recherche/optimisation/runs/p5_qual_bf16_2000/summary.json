@@ -1,0 +1,40 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "const",
+ "eval_at": [
+  60,
+  300
+ ],
+ "log_every": 100,
+ "max_steps": 2000,
+ "seconds": 300,
+ "name": "p5_qual_bf16_2000",
+ "opt": "adamw",
+ "lr": 0.003,
+ "seed": 0,
+ "bf16": true,
+ "params": 103424,
+ "steps": 2000,
+ "chars": 4096000,
+ "wall_s": 131.36,
+ "bpc_end": 2.839274883085775,
+ "bpc_ema_end": 2.884697622298003,
+ "chars_per_s": 31180.8,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 1083,
+   "bpc": 3.0304899238379437,
+   "bpc_ema": 3.2894139036317482
+  }
+ ],
+ "cpu_s": 131.4
+}

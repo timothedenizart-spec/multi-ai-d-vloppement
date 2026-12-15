@@ -1,0 +1,45 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "seed": 0,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "warmcos",
+ "eval_at": [
+  60,
+  180,
+  600
+ ],
+ "log_every": 50,
+ "seconds": 180,
+ "name": "p2_adamw_lr0.003_warmcos",
+ "opt": "adamw",
+ "lr": 0.003,
+ "params": 103424,
+ "steps": 6833,
+ "chars": 13993984,
+ "wall_s": 181.35,
+ "bpc_end": 2.730416543749225,
+ "bpc_ema_end": 2.7264797605477624,
+ "chars_per_s": 77167.5,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2349,
+   "bpc": 2.8091648485033174,
+   "bpc_ema": 2.8360153962271846
+  },
+  {
+   "t_s": 180,
+   "step": 6833,
+   "bpc": 2.730416543749225,
+   "bpc_ema": 2.7264797605477624
+  }
+ ],
+ "cpu_s": 179.9
+}

@@ -1,0 +1,45 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "seed": 0,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "const",
+ "eval_at": [
+  60,
+  180,
+  600
+ ],
+ "log_every": 50,
+ "name": "p1_lion_lr0.01",
+ "opt": "lion",
+ "lr": 0.01,
+ "seconds": 180,
+ "params": 103424,
+ "steps": 6045,
+ "chars": 12380160,
+ "wall_s": 181.43,
+ "bpc_end": 4.131123396291241,
+ "bpc_ema_end": 3.916202152289041,
+ "chars_per_s": 68238.3,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 1783,
+   "bpc": 3.914633527194297,
+   "bpc_ema": 3.8078738348186763
+  },
+  {
+   "t_s": 180,
+   "step": 6045,
+   "bpc": 4.131123396291241,
+   "bpc_ema": 3.916202152289041
+  }
+ ],
+ "cpu_s": 180.5
+}

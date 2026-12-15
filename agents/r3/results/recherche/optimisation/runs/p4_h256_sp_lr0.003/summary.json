@@ -1,0 +1,46 @@
+{
+ "emb": 32,
+ "hid": 256,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "seed": 0,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "const",
+ "eval_at": [
+  60,
+  180,
+  600
+ ],
+ "log_every": 50,
+ "seconds": 180,
+ "name": "p4_h256_sp_lr0.003",
+ "opt": "adamw",
+ "lr": 0.003,
+ "muon_scale": "sp",
+ "params": 296704,
+ "steps": 3206,
+ "chars": 6565888,
+ "wall_s": 184.41,
+ "bpc_end": 2.6209199194677737,
+ "bpc_ema_end": 2.562588563774635,
+ "chars_per_s": 35605.4,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 1175,
+   "bpc": 2.840093463176331,
+   "bpc_ema": 3.0545795624080725
+  },
+  {
+   "t_s": 180,
+   "step": 3206,
+   "bpc": 2.6209199194677737,
+   "bpc_ema": 2.562588563774635
+  }
+ ],
+ "cpu_s": 183.2
+}

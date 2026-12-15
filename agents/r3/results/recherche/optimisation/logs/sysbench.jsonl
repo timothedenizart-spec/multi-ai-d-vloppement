@@ -1,0 +1,7 @@
+{"threads": 1, "bf16": false, "compile": false, "batch": 32, "seq": 64, "hid": 128, "params": 103424, "chars_s": 38840, "sec_per_step_ms": 52.73, "test": "fp32 t1"}
+{"threads": 1, "bf16": true, "compile": false, "batch": 32, "seq": 64, "hid": 128, "params": 103424, "chars_s": 18227, "sec_per_step_ms": 112.36, "test": "bf16 t1"}
+{"threads": 2, "bf16": false, "compile": false, "batch": 32, "seq": 64, "hid": 128, "params": 103424, "chars_s": 40400, "sec_per_step_ms": 50.69, "test": "fp32 t2"}
+{"threads": 2, "bf16": true, "compile": false, "batch": 32, "seq": 64, "hid": 128, "params": 103424, "chars_s": 14972, "sec_per_step_ms": 136.79, "test": "bf16 t2"}
+{"threads": 1, "bf16": false, "compile": false, "batch": 32, "seq": 128, "hid": 128, "params": 103424, "chars_s": 43895, "sec_per_step_ms": 93.31, "test": "fp32 seq128"}
+{"threads": 1, "bf16": false, "compile": false, "batch": 64, "seq": 64, "hid": 128, "params": 103424, "chars_s": 53086, "sec_per_step_ms": 77.16, "test": "fp32 batch64"}
+{"threads": 2, "bf16": false, "compile": false, "batch": 32, "seq": 64, "hid": 256, "params": 296704, "chars_s": 24458, "sec_per_step_ms": 83.74, "test": "fp32 hid256 t2"}

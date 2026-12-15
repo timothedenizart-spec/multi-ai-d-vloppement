@@ -1,0 +1,1 @@
+{"name": "f2_sgd_600s", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 22620, "chars_per_s": 77012.5, "bpc_end": 2.517769712977136, "bpc_ema_end": 2.504391182566518, "wall_s": 601.54, "cpu_s": 597.2}

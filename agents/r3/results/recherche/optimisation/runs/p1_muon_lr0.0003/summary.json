@@ -1,0 +1,45 @@
+{
+ "emb": 32,
+ "hid": 128,
+ "batch": 32,
+ "seq": 64,
+ "threads": 1,
+ "seed": 0,
+ "ema": true,
+ "ema_decay": 0.998,
+ "wd": 0.01,
+ "clip": 1.0,
+ "sched": "const",
+ "eval_at": [
+  60,
+  180,
+  600
+ ],
+ "log_every": 50,
+ "name": "p1_muon_lr0.0003",
+ "opt": "muon",
+ "lr": 0.0003,
+ "seconds": 180,
+ "params": 103424,
+ "steps": 5296,
+ "chars": 10846208,
+ "wall_s": 182.1,
+ "bpc_end": 2.6582208926481066,
+ "bpc_ema_end": 2.64097910161927,
+ "chars_per_s": 59561.1,
+ "bpc_curve": [
+  {
+   "t_s": 60,
+   "step": 2074,
+   "bpc": 2.832672999398991,
+   "bpc_ema": 2.955020038365924
+  },
+  {
+   "t_s": 180,
+   "step": 5296,
+   "bpc": 2.6582208926481066,
+   "bpc_ema": 2.64097910161927
+  }
+ ],
+ "cpu_s": 180.7
+}

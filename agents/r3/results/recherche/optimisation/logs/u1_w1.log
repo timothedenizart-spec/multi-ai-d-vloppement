@@ -1,0 +1,4 @@
+{"name": "u3_600_s1", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 18008, "chars_per_s": 61350.0, "bpc_end": 2.4022446811582037, "bpc_ema_end": 2.3884020842280074, "wall_s": 601.15, "cpu_s": 601.1}
+{"name": "u3_600_s2", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 16174, "chars_per_s": 55063.5, "bpc_end": 2.3783807984811074, "bpc_ema_end": 2.3579301838162476, "wall_s": 601.57, "cpu_s": 601.4}
+{"name": "u10_600_s1", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 24306, "chars_per_s": 82802.6, "bpc_end": 2.28737076132355, "bpc_ema_end": 2.2663479890430445, "wall_s": 601.17, "cpu_s": 601.2}
+{"name": "u10_600_s2", "opt": "sgd", "lr": 1.0, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 24253, "chars_per_s": 82580.4, "bpc_end": 2.305894281721717, "bpc_ema_end": 2.286722773690762, "wall_s": 601.48, "cpu_s": 601.5}

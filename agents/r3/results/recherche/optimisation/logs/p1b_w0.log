@@ -1,0 +1,2 @@
+{"name": "p1_lion_lr0.01", "opt": "lion", "lr": 0.01, "sched": "const", "batch": 32, "seq": 64, "hid": 128, "steps": 6045, "chars_per_s": 68238.3, "bpc_end": 4.131123396291241, "bpc_ema_end": 3.916202152289041, "wall_s": 181.43, "cpu_s": 180.5}
+{"name": "p1_muon_lr0.0003", "opt": "muon", "lr": 0.0003, "sched": "const", "batch": 32, "seq": 64, "hid": 128, "steps": 5296, "chars_per_s": 59561.1, "bpc_end": 2.6582208926481066, "bpc_ema_end": 2.64097910161927, "wall_s": 182.1, "cpu_s": 180.7}

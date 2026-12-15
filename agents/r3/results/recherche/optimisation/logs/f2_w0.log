@@ -1,0 +1,1 @@
+{"name": "f2_adamw_600s", "opt": "adamw", "lr": 0.003, "sched": "cosine", "batch": 32, "seq": 64, "hid": 128, "steps": 22451, "chars_per_s": 76431.8, "bpc_end": 2.605999607587833, "bpc_ema_end": 2.603113853361456, "wall_s": 601.58, "cpu_s": 598.1}

@@ -1,0 +1,2 @@
+{"name": "p4_h256_sp_lr0.003", "opt": "adamw", "lr": 0.003, "sched": "const", "batch": 32, "seq": 64, "hid": 256, "steps": 3206, "chars_per_s": 35605.4, "bpc_end": 2.6209199194677737, "bpc_ema_end": 2.562588563774635, "wall_s": 184.41, "cpu_s": 183.2}
+{"name": "p4_h256_lr0.00075", "opt": "adamw", "lr": 0.00075, "sched": "const", "batch": 32, "seq": 64, "hid": 256, "steps": 2297, "chars_per_s": 25163.1, "bpc_end": 2.846518419711039, "bpc_ema_end": 2.949010563251925, "wall_s": 186.95, "cpu_s": 185.3}
