@@ -1,0 +1,87 @@
+[read4] V=512 params=139996 liquid=1212
+/workspace/chats/b98f6ee4371aae295d3e9932/experiments/train_lm.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"[{args.arm}] step {step} loss {float(loss):.3f} grad {gn:.2f}", flush=True)
+[read4] step 50 loss 6.224 grad 0.10
+[read4] step 100 loss 5.945 grad 0.40
+[read4] step 150 loss 5.382 grad 0.23
+[read4] step 200 loss 5.238 grad 0.23
+[read4] step 250 loss 4.861 grad 0.23
+[read4] step 300 loss 4.486 grad 0.23
+[read4] step 350 loss 4.281 grad 0.23
+[read4] step 400 loss 4.156 grad 0.25
+[read4] step 450 loss 3.959 grad 0.24
+[read4] step 500 loss 3.889 grad 0.25
+[read4] step 550 loss 3.879 grad 0.27
+[read4] step 600 loss 3.832 grad 0.27
+[read4] step 650 loss 3.729 grad 0.26
+[read4] step 700 loss 3.712 grad 0.28
+[read4] step 750 loss 3.665 grad 0.28
+[read4] step 800 loss 3.528 grad 0.29
+[read4] step 850 loss 3.543 grad 0.29
+[read4] step 900 loss 3.535 grad 0.29
+[read4] step 950 loss 3.440 grad 0.30
+[read4] step 1000 loss 3.376 grad 0.28
+[read4] step 1050 loss 3.446 grad 0.29
+[read4] step 1100 loss 3.485 grad 0.29
+[read4] step 1150 loss 3.343 grad 0.30
+[read4] step 1200 loss 3.245 grad 0.29
+[read4] step 1250 loss 3.432 grad 0.30
+[read4] step 1300 loss 3.265 grad 0.29
+[read4] step 1333 bpc_val 2.4179
+[read4] step 1350 loss 3.459 grad 0.29
+[read4] step 1400 loss 3.330 grad 0.30
+[read4] step 1450 loss 3.336 grad 0.32
+[read4] step 1500 loss 3.394 grad 0.31
+[read4] step 1550 loss 3.365 grad 0.31
+[read4] step 1600 loss 3.343 grad 0.31
+[read4] step 1650 loss 3.250 grad 0.31
+[read4] step 1700 loss 3.256 grad 0.31
+[read4] step 1750 loss 3.485 grad 0.31
+[read4] step 1800 loss 3.277 grad 0.31
+[read4] step 1850 loss 3.222 grad 0.31
+[read4] step 1900 loss 3.267 grad 0.30
+[read4] step 1950 loss 3.335 grad 0.32
+[read4] step 2000 loss 3.107 grad 0.30
+[read4] step 2050 loss 3.136 grad 0.31
+[read4] step 2100 loss 3.179 grad 0.31
+[read4] step 2150 loss 3.281 grad 0.32
+[read4] step 2200 loss 3.251 grad 0.31
+[read4] step 2250 loss 3.213 grad 0.32
+[read4] step 2300 loss 3.127 grad 0.31
+[read4] step 2350 loss 3.065 grad 0.30
+[read4] step 2400 loss 3.134 grad 0.31
+[read4] step 2450 loss 3.099 grad 0.31
+[read4] step 2500 loss 3.139 grad 0.32
+[read4] step 2550 loss 3.238 grad 0.31
+[read4] step 2600 loss 3.230 grad 0.32
+[read4] step 2650 loss 3.273 grad 0.32
+[read4] step 2666 bpc_val 2.3268
+[read4] step 2700 loss 3.117 grad 0.31
+[read4] step 2750 loss 3.213 grad 0.32
+[read4] step 2800 loss 3.190 grad 0.32
+[read4] step 2850 loss 3.206 grad 0.32
+[read4] step 2900 loss 3.059 grad 0.33
+[read4] step 2950 loss 3.209 grad 0.33
+[read4] step 3000 loss 3.059 grad 0.31
+[read4] step 3050 loss 3.140 grad 0.31
+[read4] step 3100 loss 3.195 grad 0.33
+[read4] step 3150 loss 3.090 grad 0.31
+[read4] step 3200 loss 3.030 grad 0.31
+[read4] step 3250 loss 3.137 grad 0.32
+[read4] step 3300 loss 3.162 grad 0.33
+[read4] step 3350 loss 3.259 grad 0.31
+[read4] step 3400 loss 3.106 grad 0.31
+[read4] step 3450 loss 3.137 grad 0.32
+[read4] step 3500 loss 3.086 grad 0.32
+[read4] step 3550 loss 3.256 grad 0.32
+[read4] step 3600 loss 3.128 grad 0.32
+[read4] step 3650 loss 3.367 grad 0.34
+[read4] step 3700 loss 3.222 grad 0.32
+[read4] step 3750 loss 3.198 grad 0.32
+[read4] step 3800 loss 3.138 grad 0.32
+[read4] step 3850 loss 3.216 grad 0.32
+[read4] step 3900 loss 3.194 grad 0.31
+[read4] step 3950 loss 3.183 grad 0.30
+[read4] step 4000 loss 3.136 grad 0.30
+[read4] BPC val 2.3170 test 2.4130 s/step 0.193 peakRSS 427MB grad_max 0.45

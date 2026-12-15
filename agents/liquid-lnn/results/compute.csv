@@ -1,0 +1,7 @@
+arm,params,liquid_params,sec_per_step_median,steps,peak_rss_mb,rss_end_mb,grad_norm_max,diverged,threads,wall_s
+base,255424,0,0.0647,400,371.5,350.6,0.578,False,2,32.3
+placebo,283832,0,0.0861,400,375.1,353.5,1.217,False,2,39.2
+loose4,259964,1980,0.2082,400,384.6,362.8,0.578,False,2,89.0
+read4,283804,1980,0.2276,400,388.9,367.1,0.579,False,2,97.0
+loop4,257884,1980,0.2466,400,383.2,361.3,0.574,False,2,100.4
+read16,292240,8496,0.2335,400,391.8,369.8,0.587,False,2,104.0

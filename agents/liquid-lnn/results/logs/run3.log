@@ -1,0 +1,13 @@
+=== wide seed 1234 19:12:28 ===
+[base] BPC val 2.2919 test 2.3904 s/step 0.073 peakRSS 413MB grad_max 0.43
+=== wide seed 2345 19:17:58 ===
+[base] BPC val 2.2970 test 2.3917 s/step 0.067 peakRSS 413MB grad_max 0.45
+=== wide seed 3456 19:22:39 ===
+[base] BPC val 2.3039 test 2.4055 s/step 0.061 peakRSS 413MB grad_max 1.20
+=== placebo_half seed 1234 19:26:58 ===
+[placebo] BPC val 2.2540 test 2.3661 s/step 0.071 peakRSS 415MB grad_max 0.67
+=== placebo_half seed 2345 19:32:15 ===
+[placebo] BPC val 2.2516 test 2.3629 s/step 0.074 peakRSS 415MB grad_max 0.90
+=== placebo_half seed 3456 19:37:30 ===
+[placebo] BPC val 2.2560 test 2.3611 s/step 0.073 peakRSS 416MB grad_max 0.70
+=== FIN 19:45:01 ===

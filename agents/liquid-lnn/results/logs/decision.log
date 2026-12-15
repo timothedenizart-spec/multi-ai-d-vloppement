@@ -1,0 +1,9 @@
+[base s1234] pair acc 0.6825 recall4 0.3367 | noise 0.6575 trunc 0.6825 short 0.6825 long 0.6825
+[base s2345] pair acc 0.7025 recall4 0.4267 | noise 0.6725 trunc 0.7025 short 0.7025 long 0.7025
+[base s3456] pair acc 0.7125 recall4 0.3400 | noise 0.6800 trunc 0.7125 short 0.7125 long 0.7125
+[placebo s1234] pair acc 0.7325 recall4 0.3233 | noise 0.7025 trunc 0.7325 short 0.7325 long 0.7325
+[placebo s2345] pair acc 0.7700 recall4 0.4300 | noise 0.7075 trunc 0.7700 short 0.7700 long 0.7700
+[placebo s3456] pair acc 0.7375 recall4 0.3500 | noise 0.7025 trunc 0.7375 short 0.7375 long 0.7375
+[read4 s1234] pair acc 0.6875 recall4 0.3433 | noise 0.6600 trunc 0.6875 short 0.6875 long 0.6875
+[read4 s2345] pair acc 0.6950 recall4 0.4600 | noise 0.6575 trunc 0.6950 short 0.6950 long 0.6975
+[read4 s3456] pair acc 0.7075 recall4 0.3900 | noise 0.6775 trunc 0.7075 short 0.7075 long 0.7075

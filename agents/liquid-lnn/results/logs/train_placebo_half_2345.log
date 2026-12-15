@@ -1,0 +1,87 @@
+[placebo_half] V=512 params=134588 liquid=0
+/workspace/chats/b98f6ee4371aae295d3e9932/experiments/train_lm.py:134: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"[{args.arm}] step {step} loss {float(loss):.3f} grad {gn:.2f}", flush=True)
+[placebo] step 50 loss 6.189 grad 0.18
+[placebo] step 100 loss 5.836 grad 0.41
+[placebo] step 150 loss 5.248 grad 0.31
+[placebo] step 200 loss 4.940 grad 0.36
+[placebo] step 250 loss 4.507 grad 0.41
+[placebo] step 300 loss 4.192 grad 0.46
+[placebo] step 350 loss 3.980 grad 0.45
+[placebo] step 400 loss 3.820 grad 0.50
+[placebo] step 450 loss 3.783 grad 0.52
+[placebo] step 500 loss 3.681 grad 0.52
+[placebo] step 550 loss 3.590 grad 0.51
+[placebo] step 600 loss 3.593 grad 0.53
+[placebo] step 650 loss 3.393 grad 0.50
+[placebo] step 700 loss 3.566 grad 0.52
+[placebo] step 750 loss 3.444 grad 0.57
+[placebo] step 800 loss 3.344 grad 0.51
+[placebo] step 850 loss 3.438 grad 0.55
+[placebo] step 900 loss 3.337 grad 0.55
+[placebo] step 950 loss 3.399 grad 0.58
+[placebo] step 1000 loss 3.417 grad 0.54
+[placebo] step 1050 loss 3.268 grad 0.55
+[placebo] step 1100 loss 3.153 grad 0.56
+[placebo] step 1150 loss 3.175 grad 0.52
+[placebo] step 1200 loss 3.174 grad 0.55
+[placebo] step 1250 loss 3.196 grad 0.53
+[placebo] step 1300 loss 3.239 grad 0.53
+[placebo] step 1333 bpc_val 2.3500
+[placebo] step 1350 loss 3.309 grad 0.56
+[placebo] step 1400 loss 3.193 grad 0.57
+[placebo] step 1450 loss 3.153 grad 0.60
+[placebo] step 1500 loss 3.161 grad 0.55
+[placebo] step 1550 loss 3.101 grad 0.55
+[placebo] step 1600 loss 3.223 grad 0.55
+[placebo] step 1650 loss 3.159 grad 0.56
+[placebo] step 1700 loss 3.197 grad 0.57
+[placebo] step 1750 loss 2.996 grad 0.56
+[placebo] step 1800 loss 3.167 grad 0.55
+[placebo] step 1850 loss 3.200 grad 0.55
+[placebo] step 1900 loss 3.111 grad 0.57
+[placebo] step 1950 loss 2.954 grad 0.56
+[placebo] step 2000 loss 3.126 grad 0.57
+[placebo] step 2050 loss 3.010 grad 0.55
+[placebo] step 2100 loss 3.125 grad 0.58
+[placebo] step 2150 loss 3.208 grad 0.58
+[placebo] step 2200 loss 3.031 grad 0.56
+[placebo] step 2250 loss 3.082 grad 0.57
+[placebo] step 2300 loss 3.090 grad 0.61
+[placebo] step 2350 loss 2.973 grad 0.59
+[placebo] step 2400 loss 3.004 grad 0.56
+[placebo] step 2450 loss 2.944 grad 0.56
+[placebo] step 2500 loss 3.083 grad 0.58
+[placebo] step 2550 loss 2.873 grad 0.57
+[placebo] step 2600 loss 3.072 grad 0.56
+[placebo] step 2650 loss 3.140 grad 0.57
+[placebo] step 2666 bpc_val 2.2599
+[placebo] step 2700 loss 3.183 grad 0.60
+[placebo] step 2750 loss 3.040 grad 0.58
+[placebo] step 2800 loss 3.052 grad 0.58
+[placebo] step 2850 loss 2.926 grad 0.55
+[placebo] step 2900 loss 3.160 grad 0.59
+[placebo] step 2950 loss 3.026 grad 0.58
+[placebo] step 3000 loss 3.040 grad 0.56
+[placebo] step 3050 loss 3.107 grad 0.56
+[placebo] step 3100 loss 3.112 grad 0.59
+[placebo] step 3150 loss 2.941 grad 0.55
+[placebo] step 3200 loss 3.095 grad 0.63
+[placebo] step 3250 loss 3.056 grad 0.59
+[placebo] step 3300 loss 3.040 grad 0.57
+[placebo] step 3350 loss 2.817 grad 0.55
+[placebo] step 3400 loss 3.026 grad 0.56
+[placebo] step 3450 loss 3.029 grad 0.58
+[placebo] step 3500 loss 3.090 grad 0.58
+[placebo] step 3550 loss 2.993 grad 0.58
+[placebo] step 3600 loss 3.039 grad 0.59
+[placebo] step 3650 loss 3.087 grad 0.61
+[placebo] step 3700 loss 2.966 grad 0.60
+[placebo] step 3750 loss 3.109 grad 0.58
+[placebo] step 3800 loss 3.018 grad 0.56
+[placebo] step 3850 loss 3.003 grad 0.56
+[placebo] step 3900 loss 2.990 grad 0.57
+[placebo] step 3950 loss 3.003 grad 0.55
+[placebo] step 4000 loss 3.072 grad 0.62
+[placebo] BPC val 2.2516 test 2.3629 s/step 0.074 peakRSS 415MB grad_max 0.90

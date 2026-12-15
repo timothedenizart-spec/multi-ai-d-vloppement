@@ -1,0 +1,6 @@
+[wide s1234] pair acc 0.7175 recall4 0.3500 | noise 0.6900 trunc 0.7175 short 0.7175 long 0.7175
+[wide s2345] pair acc 0.6975 recall4 0.4500 | noise 0.6700 trunc 0.6975 short 0.6975 long 0.6975
+[wide s3456] pair acc 0.6850 recall4 0.4000 | noise 0.6600 trunc 0.6850 short 0.6850 long 0.6850
+[placebo_half s1234] pair acc 0.7500 recall4 0.3333 | noise 0.7050 trunc 0.7500 short 0.7500 long 0.7500
+[placebo_half s2345] pair acc 0.7375 recall4 0.4467 | noise 0.6875 trunc 0.7375 short 0.7375 long 0.7375
+[placebo_half s3456] pair acc 0.7375 recall4 0.3200 | noise 0.6950 trunc 0.7375 short 0.7375 long 0.7375

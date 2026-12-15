@@ -1,0 +1,87 @@
+{
+  "source": "Project Gutenberg via Gutendex (languages=fr)",
+  "license": "domaine public",
+  "books": [
+    {
+      "id": 17489,
+      "title": "Project Gutenberg #17489",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/17489/pg17489.txt",
+      "raw_sha256": "a5de514ba7b9f2e1790e7e259c4e8b7a35ae1d29e4bf9a5f8767039c58b80503",
+      "chars_clean": 657996,
+      "path": "data/corpus/raw/17489.txt"
+    },
+    {
+      "id": 17493,
+      "title": "Project Gutenberg #17493",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/17493/pg17493.txt",
+      "raw_sha256": "ffddbcee83e3c537b5586bfbbaf97ea6fab2b04250b9efaa63c027ab20aaffd0",
+      "chars_clean": 581329,
+      "path": "data/corpus/raw/17493.txt"
+    },
+    {
+      "id": 17989,
+      "title": "Project Gutenberg #17989",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/17989/pg17989.txt",
+      "raw_sha256": "9ea7a8b127a9dfa36de0b0cf9c2e26293beea5c37a0fc988fb9308b63160f282",
+      "chars_clean": 727360,
+      "path": "data/corpus/raw/17989.txt"
+    },
+    {
+      "id": 17990,
+      "title": "Project Gutenberg #17990",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/17990/pg17990.txt",
+      "raw_sha256": "d3df81d687dfd2ba8e7d219287e767b659c189657c51a3f5433e1ba71f0d0613",
+      "chars_clean": 706745,
+      "path": "data/corpus/raw/17990.txt"
+    },
+    {
+      "id": 17991,
+      "title": "Project Gutenberg #17991",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/17991/pg17991.txt",
+      "raw_sha256": "49cacb5455e93bebcd744a572447819a9a7f7161fb3516b5fdccbac7a4e2f571",
+      "chars_clean": 673083,
+      "path": "data/corpus/raw/17991.txt"
+    },
+    {
+      "id": 4650,
+      "title": "Project Gutenberg #4650",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/4650/pg4650.txt",
+      "raw_sha256": "1cc10ab3268a76aa01bd3f9722ae2ae0e5e36b869a18b0bb0832b75bc0327806",
+      "chars_clean": 201315,
+      "path": "data/corpus/raw/4650.txt"
+    },
+    {
+      "id": 14155,
+      "title": "Project Gutenberg #14155",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/14155/pg14155.txt",
+      "raw_sha256": "93f0a2259dbaf5fde6e7b96adc22346d52f80eb1e9319336c8381a045efe40cd",
+      "chars_clean": 683574,
+      "path": "data/corpus/raw/14155.txt"
+    },
+    {
+      "id": 19657,
+      "title": "Project Gutenberg #19657",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/19657/pg19657.txt",
+      "raw_sha256": "91e3524d6e7816cda822f97fae3f49af204c7e32ad71ca23002de9e83e935f80",
+      "chars_clean": 1046206,
+      "path": "data/corpus/raw/19657.txt"
+    },
+    {
+      "id": 14286,
+      "title": "Project Gutenberg #14286",
+      "authors": [],
+      "url": "https://www.gutenberg.org/cache/epub/14286/pg14286.txt",
+      "raw_sha256": "efb90f0f6c4aff8d1a59b5aebb640580b69cf50dcc938230d74b24e8574cd71a",
+      "chars_clean": 649085,
+      "path": "data/corpus/raw/14286.txt"
+    }
+  ]
+}
