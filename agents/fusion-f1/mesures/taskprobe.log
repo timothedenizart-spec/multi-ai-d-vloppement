@@ -1,0 +1,7 @@
+B_rappel sps 0.0092 loss 2.26 score 0.237
+C_comptage sps 0.0081 loss 0.959 score 0.56
+D_copie sps 0.0076 loss 0.0 score 1.0
+E_inverse sps 0.0107 loss 0.0 score 1.0
+F_parite sps 0.0099 loss 0.695 score 0.46
+G_modadd sps 0.0044 loss 2.089 score 0.153
+H_majorite sps 0.0079 loss 0.002 score 1.0

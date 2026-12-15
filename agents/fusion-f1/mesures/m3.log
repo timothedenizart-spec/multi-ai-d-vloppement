@@ -1,0 +1,20 @@
+{"task": "B_rappel", "width": 48, "steps": 900, "acc": 0.455, "params": 79737, "sec": 9.48, "sec_per_step": 0.01054, "mem_bytes_w_m": 637896, "loss_last": 0.9544, "seed": 0, "probe_seed": 4242}
+{"task": "B_rappel", "width": 48, "steps": 1800, "acc": 0.5125, "params": 79737, "sec": 15.82, "sec_per_step": 0.00879, "mem_bytes_w_m": 637896, "loss_last": 0.7631, "seed": 0, "probe_seed": 4242}
+{"task": "B_rappel", "width": 48, "steps": 3600, "acc": 0.5175, "params": 79737, "sec": 33.89, "sec_per_step": 0.00941, "mem_bytes_w_m": 637896, "loss_last": 0.776, "seed": 0, "probe_seed": 4242}
+# B_rappel: meilleur point 3600 pas, acc 0.5175
+{"task": "B_rappel", "width": 96, "steps": 3600, "acc": 0.48, "params": 173241, "sec": 36.04, "sec_per_step": 0.01001, "mem_bytes_w_m": 1385928, "loss_last": 0.7648, "seed": 0, "probe_seed": 4242, "ref_budget": 3600}
+{"task": "F_parite", "width": 48, "steps": 900, "acc": 0.495, "params": 79737, "sec": 5.1, "sec_per_step": 0.00567, "mem_bytes_w_m": 637896, "loss_last": 0.6961, "seed": 0, "probe_seed": 4242}
+{"task": "F_parite", "width": 48, "steps": 1800, "acc": 0.495, "params": 79737, "sec": 11.72, "sec_per_step": 0.00651, "mem_bytes_w_m": 637896, "loss_last": 0.6958, "seed": 0, "probe_seed": 4242}
+{"task": "F_parite", "width": 48, "steps": 3600, "acc": 0.505, "params": 79737, "sec": 20.66, "sec_per_step": 0.00574, "mem_bytes_w_m": 637896, "loss_last": 0.693, "seed": 0, "probe_seed": 4242}
+# F_parite: meilleur point 3600 pas, acc 0.505
+{"task": "F_parite", "width": 96, "steps": 3600, "acc": 0.505, "params": 173241, "sec": 28.64, "sec_per_step": 0.00796, "mem_bytes_w_m": 1385928, "loss_last": 0.693, "seed": 0, "probe_seed": 4242, "ref_budget": 3600}
+{"task": "C_comptage", "width": 48, "steps": 900, "acc": 0.64, "params": 79737, "sec": 7.78, "sec_per_step": 0.00864, "mem_bytes_w_m": 637896, "loss_last": 0.7361, "seed": 0, "probe_seed": 4242}
+{"task": "C_comptage", "width": 48, "steps": 1800, "acc": 0.65, "params": 79737, "sec": 15.36, "sec_per_step": 0.00853, "mem_bytes_w_m": 637896, "loss_last": 0.7606, "seed": 0, "probe_seed": 4242}
+{"task": "C_comptage", "width": 48, "steps": 3600, "acc": 0.76, "params": 79737, "sec": 29.56, "sec_per_step": 0.00821, "mem_bytes_w_m": 637896, "loss_last": 0.4777, "seed": 0, "probe_seed": 4242}
+# C_comptage: meilleur point 3600 pas, acc 0.76
+{"task": "C_comptage", "width": 96, "steps": 3600, "acc": 0.745, "params": 173241, "sec": 30.45, "sec_per_step": 0.00846, "mem_bytes_w_m": 1385928, "loss_last": 0.5403, "seed": 0, "probe_seed": 4242, "ref_budget": 3600}
+
+=== M3 ===
+B_rappel [(48, 900, 0.455, 79737, 9.48), (48, 1800, 0.5125, 79737, 15.82), (48, 3600, 0.5175, 79737, 33.89), (96, 3600, 0.48, 173241, 36.04)]
+F_parite [(48, 900, 0.495, 79737, 5.1), (48, 1800, 0.495, 79737, 11.72), (48, 3600, 0.505, 79737, 20.66), (96, 3600, 0.505, 173241, 28.64)]
+C_comptage [(48, 900, 0.64, 79737, 7.78), (48, 1800, 0.65, 79737, 15.36), (48, 3600, 0.76, 79737, 29.56), (96, 3600, 0.745, 173241, 30.45)]

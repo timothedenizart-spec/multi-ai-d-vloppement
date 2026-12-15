@@ -1,0 +1,72 @@
+{
+ "train (graine 0)": {
+  "n": 5000,
+  "cible_0": 2551,
+  "cible_1": 2449,
+  "part_0": 0.5102,
+  "alignement_ok": 5000,
+  "alignement_ko": 0
+ },
+ "sonde (graine 4242)": {
+  "n": 5000,
+  "cible_0": 2446,
+  "cible_1": 2554,
+  "part_0": 0.4892,
+  "alignement_ok": 5000,
+  "alignement_ko": 0
+ },
+ "sonde 2 (graine 777)": {
+  "n": 5000,
+  "cible_0": 2515,
+  "cible_1": 2485,
+  "part_0": 0.503,
+  "alignement_ok": 5000,
+  "alignement_ko": 0
+ }
+}
+{"task": "F_parite", "arm": "adam lr 0.001", "seed": 0, "steps": 1800, "acc": 0.495, "loss_last": 0.732, "params": 79737}
+{"task": "F_parite", "arm": "adam lr 0.003", "seed": 0, "steps": 1800, "acc": 0.505, "loss_last": 1.087, "params": 79737}
+{"task": "F_parite", "arm": "adam lr 0.01", "seed": 0, "steps": 1800, "acc": 0.505, "loss_last": 0.733, "params": 79737}
+{"task": "B_rappel", "arm": "adam lr 0.001", "seed": 0, "steps": 1800, "acc": 0.0775, "loss_last": 4.011, "params": 79737}
+{"task": "B_rappel", "arm": "adam lr 0.003", "seed": 0, "steps": 1800, "acc": 0.09, "loss_last": 2.819, "params": 79737}
+{"task": "B_rappel", "arm": "adam lr 0.01", "seed": 0, "steps": 1800, "acc": 0.1475, "loss_last": 3.194, "params": 79737}
+
+=== M5 ===
+{
+ "task": "F_parite",
+ "seed": 0,
+ "steps": 1800,
+ "acc_model": 0.495,
+ "probes": {
+  "parite (cible)": {
+   "acc_test": 0.565,
+   "acc_train": 0.5767,
+   "majority_baseline": 0.509,
+   "n_test": 1000,
+   "n_classes": 2
+  },
+  "dernier bit lu (controle)": {
+   "acc_test": 1.0,
+   "acc_train": 1.0,
+   "majority_baseline": 0.51,
+   "n_test": 1000,
+   "n_classes": 2
+  },
+  "nombre de 1 (controle)": {
+   "acc_test": 1.0,
+   "acc_train": 1.0,
+   "majority_baseline": 0.369,
+   "n_test": 1000,
+   "n_classes": 5
+  }
+ },
+ "pred_hist": {
+  "bit0": 400
+ }
+}
+{'task': 'F_parite', 'arm': 'adam lr 0.001', 'seed': 0, 'steps': 1800, 'acc': 0.495, 'loss_last': 0.732, 'params': 79737}
+{'task': 'F_parite', 'arm': 'adam lr 0.003', 'seed': 0, 'steps': 1800, 'acc': 0.505, 'loss_last': 1.087, 'params': 79737}
+{'task': 'F_parite', 'arm': 'adam lr 0.01', 'seed': 0, 'steps': 1800, 'acc': 0.505, 'loss_last': 0.733, 'params': 79737}
+{'task': 'B_rappel', 'arm': 'adam lr 0.001', 'seed': 0, 'steps': 1800, 'acc': 0.0775, 'loss_last': 4.011, 'params': 79737}
+{'task': 'B_rappel', 'arm': 'adam lr 0.003', 'seed': 0, 'steps': 1800, 'acc': 0.09, 'loss_last': 2.819, 'params': 79737}
+{'task': 'B_rappel', 'arm': 'adam lr 0.01', 'seed': 0, 'steps': 1800, 'acc': 0.1475, 'loss_last': 3.194, 'params': 79737}

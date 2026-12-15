@@ -1,0 +1,14 @@
+{"task": "B_rappel", "arm": "joint+norm", "budget": 1800, "acc": 0.5275, "params": 79833, "sec": 14.37}
+{"task": "B_rappel", "arm": "decouple+std", "budget": 1800, "acc": 0.52, "params": 120674, "head_params": 40937, "sec": 10.88, "sec_trunk": 6.43, "sec_head": 4.45}
+{"task": "C_comptage", "arm": "joint+norm", "budget": 1800, "acc": 0.6425, "params": 79833, "sec": 14.86}
+{"task": "C_comptage", "arm": "decouple+std", "budget": 1800, "acc": 0.5875, "params": 120674, "head_params": 40937, "sec": 9.31, "sec_trunk": 5.82, "sec_head": 3.49}
+{"task": "langue", "arm": "joint+norm", "budget": 1800, "acc": 0.4123, "bpc": 2.0531, "params": 79833, "sec": 167.78}
+{"task": "langue", "arm": "decouple+std", "budget": 1800, "acc": 0.3756, "bpc": 2.2672, "params": 120674, "head_params": 40937, "sec": 146.3, "sec_trunk": 96.93, "sec_head": 49.38}
+
+=== M8 (temoin joint = M6, memes graine et budget) ===
+B_rappel joint+norm acc 0.5275 bpc None vs joint 0.5125 None delta 0.015 params 79833 sec 14.37
+B_rappel decouple+std acc 0.52 bpc None vs joint 0.5125 None delta 0.0075 params 120674 sec 10.88
+C_comptage joint+norm acc 0.6425 bpc None vs joint 0.65 None delta -0.0075 params 79833 sec 14.86
+C_comptage decouple+std acc 0.5875 bpc None vs joint 0.65 None delta -0.0625 params 120674 sec 9.31
+langue joint+norm acc 0.4123 bpc 2.0531 vs joint 0.3779 2.1969 delta 0.0344 params 79833 sec 167.78
+langue decouple+std acc 0.3756 bpc 2.2672 vs joint 0.3779 2.1969 delta -0.0023 params 120674 sec 146.3

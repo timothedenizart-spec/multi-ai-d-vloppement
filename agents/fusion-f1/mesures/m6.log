@@ -1,0 +1,38 @@
+{"tete_F": {"acc_F": 0.495, "bpc_langue": 10.7078, "top1_langue": 0.0, "sec": 2.87, "head_params": 40937}}
+{"tete_langue": {"acc_F": 0.0, "bpc_langue": 2.9008, "top1_langue": 0.3094, "sec": 45.11, "head_params": 40937}}
+{"acc_F": 0.505, "bpc_langue": 2.9992, "top1_langue": 0.2986, "head_params": 40937}
+{
+ "trunk_params": 79737,
+ "joint_acc_F": 0.495,
+ "tete_F": {
+  "acc_F": 0.495,
+  "bpc_langue": 10.7078,
+  "top1_langue": 0.0,
+  "sec": 2.87,
+  "head_params": 40937
+ },
+ "tete_langue": {
+  "acc_F": 0.0,
+  "bpc_langue": 2.9008,
+  "top1_langue": 0.3094,
+  "sec": 45.11,
+  "head_params": 40937
+ },
+ "tete_mixte": {
+  "acc_F": 0.505,
+  "bpc_langue": 2.9992,
+  "top1_langue": 0.2986,
+  "head_params": 40937
+ }
+}
+{"task": "B_rappel", "arm": "joint", "budget": 1800, "acc": 0.5125, "params": 79737, "sec": 12.28}
+{"task": "B_rappel", "arm": "decouple", "budget": 1800, "acc": 0.5025, "params": 120674, "head_params": 40937, "sec": 10.25, "sec_trunk": 6.25, "sec_head": 4.0}
+{"task": "C_comptage", "arm": "joint", "budget": 1800, "acc": 0.65, "params": 79737, "sec": 11.4}
+{"task": "C_comptage", "arm": "decouple", "budget": 1800, "acc": 0.5275, "params": 120674, "head_params": 40937, "sec": 9.13, "sec_trunk": 5.61, "sec_head": 3.52}
+{"task": "langue", "arm": "joint", "budget": 1800, "acc": 0.3779, "params": 79737, "sec": 159.88, "bpc": 2.1969}
+{"task": "langue", "arm": "decouple", "budget": 1800, "acc": 0.375, "params": 120674, "head_params": 40937, "sec": 941.18, "sec_trunk": 895.03, "sec_head": 46.15, "bpc": 2.2798}
+
+=== M6 ===
+B_rappel joint 0.5125 decouple 0.5025 delta -0.01 params 79737 -> 120674 sec 12.28 -> 10.25
+C_comptage joint 0.65 decouple 0.5275 delta -0.1225 params 79737 -> 120674 sec 11.4 -> 9.13
+langue joint 0.3779 decouple 0.375 delta -0.0029 params 79737 -> 120674 sec 159.88 -> 941.18

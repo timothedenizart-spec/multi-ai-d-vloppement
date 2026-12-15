@@ -1,0 +1,10 @@
+{"task": "langue", "seed": 1, "arm": "joint", "steps": 1800, "params": 79737, "sec": 204.0, "bpc_val": 2.1827, "top1_val": 0.3854, "bpc_test": 2.5078, "top1_test": 0.3477}
+{"task": "langue", "seed": 1, "arm": "joint+norm", "steps": 1800, "params": 79833, "sec": 182.7, "bpc_val": 2.0513, "top1_val": 0.4113, "bpc_test": 2.3592, "top1_test": 0.368}
+{"task": "langue", "seed": 2, "arm": "joint", "steps": 1800, "params": 79737, "sec": 177.2, "bpc_val": 2.2012, "top1_val": 0.3824, "bpc_test": 2.5202, "top1_test": 0.3453}
+{"task": "langue", "seed": 2, "arm": "joint+norm", "steps": 1800, "params": 79833, "sec": 180.2, "bpc_val": 2.0651, "top1_val": 0.4107, "bpc_test": 2.3552, "top1_test": 0.3723}
+{"task": "B_rappel", "seed": 1, "arm": "joint", "steps": 1800, "params": 79737, "sec": 12.5, "acc": 0.4975}
+{"task": "B_rappel", "seed": 1, "arm": "joint+norm", "steps": 1800, "params": 79833, "sec": 13.2, "acc": 0.4875}
+{"task": "B_rappel", "seed": 2, "arm": "joint", "steps": 1800, "params": 79737, "sec": 12.2, "acc": 0.51}
+{"task": "B_rappel", "seed": 2, "arm": "joint+norm", "steps": 1800, "params": 79833, "sec": 12.7, "acc": 0.0575}
+{"task": "langue", "seed": 0, "arm": "joint", "steps": 1800, "params": 79737, "sec": 159.5, "bpc_val": 2.1969, "top1_val": 0.3779, "bpc_test": 2.5415, "top1_test": 0.34, "note": "graine 0 relancee pour le bpc test"}
+{"task": "langue", "seed": 0, "arm": "joint+norm", "steps": 1800, "params": 79833, "sec": 164.5, "bpc_val": 2.0531, "top1_val": 0.4123, "bpc_test": 2.3498, "top1_test": 0.3705, "note": "graine 0 relancee pour le bpc test"}

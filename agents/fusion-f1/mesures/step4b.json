@@ -1,0 +1,35 @@
+[
+ {
+  "seed": 0,
+  "arm": "labels+emb_geles",
+  "retB": 0.0,
+  "retC": 0.0,
+  "bpcA_end": 28.99468138700202,
+  "forget_A": 26.321345154611162,
+  "d_end": 64,
+  "sec_per_step": 0.009721717119216919,
+  "params": 88233
+ },
+ {
+  "seed": 1,
+  "arm": "labels+emb_geles",
+  "retB": 0.0,
+  "retC": 0.0,
+  "bpcA_end": 65.47239625701178,
+  "forget_A": 62.802942291483525,
+  "d_end": 64,
+  "sec_per_step": 0.009866797770772663,
+  "params": 88233
+ },
+ {
+  "seed": 2,
+  "arm": "labels+emb_geles",
+  "retB": 0.0,
+  "retC": 0.0,
+  "bpcA_end": 188.37521805307955,
+  "forget_A": 185.70083884125063,
+  "d_end": 64,
+  "sec_per_step": 0.010160954254014152,
+  "params": 88233
+ }
+]

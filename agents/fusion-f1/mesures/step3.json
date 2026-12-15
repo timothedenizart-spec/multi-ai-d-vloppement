@@ -1,0 +1,316 @@
+[
+ {
+  "seed": 0,
+  "arms": {
+   "labels": true,
+   "growth": true,
+   "replay": true,
+   "router": true
+  },
+  "params0": 79737,
+  "phases": [
+   {
+    "task": "B_rappel",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.45666666666666667,
+    "sec_per_step": 0.007051995396614075,
+    "loss_last": 1.8272436618804933,
+    "d_end": 48,
+    "grew": false
+   },
+   {
+    "task": "C_comptage",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.6133333333333333,
+    "sec_per_step": 0.007999404072761536,
+    "loss_last": 1.4947326362133027,
+    "d_end": 48,
+    "grew": false
+   },
+   {
+    "task": "D_copie",
+    "acc_before": 0.0,
+    "acc_after_phase": 1.0,
+    "sec_per_step": 0.007598384618759156,
+    "loss_last": 0.382111006975174,
+    "d_end": 48,
+    "grew": true,
+    "phase2_sec_per_step": 0.007599059740702311,
+    "acc_p2": 1.0
+   },
+   {
+    "task": "E_inverse",
+    "acc_before": 0.005,
+    "acc_after_phase": 0.7891666666666667,
+    "sec_per_step": 0.008771246870358785,
+    "loss_last": 1.0689922511577605,
+    "d_end": 56,
+    "grew": false
+   },
+   {
+    "task": "F_parite",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.47,
+    "sec_per_step": 0.00491854190826416,
+    "loss_last": 1.21307133436203,
+    "d_end": 56,
+    "grew": false
+   },
+   {
+    "task": "G_modadd",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.6666666666666666,
+    "sec_per_step": 0.007938893636067708,
+    "loss_last": 1.5167328476905824,
+    "d_end": 64,
+    "grew": false
+   },
+   {
+    "task": "H_majorite",
+    "acc_before": 0.06,
+    "acc_after_phase": 0.9366666666666666,
+    "sec_per_step": 0.007166836659113566,
+    "loss_last": 1.0687929749488831,
+    "d_end": 72,
+    "grew": true,
+    "phase2_sec_per_step": 0.007303551832834879,
+    "acc_p2": 0.94
+   }
+  ],
+  "bpcA_after_A": 2.59507143333588,
+  "sec_text": 0.09350527226924896,
+  "retention": {
+   "B_rappel": 0.0675,
+   "C_comptage": 0.6325,
+   "D_copie": 0.0425,
+   "E_inverse": 0.16125,
+   "F_parite": 0.52,
+   "G_modadd": 0.1175,
+   "H_majorite": 0.9475
+  },
+  "retention_mean": 0.3555357142857143,
+  "retention_min": 0.0425,
+  "bpcA_end": 2.946872059441161,
+  "forget_A": 0.35180062610528084,
+  "params_end": 97241,
+  "d_end": 80,
+  "replay_bytes": 199680,
+  "sec_per_step_mean": 0.00734932902313414,
+  "n_labeled": 80,
+  "router": {
+   "64": 0.8647619047619047,
+   "256": 0.8757142857142857,
+   "1024": 0.8833333333333333
+  }
+ },
+ {
+  "seed": 1,
+  "arms": {
+   "labels": true,
+   "growth": true,
+   "replay": true,
+   "router": true
+  },
+  "params0": 79737,
+  "phases": [
+   {
+    "task": "B_rappel",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.53,
+    "sec_per_step": 0.007029583255449931,
+    "loss_last": 1.800028657913208,
+    "d_end": 48,
+    "grew": false
+   },
+   {
+    "task": "C_comptage",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.6266666666666667,
+    "sec_per_step": 0.006252774596214294,
+    "loss_last": 1.437526535987854,
+    "d_end": 48,
+    "grew": false
+   },
+   {
+    "task": "D_copie",
+    "acc_before": 0.0,
+    "acc_after_phase": 1.0,
+    "sec_per_step": 0.007495880126953125,
+    "loss_last": 0.36295530647039415,
+    "d_end": 48,
+    "grew": true,
+    "phase2_sec_per_step": 0.0076605459054311115,
+    "acc_p2": 1.0
+   },
+   {
+    "task": "E_inverse",
+    "acc_before": 0.0016666666666666668,
+    "acc_after_phase": 0.725,
+    "sec_per_step": 0.008736572861671447,
+    "loss_last": 1.2262498795986176,
+    "d_end": 56,
+    "grew": false
+   },
+   {
+    "task": "F_parite",
+    "acc_before": 0.0,
+    "acc_after_phase": 1.0,
+    "sec_per_step": 0.005612869064013163,
+    "loss_last": 0.7570527762174606,
+    "d_end": 56,
+    "grew": true,
+    "phase2_sec_per_step": 0.004855682452519734,
+    "acc_p2": 1.0
+   },
+   {
+    "task": "G_modadd",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.6566666666666666,
+    "sec_per_step": 0.007090008457501729,
+    "loss_last": 1.4940821528434753,
+    "d_end": 72,
+    "grew": false
+   },
+   {
+    "task": "H_majorite",
+    "acc_before": 0.04,
+    "acc_after_phase": 0.9366666666666666,
+    "sec_per_step": 0.006827517549196879,
+    "loss_last": 1.0786922603845597,
+    "d_end": 80,
+    "grew": true,
+    "phase2_sec_per_step": 0.006815423568089803,
+    "acc_p2": 0.9466666666666667
+   }
+  ],
+  "bpcA_after_A": 2.584077692479257,
+  "sec_text": 0.0853855049610138,
+  "retention": {
+   "B_rappel": 0.0675,
+   "C_comptage": 0.63,
+   "D_copie": 0.131875,
+   "E_inverse": 0.12125,
+   "F_parite": 0.23,
+   "G_modadd": 0.1225,
+   "H_majorite": 0.94
+  },
+  "retention_mean": 0.3204464285714286,
+  "retention_min": 0.0675,
+  "bpcA_end": 3.022308726633719,
+  "forget_A": 0.4382310341544624,
+  "params_end": 101937,
+  "d_end": 88,
+  "replay_bytes": 199680,
+  "sec_per_step_mean": 0.0070064579872857954,
+  "n_labeled": 88,
+  "router": {
+   "64": 0.8485714285714285,
+   "256": 0.87,
+   "1024": 0.8604761904761905
+  }
+ },
+ {
+  "seed": 2,
+  "arms": {
+   "labels": true,
+   "growth": true,
+   "replay": true,
+   "router": true
+  },
+  "params0": 79737,
+  "phases": [
+   {
+    "task": "B_rappel",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.47333333333333333,
+    "sec_per_step": 0.008494925498962403,
+    "loss_last": 1.8201978147029876,
+    "d_end": 48,
+    "grew": false
+   },
+   {
+    "task": "C_comptage",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.6433333333333333,
+    "sec_per_step": 0.007553326686223348,
+    "loss_last": 1.3945962190628052,
+    "d_end": 48,
+    "grew": false
+   },
+   {
+    "task": "D_copie",
+    "acc_before": 0.0,
+    "acc_after_phase": 1.0,
+    "sec_per_step": 0.007299903631210327,
+    "loss_last": 0.3525854393839836,
+    "d_end": 48,
+    "grew": true,
+    "phase2_sec_per_step": 0.007482292254765829,
+    "acc_p2": 1.0
+   },
+   {
+    "task": "E_inverse",
+    "acc_before": 0.0016666666666666668,
+    "acc_after_phase": 0.7775,
+    "sec_per_step": 0.007476328015327454,
+    "loss_last": 1.108621034026146,
+    "d_end": 56,
+    "grew": false
+   },
+   {
+    "task": "F_parite",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.53,
+    "sec_per_step": 0.004799075722694397,
+    "loss_last": 1.2099703520536422,
+    "d_end": 56,
+    "grew": false
+   },
+   {
+    "task": "G_modadd",
+    "acc_before": 0.0,
+    "acc_after_phase": 0.5733333333333334,
+    "sec_per_step": 0.007305144866307576,
+    "loss_last": 1.599947190284729,
+    "d_end": 64,
+    "grew": false
+   },
+   {
+    "task": "H_majorite",
+    "acc_before": 0.06,
+    "acc_after_phase": 0.9166666666666666,
+    "sec_per_step": 0.007734909256299337,
+    "loss_last": 1.0918581515550614,
+    "d_end": 72,
+    "grew": true,
+    "phase2_sec_per_step": 0.009608564774195354,
+    "acc_p2": 0.92
+   }
+  ],
+  "bpcA_after_A": 2.5943266355114223,
+  "sec_text": 0.09470147788524627,
+  "retention": {
+   "B_rappel": 0.0675,
+   "C_comptage": 0.6325,
+   "D_copie": 0.1175,
+   "E_inverse": 0.1175,
+   "F_parite": 0.48,
+   "G_modadd": 0.2125,
+   "H_majorite": 0.925
+  },
+  "retention_mean": 0.3646428571428571,
+  "retention_min": 0.0675,
+  "bpcA_end": 2.914577363288867,
+  "forget_A": 0.3202507277774447,
+  "params_end": 97241,
+  "d_end": 80,
+  "replay_bytes": 199680,
+  "sec_per_step_mean": 0.007237659096717834,
+  "n_labeled": 80,
+  "router": {
+   "64": 0.8785714285714286,
+   "256": 0.8823809523809524,
+   "1024": 0.9033333333333333
+  }
+ }
+]

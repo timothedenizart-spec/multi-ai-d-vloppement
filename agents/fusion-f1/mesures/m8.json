@@ -1,0 +1,61 @@
+[
+ {
+  "task": "B_rappel",
+  "arm": "joint+norm",
+  "budget": 1800,
+  "acc": 0.5275,
+  "params": 79833,
+  "sec": 14.37
+ },
+ {
+  "task": "B_rappel",
+  "arm": "decouple+std",
+  "budget": 1800,
+  "acc": 0.52,
+  "params": 120674,
+  "head_params": 40937,
+  "sec": 10.88,
+  "sec_trunk": 6.43,
+  "sec_head": 4.45
+ },
+ {
+  "task": "C_comptage",
+  "arm": "joint+norm",
+  "budget": 1800,
+  "acc": 0.6425,
+  "params": 79833,
+  "sec": 14.86
+ },
+ {
+  "task": "C_comptage",
+  "arm": "decouple+std",
+  "budget": 1800,
+  "acc": 0.5875,
+  "params": 120674,
+  "head_params": 40937,
+  "sec": 9.31,
+  "sec_trunk": 5.82,
+  "sec_head": 3.49
+ },
+ {
+  "task": "langue",
+  "arm": "joint+norm",
+  "budget": 1800,
+  "acc": 0.4123,
+  "bpc": 2.0531,
+  "params": 79833,
+  "sec": 167.78
+ },
+ {
+  "task": "langue",
+  "arm": "decouple+std",
+  "budget": 1800,
+  "acc": 0.3756,
+  "bpc": 2.2672,
+  "params": 120674,
+  "head_params": 40937,
+  "sec": 146.3,
+  "sec_trunk": 96.93,
+  "sec_head": 49.38
+ }
+]

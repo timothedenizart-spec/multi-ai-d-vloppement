@@ -1,0 +1,46 @@
+[
+ {
+  "trunk_steps": 900,
+  "head_steps": 900,
+  "lr": 0.01,
+  "classes": 2,
+  "acc_joint": 0.495,
+  "acc_head": 0.495,
+  "params_trunk": 79737,
+  "params_head": 1634,
+  "arm": "A dimension 2 sorties, 900 pas, lr 1e-2"
+ },
+ {
+  "trunk_steps": 900,
+  "head_steps": 1500,
+  "lr": 0.02,
+  "classes": 2,
+  "acc_joint": 0.495,
+  "acc_head": 0.495,
+  "params_trunk": 79737,
+  "params_head": 1634,
+  "arm": "B duree 1500 pas, lr 0,02"
+ },
+ {
+  "trunk_steps": 1800,
+  "head_steps": 1500,
+  "lr": 0.02,
+  "classes": 2,
+  "acc_joint": 0.495,
+  "acc_head": 0.495,
+  "params_trunk": 79737,
+  "params_head": 1634,
+  "arm": "C socle gele apres 1800 pas"
+ },
+ {
+  "trunk_steps": 1800,
+  "head_steps": 1500,
+  "lr": 0.02,
+  "classes": 1201,
+  "acc_joint": 0.495,
+  "acc_head": 0.495,
+  "params_trunk": 79737,
+  "params_head": 41201,
+  "arm": "D controle 1141 sorties, 1500 pas, lr 0,02"
+ }
+]

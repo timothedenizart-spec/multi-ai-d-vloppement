@@ -1,0 +1,38 @@
+[
+ {
+  "trunk_steps": 1800,
+  "head_steps": 1500,
+  "lr": 0.02,
+  "standardise": true,
+  "acc_joint": 0.495,
+  "acc_head": 1.0,
+  "params_head": 1634
+ },
+ {
+  "trunk_steps": 1800,
+  "head_steps": 900,
+  "lr": 0.01,
+  "standardise": true,
+  "acc_joint": 0.495,
+  "acc_head": 1.0,
+  "params_head": 1634
+ },
+ {
+  "trunk_steps": 900,
+  "head_steps": 1500,
+  "lr": 0.02,
+  "standardise": true,
+  "acc_joint": 0.495,
+  "acc_head": 1.0,
+  "params_head": 1634
+ },
+ {
+  "trunk_steps": 1800,
+  "head_steps": 1500,
+  "lr": 0.02,
+  "standardise": false,
+  "acc_joint": 0.495,
+  "acc_head": 0.495,
+  "params_head": 1634
+ }
+]

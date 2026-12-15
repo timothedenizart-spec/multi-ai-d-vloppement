@@ -1,0 +1,4 @@
+G_modadd 3000 sps 0.0066 loss 2.083 score 0.133
+B_rappel 3000 sps 0.0158 loss 1.439 score 0.313
+F_parite 2000 sps 0.0883 loss 0.693 score 0.46
+C_comptage 2000 sps 0.1215 loss 0.838 score 0.6
