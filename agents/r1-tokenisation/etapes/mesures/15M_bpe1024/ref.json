@@ -1,0 +1,54 @@
+{
+ "mode": "normal (un processus, tokexp.py)",
+ "tok": "bpe1024",
+ "chars": 15572068,
+ "tokchars": 3000000,
+ "seed": 0,
+ "vocab": 1024,
+ "train_tokens": 6575076,
+ "valid_tokens": 42393,
+ "train_dtype": "int64",
+ "valid_dtype": "int64",
+ "chars_per_tok": 2.368347985635451,
+ "chars_train": 15572068,
+ "chars_valid": 100000,
+ "import_wall_s": 1.77207612991333,
+ "prep_wall_s": 0.08791446685791016,
+ "prep_cpu_s": 0.08791735600000017,
+ "bpe_wall_s": 1.578272819519043,
+ "bpe_cpu_s": 1.9469217579999998,
+ "encode_wall_s": 15.369276762008667,
+ "encode_cpu_s": 15.367762369000001,
+ "wall_total_s": 19.358291387557983,
+ "cpu_total_s": 20.060639802,
+ "vmhwm_bytes": 936476672,
+ "ru_maxrss_bytes": 936476672,
+ "tokexp": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/tokexp.py",
+ "tokenizer_file": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_15M/_cache/tok/bpe1024_3000000_0",
+ "files": {
+  "bpe.json": {
+   "bytes": 54000,
+   "sha256": "04307387e14c9b8f8a795bf1a771e9dda5383653c43f305dafed7e1493cfa7e2"
+  },
+  "train.txt": {
+   "bytes": 16054719,
+   "sha256": "6fa67b6a59e79bb7614524ba6715afbb59070c3dcb477815e3c9298706e9fdc0"
+  },
+  "toktext.txt": {
+   "bytes": 3074761,
+   "sha256": "a7015770b427ebcdf0e31b9110e790fa147e439fa06a9f31cf2137eca442a25b"
+  },
+  "valid.txt": {
+   "bytes": 102832,
+   "sha256": "ba50fae9718c9beb08e7dba6694a49e5c84a5788e5be9523727b696137361dcc"
+  },
+  "train_ids.npy": {
+   "bytes": 52600736,
+   "sha256": "8ed78b384359fb8571b023f3424704c78a215cda20aad141a2a812c8c711697a"
+  },
+  "valid_ids.npy": {
+   "bytes": 339272,
+   "sha256": "26eb85b0cf104a53c94fe53418344c9710e3a20a4c0097bcb2503437f9feb0bd"
+  }
+ }
+}

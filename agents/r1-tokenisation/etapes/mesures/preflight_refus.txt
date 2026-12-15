@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes/code/run_r1.py", line 164, in <module>
+    main()
+  File "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes/code/run_r1.py", line 151, in main
+    preinfo = preflight(run_dir, corpus_dir, a.chars, a.tokchars,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes/code/run_r1.py", line 120, in preflight
+    info = r1_stages.disk_check(run_dir, need, min_free=min_free_bytes,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes/code/pulse_essaim/r1_stages.py", line 69, in disk_check
+    raise RuntimeError(
+RuntimeError: garde disque: libre=30433329152 octets, besoin=50400000, marge=1000000000000000 -> refus (reste 30382929152)

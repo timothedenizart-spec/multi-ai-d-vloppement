@@ -1,0 +1,25 @@
+{
+ "memory_guard": {
+  "test_guard_bytes": 80000000,
+  "production_guard_bytes": 5800000000,
+  "status": "guard_killed",
+  "killed_by_guard": true,
+  "exitcode": -9,
+  "child_peak_rss": 82644992,
+  "wall_s": 0.7462456226348877,
+  "summary_failed_stage": "alloc"
+ },
+ "disk_guard": {
+  "status": "error",
+  "failed_stage": "probe",
+  "error_head": "RuntimeError: garde disque: libre=30433345536 octets, besoin=1000000, marge=1000000000000000 -> refus (reste 30432345536)\nTraceback (most recent call last):\n  File \"/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes/code/pulse_essaim/engine.py\", line 70, in worke",
+  "outputs_exist": false
+ },
+ "production_margin": {
+  "ceiling_bytes": 6210000000,
+  "guard_bytes": 5800000000,
+  "observed_oom_bytes": 6040000000,
+  "margin_under_ceiling_bytes": 410000000,
+  "margin_under_oom_bytes": 240000000
+ }
+}

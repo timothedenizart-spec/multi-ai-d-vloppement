@@ -1,0 +1,13 @@
+{
+ "plan": "r1_1024_10000000_3000000",
+ "run_dir": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_10M",
+ "trace": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_10M/trace.jsonl",
+ "stages_total": 11,
+ "stages_ok": 11,
+ "failed_stage": null,
+ "wall_total_s": 15.593960046768188,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 11
+}

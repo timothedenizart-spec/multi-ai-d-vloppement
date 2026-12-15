@@ -1,0 +1,9 @@
+{
+ "free_bytes_before": 30505828352,
+ "run_bytes_before": 0,
+ "need_bytes": 633282720,
+ "min_free_bytes": 2000000000,
+ "max_run_bytes": 4000000000,
+ "estimated_need_bytes": 633282720,
+ "corpus_dir": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/corpus"
+}

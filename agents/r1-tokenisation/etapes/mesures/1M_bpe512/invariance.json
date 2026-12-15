@@ -1,0 +1,185 @@
+{
+ "ref": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_1M",
+ "run": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_1M",
+ "all_identical": true,
+ "files": {
+  "bpe.json": {
+   "ref_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_1M/bpe.json",
+   "run_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_1M/ckpt/train_bpe/bpe.json",
+   "ref_exists": true,
+   "ref_bytes": 20792,
+   "ref_sha256": "e23727fb93b68bc5e78806b99ddbd8583266f0895ead0a8d73a5f3bb7baf3173",
+   "run_exists": true,
+   "run_bytes": 20792,
+   "run_sha256": "e23727fb93b68bc5e78806b99ddbd8583266f0895ead0a8d73a5f3bb7baf3173",
+   "sha_equal": true,
+   "bytes_equal": true,
+   "identical": true
+  },
+  "train.txt": {
+   "ref_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_1M/train.txt",
+   "run_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_1M/ckpt/prep_train/train.txt",
+   "ref_exists": true,
+   "ref_bytes": 1025715,
+   "ref_sha256": "cdc6b214bfa965f4ba7dcb00400537b7f3ea42720ef2195f6fb47484a7bdd13c",
+   "run_exists": true,
+   "run_bytes": 1025715,
+   "run_sha256": "cdc6b214bfa965f4ba7dcb00400537b7f3ea42720ef2195f6fb47484a7bdd13c",
+   "sha_equal": true,
+   "bytes_equal": true,
+   "identical": true
+  },
+  "toktext.txt": {
+   "ref_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_1M/toktext.txt",
+   "run_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_1M/ckpt/prep_train/toktext.txt",
+   "ref_exists": true,
+   "ref_bytes": 1025715,
+   "ref_sha256": "cdc6b214bfa965f4ba7dcb00400537b7f3ea42720ef2195f6fb47484a7bdd13c",
+   "run_exists": true,
+   "run_bytes": 1025715,
+   "run_sha256": "cdc6b214bfa965f4ba7dcb00400537b7f3ea42720ef2195f6fb47484a7bdd13c",
+   "sha_equal": true,
+   "bytes_equal": true,
+   "identical": true
+  },
+  "valid.txt": {
+   "ref_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_1M/valid.txt",
+   "run_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_1M/ckpt/prep_valid/valid.txt",
+   "ref_exists": true,
+   "ref_bytes": 102832,
+   "ref_sha256": "ba50fae9718c9beb08e7dba6694a49e5c84a5788e5be9523727b696137361dcc",
+   "run_exists": true,
+   "run_bytes": 102832,
+   "run_sha256": "ba50fae9718c9beb08e7dba6694a49e5c84a5788e5be9523727b696137361dcc",
+   "sha_equal": true,
+   "bytes_equal": true,
+   "identical": true
+  },
+  "train_ids.npy": {
+   "ref_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_1M/train_ids.npy",
+   "run_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_1M/ckpt/concat_train/train_ids.npy",
+   "ref_exists": true,
+   "ref_bytes": 3912424,
+   "ref_sha256": "21c1f8c9d2f55216fae08451f8ee18e508ead9a8af291b1289d6f03dffecb118",
+   "run_exists": true,
+   "run_bytes": 3912424,
+   "run_sha256": "21c1f8c9d2f55216fae08451f8ee18e508ead9a8af291b1289d6f03dffecb118",
+   "sha_equal": true,
+   "bytes_equal": true,
+   "ref_shape": [
+    489037
+   ],
+   "run_shape": [
+    489037
+   ],
+   "ref_dtype": "int64",
+   "run_dtype": "int64",
+   "array_equal": true,
+   "first_ref": [
+    51,
+    71,
+    283,
+    220,
+    283,
+    220,
+    2,
+    16
+   ],
+   "first_run": [
+    51,
+    71,
+    283,
+    220,
+    283,
+    220,
+    2,
+    16
+   ],
+   "last_ref": [
+    6,
+    296,
+    362,
+    321,
+    83,
+    261,
+    387,
+    272
+   ],
+   "last_run": [
+    6,
+    296,
+    362,
+    321,
+    83,
+    261,
+    387,
+    272
+   ],
+   "identical": true
+  },
+  "valid_ids.npy": {
+   "ref_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/ref_1M/valid_ids.npy",
+   "run_path": "/workspace/chats/e2813413f756389be9f50d75/results/recherche/tokenisation-donnees/etapes_runs/run_1M/ckpt/encode_valid/valid_ids.npy",
+   "ref_exists": true,
+   "ref_bytes": 406096,
+   "ref_sha256": "010e764153fda5d358da6ec7edc0a13d1e8c72dc54d9b0336bba3816beb22a33",
+   "run_exists": true,
+   "run_bytes": 406096,
+   "run_sha256": "010e764153fda5d358da6ec7edc0a13d1e8c72dc54d9b0336bba3816beb22a33",
+   "sha_equal": true,
+   "bytes_equal": true,
+   "ref_shape": [
+    50746
+   ],
+   "run_shape": [
+    50746
+   ],
+   "ref_dtype": "int64",
+   "run_dtype": "int64",
+   "array_equal": true,
+   "first_ref": [
+    47,
+    81,
+    78,
+    67,
+    84,
+    336,
+    67,
+    298
+   ],
+   "first_run": [
+    47,
+    81,
+    78,
+    67,
+    84,
+    336,
+    67,
+    298
+   ],
+   "last_ref": [
+    75,
+    260,
+    11,
+    441,
+    445,
+    380,
+    323,
+    287
+   ],
+   "last_run": [
+    75,
+    260,
+    11,
+    441,
+    445,
+    380,
+    323,
+    287
+   ],
+   "identical": true
+  }
+ },
+ "manifest_train_tokens": 489037,
+ "manifest_valid_tokens": 50746
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "historique": "tok/bpe512_1000000_0",
+  "frais": "mesures/1M_bpe512/bpe.json",
+  "sha_historique": "e23727fb93b68bc5e78806b99ddbd8583266f0895ead0a8d73a5f3bb7baf3173",
+  "sha_frais": "e23727fb93b68bc5e78806b99ddbd8583266f0895ead0a8d73a5f3bb7baf3173",
+  "identiques": true
+ },
+ {
+  "historique": "tok/bpe1024_3000000_0",
+  "frais": "mesures/10M_bpe1024_tok3M/bpe.json",
+  "sha_historique": "04307387e14c9b8f8a795bf1a771e9dda5383653c43f305dafed7e1493cfa7e2",
+  "sha_frais": "04307387e14c9b8f8a795bf1a771e9dda5383653c43f305dafed7e1493cfa7e2",
+  "identiques": true
+ },
+ {
+  "historique": "tok/bpe1024_10000000_0",
+  "frais": "mesures/10M_bpe1024/bpe.json",
+  "sha_historique": "afaba37bea9191003e4a9d2cc777ae4005f120fa9834c9d6f19af534f5211b9a",
+  "sha_frais": "afaba37bea9191003e4a9d2cc777ae4005f120fa9834c9d6f19af534f5211b9a",
+  "identiques": true
+ }
+]
