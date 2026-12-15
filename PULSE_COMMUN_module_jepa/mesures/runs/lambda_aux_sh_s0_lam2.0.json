@@ -1,0 +1,185 @@
+{
+ "config": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "steps": 4000,
+  "batch": 16,
+  "ctx": 128,
+  "split": 96,
+  "d_model": 88,
+  "n_layer": 2,
+  "n_head": 4,
+  "d_wide": 112,
+  "lr": 0.003,
+  "wd": 0.01,
+  "warmup": 100,
+  "lam": 2.0,
+  "ema": 0.996,
+  "var_coef": 1.0,
+  "cov_coef": 0.04,
+  "d_latent": 48,
+  "eval_every": 500,
+  "eval_batches": 24,
+  "probe_max_words": 6000,
+  "probe_steps": 300,
+  "max_seconds": 1150.0,
+  "tag": "lambda"
+ },
+ "language": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "tag": "lambda",
+  "steps_planned": 4000,
+  "steps_done": 4000,
+  "params_lm": 182336,
+  "params_jepa": 68448,
+  "params_total": 250784,
+  "d_model": 88,
+  "val_bpc": 3.1801602143243244,
+  "test_bpc": 3.1765218440704066,
+  "best_val_bpc": 3.1801602143243244,
+  "best_val_step": 4000,
+  "lam": 2.0,
+  "loss_lm_last": 3.4830901622772217
+ },
+ "representation": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "tag": "lambda",
+  "params_lm": 182336,
+  "params_total": 250784,
+  "probe_acc": 0.5799112319946289,
+  "probe_majority": 0.4200887902330744,
+  "probe_n": 6005,
+  "probe_n_DET": 294,
+  "probe_n_PREP": 221,
+  "probe_n_PRON": 246,
+  "probe_n_VERB": 284,
+  "probe_n_OTHER": 757,
+  "target_cos_pred": 0.922065258026123,
+  "target_cos_copy": 0.9254999756813049,
+  "eff_rank_target_final": 6.0687162103188435,
+  "dead_frac_target_final": 0.0,
+  "eff_rank_pred_final": 6.669734788910336,
+  "dead_frac_pred_final": 0.0,
+  "var_target_final": 0.3637378160811833
+ },
+ "cost": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "tag": "lambda",
+  "steps_done": 4000,
+  "params_lm": 182336,
+  "params_jepa": 68448,
+  "params_proj": 0,
+  "params_total": 250784,
+  "train_sec": 246.55,
+  "sec_per_step": 0.0616,
+  "total_sec": 248.98,
+  "max_rss_mb": 487.2
+ },
+ "collapse": [
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "lambda",
+   "step": 0,
+   "eff_rank_pred": 26.046706431729767,
+   "eff_rank_target": 36.80491763626654,
+   "eff_rank_ratio_target": 0.7667691174222195,
+   "var_pred": 0.10049011803689316,
+   "var_target": 0.02165156872105016,
+   "std_min_target": 0.12081870828502697,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 33.07944929629972,
+   "target_cos_pred": -0.031041612848639488,
+   "target_cos_copy": 0.8560137152671814
+  },
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "lambda",
+   "step": 1000,
+   "eff_rank_pred": 4.759374566958269,
+   "eff_rank_target": 4.546443430020184,
+   "eff_rank_ratio_target": 0.09471757145875383,
+   "var_pred": 0.5497053804163388,
+   "var_target": 0.1913237358805946,
+   "std_min_target": 0.06699643405087059,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 4.588395116737492,
+   "target_cos_pred": 0.7420014142990112,
+   "target_cos_copy": 0.767218828201294
+  },
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "lambda",
+   "step": 2000,
+   "eff_rank_pred": 6.293057794796817,
+   "eff_rank_target": 6.395841496845647,
+   "eff_rank_ratio_target": 0.13324669785095097,
+   "var_pred": 0.4333386419517707,
+   "var_target": 0.170477248076742,
+   "std_min_target": 0.1149905941680902,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 6.2185018438070845,
+   "target_cos_pred": 0.828434944152832,
+   "target_cos_copy": 0.8274412155151367
+  },
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "lambda",
+   "step": 4000,
+   "eff_rank_pred": 6.669734788910336,
+   "eff_rank_target": 6.0687162103188435,
+   "eff_rank_ratio_target": 0.1264315877149759,
+   "var_pred": 0.5037232766079432,
+   "var_target": 0.3637378160811833,
+   "std_min_target": 0.1816481924081601,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 5.874735916430765,
+   "target_cos_pred": 0.922065258026123,
+   "target_cos_copy": 0.9254999756813049
+  }
+ ],
+ "val_curve": [
+  [
+   500,
+   3.6412149796811057
+  ],
+  [
+   1000,
+   3.538908180819447
+  ],
+  [
+   1500,
+   3.3903945939813966
+  ],
+  [
+   2000,
+   3.3388398041472347
+  ],
+  [
+   2500,
+   3.2917049611437847
+  ],
+  [
+   3000,
+   3.2274847569932485
+  ],
+  [
+   3500,
+   3.193968283853995
+  ],
+  [
+   4000,
+   3.1801602143243244
+  ]
+ ]
+}

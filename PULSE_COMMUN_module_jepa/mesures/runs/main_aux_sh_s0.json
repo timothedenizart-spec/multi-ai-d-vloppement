@@ -1,0 +1,185 @@
+{
+ "config": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "steps": 4000,
+  "batch": 16,
+  "ctx": 128,
+  "split": 96,
+  "d_model": 88,
+  "n_layer": 2,
+  "n_head": 4,
+  "d_wide": 112,
+  "lr": 0.003,
+  "wd": 0.01,
+  "warmup": 100,
+  "lam": 0.5,
+  "ema": 0.996,
+  "var_coef": 1.0,
+  "cov_coef": 0.04,
+  "d_latent": 48,
+  "eval_every": 500,
+  "eval_batches": 24,
+  "probe_max_words": 6000,
+  "probe_steps": 300,
+  "max_seconds": 1150.0,
+  "tag": "main"
+ },
+ "language": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "tag": "main",
+  "steps_planned": 4000,
+  "steps_done": 4000,
+  "params_lm": 182336,
+  "params_jepa": 68448,
+  "params_total": 250784,
+  "d_model": 88,
+  "val_bpc": 2.239008148793934,
+  "test_bpc": 2.2981180049507555,
+  "best_val_bpc": 2.239008148793934,
+  "best_val_step": 4000,
+  "lam": 0.0,
+  "loss_lm_last": 2.413743019104004
+ },
+ "representation": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "tag": "main",
+  "params_lm": 182336,
+  "params_total": 250784,
+  "probe_acc": 0.9100998640060425,
+  "probe_majority": 0.4200887902330744,
+  "probe_n": 6005,
+  "probe_n_DET": 294,
+  "probe_n_PREP": 221,
+  "probe_n_PRON": 246,
+  "probe_n_VERB": 284,
+  "probe_n_OTHER": 757,
+  "target_cos_pred": 0.48110929131507874,
+  "target_cos_copy": 0.482044517993927,
+  "eff_rank_target_final": 6.617209015887675,
+  "dead_frac_target_final": 0.0,
+  "eff_rank_pred_final": 10.093737215156564,
+  "dead_frac_pred_final": 0.0,
+  "var_target_final": 0.366214254897465
+ },
+ "cost": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "tag": "main",
+  "steps_done": 4000,
+  "params_lm": 182336,
+  "params_jepa": 68448,
+  "params_proj": 0,
+  "params_total": 250784,
+  "train_sec": 230.96,
+  "sec_per_step": 0.0577,
+  "total_sec": 233.13,
+  "max_rss_mb": 479.3
+ },
+ "collapse": [
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "main",
+   "step": 0,
+   "eff_rank_pred": 26.046706431729767,
+   "eff_rank_target": 36.80491763626654,
+   "eff_rank_ratio_target": 0.7667691174222195,
+   "var_pred": 0.10049011803689316,
+   "var_target": 0.02165156872105016,
+   "std_min_target": 0.12081870828502697,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 33.07944929629972,
+   "target_cos_pred": -0.031041612848639488,
+   "target_cos_copy": 0.8560137152671814
+  },
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "main",
+   "step": 1000,
+   "eff_rank_pred": 5.929404719322119,
+   "eff_rank_target": 7.596553318173949,
+   "eff_rank_ratio_target": 0.15826152746195726,
+   "var_pred": 0.475371605889741,
+   "var_target": 0.13746538730115687,
+   "std_min_target": 0.02596488003423288,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 6.3897867043923355,
+   "target_cos_pred": 0.716698169708252,
+   "target_cos_copy": 0.5803495049476624
+  },
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "main",
+   "step": 2000,
+   "eff_rank_pred": 9.00367371006975,
+   "eff_rank_target": 6.033341110575424,
+   "eff_rank_ratio_target": 0.12569460647032135,
+   "var_pred": 0.5857135992096635,
+   "var_target": 0.2914347803235567,
+   "std_min_target": 0.02995216775134956,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 6.59360980380934,
+   "target_cos_pred": 0.4081760048866272,
+   "target_cos_copy": 0.4454885423183441
+  },
+  {
+   "arm": "aux_sh",
+   "seed": 0,
+   "tag": "main",
+   "step": 4000,
+   "eff_rank_pred": 10.093737215156564,
+   "eff_rank_target": 6.617209015887675,
+   "eff_rank_ratio_target": 0.13785852116432656,
+   "var_pred": 0.45512265603245544,
+   "var_target": 0.366214254897465,
+   "std_min_target": 0.061584543067822274,
+   "dead_frac_target": 0.0,
+   "dead_frac_pred": 0.0,
+   "eff_rank_ctx": 6.900106300203325,
+   "target_cos_pred": 0.48110929131507874,
+   "target_cos_copy": 0.482044517993927
+  }
+ ],
+ "val_curve": [
+  [
+   500,
+   3.0102764613431834
+  ],
+  [
+   1000,
+   2.7887511252799686
+  ],
+  [
+   1500,
+   2.574854698747718
+  ],
+  [
+   2000,
+   2.4496886680767607
+  ],
+  [
+   2500,
+   2.360078738254206
+  ],
+  [
+   3000,
+   2.308015752665985
+  ],
+  [
+   3500,
+   2.258120274347975
+  ],
+  [
+   4000,
+   2.239008148793934
+  ]
+ ]
+}

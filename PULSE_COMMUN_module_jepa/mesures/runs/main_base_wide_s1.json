@@ -1,0 +1,116 @@
+{
+ "config": {
+  "arm": "base_wide",
+  "seed": 1,
+  "steps": 4000,
+  "batch": 16,
+  "ctx": 128,
+  "split": 96,
+  "d_model": 88,
+  "n_layer": 2,
+  "n_head": 4,
+  "d_wide": 112,
+  "lr": 0.003,
+  "wd": 0.01,
+  "warmup": 100,
+  "lam": 0.5,
+  "ema": 0.996,
+  "var_coef": 1.0,
+  "cov_coef": 0.04,
+  "d_latent": 48,
+  "eval_every": 500,
+  "eval_batches": 24,
+  "probe_max_words": 6000,
+  "probe_steps": 300,
+  "max_seconds": 1150.0,
+  "tag": "main"
+ },
+ "language": {
+  "arm": "base_wide",
+  "seed": 1,
+  "tag": "main",
+  "steps_planned": 4000,
+  "steps_done": 4000,
+  "params_lm": 275072,
+  "params_jepa": 0,
+  "params_total": 275072,
+  "d_model": 112,
+  "val_bpc": 2.1176504635007545,
+  "test_bpc": 2.1781656489282506,
+  "best_val_bpc": 2.1176504635007545,
+  "best_val_step": 4000,
+  "lam": 0.0,
+  "loss_lm_last": 2.1538608074188232
+ },
+ "representation": {
+  "arm": "base_wide",
+  "seed": 1,
+  "tag": "main",
+  "params_lm": 275072,
+  "params_total": 275072,
+  "probe_acc": 0.9006659388542175,
+  "probe_majority": 0.4200887902330744,
+  "probe_n": 6005,
+  "probe_n_DET": 294,
+  "probe_n_PREP": 221,
+  "probe_n_PRON": 246,
+  "probe_n_VERB": 284,
+  "probe_n_OTHER": 757,
+  "target_cos_pred": "",
+  "target_cos_copy": "",
+  "eff_rank_target_final": "",
+  "dead_frac_target_final": "",
+  "eff_rank_pred_final": "",
+  "dead_frac_pred_final": "",
+  "var_target_final": ""
+ },
+ "cost": {
+  "arm": "base_wide",
+  "seed": 1,
+  "tag": "main",
+  "steps_done": 4000,
+  "params_lm": 275072,
+  "params_jepa": 0,
+  "params_proj": 0,
+  "params_total": 275072,
+  "train_sec": 208.21,
+  "sec_per_step": 0.0521,
+  "total_sec": 208.64,
+  "max_rss_mb": 486.1
+ },
+ "collapse": [],
+ "val_curve": [
+  [
+   500,
+   2.9846904001031467
+  ],
+  [
+   1000,
+   2.6195159568803046
+  ],
+  [
+   1500,
+   2.4425349744996625
+  ],
+  [
+   2000,
+   2.3266624663355824
+  ],
+  [
+   2500,
+   2.2435402977524768
+  ],
+  [
+   3000,
+   2.1797644267371257
+  ],
+  [
+   3500,
+   2.140606564962648
+  ],
+  [
+   4000,
+   2.1176504635007545
+  ]
+ ]
+}
