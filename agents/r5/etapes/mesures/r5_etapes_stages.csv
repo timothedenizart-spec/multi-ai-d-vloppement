@@ -1,0 +1,3 @@
+stage_id,status,wall_s,compute_s,pic_rss,vmhwm,alloc_bytes,entree_bytes,sortie_bytes,liberes_bytes
+regles,ok,2.7184,2.0733554363250732,291598336,291201024,2653392,0,3116949,0
+evaluation,ok,3.0185,2.314918041229248,251314176,251006976,0,0,10276,3116949

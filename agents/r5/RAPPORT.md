@@ -40,3 +40,4 @@
 - `notes/` : `sans-gradient.md` (tour 1), `sans-gradient-tour2.md` (tour 2).
 - `code/` : scripts des tours 1 et 2 (`r2_*.py`, `common.py`, `corpus_manifest.json`).
 - `mesures/` : CSV, JSON, journaux et échantillons. Exclus : poids `.pt`, matrices `.npy/.npz`, corpus brut, `splits/`, `__pycache__`.
+- `etapes/` : exécution par étapes et par paquets (moteurs copiés de `freebuff/etapes` et `freebuff/paquets-calcul`), voir `etapes/RAPPORT.md`.
