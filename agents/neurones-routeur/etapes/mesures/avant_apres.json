@@ -1,0 +1,47 @@
+[
+ {
+  "seed": 0,
+  "direct_wall_s": 5.195,
+  "direct_peak_rss_bytes": 338046976,
+  "direct_peak_rss_mb": 338.05,
+  "staged_wall_s": 40.607,
+  "staged_sum_stage_wall_s": 40.6071,
+  "staged_sum_compute_s": 30.8287,
+  "staged_max_stage_peak_bytes": 338395136,
+  "staged_max_stage_peak_mb": 338.4,
+  "stages_ok": 13,
+  "stages_total": 13,
+  "guard_bytes": 5800000000,
+  "all_under_guard": true
+ },
+ {
+  "seed": 1,
+  "direct_wall_s": 7.0332,
+  "direct_peak_rss_bytes": 338411520,
+  "direct_peak_rss_mb": 338.41,
+  "staged_wall_s": 41.996,
+  "staged_sum_stage_wall_s": 41.996,
+  "staged_sum_compute_s": 31.4242,
+  "staged_max_stage_peak_bytes": 338300928,
+  "staged_max_stage_peak_mb": 338.3,
+  "stages_ok": 13,
+  "stages_total": 13,
+  "guard_bytes": 5800000000,
+  "all_under_guard": true
+ },
+ {
+  "seed": 2,
+  "direct_wall_s": 7.9253,
+  "direct_peak_rss_bytes": 337854464,
+  "direct_peak_rss_mb": 337.85,
+  "staged_wall_s": 38.1454,
+  "staged_sum_stage_wall_s": 38.1456,
+  "staged_sum_compute_s": 28.4702,
+  "staged_max_stage_peak_bytes": 338337792,
+  "staged_max_stage_peak_mb": 338.34,
+  "stages_ok": 13,
+  "stages_total": 13,
+  "guard_bytes": 5800000000,
+  "all_under_guard": true
+ }
+]

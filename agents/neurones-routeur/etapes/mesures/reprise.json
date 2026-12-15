@@ -1,0 +1,32 @@
+{
+ "killed_during_run": true,
+ "ok_before_kill": [
+  "init",
+  "train_T1",
+  "train_T2"
+ ],
+ "resumed_skipped": [
+  "init",
+  "train_T1",
+  "train_T2"
+ ],
+ "failed_stage_after_resume": null,
+ "stages_statuses_new": {
+  "init": "ok",
+  "train_T1": "ok",
+  "train_T2": "ok",
+  "train_T3": "ok",
+  "train_T4": "ok",
+  "train_T5": "ok",
+  "train_T6": "ok",
+  "train_T7": "ok",
+  "train_T8": "ok",
+  "retention": "ok",
+  "router_train": "ok",
+  "router_eval": "ok",
+  "finalize": "ok"
+ },
+ "final_same_as_reference": true,
+ "ok": true,
+ "total_wall_s": 23.59483766555786
+}

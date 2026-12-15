@@ -1,0 +1,65 @@
+[
+ {
+  "seed": 0,
+  "labels_equal": true,
+  "router_choices_equal": true,
+  "predictions_equal": true,
+  "weights_equal": true,
+  "metrics_equal": true,
+  "all_equal": true,
+  "labels_sha_direct": "7079f57d43914b706050a30a5a2f296b9825e770dff703c6651ff1e14f516012",
+  "prediction_shas_direct": {
+   "task_preds": "94e360dced5ae3674c07eab3006dc7eab85269ea879e1c2a9964832db31a70c1",
+   "retention_preds": "c163ee00f71a872bcc76eca857b7b774719691e4136234e0f04d6a8c7df58894",
+   "pipeline_preds": "c163ee00f71a872bcc76eca857b7b774719691e4136234e0f04d6a8c7df58894"
+  },
+  "prediction_shas_staged": {
+   "task_preds": "94e360dced5ae3674c07eab3006dc7eab85269ea879e1c2a9964832db31a70c1",
+   "retention_preds": "c163ee00f71a872bcc76eca857b7b774719691e4136234e0f04d6a8c7df58894",
+   "pipeline_preds": "c163ee00f71a872bcc76eca857b7b774719691e4136234e0f04d6a8c7df58894"
+  },
+  "labels_sha_staged": "7079f57d43914b706050a30a5a2f296b9825e770dff703c6651ff1e14f516012"
+ },
+ {
+  "seed": 1,
+  "labels_equal": true,
+  "router_choices_equal": true,
+  "predictions_equal": true,
+  "weights_equal": true,
+  "metrics_equal": true,
+  "all_equal": true,
+  "labels_sha_direct": "7079f57d43914b706050a30a5a2f296b9825e770dff703c6651ff1e14f516012",
+  "prediction_shas_direct": {
+   "task_preds": "7ebae5fcc2a17721d76593e0e7b2bbd380c09e5b4c0a4ab4a2f05e5b3e2c7959",
+   "retention_preds": "b0a9859bbd76bd551e9e2485c796e0b3803c5d6e0c41799edf7e9703ad151c95",
+   "pipeline_preds": "b0a9859bbd76bd551e9e2485c796e0b3803c5d6e0c41799edf7e9703ad151c95"
+  },
+  "prediction_shas_staged": {
+   "task_preds": "7ebae5fcc2a17721d76593e0e7b2bbd380c09e5b4c0a4ab4a2f05e5b3e2c7959",
+   "retention_preds": "b0a9859bbd76bd551e9e2485c796e0b3803c5d6e0c41799edf7e9703ad151c95",
+   "pipeline_preds": "b0a9859bbd76bd551e9e2485c796e0b3803c5d6e0c41799edf7e9703ad151c95"
+  },
+  "labels_sha_staged": "7079f57d43914b706050a30a5a2f296b9825e770dff703c6651ff1e14f516012"
+ },
+ {
+  "seed": 2,
+  "labels_equal": true,
+  "router_choices_equal": true,
+  "predictions_equal": true,
+  "weights_equal": true,
+  "metrics_equal": true,
+  "all_equal": true,
+  "labels_sha_direct": "7bb27ad8cef51d31467826ce5dc559d65b923a1f50667b08a3ffdbbe9d5ef9df",
+  "prediction_shas_direct": {
+   "task_preds": "34019e16b7f7a3af784da5098519d0bd55f3cc0266694c08292e01e9da6e4eac",
+   "retention_preds": "01b374aacf0771550b641e567ea5103007ca8b78b819d12fa2092935b7f75021",
+   "pipeline_preds": "01b374aacf0771550b641e567ea5103007ca8b78b819d12fa2092935b7f75021"
+  },
+  "prediction_shas_staged": {
+   "task_preds": "34019e16b7f7a3af784da5098519d0bd55f3cc0266694c08292e01e9da6e4eac",
+   "retention_preds": "01b374aacf0771550b641e567ea5103007ca8b78b819d12fa2092935b7f75021",
+   "pipeline_preds": "01b374aacf0771550b641e567ea5103007ca8b78b819d12fa2092935b7f75021"
+  },
+  "labels_sha_staged": "7bb27ad8cef51d31467826ce5dc559d65b923a1f50667b08a3ffdbbe9d5ef9df"
+ }
+]

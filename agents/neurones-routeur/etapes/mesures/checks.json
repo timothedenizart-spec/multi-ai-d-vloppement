@@ -1,0 +1,128 @@
+{
+ "reduction_ordonnee": {
+  "n_terms": 1025,
+  "group_size": 4,
+  "packets": 257,
+  "pending_final": 0,
+  "direct_hex": "000000000000f03f",
+  "ordered_hex": "000000000000f03f",
+  "naive_hex": "fe0100000000f03f",
+  "exact_equal_direct": true,
+  "naive_differs": true,
+  "ok": true
+ },
+ "garde_disque": {
+  "reference_272_octets": {
+   "refused": true,
+   "exception": {
+    "message": "Garde-fou disque: 544272 octets de résultats requis, 544000 disponibles (272 octets/unité, max 2000 unités).",
+    "required_bytes": 544272,
+    "available_bytes": 544000,
+    "max_units": 2000,
+    "units_requested": 2001,
+    "pending_units": 2001
+   },
+   "compute_calls_before_refusal": 0,
+   "pending_after": 2001,
+   "parts_written": 0
+  },
+  "brique_20000_neurones": {
+   "refused": true,
+   "exception": {
+    "message": "Garde-fou disque: 100000 octets de résultats requis, 50000 disponibles (5 octets/unité, max 10000 unités).",
+    "required_bytes": 100000,
+    "available_bytes": 50000,
+    "max_units": 10000,
+    "pending_units": 20000
+   },
+   "compute_calls_before_refusal": 0,
+   "pending_after": 20000,
+   "parts_written": 0
+  },
+  "ok": true
+ },
+ "invariance_multi_paquets": {
+  "tag_mean": {
+   "units": 64,
+   "max_packet_units": 8,
+   "packets": 8,
+   "packet_units": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+   ],
+   "max_abs_diff": 5.960464477539063e-08,
+   "max_abs_diff_ulp": 1,
+   "equal_bitwise": false,
+   "within_1ulp": true
+  },
+  "labels": {
+   "equal": true,
+   "n_tags": 40,
+   "labels_sha": "482c318839e1b486d7c640bf399593e18cdb3b6c91303b983f5f3a16c351ec59",
+   "labels_sha_paquet": "482c318839e1b486d7c640bf399593e18cdb3b6c91303b983f5f3a16c351ec59"
+  },
+  "predictions": {
+   "equal": true,
+   "packets": 4,
+   "packet_units": [
+    64,
+    64,
+    64,
+    64
+   ]
+  },
+  "descriptors": {
+   "equal": true,
+   "packets": 28,
+   "packet_units": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    3
+   ]
+  },
+  "train_steps": {
+   "equal": true,
+   "packets": 4,
+   "packet_units": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  "ok": true
+ },
+ "all_ok": true,
+ "wall_s": 2.419682264328003
+}

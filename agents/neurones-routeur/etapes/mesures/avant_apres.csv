@@ -1,0 +1,4 @@
+seed,direct_wall_s,direct_peak_rss_bytes,direct_peak_rss_mb,staged_wall_s,staged_sum_stage_wall_s,staged_sum_compute_s,staged_max_stage_peak_bytes,staged_max_stage_peak_mb,stages_ok,stages_total,guard_bytes,all_under_guard
+0,5.195,338046976,338.05,40.607,40.6071,30.8287,338395136,338.4,13,13,5800000000,True
+1,7.0332,338411520,338.41,41.996,41.996,31.4242,338300928,338.3,13,13,5800000000,True
+2,7.9253,337854464,337.85,38.1454,38.1456,28.4702,338337792,338.34,13,13,5800000000,True
