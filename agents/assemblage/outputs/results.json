@@ -1,0 +1,888 @@
+{
+  "config": {
+    "project": "pulse-essaim",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "data": {
+      "corpus_path": "data/input.txt",
+      "tokenizer_path": "data/bpe1024.json",
+      "vocab_size": 1024,
+      "val_frac": 0.05,
+      "test_frac": 0.05,
+      "corpus_url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+    },
+    "language": {
+      "vocab_size": 1024,
+      "dim": 48,
+      "seq_len": 128,
+      "n_layers": 12,
+      "n_heads": 4,
+      "ff_dim": 336,
+      "dropout": 0.0,
+      "expected_params": 605538
+    },
+    "train": {
+      "batch_size": 64,
+      "steps": 1600,
+      "lr": 0.002,
+      "min_lr_ratio": 1.0,
+      "warmup_steps": 1,
+      "weight_decay": 0.01,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "grad_clip": 1.0,
+      "log_every": 200,
+      "threads": 4
+    },
+    "pulse": {
+      "inject_layers": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "batch_size": 32,
+      "steps": 600,
+      "lr": 0.02,
+      "out_mix_lr": 0.001,
+      "weight_decay": 0.0,
+      "grad_clip": 1.0,
+      "log_every": 100,
+      "calibration_batches": 2,
+      "exploration": 0.1,
+      "proximity_fraction": 0.25
+    },
+    "swarm": {
+      "active_layers": 350,
+      "layer_width": 4096,
+      "dense_dim": 512,
+      "dense_state_bytes": 2936012800,
+      "compact_capacity_layers": 727,
+      "specialist_pool": 1000000,
+      "compact_capacity_neurons": 3977792,
+      "record_bytes": 99,
+      "neighbors": 50,
+      "hash_bits": 8,
+      "proximity_fraction": 0.25,
+      "links": 8,
+      "dense_coef": 0.5,
+      "reference_router_bytes": 4000000,
+      "rss_limit_gib": 7.75,
+      "reference_peak_rss_gb": 6.2
+    },
+    "bench": {
+      "threads": 4,
+      "pass_repeats": 3,
+      "router_latency_repeats": 5,
+      "router_latency_signals": 4096
+    }
+  },
+  "per_seed": {
+    "base": {
+      "0": {
+        "seed": 0,
+        "variant": "base",
+        "params": 605538,
+        "val": {
+          "bpc": 2.1408856870533257,
+          "top1": 0.29779155027932963,
+          "tokens_evaluated": 22912,
+          "chars": 52348,
+          "windows": 179,
+          "pass_seconds_median": 0.2921624669997982,
+          "pass_seconds_all": [
+            0.288508806000209,
+            0.2921624669997982,
+            0.3658173540006828
+          ]
+        },
+        "test": {
+          "bpc": 2.450120146150582,
+          "top1": 0.25702688547486036,
+          "tokens_evaluated": 22912,
+          "chars": 51432,
+          "windows": 179,
+          "pass_seconds_median": 0.29550927899981616,
+          "pass_seconds_all": [
+            0.2809707239994168,
+            0.29550927899981616,
+            0.29898116599997593
+          ]
+        },
+        "selection": null,
+        "router_latency": null,
+        "memory": {
+          "rss_before_build_mb": 344.7421875,
+          "rss_after_build_mb": 369.33203125,
+          "dense_bank_bytes": 0,
+          "records_bytes": 0,
+          "counters_bytes": 0,
+          "router_buffers_bytes": 0,
+          "peak_rss_kib": 521456,
+          "peak_rss_mib": 509.234375,
+          "peak_rss_gib": 0.4972991943359375,
+          "peak_rss_gb": 0.533970944
+        },
+        "elapsed_s": 1.8330845832824707
+      },
+      "1": {
+        "seed": 1,
+        "variant": "base",
+        "params": 605538,
+        "val": {
+          "bpc": 2.1530865050556813,
+          "top1": 0.29866445530726254,
+          "tokens_evaluated": 22912,
+          "chars": 52348,
+          "windows": 179,
+          "pass_seconds_median": 0.35218560900011653,
+          "pass_seconds_all": [
+            0.2957231749996936,
+            0.35218560900011653,
+            0.3932691640002304
+          ]
+        },
+        "test": {
+          "bpc": 2.4535228621417273,
+          "top1": 0.254713687150838,
+          "tokens_evaluated": 22912,
+          "chars": 51432,
+          "windows": 179,
+          "pass_seconds_median": 0.3034319910002523,
+          "pass_seconds_all": [
+            0.2942778899996483,
+            0.3034319910002523,
+            0.32625766300043324
+          ]
+        },
+        "selection": null,
+        "router_latency": null,
+        "memory": {
+          "rss_before_build_mb": 344.5703125,
+          "rss_after_build_mb": 369.16015625,
+          "dense_bank_bytes": 0,
+          "records_bytes": 0,
+          "counters_bytes": 0,
+          "router_buffers_bytes": 0,
+          "peak_rss_kib": 521504,
+          "peak_rss_mib": 509.28125,
+          "peak_rss_gib": 0.497344970703125,
+          "peak_rss_gb": 0.534020096
+        },
+        "elapsed_s": 1.976797342300415
+      },
+      "2": {
+        "seed": 2,
+        "variant": "base",
+        "params": 605538,
+        "val": {
+          "bpc": 2.1506535543447707,
+          "top1": 0.2943435754189944,
+          "tokens_evaluated": 22912,
+          "chars": 52348,
+          "windows": 179,
+          "pass_seconds_median": 0.290754630000265,
+          "pass_seconds_all": [
+            0.2818180370004484,
+            0.290754630000265,
+            0.3374966579995089
+          ]
+        },
+        "test": {
+          "bpc": 2.448146911645871,
+          "top1": 0.25593575418994413,
+          "tokens_evaluated": 22912,
+          "chars": 51432,
+          "windows": 179,
+          "pass_seconds_median": 0.32836876599958487,
+          "pass_seconds_all": [
+            0.28217730000051233,
+            0.32836876599958487,
+            0.3354282880000028
+          ]
+        },
+        "selection": null,
+        "router_latency": null,
+        "memory": {
+          "rss_before_build_mb": 344.890625,
+          "rss_after_build_mb": 369.421875,
+          "dense_bank_bytes": 0,
+          "records_bytes": 0,
+          "counters_bytes": 0,
+          "router_buffers_bytes": 0,
+          "peak_rss_kib": 521824,
+          "peak_rss_mib": 509.59375,
+          "peak_rss_gib": 0.497650146484375,
+          "peak_rss_gb": 0.534347776
+        },
+        "elapsed_s": 1.8658106327056885
+      }
+    },
+    "pulse": {
+      "0": {
+        "seed": 0,
+        "variant": "pulse",
+        "params": 614758,
+        "base_params": 605538,
+        "pulse_extra_params": 9220,
+        "val": {
+          "bpc": 2.134501257068805,
+          "top1": 0.2994937150837989,
+          "tokens_evaluated": 22912,
+          "chars": 52348,
+          "windows": 179,
+          "pass_seconds_median": 0.39030772500063904,
+          "pass_seconds_all": [
+            0.26464854200003174,
+            0.39030772500063904,
+            0.5359175069997946
+          ]
+        },
+        "test": {
+          "bpc": 2.4465395393735077,
+          "top1": 0.25942737430167595,
+          "tokens_evaluated": 22912,
+          "chars": 51432,
+          "windows": 179,
+          "pass_seconds_median": 0.4719593139998324,
+          "pass_seconds_all": [
+            0.4574936129993148,
+            0.4719593139998324,
+            0.6382424720004565
+          ]
+        },
+        "selection": {
+          "val": {
+            "signals": 91648,
+            "counter_acc": 0.1615638093575419,
+            "proximity25_acc": 0.09871010096601489,
+            "oracle50_acc": 0.9926021298882681,
+            "mean_task_match_in_50": 0.0994282472067039,
+            "proximity_topk": 12,
+            "per_layer": {
+              "2": {
+                "bucket": 58,
+                "signals": 22912,
+                "counter_acc": 0.17519203910614525,
+                "proximity25_acc": 0.09824546089385475,
+                "oracle50_acc": 0.9979486731843575
+              },
+              "5": {
+                "bucket": 145,
+                "signals": 22912,
+                "counter_acc": 0.16842702513966482,
+                "proximity25_acc": 0.09984942388268156,
+                "oracle50_acc": 0.9962028631284916
+              },
+              "8": {
+                "bucket": 233,
+                "signals": 22912,
+                "counter_acc": 0.1466043994413408,
+                "proximity25_acc": 0.09672515130353818,
+                "oracle50_acc": 0.9791812150837989
+              },
+              "11": {
+                "bucket": 320,
+                "signals": 22912,
+                "counter_acc": 0.15603177374301677,
+                "proximity25_acc": 0.1000203677839851,
+                "oracle50_acc": 0.9970757681564246
+              }
+            }
+          },
+          "test": {
+            "signals": 91648,
+            "counter_acc": 0.167226780726257,
+            "proximity25_acc": 0.0989537869529795,
+            "oracle50_acc": 0.9931040502793296,
+            "mean_task_match_in_50": 0.09956289280726259,
+            "proximity_topk": 12,
+            "per_layer": {
+              "2": {
+                "bucket": 58,
+                "signals": 22912,
+                "counter_acc": 0.18571054469273743,
+                "proximity25_acc": 0.09805269436685289,
+                "oracle50_acc": 0.9978613826815642
+              },
+              "5": {
+                "bucket": 145,
+                "signals": 22912,
+                "counter_acc": 0.17117667597765363,
+                "proximity25_acc": 0.09988215782122906,
+                "oracle50_acc": 0.9958973463687151
+              },
+              "8": {
+                "bucket": 233,
+                "signals": 22912,
+                "counter_acc": 0.1476082402234637,
+                "proximity25_acc": 0.09790357309124767,
+                "oracle50_acc": 0.981887220670391
+              },
+              "11": {
+                "bucket": 320,
+                "signals": 22912,
+                "counter_acc": 0.1644116620111732,
+                "proximity25_acc": 0.09997672253258845,
+                "oracle50_acc": 0.9967702513966481
+              }
+            }
+          }
+        },
+        "router_latency": {
+          "us_per_signal": 2.470419189437578,
+          "signals": 4096,
+          "repeats": 5
+        },
+        "gate_final": [
+          -0.09071949124336243,
+          0.08164238184690475,
+          0.09110726416110992,
+          0.09781983494758606
+        ],
+        "memory": {
+          "rss_before_build_mb": 344.60546875,
+          "rss_after_build_mb": 3692.09765625,
+          "dense_bank_bytes": 2936012800,
+          "records_bytes": 393801408,
+          "counters_bytes": 5734400,
+          "router_buffers_bytes": 4079616,
+          "router_total_bytes": 9814016,
+          "peak_rss_kib": 3851644,
+          "peak_rss_mib": 3761.37109375,
+          "peak_rss_gib": 3.6732139587402344,
+          "peak_rss_gb": 3.944083456
+        },
+        "elapsed_s": 20.676268577575684
+      },
+      "1": {
+        "seed": 1,
+        "variant": "pulse",
+        "params": 614758,
+        "base_params": 605538,
+        "pulse_extra_params": 9220,
+        "val": {
+          "bpc": 2.147447101969758,
+          "top1": 0.3003229748603352,
+          "tokens_evaluated": 22912,
+          "chars": 52348,
+          "windows": 179,
+          "pass_seconds_median": 0.4059263180006383,
+          "pass_seconds_all": [
+            0.33688189600070473,
+            0.4059263180006383,
+            0.429660669000441
+          ]
+        },
+        "test": {
+          "bpc": 2.4504134714563603,
+          "top1": 0.255455656424581,
+          "tokens_evaluated": 22912,
+          "chars": 51432,
+          "windows": 179,
+          "pass_seconds_median": 0.4091531100002612,
+          "pass_seconds_all": [
+            0.3633756369999901,
+            0.4091531100002612,
+            0.4288370100002794
+          ]
+        },
+        "selection": {
+          "val": {
+            "signals": 91648,
+            "counter_acc": 0.16729224860335196,
+            "proximity25_acc": 0.10222172515130352,
+            "oracle50_acc": 0.9958864350558659,
+            "mean_task_match_in_50": 0.1018671438547486,
+            "proximity_topk": 12,
+            "per_layer": {
+              "2": {
+                "bucket": 58,
+                "signals": 22912,
+                "counter_acc": 0.17453736033519554,
+                "proximity25_acc": 0.10271909916201118,
+                "oracle50_acc": 0.997032122905028
+              },
+              "5": {
+                "bucket": 145,
+                "signals": 22912,
+                "counter_acc": 0.17493016759776536,
+                "proximity25_acc": 0.10146429818435754,
+                "oracle50_acc": 0.9965083798882681
+              },
+              "8": {
+                "bucket": 233,
+                "signals": 22912,
+                "counter_acc": 0.1628840782122905,
+                "proximity25_acc": 0.10454128840782123,
+                "oracle50_acc": 0.9981668994413407
+              },
+              "11": {
+                "bucket": 320,
+                "signals": 22912,
+                "counter_acc": 0.15681738826815642,
+                "proximity25_acc": 0.10016221485102421,
+                "oracle50_acc": 0.9918383379888268
+              }
+            }
+          },
+          "test": {
+            "signals": 91648,
+            "counter_acc": 0.16454259776536312,
+            "proximity25_acc": 0.10312554556564246,
+            "oracle50_acc": 0.9961046613128491,
+            "mean_task_match_in_50": 0.10176785090782123,
+            "proximity_topk": 12,
+            "per_layer": {
+              "2": {
+                "bucket": 58,
+                "signals": 22912,
+                "counter_acc": 0.17117667597765363,
+                "proximity25_acc": 0.10451582867783984,
+                "oracle50_acc": 0.9968138966480447
+              },
+              "5": {
+                "bucket": 145,
+                "signals": 22912,
+                "counter_acc": 0.16943086592178772,
+                "proximity25_acc": 0.10145338687150839,
+                "oracle50_acc": 0.9961155726256983
+              },
+              "8": {
+                "bucket": 233,
+                "signals": 22912,
+                "counter_acc": 0.15428596368715083,
+                "proximity25_acc": 0.10582882332402235,
+                "oracle50_acc": 0.9980796089385475
+              },
+              "11": {
+                "bucket": 320,
+                "signals": 22912,
+                "counter_acc": 0.16327688547486033,
+                "proximity25_acc": 0.10070414338919925,
+                "oracle50_acc": 0.9934095670391061
+              }
+            }
+          }
+        },
+        "router_latency": {
+          "us_per_signal": 1.8045480958406301,
+          "signals": 4096,
+          "repeats": 5
+        },
+        "gate_final": [
+          -0.10205383598804474,
+          0.10442113131284714,
+          -0.05685459077358246,
+          0.12490350008010864
+        ],
+        "memory": {
+          "rss_before_build_mb": 344.58984375,
+          "rss_after_build_mb": 3671.1796875,
+          "dense_bank_bytes": 2936012800,
+          "records_bytes": 393801408,
+          "counters_bytes": 5734400,
+          "router_buffers_bytes": 4079616,
+          "router_total_bytes": 9814016,
+          "peak_rss_kib": 3830096,
+          "peak_rss_mib": 3740.328125,
+          "peak_rss_gib": 3.6526641845703125,
+          "peak_rss_gb": 3.922018304
+        },
+        "elapsed_s": 21.2496497631073
+      },
+      "2": {
+        "seed": 2,
+        "variant": "pulse",
+        "params": 614758,
+        "base_params": 605538,
+        "pulse_extra_params": 9220,
+        "val": {
+          "bpc": 2.1437069495947743,
+          "top1": 0.2967004189944134,
+          "tokens_evaluated": 22912,
+          "chars": 52348,
+          "windows": 179,
+          "pass_seconds_median": 0.5291976420003266,
+          "pass_seconds_all": [
+            0.42306547799944383,
+            0.5291976420003266,
+            0.6124864830007937
+          ]
+        },
+        "test": {
+          "bpc": 2.444448678901015,
+          "top1": 0.25676501396648044,
+          "tokens_evaluated": 22912,
+          "chars": 51432,
+          "windows": 179,
+          "pass_seconds_median": 0.3431027550004728,
+          "pass_seconds_all": [
+            0.3202893440002299,
+            0.3431027550004728,
+            0.3600992510000651
+          ]
+        },
+        "selection": {
+          "val": {
+            "signals": 91648,
+            "counter_acc": 0.17630499301675978,
+            "proximity25_acc": 0.09854188489292366,
+            "oracle50_acc": 0.9935405027932961,
+            "mean_task_match_in_50": 0.10058833798882683,
+            "proximity_topk": 12,
+            "per_layer": {
+              "2": {
+                "bucket": 58,
+                "signals": 22912,
+                "counter_acc": 0.1818697625698324,
+                "proximity25_acc": 0.09675788524208566,
+                "oracle50_acc": 0.989830656424581
+              },
+              "5": {
+                "bucket": 145,
+                "signals": 22912,
+                "counter_acc": 0.17532297486033518,
+                "proximity25_acc": 0.09804542015828678,
+                "oracle50_acc": 0.9953736033519553
+              },
+              "8": {
+                "bucket": 233,
+                "signals": 22912,
+                "counter_acc": 0.171875,
+                "proximity25_acc": 0.09834002560521415,
+                "oracle50_acc": 0.9931913407821229
+              },
+              "11": {
+                "bucket": 320,
+                "signals": 22912,
+                "counter_acc": 0.17615223463687152,
+                "proximity25_acc": 0.10102420856610801,
+                "oracle50_acc": 0.9957664106145251
+              }
+            }
+          },
+          "test": {
+            "signals": 91648,
+            "counter_acc": 0.17639228351955308,
+            "proximity25_acc": 0.09891377880586592,
+            "oracle50_acc": 0.9938351082402235,
+            "mean_task_match_in_50": 0.10055822276536312,
+            "proximity_topk": 12,
+            "per_layer": {
+              "2": {
+                "bucket": 58,
+                "signals": 22912,
+                "counter_acc": 0.17549755586592178,
+                "proximity25_acc": 0.0974743947858473,
+                "oracle50_acc": 0.9905289804469274
+              },
+              "5": {
+                "bucket": 145,
+                "signals": 22912,
+                "counter_acc": 0.17619587988826815,
+                "proximity25_acc": 0.09931113244878957,
+                "oracle50_acc": 0.9963774441340782
+              },
+              "8": {
+                "bucket": 233,
+                "signals": 22912,
+                "counter_acc": 0.17375174581005587,
+                "proximity25_acc": 0.0992456645716946,
+                "oracle50_acc": 0.9925366620111732
+              },
+              "11": {
+                "bucket": 320,
+                "signals": 22912,
+                "counter_acc": 0.18012395251396648,
+                "proximity25_acc": 0.09962392341713222,
+                "oracle50_acc": 0.9958973463687151
+              }
+            }
+          }
+        },
+        "router_latency": {
+          "us_per_signal": 1.7202502442525969,
+          "signals": 4096,
+          "repeats": 5
+        },
+        "gate_final": [
+          -0.1293322890996933,
+          0.08134648203849792,
+          0.0693279504776001,
+          -0.10835897922515869
+        ],
+        "memory": {
+          "rss_before_build_mb": 344.50390625,
+          "rss_after_build_mb": 3695.37890625,
+          "dense_bank_bytes": 2936012800,
+          "records_bytes": 393801408,
+          "counters_bytes": 5734400,
+          "router_buffers_bytes": 4079616,
+          "router_total_bytes": 9814016,
+          "peak_rss_kib": 3855000,
+          "peak_rss_mib": 3764.6484375,
+          "peak_rss_gib": 3.6764144897460938,
+          "peak_rss_gb": 3.94752
+        },
+        "elapsed_s": 29.086036443710327
+      }
+    }
+  },
+  "keys": {
+    "key_check_active": {
+      "neurons": 1433600,
+      "unique_keys": 1433600,
+      "collisions": 0,
+      "bad_format_first_1000": 0,
+      "example_index_7": "A7\u00a71\u00a78\u00a7",
+      "example_index_0": "A0\u00a71\u00a71\u00a7"
+    },
+    "key_check_capacity": {
+      "neurons": 3977792,
+      "unique_keys": 3977792,
+      "collisions": 0,
+      "bad_format_first_1000": 0,
+      "example_index_7": "A7\u00a71\u00a78\u00a7",
+      "example_index_0": "A0\u00a71\u00a71\u00a7"
+    }
+  },
+  "summary": {
+    "base": {
+      "val_bpc": {
+        "mean": 2.148208582151259,
+        "std": 0.0064574303520777004,
+        "values": [
+          2.1408856870533257,
+          2.1530865050556813,
+          2.1506535543447707
+        ]
+      },
+      "test_bpc": {
+        "mean": 2.4505966399793935,
+        "std": 0.002719466070784045,
+        "values": [
+          2.450120146150582,
+          2.4535228621417273,
+          2.448146911645871
+        ]
+      },
+      "val_top1": {
+        "mean": 0.2969331936685289,
+        "std": 0.002284750053220051,
+        "values": [
+          0.29779155027932963,
+          0.29866445530726254,
+          0.2943435754189944
+        ]
+      },
+      "test_top1": {
+        "mean": 0.25589210893854747,
+        "std": 0.0011572166186769421,
+        "values": [
+          0.25702688547486036,
+          0.254713687150838,
+          0.25593575418994413
+        ]
+      },
+      "peak_rss_gb": {
+        "mean": 0.5341129386666666,
+        "std": 0.00020485460605352562,
+        "values": [
+          0.533970944,
+          0.534020096,
+          0.534347776
+        ]
+      },
+      "peak_rss_gib": {
+        "mean": 0.4974314371744792,
+        "std": 0.00019078571913158215,
+        "values": [
+          0.4972991943359375,
+          0.497344970703125,
+          0.497650146484375
+        ]
+      },
+      "pass_seconds_test": {
+        "mean": 0.30910334533321776,
+        "std": 0.017148168020215068,
+        "values": [
+          0.29550927899981616,
+          0.3034319910002523,
+          0.32836876599958487
+        ]
+      }
+    },
+    "pulse": {
+      "val_bpc": {
+        "mean": 2.141885102877779,
+        "std": 0.0066624371775688696,
+        "values": [
+          2.134501257068805,
+          2.147447101969758,
+          2.1437069495947743
+        ]
+      },
+      "test_bpc": {
+        "mean": 2.447133896576961,
+        "std": 0.003026488546327032,
+        "values": [
+          2.4465395393735077,
+          2.4504134714563603,
+          2.444448678901015
+        ]
+      },
+      "val_top1": {
+        "mean": 0.2988390363128492,
+        "std": 0.0018979412452129042,
+        "values": [
+          0.2994937150837989,
+          0.3003229748603352,
+          0.2967004189944134
+        ]
+      },
+      "test_top1": {
+        "mean": 0.2572160148975791,
+        "std": 0.0020239039264989328,
+        "values": [
+          0.25942737430167595,
+          0.255455656424581,
+          0.25676501396648044
+        ]
+      },
+      "peak_rss_gb": {
+        "mean": 3.93787392,
+        "std": 0.01383845647897834,
+        "values": [
+          3.944083456,
+          3.922018304,
+          3.94752
+        ]
+      },
+      "peak_rss_gib": {
+        "mean": 3.667430877685547,
+        "std": 0.012888066916706303,
+        "values": [
+          3.6732139587402344,
+          3.6526641845703125,
+          3.6764144897460938
+        ]
+      },
+      "pass_seconds_test": {
+        "mean": 0.4080717263335221,
+        "std": 0.06443508549125139,
+        "values": [
+          0.4719593139998324,
+          0.4091531100002612,
+          0.3431027550004728
+        ]
+      },
+      "selection_test": {
+        "mean": 0.16938722067039105,
+        "std": 0.006213243008479601,
+        "values": [
+          0.167226780726257,
+          0.16454259776536312,
+          0.17639228351955308
+        ]
+      },
+      "selection_val": {
+        "mean": 0.1683870169925512,
+        "std": 0.007431319686851764,
+        "values": [
+          0.1615638093575419,
+          0.16729224860335196,
+          0.17630499301675978
+        ]
+      },
+      "proximity25_test": {
+        "mean": 0.10033103710816264,
+        "std": 0.002420197988213692,
+        "values": [
+          0.0989537869529795,
+          0.10312554556564246,
+          0.09891377880586592
+        ]
+      },
+      "proximity25_val": {
+        "mean": 0.09982457033674735,
+        "std": 0.0020777000663050275,
+        "values": [
+          0.09871010096601489,
+          0.10222172515130352,
+          0.09854188489292366
+        ]
+      },
+      "oracle50_test": {
+        "mean": 0.9943479399441341,
+        "std": 0.0015646609572114055,
+        "values": [
+          0.9931040502793296,
+          0.9961046613128491,
+          0.9938351082402235
+        ]
+      },
+      "router_us_per_signal": {
+        "mean": 1.9984058431769351,
+        "std": 0.41094279557100993,
+        "values": [
+          2.470419189437578,
+          1.8045480958406301,
+          1.7202502442525969
+        ]
+      },
+      "router_total_mb": {
+        "mean": 9.359375,
+        "std": 0.0,
+        "values": [
+          9.359375,
+          9.359375,
+          9.359375
+        ]
+      },
+      "dense_bank_gb": {
+        "mean": 2.9360128,
+        "std": 0.0,
+        "values": [
+          2.9360128,
+          2.9360128,
+          2.9360128
+        ]
+      },
+      "records_mb": {
+        "mean": 375.55828857421875,
+        "std": 0.0,
+        "values": [
+          375.55828857421875,
+          375.55828857421875,
+          375.55828857421875
+        ]
+      }
+    }
+  },
+  "delta_pulse_minus_base": {
+    "test_bpc": {
+      "mean": -0.0034627434024325035,
+      "std": 0.00031161285927791104,
+      "values": [
+        -0.00358060677707428,
+        -0.003109390685366975,
+        -0.0036982327448562557
+      ]
+    },
+    "val_bpc": {
+      "mean": -0.006323479273480093,
+      "std": 0.0006557288231587589,
+      "values": [
+        -0.006384429984520601,
+        -0.005639403085923256,
+        -0.006946604749996421
+      ]
+    }
+  }
+}

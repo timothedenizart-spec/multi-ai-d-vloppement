@@ -1,0 +1,71 @@
+{
+  "project": "pulse-essaim",
+  "seeds": [0, 1, 2],
+  "data": {
+    "corpus_path": "data/input.txt",
+    "tokenizer_path": "data/bpe1024.json",
+    "vocab_size": 1024,
+    "val_frac": 0.05,
+    "test_frac": 0.05,
+    "corpus_url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+  },
+  "language": {
+    "vocab_size": 1024,
+    "dim": 48,
+    "seq_len": 128,
+    "n_layers": 12,
+    "n_heads": 4,
+    "ff_dim": 336,
+    "dropout": 0.0,
+    "expected_params": 605538
+  },
+  "train": {
+    "batch_size": 64,
+    "steps": 1600,
+    "lr": 0.002,
+    "min_lr_ratio": 1.0,
+    "warmup_steps": 1,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.95],
+    "grad_clip": 1.0,
+    "log_every": 200,
+    "threads": 4
+  },
+  "pulse": {
+    "inject_layers": [2, 5, 8, 11],
+    "batch_size": 32,
+    "steps": 600,
+    "lr": 0.02,
+    "out_mix_lr": 0.001,
+    "weight_decay": 0.0,
+    "grad_clip": 1.0,
+    "log_every": 100,
+    "calibration_batches": 2,
+    "exploration": 0.1,
+    "proximity_fraction": 0.25
+  },
+  "swarm": {
+    "active_layers": 350,
+    "layer_width": 4096,
+    "dense_dim": 512,
+    "dense_state_bytes": 2936012800,
+    "compact_capacity_layers": 727,
+    "specialist_pool": 1000000,
+    "compact_capacity_neurons": 3977792,
+    "record_bytes": 99,
+    "neighbors": 50,
+    "hash_bits": 8,
+    "proximity_fraction": 0.25,
+    "links": 8,
+    "dense_coef": 0.5,
+    "reference_router_bytes": 4000000,
+    "rss_limit_gib": 7.75,
+    "reference_peak_rss_gb": 6.2
+  },
+  "bench": {
+    "threads": 4,
+    "pass_repeats": 3,
+    "router_latency_repeats": 5,
+    "router_latency_signals": 4096
+  }
+}

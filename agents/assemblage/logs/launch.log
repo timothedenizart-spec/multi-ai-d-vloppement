@@ -1,0 +1,137 @@
+=== 1. Vérification des clés de reconnaissance ===
+{
+  "neurons": 1433600,
+  "unique_keys": 1433600,
+  "collisions": 0,
+  "bad_format_first_1000": 0,
+  "example_index_7": "A7§1§8§",
+  "example_index_0": "A0§1§1§"
+}
+{
+  "neurons": 3977792,
+  "unique_keys": 3977792,
+  "collisions": 0,
+  "bad_format_first_1000": 0,
+  "example_index_7": "A7§1§8§",
+  "example_index_0": "A0§1§1§"
+}
+=== 2. Socle de langue : 3 graines ===
+[base seed=0] params=605538 steps=1600 batch=64 seq=128
+[base seed=0] step=200 loss=4.3479 val_bpc=2.7365 val_top1=0.1793 test_bpc=2.8323 test_top1=0.1650 elapsed=59.6s
+[base seed=0] step=400 loss=3.9098 val_bpc=2.4651 val_top1=0.2023 test_bpc=2.6021 test_top1=0.1894 elapsed=119.7s
+[base seed=0] step=600 loss=3.6999 val_bpc=2.3591 val_top1=0.2342 test_bpc=2.5418 test_top1=0.2072 elapsed=191.4s
+[base seed=0] step=800 loss=3.6199 val_bpc=2.2836 val_top1=0.2568 test_bpc=2.5101 test_top1=0.2250 elapsed=263.4s
+[base seed=0] step=1000 loss=3.4505 val_bpc=2.2382 val_top1=0.2643 test_bpc=2.5053 test_top1=0.2274 elapsed=569.9s
+[base seed=0] step=1200 loss=3.2912 val_bpc=2.1902 val_top1=0.2787 test_bpc=2.4770 test_top1=0.2387 elapsed=650.8s
+[base seed=0] step=1400 loss=3.2511 val_bpc=2.1467 val_top1=0.3013 test_bpc=2.4637 test_top1=0.2574 elapsed=719.3s
+[base seed=0] step=1600 loss=3.2217 val_bpc=2.1409 val_top1=0.2978 test_bpc=2.4501 test_top1=0.2570 elapsed=786.6s
+[base seed=0] saved. val_bpc=2.1409 test_bpc=2.4501
+[base seed=1] params=605538 steps=1600 batch=64 seq=128
+[base seed=1] step=200 loss=4.4391 val_bpc=2.7858 val_top1=0.1706 test_bpc=2.8755 test_top1=0.1553 elapsed=68.7s
+[base seed=1] step=400 loss=3.9377 val_bpc=2.4919 val_top1=0.1984 test_bpc=2.6150 test_top1=0.1898 elapsed=140.2s
+[base seed=1] step=600 loss=3.6979 val_bpc=2.3737 val_top1=0.2250 test_bpc=2.5445 test_top1=0.2021 elapsed=206.5s
+[base seed=1] step=800 loss=3.6196 val_bpc=2.3035 val_top1=0.2494 test_bpc=2.5042 test_top1=0.2178 elapsed=276.0s
+[base seed=1] step=1000 loss=3.4995 val_bpc=2.2323 val_top1=0.2703 test_bpc=2.4941 test_top1=0.2303 elapsed=468.7s
+[base seed=1] step=1200 loss=3.3859 val_bpc=2.1939 val_top1=0.2815 test_bpc=2.4696 test_top1=0.2415 elapsed=538.8s
+[base seed=1] step=1400 loss=3.2526 val_bpc=2.1721 val_top1=0.2912 test_bpc=2.4640 test_top1=0.2467 elapsed=615.0s
+[base seed=1] step=1600 loss=3.1870 val_bpc=2.1531 val_top1=0.2987 test_bpc=2.4535 test_top1=0.2547 elapsed=688.1s
+[base seed=1] saved. val_bpc=2.1531 test_bpc=2.4535
+[base seed=2] params=605538 steps=1600 batch=64 seq=128
+[base seed=2] step=200 loss=4.3085 val_bpc=2.6968 val_top1=0.1858 test_bpc=2.7840 test_top1=0.1715 elapsed=71.0s
+[base seed=2] step=400 loss=3.8135 val_bpc=2.4775 val_top1=0.2022 test_bpc=2.5910 test_top1=0.1868 elapsed=171.2s
+[base seed=2] step=600 loss=3.6974 val_bpc=2.3846 val_top1=0.2260 test_bpc=2.5279 test_top1=0.2094 elapsed=345.9s
+[base seed=2] step=800 loss=3.5642 val_bpc=2.2933 val_top1=0.2467 test_bpc=2.4947 test_top1=0.2188 elapsed=496.7s
+[base seed=2] step=1000 loss=3.4144 val_bpc=2.2460 val_top1=0.2641 test_bpc=2.4656 test_top1=0.2318 elapsed=607.7s
+[base seed=2] step=1200 loss=3.3327 val_bpc=2.2094 val_top1=0.2755 test_bpc=2.4666 test_top1=0.2389 elapsed=686.7s
+[base seed=2] step=1400 loss=3.2241 val_bpc=2.1779 val_top1=0.2918 test_bpc=2.4507 test_top1=0.2465 elapsed=758.6s
+[base seed=2] step=1600 loss=3.1637 val_bpc=2.1507 val_top1=0.2943 test_bpc=2.4481 test_top1=0.2559 elapsed=838.4s
+[base seed=2] saved. val_bpc=2.1507 test_bpc=2.4481
+=== 3. Couche pulse-essaim : 3 graines ===
+[pulse seed=0] construction du réseau compact (capacité 3977792)
+[pulse seed=0] réseau prêt en 17.5s
+[pulse seed=0] compteurs calibrés: {'signals': 65536, 'train_reward_rate': 0.141693115234375, 'elapsed_s': 1.0051159858703613}
+[pulse seed=0] avant entraînement couche: val_bpc=2.1409 gate=[0.0, 0.0, 0.0, 0.0] extra_params=9220
+[pulse seed=0] step=100 loss=3.2806 val_bpc=2.1410 gate=[0.0282, 0.0191, 0.0341, 0.0272] elapsed=14.6s
+[pulse seed=0] step=200 loss=3.1351 val_bpc=2.1397 gate=[-0.027, 0.051, 0.0516, 0.0517] elapsed=29.3s
+[pulse seed=0] step=300 loss=3.2226 val_bpc=2.1382 gate=[-0.0463, 0.0626, 0.0609, 0.0557] elapsed=45.0s
+[pulse seed=0] step=400 loss=3.1587 val_bpc=2.1365 gate=[-0.095, 0.1015, 0.068, 0.083] elapsed=59.1s
+[pulse seed=0] step=500 loss=3.0219 val_bpc=2.1354 gate=[-0.1124, 0.1321, 0.0511, 0.1029] elapsed=73.0s
+[pulse seed=0] step=600 loss=3.1310 val_bpc=2.1345 gate=[-0.0907, 0.0816, 0.0911, 0.0978] elapsed=86.8s
+[pulse seed=0] terminé. ref val/test=2.1409/2.4501 pulse val/test=2.1345/2.4465
+[pulse seed=1] construction du réseau compact (capacité 3977792)
+[pulse seed=1] réseau prêt en 15.8s
+[pulse seed=1] compteurs calibrés: {'signals': 65536, 'train_reward_rate': 0.1438751220703125, 'elapsed_s': 1.1213603019714355}
+[pulse seed=1] avant entraînement couche: val_bpc=2.1531 gate=[0.0, 0.0, 0.0, 0.0] extra_params=9220
+[pulse seed=1] step=100 loss=3.2283 val_bpc=2.1524 gate=[-0.0327, 0.0629, -0.002, 0.0193] elapsed=14.0s
+[pulse seed=1] step=200 loss=3.2452 val_bpc=2.1516 gate=[-0.0654, 0.0896, 0.0065, 0.083] elapsed=26.8s
+[pulse seed=1] step=300 loss=3.1336 val_bpc=2.1498 gate=[-0.0742, 0.0833, -0.0387, 0.071] elapsed=40.8s
+[pulse seed=1] step=400 loss=3.2578 val_bpc=2.1486 gate=[-0.0904, 0.1077, -0.0748, 0.0974] elapsed=54.4s
+[pulse seed=1] step=500 loss=3.1066 val_bpc=2.1483 gate=[-0.104, 0.0822, -0.0509, 0.1065] elapsed=68.0s
+[pulse seed=1] step=600 loss=3.2782 val_bpc=2.1474 gate=[-0.1021, 0.1044, -0.0569, 0.1249] elapsed=82.6s
+[pulse seed=1] terminé. ref val/test=2.1531/2.4535 pulse val/test=2.1474/2.4504
+[pulse seed=2] construction du réseau compact (capacité 3977792)
+[pulse seed=2] réseau prêt en 14.8s
+[pulse seed=2] compteurs calibrés: {'signals': 65536, 'train_reward_rate': 0.147003173828125, 'elapsed_s': 0.9107046127319336}
+[pulse seed=2] avant entraînement couche: val_bpc=2.1507 gate=[0.0, 0.0, 0.0, 0.0] extra_params=9220
+[pulse seed=2] step=100 loss=3.1890 val_bpc=2.1500 gate=[-0.0413, 0.0706, 0.0366, 0.0092] elapsed=13.7s
+[pulse seed=2] step=200 loss=3.2389 val_bpc=2.1483 gate=[-0.0727, 0.0517, 0.0582, -0.0476] elapsed=27.3s
+[pulse seed=2] step=300 loss=3.1243 val_bpc=2.1468 gate=[-0.0867, 0.0604, 0.0671, -0.0646] elapsed=40.9s
+[pulse seed=2] step=400 loss=3.1898 val_bpc=2.1458 gate=[-0.0828, 0.0558, 0.0599, -0.0678] elapsed=54.1s
+[pulse seed=2] step=500 loss=3.2281 val_bpc=2.1449 gate=[-0.1001, 0.0557, 0.0674, -0.1123] elapsed=67.5s
+[pulse seed=2] step=600 loss=3.1154 val_bpc=2.1437 gate=[-0.1293, 0.0813, 0.0693, -0.1084] elapsed=79.4s
+[pulse seed=2] terminé. ref val/test=2.1507/2.4481 pulse val/test=2.1437/2.4444
+=== 4. Banc unique ===
+[bench] évaluations isolées (base puis pulse) par graine
+[bench] $ /workspace/chats/987855f051dde9c959a7ec0d/.venv/bin/python -u -m src.eval_one --seed 0 --variant base
+[eval base seed=0] val_bpc=2.1409 test_bpc=2.4501 top1_test=0.2570 rss_gb=0.53 time_pass=0.296s elapsed=1.8s
+[bench] $ /workspace/chats/987855f051dde9c959a7ec0d/.venv/bin/python -u -m src.eval_one --seed 0 --variant pulse
+[eval pulse seed=0] construction du réseau...
+[eval pulse seed=0] réseau prêt, RSS=3528.1 Mo, gate=[-0.0907, 0.0816, 0.0911, 0.0978]
+[eval pulse seed=0] val_bpc=2.1345 test_bpc=2.4465 top1_test=0.2594 rss_gb=3.94 time_pass=0.472s elapsed=20.7s
+[bench] $ /workspace/chats/987855f051dde9c959a7ec0d/.venv/bin/python -u -m src.eval_one --seed 1 --variant base
+[eval base seed=1] val_bpc=2.1531 test_bpc=2.4535 top1_test=0.2547 rss_gb=0.53 time_pass=0.303s elapsed=2.0s
+[bench] $ /workspace/chats/987855f051dde9c959a7ec0d/.venv/bin/python -u -m src.eval_one --seed 1 --variant pulse
+[eval pulse seed=1] construction du réseau...
+[eval pulse seed=1] réseau prêt, RSS=3527.9 Mo, gate=[-0.1021, 0.1044, -0.0569, 0.1249]
+[eval pulse seed=1] val_bpc=2.1474 test_bpc=2.4504 top1_test=0.2555 rss_gb=3.92 time_pass=0.409s elapsed=21.2s
+[bench] $ /workspace/chats/987855f051dde9c959a7ec0d/.venv/bin/python -u -m src.eval_one --seed 2 --variant base
+[eval base seed=2] val_bpc=2.1507 test_bpc=2.4481 top1_test=0.2559 rss_gb=0.53 time_pass=0.328s elapsed=1.9s
+[bench] $ /workspace/chats/987855f051dde9c959a7ec0d/.venv/bin/python -u -m src.eval_one --seed 2 --variant pulse
+[eval pulse seed=2] construction du réseau...
+[eval pulse seed=2] réseau prêt, RSS=3527.9 Mo, gate=[-0.1293, 0.0813, 0.0693, -0.1084]
+[eval pulse seed=2] val_bpc=2.1437 test_bpc=2.4444 top1_test=0.2568 rss_gb=3.95 time_pass=0.343s elapsed=29.1s
+## Résultats mesurés (3 graines)
+
+| Graine | Variante | Paramètres | val bpc | test bpc | top-1 test | exactitude sélection test | pic RSS (Go) | temps/passage test (s) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | base | 605538 | 2.1409 | 2.4501 | 0.2570 | — | 0.53 | 0.2955 |
+| 0 | pulse | 614758 | 2.1345 | 2.4465 | 0.2594 | 0.1672 | 3.94 | 0.4720 |
+| 1 | base | 605538 | 2.1531 | 2.4535 | 0.2547 | — | 0.53 | 0.3034 |
+| 1 | pulse | 614758 | 2.1474 | 2.4504 | 0.2555 | 0.1645 | 3.92 | 0.4092 |
+| 2 | base | 605538 | 2.1507 | 2.4481 | 0.2559 | — | 0.53 | 0.3284 |
+| 2 | pulse | 614758 | 2.1437 | 2.4444 | 0.2568 | 0.1764 | 3.95 | 0.3431 |
+| moy±std | base | — | 2.1482 ± 0.0065 | 2.4506 ± 0.0027 | 0.2559 ± 0.0012 | — | 0.5341 ± 0.0002 | 0.3091 ± 0.0171 |
+| moy±std | pulse | — | 2.1419 ± 0.0067 | 2.4471 ± 0.0030 | 0.2572 ± 0.0020 | 0.1694 ± 0.0062 | 3.9379 ± 0.0138 | 0.4081 ± 0.0644 |
+
+### Écart pulse − base (bpc test)
+
+- test bpc: -0.0035 ± 0.0003 (valeurs par graine: [-0.0036, -0.0031, -0.0037])
+- val bpc: -0.0063 ± 0.0007 (valeurs par graine: [-0.0064, -0.0056, -0.0069])
+
+### Routeur : compteurs (n, s) vs proximité 25 %
+
+| Split | Compteurs | Proximité 25 % | Oracle 50 | Temps routeur |
+|---|---:|---:|---:|---:|
+| val | 0.1684 ± 0.0074 | 0.0998 ± 0.0021 | — | — |
+| test | 0.1694 ± 0.0062 | 0.1003 ± 0.0024 | 0.9943 ± 0.0016 | 1.9984 ± 0.4109 µs/signal |
+
+### Mémoire et clés
+
+- Banque dense : 2.9360 ± 0.0000 Go (déclarée 2,936 Go)
+- Enregistrements compacts : 375.5583 ± 0.0000 Mio (3 977 792 × 99 octets)
+- Routeur (compteurs + buffers) : 9.3594 ± 0.0000 Mio
+- Pic RSS pulse : 3.9379 ± 0.0138 Go (3.6674 ± 0.0129 GiB)
+- Pic RSS base : 0.5341 ± 0.0002 Go
+- Clés (key_check_active) : 1433600 neurones, 0 collision(s), 1433600 clés uniques
+- Clés (key_check_capacity) : 3977792 neurones, 0 collision(s), 3977792 clés uniques
+[bench] résultats écrits dans outputs/results.json et outputs/results.md
