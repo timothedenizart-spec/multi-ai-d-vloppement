@@ -1,0 +1,58 @@
+seed,arm,config,n_examples,labelled,params,ms_decision,acc_global,acc_T11_T12,acc_T3_T11,decision
+0,R0_v2,52-dim MLP,64,0,3132,0.079,0.8958,0.4583,0.5833,reference
+0,R0_v2,52-dim MLP,128,0,3132,0.094,0.9375,0.6667,0.75,reference
+0,R0_v2,52-dim MLP,256,0,3132,0.104,0.9792,0.9167,0.9167,reference
+0,R0_v2,52-dim MLP,512,0,3132,0.135,0.9861,0.9167,1.0,reference
+0,R0_v2,52-dim MLP,1024,0,3132,0.222,1.0,1.0,1.0,reference
+0,R1_rich,97-dim MLP,64,0,7052,0.118,0.9167,0.625,0.625,selection
+0,R1_rich,97-dim MLP,128,0,7052,0.149,0.9653,0.7917,0.875,selection
+0,R1_rich,97-dim MLP,256,0,7052,0.179,0.9722,0.8333,0.9167,selection
+0,R1_rich,97-dim MLP,512,0,7052,0.245,0.9861,0.9167,1.0,selection
+0,R1_rich,97-dim MLP,1024,0,7052,0.463,1.0,1.0,1.0,selection
+0,R1_rich,97-dim MLP,2048,0,7052,1.452,1.0,1.0,1.0,selection
+0,R3_contrastive,97-dim InfoNCE + 1-NN,128,0,7312,0.157,0.9861,0.9167,1.0,selection
+0,R3_contrastive,97-dim InfoNCE + 1-NN,512,0,7312,0.265,0.9583,0.75,0.7917,selection
+0,R2_fewshot,class-mean prototype,1,1,192,0.05,0.5278,0.25,0.3333,selection
+0,R2_fewshot,class-mean prototype,5,1,192,0.05,0.7222,0.375,0.4167,selection
+0,R2_fewshot,class-mean prototype,10,1,192,0.05,0.7639,0.2917,0.3333,selection
+0,R2_fewshot,class-mean prototype,50,1,192,0.05,0.8958,0.4583,0.6667,selection
+0,R2_fewshot,class-mean prototype,200,1,192,0.05,0.9653,0.7917,0.875,selection
+0,R2_fewshot,class-mean prototype,500,1,192,0.05,0.9583,0.75,1.0,selection
+1,R0_v2,52-dim MLP,64,0,3132,0.082,0.8681,0.3333,0.5,reference
+1,R0_v2,52-dim MLP,128,0,3132,0.129,0.9375,0.75,0.7083,reference
+1,R0_v2,52-dim MLP,256,0,3132,0.133,0.9722,0.875,0.875,reference
+1,R0_v2,52-dim MLP,512,0,3132,0.166,0.9792,0.875,0.9167,reference
+1,R0_v2,52-dim MLP,1024,0,3132,0.219,1.0,1.0,1.0,reference
+1,R1_rich,97-dim MLP,64,0,7052,0.171,0.9097,0.5833,0.5,selection
+1,R1_rich,97-dim MLP,128,0,7052,0.16,0.9514,0.7083,0.8333,selection
+1,R1_rich,97-dim MLP,256,0,7052,0.27,0.9931,0.9583,1.0,selection
+1,R1_rich,97-dim MLP,512,0,7052,0.226,0.9792,0.875,0.9167,selection
+1,R1_rich,97-dim MLP,1024,0,7052,0.344,1.0,1.0,1.0,selection
+1,R1_rich,97-dim MLP,2048,0,7052,0.648,1.0,1.0,1.0,selection
+1,R3_contrastive,97-dim InfoNCE + 1-NN,128,0,7312,0.229,0.9236,0.5417,0.625,selection
+1,R3_contrastive,97-dim InfoNCE + 1-NN,512,0,7312,0.264,0.9861,0.9167,0.9167,selection
+1,R2_fewshot,class-mean prototype,1,1,192,0.05,0.4444,0.1667,0.3333,selection
+1,R2_fewshot,class-mean prototype,5,1,192,0.05,0.7153,0.2083,0.4167,selection
+1,R2_fewshot,class-mean prototype,10,1,192,0.05,0.7847,0.3333,0.5417,selection
+1,R2_fewshot,class-mean prototype,50,1,192,0.05,0.875,0.5,0.5833,selection
+1,R2_fewshot,class-mean prototype,200,1,192,0.05,0.9306,0.5833,0.9167,selection
+1,R2_fewshot,class-mean prototype,500,1,192,0.05,0.9444,0.6667,0.75,selection
+2,R0_v2,52-dim MLP,64,0,3132,0.076,0.9444,0.6667,0.875,reference
+2,R0_v2,52-dim MLP,128,0,3132,0.085,0.9583,0.75,0.8333,reference
+2,R0_v2,52-dim MLP,256,0,3132,0.118,0.9861,0.9167,0.9583,reference
+2,R0_v2,52-dim MLP,512,0,3132,0.131,0.9931,0.9583,1.0,reference
+2,R0_v2,52-dim MLP,1024,0,3132,0.206,1.0,1.0,1.0,reference
+2,R1_rich,97-dim MLP,64,0,7052,0.113,0.9375,0.625,0.7917,selection
+2,R1_rich,97-dim MLP,128,0,7052,0.183,0.9514,0.7083,0.7917,selection
+2,R1_rich,97-dim MLP,256,0,7052,0.296,0.9861,0.9167,0.9167,selection
+2,R1_rich,97-dim MLP,512,0,7052,0.22,0.9931,0.9583,1.0,selection
+2,R1_rich,97-dim MLP,1024,0,7052,0.377,0.9931,0.9583,0.9583,selection
+2,R1_rich,97-dim MLP,2048,0,7052,0.6,1.0,1.0,1.0,selection
+2,R3_contrastive,97-dim InfoNCE + 1-NN,128,0,7312,0.162,0.9653,0.7917,0.8333,selection
+2,R3_contrastive,97-dim InfoNCE + 1-NN,512,0,7312,0.318,0.9861,0.9167,0.9167,selection
+2,R2_fewshot,class-mean prototype,1,1,192,0.05,0.4931,0.2083,0.4167,selection
+2,R2_fewshot,class-mean prototype,5,1,192,0.05,0.6806,0.2917,0.4583,selection
+2,R2_fewshot,class-mean prototype,10,1,192,0.05,0.8056,0.4167,0.4583,selection
+2,R2_fewshot,class-mean prototype,50,1,192,0.05,0.9097,0.4583,0.75,selection
+2,R2_fewshot,class-mean prototype,200,1,192,0.05,0.9444,0.7083,0.7917,selection
+2,R2_fewshot,class-mean prototype,500,1,192,0.05,0.9653,0.7917,0.875,selection
