@@ -1,0 +1,8 @@
+ref60_c10M_s0 --tok bpe1024 --chars 10000000 --dim auto --time-cap 60
+eq3M_s0 --tok bpe1024 --chars 3000000 --dim auto --seed 0
+eq3M_s1 --tok bpe1024 --chars 3000000 --dim auto --seed 1
+eq3M_s2 --tok bpe1024 --chars 3000000 --dim auto --seed 2
+c16M_s1 --tok bpe1024 --chars 15572068 --tokchars 3000000 --seed 1
+c16M_s2 --tok bpe1024 --chars 15572068 --tokchars 3000000 --seed 2
+sweep2048_c10M_s0 --tok bpe2048 --chars 10000000 --dim auto --seed 0
+sgd10M_s0 --tok bpe1024 --chars 10000000 --dim auto --opt sgd --lr 0.5 --ema 0.998 --seed 0

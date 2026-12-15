@@ -1,0 +1,5 @@
+{"tok": "bpe1024", "chars": 3000000, "seed": 2, "steps": 60000, "time_cap": 600.0, "data": "raw", "lr": 0.003, "dim": 128, "params": 230144, "threads": 1, "out": "runs/bpe1024_c3M_s2.csv", "note": "", "vocab": 1024, "detail": {"chars_raw": 3000000, "chars_train": 3000000}, "prep_s": 0.0, "chars_per_tok": 2.498}
+  t=  60s cpu step=  2707 bpc=2.4617 b/tok=5.8103
+  t= 180s cpu step=  8109 bpc=2.3911 b/tok=5.6438
+  t= 600s cpu step= 27659 bpc=2.3417 b/tok=5.5271
+FINAL step=27659 cpu=600.0s bpc=2.3417 b/tok=5.5271 params=230144 vocab=1024

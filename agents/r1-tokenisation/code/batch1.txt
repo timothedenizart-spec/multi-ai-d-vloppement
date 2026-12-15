@@ -1,0 +1,7 @@
+bpe512_c1M_s0 --tok bpe512
+bpe1024_c1M_s0 --tok bpe1024
+bpe2048_c1M_s0 --tok bpe2048
+bpe4096_c1M_s0 --tok bpe4096
+word_c1M_s0 --tok word
+bytes_c1M_s1 --tok bytes --seed 1
+bytes_c1M_s2 --tok bytes --seed 2

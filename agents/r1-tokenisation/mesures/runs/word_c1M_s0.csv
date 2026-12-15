@@ -1,0 +1,2 @@
+step,cpu_s,wall_s,train_loss,bpc,bits_per_token,chars_seen,tok_per_char,lr
+961,60.0,152.9,5.4348,1.4068,6.8694,2355800,0.2051,0.003

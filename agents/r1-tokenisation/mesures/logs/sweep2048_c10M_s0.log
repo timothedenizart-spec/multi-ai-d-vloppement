@@ -1,0 +1,5 @@
+{"tok": "bpe2048", "chars": 10000000, "tokchars": 3000000, "seed": 0, "steps": 60000, "time_cap": 600.0, "data": "raw", "lr": 0.003, "opt": "adamw", "ema": 0.0, "dim": 55, "params": 131120, "threads": 1, "out": "runs/sweep2048_c10M_s0.csv", "note": "", "vocab": 2048, "detail": {"chars_raw": 10000000, "chars_train": 10000000}, "prep_s": 0.1, "chars_per_tok": 2.7528}
+  t=  60s cpu step=  2341 bpc=2.5424 b/tok=6.8079
+  t= 180s cpu step=  7064 bpc=2.2669 b/tok=6.0704
+  t= 600s cpu step= 27116 bpc=2.1737 b/tok=5.8208
+FINAL step=27116 cpu=600.0s bpc=2.1737 b/tok=5.8208 params=131120 vocab=2048

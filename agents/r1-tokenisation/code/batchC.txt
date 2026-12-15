@@ -1,0 +1,9 @@
+okbytes_c10M_s0 --tok bytes --chars 10000000 --dim auto --seed 0
+okbpe512_c10M_s0 --tok bpe512 --chars 10000000 --dim auto --seed 0
+okbpe1024_c10M_s0 --tok bpe1024 --chars 10000000 --dim auto --seed 0
+okbytes_c10M_s1 --tok bytes --chars 10000000 --dim auto --seed 1
+okbpe512_c10M_s1 --tok bpe512 --chars 10000000 --dim auto --seed 1
+okbpe1024_c10M_s1 --tok bpe1024 --chars 10000000 --dim auto --seed 1
+okbytes_c10M_s2 --tok bytes --chars 10000000 --dim auto --seed 2
+okbpe512_c10M_s2 --tok bpe512 --chars 10000000 --dim auto --seed 2
+okbpe1024_c10M_s2 --tok bpe1024 --chars 10000000 --dim auto --seed 2

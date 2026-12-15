@@ -1,0 +1,6 @@
+./job.sh: line 4:  2270 Killed                  python3 tokexp.py --steps 60000 --time-cap 600 --out "runs/${tag}.csv" "$@" > "logs/${tag}.log" 2>&1
+done bpe1024_c30M_s0 rc=137
+./job.sh: line 4:  2307 Killed                  python3 tokexp.py --steps 60000 --time-cap 600 --out "runs/${tag}.csv" "$@" > "logs/${tag}.log" 2>&1
+done bpe1024_c30M_s1 rc=137
+./job.sh: line 4:  2348 Killed                  python3 tokexp.py --steps 60000 --time-cap 600 --out "runs/${tag}.csv" "$@" > "logs/${tag}.log" 2>&1
+done bpe1024_c30M_s2 rc=137

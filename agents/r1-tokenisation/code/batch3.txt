@@ -1,0 +1,4 @@
+bpe2048_c1M_s1 --tok bpe2048 --seed 1
+bpe2048_c1M_s2 --tok bpe2048 --seed 2
+mix_c1M_s0 --tok bpe2048 --data mix
+bpe2048_c3M_s0 --tok bpe2048 --chars 3000000

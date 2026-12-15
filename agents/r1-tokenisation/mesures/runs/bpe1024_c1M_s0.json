@@ -1,0 +1,25 @@
+{
+ "tok": "bpe1024",
+ "chars": 1000000,
+ "seed": 0,
+ "steps": 60000,
+ "time_cap": 600.0,
+ "data": "raw",
+ "lr": 0.003,
+ "dim": 128,
+ "threads": 1,
+ "out": "runs/bpe1024_c1M_s0.csv",
+ "note": "",
+ "vocab": 1024,
+ "params": 230144,
+ "detail": {
+  "chars_raw": 1000000,
+  "chars_train": 1000000
+ },
+ "prep_s": 0.0,
+ "chars_per_tok": 2.5043,
+ "final_bpc": 2.617517856171103,
+ "final_bpt": 6.136341560791221,
+ "final_step": 29603,
+ "final_cpu": 600.0198876740001
+}

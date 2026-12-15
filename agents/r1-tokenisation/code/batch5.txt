@@ -1,0 +1,3 @@
+bpe1024_ppl_filter_s0 --tok bpe1024 --data ppl_filter
+bpe1024_ppl_rand_s0 --tok bpe1024 --data ppl_rand
+mix_bpe512_s0 --tok bpe512 --data mix

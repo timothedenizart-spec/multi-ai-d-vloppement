@@ -1,0 +1,28 @@
+{
+ "tok": "bpe1024",
+ "chars": 3000000,
+ "tokchars": 0,
+ "seed": 1,
+ "steps": 60000,
+ "time_cap": 600.0,
+ "data": "raw",
+ "lr": 0.003,
+ "opt": "adamw",
+ "ema": 0.0,
+ "dim": 85,
+ "params": 130900,
+ "threads": 1,
+ "out": "runs/eq3M_s1.csv",
+ "note": "",
+ "vocab": 1024,
+ "detail": {
+  "chars_raw": 3000000,
+  "chars_train": 3000000
+ },
+ "prep_s": 0.0,
+ "chars_per_tok": 2.498,
+ "final_bpc": 2.3906852747692735,
+ "final_bpt": 5.642667283726571,
+ "final_step": 28821,
+ "final_cpu": 600.0102580600001
+}

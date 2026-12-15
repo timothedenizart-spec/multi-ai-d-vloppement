@@ -1,0 +1,9 @@
+bpe1024_c100k_s0 --tok bpe1024 --chars 100000
+bpe1024_c300k_s0 --tok bpe1024 --chars 300000
+bpe1024_c3M_s0 --tok bpe1024 --chars 3000000
+bpe1024_dedup_exact_s0 --tok bpe1024 --data dedup_exact
+bpe1024_dedup_near_s0 --tok bpe1024 --data dedup_near
+bpe1024_sent_short_s0 --tok bpe1024 --data sent_short
+bpe1024_ppl_filter_s0 --tok bpe1024 --data ppl_filter
+bpe1024_ppl_rand_s0 --tok bpe1024 --data ppl_rand
+bpe1024_d84_c1M_s0 --tok bpe1024 --dim 84

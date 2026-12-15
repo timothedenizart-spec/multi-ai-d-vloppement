@@ -1,0 +1,25 @@
+{
+ "tok": "bpe512",
+ "chars": 1000000,
+ "seed": 2,
+ "steps": 60000,
+ "time_cap": 600.0,
+ "data": "raw",
+ "lr": 0.003,
+ "dim": 111,
+ "params": 131424,
+ "threads": 1,
+ "out": "runs/eqbpe512_c1M_s2.csv",
+ "note": "",
+ "vocab": 512,
+ "detail": {
+  "chars_raw": 1000000,
+  "chars_train": 1000000
+ },
+ "prep_s": 0.0,
+ "chars_per_tok": 2.0448,
+ "final_bpc": 2.5957660232234345,
+ "final_bpt": 5.1178352192891055,
+ "final_step": 35352,
+ "final_cpu": 600.013609337
+}

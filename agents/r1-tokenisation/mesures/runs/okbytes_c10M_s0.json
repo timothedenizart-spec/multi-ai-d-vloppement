@@ -1,0 +1,25 @@
+{
+ "tok": "bytes",
+ "chars": 10000000,
+ "seed": 0,
+ "steps": 60000,
+ "time_cap": 600.0,
+ "data": "raw",
+ "lr": 0.003,
+ "dim": 128,
+ "params": 131840,
+ "threads": 1,
+ "out": "runs/okbytes_c10M_s0.csv",
+ "note": "",
+ "vocab": 256,
+ "detail": {
+  "chars_raw": 10000000,
+  "chars_train": 10000000
+ },
+ "prep_s": 0.1,
+ "chars_per_tok": 0.9713,
+ "final_bpc": 2.4095159188272497,
+ "final_bpt": 2.343522330014054,
+ "final_step": 39197,
+ "final_cpu": 600.013598345
+}

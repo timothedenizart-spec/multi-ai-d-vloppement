@@ -1,0 +1,5 @@
+{"tok": "bpe512", "chars": 1000000, "seed": 1, "steps": 60000, "time_cap": 600.0, "data": "raw", "lr": 0.003, "dim": 111, "params": 131424, "threads": 1, "out": "runs/eqbpe512_c1M_s1.csv", "note": "", "vocab": 512, "detail": {"chars_raw": 1000000, "chars_train": 1000000}, "prep_s": 0.0, "chars_per_tok": 2.0448}
+  t=  60s cpu step=  3250 bpc=2.6423 b/tok=5.2097
+  t= 180s cpu step=  9582 bpc=2.6020 b/tok=5.1300
+  t= 600s cpu step= 33222 bpc=2.5911 b/tok=5.1086
+FINAL step=33222 cpu=600.0s bpc=2.5911 b/tok=5.1086 params=131424 vocab=512

@@ -1,0 +1,2 @@
+decoupage,vocab,couverture_train,couverture_valid,espace_pct,unk_pct,chars_dans_unk
+word4096,4096,0.8323,0.8286,15.08,18.09,0.2758

@@ -1,0 +1,5 @@
+{"tok": "bytes", "chars": 1000000, "seed": 0, "steps": 60000, "time_cap": 600.0, "data": "raw", "lr": 0.003, "dim": 128, "threads": 1, "out": "runs/bytes_c1M_s0.csv", "note": "", "vocab": 256, "params": 131840, "detail": {"chars_raw": 1000000, "chars_train": 1000000}, "prep_s": 0.0, "chars_per_tok": 0.9749}
+  t=  60s cpu step=  4764 bpc=2.7753 b/tok=2.6992
+  t= 180s cpu step= 13306 bpc=2.6826 b/tok=2.6091
+  t= 600s cpu step= 43929 bpc=2.6492 b/tok=2.5766
+FINAL step=43929 cpu=600.0s bpc=2.6492 b/tok=2.5766 params=131840 vocab=256

@@ -1,0 +1,3 @@
+bpe1024_c30M_s0 --tok bpe1024 --chars 30000000 --seed 0
+bpe1024_c30M_s1 --tok bpe1024 --chars 30000000 --seed 1
+bpe1024_c30M_s2 --tok bpe1024 --chars 30000000 --seed 2

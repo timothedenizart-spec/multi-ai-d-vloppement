@@ -1,0 +1,3 @@
+{"tok": "bpe1024", "chars": 1000000, "seed": 0, "steps": 60000, "time_cap": 600.0, "data": "dedup_exact", "lr": 0.003, "dim": 128, "threads": 1, "out": "runs/bpe1024_dedup_exact_s0.csv", "note": "", "vocab": 1024, "params": 230144, "detail": {"chars_raw": 1000000, "paras": 2634, "kept": 2632, "dup_pct": 0.07593014426727773, "chars_train": 988652}, "prep_s": 0.0, "chars_per_tok": 2.5109}
+  t=  60s cpu step=  2918 bpc=2.5785 b/tok=6.0494
+  t= 180s cpu step=  8167 bpc=2.5761 b/tok=6.0438

@@ -1,0 +1,10 @@
+./job.sh: line 4:  7031 Killed                  python3 tokexp.py --steps 60000 --time-cap 600 --out "runs/${tag}.csv" "$@" > "logs/${tag}.log" 2>&1
+done sweep2048_c10M_s0 rc=137
+done ref60_c10M_s0 rc=0
+./job.sh: line 4:  7035 Killed                  python3 tokexp.py --steps 60000 --time-cap 600 --out "runs/${tag}.csv" "$@" > "logs/${tag}.log" 2>&1
+done sgd10M_s0 rc=137
+done eq3M_s0 rc=0
+done eq3M_s1 rc=0
+done c16M_s2 rc=0
+done eq3M_s2 rc=0
+done c16M_s1 rc=0

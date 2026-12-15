@@ -1,0 +1,7 @@
+bpe1024_sent_short_s0 --tok bpe1024 --data sent_short
+bpe1024_ppl_filter_s0 --tok bpe1024 --data ppl_filter
+bpe1024_ppl_rand_s0 --tok bpe1024 --data ppl_rand
+mix_bpe512_s0 --tok bpe512 --data mix
+bpe1024_d84_c1M_s0 --tok bpe1024 --dim 84 --time-cap 300
+bytes_c1M_s2 --tok bytes --seed 2
+bpe2048_c1M_s2 --tok bpe2048 --seed 2

@@ -1,0 +1,3 @@
+{"tok": "bpe2048", "chars": 1000000, "seed": 1, "steps": 60000, "time_cap": 600.0, "data": "raw", "lr": 0.003, "dim": 128, "threads": 1, "out": "runs/bpe2048_c1M_s1.csv", "note": "", "vocab": 2048, "params": 361216, "detail": {"chars_raw": 1000000, "chars_train": 1000000}, "prep_s": 0.0, "chars_per_tok": 2.917}
+  t=  60s cpu step=  2032 bpc=2.5382 b/tok=6.7678
+  t= 180s cpu step=  6154 bpc=2.5311 b/tok=6.7490

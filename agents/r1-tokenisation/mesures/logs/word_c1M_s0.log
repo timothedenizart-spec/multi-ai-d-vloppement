@@ -1,0 +1,2 @@
+{"tok": "word4096", "chars": 1000000, "seed": 0, "steps": 60000, "time_cap": 600.0, "data": "raw", "lr": 0.003, "dim": 128, "threads": 1, "out": "runs/word_c1M_s0.csv", "note": "", "vocab": 4096, "params": 623360, "detail": {"chars_raw": 1000000, "chars_train": 1000000}, "prep_s": 0.0, "chars_per_tok": 4.7879}
+  t=  60s cpu step=   961 bpc=1.4068 b/tok=6.8694

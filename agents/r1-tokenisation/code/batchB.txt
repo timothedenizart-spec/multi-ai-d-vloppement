@@ -1,0 +1,6 @@
+eqbpe512_c1M_s0 --tok bpe512 --dim auto
+eqbpe512_c1M_s1 --tok bpe512 --dim auto --seed 1
+eqbpe512_c1M_s2 --tok bpe512 --dim auto --seed 2
+eqbpe1024_c1M_s0 --tok bpe1024 --dim auto
+eqbpe1024_c1M_s1 --tok bpe1024 --dim auto --seed 1
+eqbpe1024_c1M_s2 --tok bpe1024 --dim auto --seed 2

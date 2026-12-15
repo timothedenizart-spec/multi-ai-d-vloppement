@@ -1,0 +1,25 @@
+{
+ "tok": "bpe2048",
+ "chars": 1000000,
+ "seed": 0,
+ "steps": 60000,
+ "time_cap": 600.0,
+ "data": "raw",
+ "lr": 0.003,
+ "dim": 128,
+ "threads": 1,
+ "out": "runs/bpe2048_c1M_s0.csv",
+ "note": "",
+ "vocab": 2048,
+ "params": 361216,
+ "detail": {
+  "chars_raw": 1000000,
+  "chars_train": 1000000
+ },
+ "prep_s": 0.0,
+ "chars_per_tok": 2.917,
+ "final_bpc": 2.6762940340663604,
+ "final_bpt": 7.136022915066021,
+ "final_step": 20326,
+ "final_cpu": 600.0246913670001
+}
