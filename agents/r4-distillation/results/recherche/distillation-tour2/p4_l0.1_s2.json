@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.1_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.6,
+ "steps": 7390,
+ "tokens_seen": 15134720,
+ "chars_per_s": 50344.2,
+ "bpc_final": 2.4552,
+ "temp": 1.0,
+ "lam": 0.1,
+ "synth_mix_real": null,
+ "word_realness": 0.77,
+ "samples": [
+  "\n\n-- Pas de Paris, ni avons pas de la coup de signe, et quand je personne compte. Calas l'avez le\npartent a ses ouvres le resserviement et de cette grande appare",
+  "\n-- C'etait un genera, ou nous avons souper que personne son arrivait le\nbranche, maitre de la sorte dans la premiere et d'une brinction,\nune furente plus homme.",
+  "\n\n--Eh bombandait le courir d'un de ces qui livites des pres de M.\n\nLe voisin de ces profondeurs.\n\n--Au mon aveurit la chambre dans faite le plutot, de prison av"
+ ],
+ "bpc_at_60s": 2.8133,
+ "bpc_at_180s": 2.5305
+}

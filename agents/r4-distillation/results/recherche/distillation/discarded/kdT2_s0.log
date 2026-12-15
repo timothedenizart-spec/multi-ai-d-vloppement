@@ -1,0 +1,12 @@
+model params=109312
+teacher params=2467136
+Traceback (most recent call last):
+  File "/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py", line 554, in <module>
+    "generate": cmd_generate, "orders": cmd_orders}[a.cmd](a)
+   ^^^^^^
+  File "/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py", line 549, in main
+    p = sub.add_parser("orders")
+  File "/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py", line 355, in cmd_train
+    logits = model(xb)
+       ^^^^^^^
+NameError: name 'cache_t' is not defined

@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.5_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.8,
+ "steps": 7968,
+ "tokens_seen": 16318464,
+ "chars_per_s": 54258.0,
+ "bpc_final": 2.4288,
+ "temp": 1.0,
+ "lam": 0.5,
+ "synth_mix_real": null,
+ "word_realness": 0.755,
+ "samples": [
+  "\n--Je vous ne me demandez-vous a mais clairement accuser l'eveque, un peu\nde douze de pehainets, vous l'air dans la corde.\n\n--Mais des milieuses?\n\n--Sire, comme ",
+  "\nen parlant a coup de l'air de la vie d'apprendre, et professeur torte sur le\ncapitaine Nemo ne pas recueillite par le malheur\nsa profondeur, et de la main\nplain",
+  "\n Il ne semblait pas trop de ce mer _Nautilus_\nn'avait contre femme pas ou dire que l'eveque entendier, et derriere du\nmeme et s'en me rappuyait pour les explica"
+ ],
+ "bpc_at_60s": 2.6763,
+ "bpc_at_180s": 2.4889
+}

@@ -1,0 +1,32 @@
+{
+ "name": "kdcH_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.5,
+ "steps": 11017,
+ "tokens_seen": 22562816,
+ "chars_per_s": 75085.5,
+ "bpc_final": 2.4897,
+ "temp": 2.0,
+ "kd_alpha": 0.5,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.8043,
+ "bpc_at_180s": 2.5545,
+ "word_realness": 0.863,
+ "samples": [
+  "\n--Je vous ne me decouvrir et la maison de faire accuse.\n\n--Faites un instant de l'eveque dont les jardines et le point en\nse regardant la recu de la polition de",
+  "\nsoit de temps de l'Americe, se disait de l'habitude, professeur tout a l'abbe de leur\ncent une antique de ce souffrage a la postine le senateur, mais cet enfant",
+  "\nde fait sa precieuse, il etait de l'instant la capitaine du malheur sa porte au\nmilieu de navire ne me pendant pas de meme et sur les eaux jusqu'a des\nparoles d"
+ ]
+}

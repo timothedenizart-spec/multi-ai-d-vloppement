@@ -1,0 +1,30 @@
+{
+ "name": "q_syn50_s0",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 320.3,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 31974.1,
+ "bpc_final": 2.5827,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.5,
+ "word_realness": 0.76,
+ "samples": [
+  "\nparticulier en sans porte de la maison de fante accune il everant un informe\nde femme est potonnel avec et encore du ses point de la vivers de tordre,\nl'arrete ",
+  "\nen si du sans de la mer des soyables de planteres. Les comps le terre sur les\ndemandots de la natton de l'aimeron autre de la faire le sentit de la capitaine, i",
+  "\n branquisait dit la toute de centille de la mairi.\n\n\" comme une clui a ou dire de l'heure.\n\n---Et que, et derrible du meme etait semble a precipit de l'arriere "
+ ],
+ "bpc_at_60s": 2.9819,
+ "bpc_at_180s": 2.6873
+}

@@ -1,0 +1,131 @@
+66 arms to run
+start ce5_s0
+start ce5_s1
+done ce5_s0 rc=0 305s
+done ce5_s1 rc=0 305s
+start ce5_s2
+start p1c3600_s0
+done p1c3600_s0 rc=0 145s
+start p1c3600_s1
+done ce5_s2 rc=0 310s
+start p1c3600_s2
+done p1c3600_s1 rc=0 170s
+start p1t3600_s0
+done p1t3600_s0 rc=0 150s
+start p1t3600_s1
+done p1c3600_s2 rc=0 160s
+start p1t3600_s2
+done p1t3600_s1 rc=0 140s
+start p1c7200_s0
+done p1t3600_s2 rc=0 140s
+start p1c7200_s1
+done p1c7200_s0 rc=0 300s
+start p1c7200_s2
+done p1c7200_s1 rc=0 300s
+start p1t7200_s0
+done p1c7200_s2 rc=0 270s
+done p1t7200_s0 rc=0 265s
+start p1t7200_s1
+start p1t7200_s2
+done p1t7200_s1 rc=0 225s
+done p1t7200_s2 rc=0 225s
+start p1c10800_s0
+start p1c10800_s1
+done p1c10800_s0 rc=0 360s
+done p1c10800_s1 rc=0 360s
+start p1c10800_s2
+start p1t10800_s0
+done p1t10800_s0 rc=0 385s
+start p1t10800_s1
+done p1c10800_s2 rc=0 410s
+start p1t10800_s2
+done p1t10800_s1 rc=0 395s
+start p2ce_s0
+done p1t10800_s2 rc=0 400s
+start p2kd_s0
+done p2ce_s0 rc=0 310s
+start p2ce_s1
+done p2kd_s0 rc=0 310s
+start p2kd_s1
+done p2ce_s1 rc=0 310s
+start p2ce_s2
+done p2kd_s1 rc=0 305s
+start p2kd_s2
+done p2ce_s2 rc=0 305s
+start p3c_T2_s0
+done p2kd_s2 rc=0 305s
+start p3c_T2_s1
+done p3c_T2_s0 rc=0 270s
+start p3c_T2_s2
+done p3c_T2_s1 rc=0 275s
+start p3c_T4_s0
+done p3c_T2_s2 rc=0 300s
+start p3c_T4_s1
+done p3c_T4_s0 rc=0 310s
+start p3c_T4_s2
+done p3c_T4_s1 rc=0 325s
+start p3d_T1_s0
+done p3c_T4_s2 rc=0 330s
+start p3d_T1_s1
+done p3d_T1_s0 rc=0 285s
+start p3d_T1_s2
+done p3d_T1_s1 rc=0 295s
+start p3d_T2_s0
+done p3d_T1_s2 rc=0 365s
+start p3d_T2_s1
+done p3d_T2_s0 rc=0 355s
+start p3d_T2_s2
+done p3d_T2_s1 rc=0 365s
+start p3d_T4_s0
+done p3d_T2_s2 rc=0 375s
+start p3d_T4_s1
+done p3d_T4_s0 rc=0 280s
+start p3d_T4_s2
+done p3d_T4_s1 rc=0 270s
+start p4_l0.1_s0
+done p3d_T4_s2 rc=0 295s
+start p4_l0.1_s1
+done p4_l0.1_s0 rc=0 305s
+start p4_l0.1_s2
+done p4_l0.1_s1 rc=0 310s
+start p4_l0.3_s0
+done p4_l0.1_s2 rc=0 310s
+start p4_l0.3_s1
+done p4_l0.3_s0 rc=0 310s
+start p4_l0.3_s2
+done p4_l0.3_s1 rc=0 310s
+start p4_l0.5_s0
+done p4_l0.3_s2 rc=0 310s
+start p4_l0.5_s1
+done p4_l0.5_s0 rc=0 305s
+start p4_l0.5_s2
+done p4_l0.5_s1 rc=0 310s
+start p5_syn75_s0
+done p4_l0.5_s2 rc=0 310s
+start p5_syn75_s1
+done p5_syn75_s0 rc=0 160s
+start p5_syn75_s2
+done p5_syn75_s1 rc=0 155s
+start p5_syn50_s0
+done p5_syn75_s2 rc=0 155s
+start p5_syn50_s1
+done p5_syn50_s0 rc=0 155s
+start p5_syn50_s2
+done p5_syn50_s1 rc=0 155s
+start p5_syn25_s0
+done p5_syn50_s2 rc=0 155s
+start p5_syn25_s1
+done p5_syn25_s0 rc=0 155s
+start p5_syn25_s2
+done p5_syn25_s1 rc=0 155s
+start p5_ce_s0
+done p5_syn25_s2 rc=0 155s
+start p5_ce_s1
+done p5_ce_s0 rc=0 160s
+start p5_ce_s2
+done p5_ce_s1 rc=0 155s
+start p1c21600_s0
+done p5_ce_s2 rc=0 160s
+start p1c21600_s1
+done p1c21600_s1 rc=-15 70s
+start p1c21600_s2

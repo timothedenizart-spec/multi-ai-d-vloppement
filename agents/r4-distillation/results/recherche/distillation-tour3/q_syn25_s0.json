@@ -1,0 +1,30 @@
+{
+ "name": "q_syn25_s0",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 280.5,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 36510.9,
+ "bpc_final": 2.6254,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.25,
+ "word_realness": 0.74,
+ "samples": [
+  "\nparaissant, et navions pas comme que ce quatre hacun qui pere de lui au faire de songer,\ndoit les jours; apralissaissait.\n\n-- Sain pas la rendant un peut-etre f",
+  "\nen si juster.\n\n-- Comme il recite de l'apprit le disait en suivit rester a tabs a choteer le gendarme de l'ame ordre\n?\n\n-- Mais ce que je le revie a Rolice, moi",
+  "\n brave le perdre de l'infer ce moi? L'esperantient libre du malheur sa ou dispos..\n\n\"Vous n'en pas encore de Paris du me du pitre de l'armpere de montre\nen fron"
+ ],
+ "bpc_at_60s": 2.988,
+ "bpc_at_180s": 2.7151
+}

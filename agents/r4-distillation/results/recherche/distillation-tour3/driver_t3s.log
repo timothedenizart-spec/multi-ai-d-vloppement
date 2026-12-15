@@ -1,0 +1,10 @@
+3 arms to run in phase t3s
+{"tag": "t3s_q_newkd_s0", "ts": "02:37:21", "threads": 2, "cfg": "d64L2c64b32", "steps_per_s": 30.67, "chars_per_s": 62808.0}
+start q_newkd_s0 at 02:37:22
+start q_newkd_s1 at 02:37:22
+done q_newkd_s0 rc=0 450s
+done q_newkd_s1 rc=0 450s
+{"tag": "t3s_q_newkd_s2", "ts": "02:45:00", "threads": 2, "cfg": "d64L2c64b32", "steps_per_s": 31.22, "chars_per_s": 63945.0}
+start q_newkd_s2 at 02:45:00
+done q_newkd_s2 rc=0 405s
+phase done

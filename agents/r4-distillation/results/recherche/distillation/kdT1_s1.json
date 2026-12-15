@@ -1,0 +1,32 @@
+{
+ "name": "kdT1_s1",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 301.1,
+ "steps": 1867,
+ "tokens_seen": 3823616,
+ "chars_per_s": 12700.9,
+ "bpc_final": 2.6301,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.1103,
+ "bpc_at_180s": 2.7257,
+ "word_realness": 0.729,
+ "samples": [
+  "\nde devint autres a la mille. Mais je n'est temps que le bale, mais\nl'umime son coeuau de cette ete son professait repandre des hasaudes le\nfaites de certive qui",
+  "\n\n-- Le centre-meme comme de la pourrage de chaquelle de l'inspection, mais que\nsavers un lit a la bouler des reduire. Mais de mon servu, nous nouvent pas constr",
+  "\n\n--- Son dit.\n\n-- Oui, monsieur, monsieur, ou la cette prit contrable\ncapitaine chez main. On prendant conseillage de la voir du montant\nquelque de vous voir pe"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "name": "currEasy",
+ "params": 109312,
+ "mode": "curr",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.4,
+ "steps": 10578,
+ "tokens_seen": 21663744,
+ "chars_per_s": 72122.4,
+ "bpc_final": 2.9086,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": "data/stream_easy.txt",
+ "synth_file": null,
+ "bpc_at_60s": 3.2302,
+ "bpc_at_180s": 3.1826,
+ "word_realness": 0.662,
+ "samples": [
+  "\nportait d'electrique qui est a convital quatre-t-ce ne de la rendentiques.\nde la solidesations, vous les apparer au de froid dixier plus qu'elle aucune.\nverrur ",
+  "\nmoi la faim, car instingt prochaine de philore pour les fersonnetirs de\nla table leur de retonnant d'une facile.\n_La franchie se prolongee. Il remit a l'exploir",
+  "\nde fait sans distance. Pas par les _pres_ ou victoesses et retentions doubles,\ndes charbonnales ans de Ses precieux de l'execite semblez-\"proba de prompteries\nc"
+ ]
+}

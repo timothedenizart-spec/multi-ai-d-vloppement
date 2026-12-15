@@ -1,0 +1,32 @@
+{
+ "name": "currRand",
+ "params": 109312,
+ "mode": "curr",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 11468,
+ "tokens_seen": 23486464,
+ "chars_per_s": 78121.2,
+ "bpc_final": 3.0106,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": "data/stream_random.txt",
+ "synth_file": null,
+ "bpc_at_60s": 3.1621,
+ "bpc_at_180s": 3.0576,
+ "word_realness": 0.829,
+ "samples": [
+  "\nparmi de l'homme et du prefet de la pallementer accuser l'eveque, un insocend bien agissait toujours\nl'alla appelais ses point de la voix d'enormande et de ces ",
+  "\nmois de tenait donc, et il reconnu dit: _le contre de tour sans tort a l'abbe de leur\ncet inne arrivait prison, des etres nuanis nous autre, et de la mot dont i",
+  "\ndeux qui avait de ses cri des cheveux de Digne du boit ne faites, un\nsoouvrit avec executeur de la charge de Parquoi me ce qui ressee et approche, de\netait de l"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "p5_syn75_s0",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.6,
+ "steps": 4913,
+ "tokens_seen": 10061824,
+ "chars_per_s": 66801.2,
+ "bpc_final": 2.5838,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.75,
+ "word_realness": 0.704,
+ "samples": [
+  "\nparmi de l'animade et de la la colde cluisse et accune de l'armateur; et\ncet de femme soit pour le cela et dans la corre.\n\n--Mais des milles montraines.\n\n--- Eh",
+  "\nmoi idee sa faite de l'une recident de plus a mari un forme de cetre au\nlaquelle lecoucer et le contraination dont le main de sa pointite,\net s'abandit tout a r",
+  "\n Enfin semblait d'une clame et de l'ordre ou dire, le contrait de l'haute de voiler heureux, me\nancee, et derriere des ecriees, et me echangeur de l'ordre, de l"
+ ],
+ "bpc_at_60s": 2.8251
+}

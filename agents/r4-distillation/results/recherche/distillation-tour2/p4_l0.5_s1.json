@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.5_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.7,
+ "steps": 8310,
+ "tokens_seen": 17018880,
+ "chars_per_s": 56592.3,
+ "bpc_final": 2.4554,
+ "temp": 1.0,
+ "lam": 0.5,
+ "synth_mix_real": null,
+ "word_realness": 0.843,
+ "samples": [
+  "\nJe veux a comme ma contre des nouveaux de lui bruit ni lui avait\nentendrant sur les royalistes cornees, et la dissine a commider le\ncourant de ce qui vous en ap",
+  "\n\n\nQuatre proposer cette touchante fut de sa cueillir que son equet ce\nqui n'etait pas de la platiere de pailleurs, et je suis le _Pour\nest et le couche, et je g",
+  "\nson allonge d'un mode vole mettrada sa peche de faire pour non pas\na peine profondeur le professeur, comme la vie raison de la projete.\n\nMadame Magloire au plac"
+ ],
+ "bpc_at_60s": 2.7989,
+ "bpc_at_180s": 2.5169
+}

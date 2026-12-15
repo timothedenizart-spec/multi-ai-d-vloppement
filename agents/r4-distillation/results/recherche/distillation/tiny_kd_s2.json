@@ -1,0 +1,31 @@
+{
+ "name": "tiny_kd_s2",
+ "params": 30228,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 44,
+  "layers": 1,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 2.5,
+ "elapsed_s": 150.2,
+ "steps": 9970,
+ "tokens_seen": 20418560,
+ "chars_per_s": 135963.3,
+ "bpc_final": 2.9494,
+ "temp": 2.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.0641,
+ "word_realness": 0.765,
+ "samples": [
+  "\ndonnait s'appelle finietre qu'il a son vouler bruit pas que la croyaler qui en venait de pour apprendre que a la tatures.\n\nSeules sa ce pas de portes avez le po",
+  "\net pour me preste d'arrete.\n\n-- Canadient ne se pas repartier de le de l'entres de l'esprit se pour l'abeigne de par le comme d'une les a cela marque cette de l",
+  "\nles pas, et ce par les prisonne a contre ou propose ! Je suis ces et prouver le pour que comme de ces que je retes epoussait tres partistion sous du monstres de"
+ ]
+}

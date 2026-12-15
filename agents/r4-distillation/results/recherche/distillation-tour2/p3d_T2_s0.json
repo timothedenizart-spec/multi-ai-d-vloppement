@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T2_s0",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 349.7,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 10541.8,
+ "bpc_final": 2.8597,
+ "temp": 2.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.782,
+ "samples": [
+  "\nLa la sit encore cure avaient a regardait son de cette sa la sur trois de\nla soleil, du fraissant de l'Ecomme de sechait sous de tout renderait le\nprecialle a p",
+  "\n\n_O faisait des ou paraissant retournant un comme chardine esparait la particule et\netait dans ces de vous se partines de serre passible du gagner de\nsans se re",
+  "\netait a l'est sa reconne de plus vait a remonde repondit la pres\ntarmiere a plus la comme de malle sur les regards de la sonce\npour ses pris de songent. A reste"
+ ],
+ "bpc_at_60s": 3.5662,
+ "bpc_at_180s": 3.0631
+}

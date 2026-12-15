@@ -1,0 +1,32 @@
+{
+ "name": "kdT2h_s0",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 1516,
+ "tokens_seen": 3104768,
+ "chars_per_s": 10328.9,
+ "bpc_final": 2.9229,
+ "temp": 2.0,
+ "kd_alpha": 0.5,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.6317,
+ "bpc_at_180s": 3.035,
+ "word_realness": 0.746,
+ "samples": [
+  "\nLandis sur et repouvernement et repondit et de la de l'eportait de trombre des\nl'avait de comprence du mois de trois de servers de le rendre de la\npreciere de p",
+  "\n\n_Conseil, mieux la fit proce, sa cette puissant d'avait le sentre\ndont avard la colere de parmais de vous se par restre aux toutes\niles des batines en haussant",
+  "\nd'homme le de la reconnait de la vait a mas de secriant, la pensee de\nla carete. La mure, il mais que son est complendant, les prends de\npour a sont la sa priso"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "q_syn25_s1",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 282.6,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 36238.3,
+ "bpc_final": 2.6258,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.25,
+ "word_realness": 0.832,
+ "samples": [
+  "\nJe vous avoir ete a la vie desences de son presque me devenir a les\nenvichessines, et le lui a continuant mois, les point de derniers les\ncontraines. Cette de p",
+  "\n\n\n-- Aussi, tout ce cette lutte a fois des fournax, la des\nsolinees, se completait se de la promidiale de ces familles.\n\n\"Un vous donc ete et le couchement de g",
+  "\nsubles regarda certaines. La vous avez pechez habitude de ce nous\nai peintes cette pensee angles. Pendant la vie franchie a la trouve du marin meme de sourdie l"
+ ],
+ "bpc_at_60s": 2.909,
+ "bpc_at_180s": 2.6942
+}

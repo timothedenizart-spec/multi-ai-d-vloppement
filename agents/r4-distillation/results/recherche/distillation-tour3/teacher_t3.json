@@ -1,0 +1,31 @@
+{
+ "name": "teacher_t3",
+ "params": 2467136,
+ "mode": "ce",
+ "seed": 3,
+ "cfg": {
+  "d": 224,
+  "layers": 4,
+  "heads": 4,
+  "ctx": 128
+ },
+ "budget_min": 22.0,
+ "max_steps": 0,
+ "elapsed_s": 1326.0,
+ "steps": 2236,
+ "tokens_seen": 9158656,
+ "chars_per_s": 6906.8,
+ "bpc_final": 2.1502,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.82,
+ "samples": [
+  "\nentassee avec une portion qui ait la contenait cela de la police de n'etait\npas sous cette prison de la grelite vers le salon. C'etait le premier\nduquel le sile",
+  "\n\n-- Ah ! ? s'ecria Conseil.\n\n-- Oui, reprit l'armateur au grand bouton, je ne pouvais aucun bruit,\nde prison ! \" repondit le Canadien, et particulier !\n\nEn fuit",
+  "\npour le procurer sur la douleur et la tete de la loi de ces gens proportions\ndiverges granitiques. Et il n'y avait pas d'un taillis en maniere, sortir\nd'avenir "
+ ],
+ "bpc_at_60s": 2.1927,
+ "bpc_at_180s": 2.2645,
+ "bpc_at_600s": 2.1927
+}

@@ -1,0 +1,29 @@
+{
+ "name": "p5_syn25_s0",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.6,
+ "steps": 4542,
+ "tokens_seen": 9302016,
+ "chars_per_s": 61755.1,
+ "bpc_final": 2.6115,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.25,
+ "word_realness": 0.839,
+ "samples": [
+  "\npar les d'eveque et du pression de son poster de capitaine Nemo, et\nsur la des les pays, dont les jeunes apres d'autres; il ne sentait pas de\n corste de votre f",
+  "\nen pied que le gout en vient de la main de maintenant a se sans terre sur le\ncapitaine Nemo, en nous avions de precier a la pointe de l'enfanter un\ncompte\nplain",
+  "\n brand son precipite, il etait de l'ordre et dire. On comme que ce plaisible par ce que\nj'ai me diser, et je suis fait le peris d'eme echappait de l'organt de\nl"
+ ],
+ "bpc_at_60s": 2.7823
+}

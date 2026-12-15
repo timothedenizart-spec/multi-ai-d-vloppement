@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T2_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 367.4,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 10034.5,
+ "bpc_final": 2.8363,
+ "temp": 2.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.796,
+ "samples": [
+  "\nou restant avait de la haine de la mer, et et ses plans de l'homme de\nles grands la faire l'amintenait tacher a courage, dit avec que je\nsuis avais de moins de ",
+  "\nCessez pour avisait l'agitude et peu dans cache a baller d'un sur le\nvisait de la cabre de son au vous avez vous ne cle restent a qu'on de\nl'autre au sous les c",
+  "\n\nLand en arrete de la huite, dit de la pression de manger de la percente;\net l'angent ravez vers les desers les est etendites qui en manger,\ncette son leurs ava"
+ ],
+ "bpc_at_60s": 3.6292,
+ "bpc_at_180s": 3.0615
+}

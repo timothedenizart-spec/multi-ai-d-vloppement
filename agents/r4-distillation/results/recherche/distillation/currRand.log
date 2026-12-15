@@ -1,0 +1,33 @@
+model params=109312
+/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py:386: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss_acc += float(loss)
+eval at 60s step=2449 bpc=3.1621
+eval at 180s step=6718 bpc=3.0576
+{
+ "name": "currRand",
+ "params": 109312,
+ "mode": "curr",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 11468,
+ "tokens_seen": 23486464,
+ "chars_per_s": 78121.2,
+ "bpc_final": 3.0106,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": "data/stream_random.txt",
+ "synth_file": null,
+ "bpc_at_60s": 3.1621,
+ "bpc_at_180s": 3.0576,
+ "word_realness": 0.829
+}

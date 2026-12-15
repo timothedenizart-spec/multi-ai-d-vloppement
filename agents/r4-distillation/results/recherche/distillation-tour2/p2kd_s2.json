@@ -1,0 +1,30 @@
+{
+ "name": "p2kd_s2",
+ "params": 320320,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 112,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 301.2,
+ "steps": 4837,
+ "tokens_seen": 9906176,
+ "chars_per_s": 32883.9,
+ "bpc_final": 2.3326,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.826,
+ "samples": [
+  "\nl'afficile au point de la fin d'un ame temps qui s'en avait passer\ndes devant lui dire a la solitude, et un coupablement d'iles et de\ncommence, ne passe pour mo",
+  "\nflambeaux et le pied des eaux petites et proprendre de l'autre ans\nqu'avec le comte, je demandais que les personnelles ne fermerent pas un mouvement et se prese",
+  "\ndeux hommes se perpendit:\n\n--Si voulez-vous, monsieur, je dois a vous pas que vous en estimage de\ncharite, mais en sur le vent, qui se charmant a une passe de m"
+ ],
+ "bpc_at_60s": 2.6975,
+ "bpc_at_180s": 2.3993
+}

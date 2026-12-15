@@ -1,0 +1,33 @@
+model params=109312
+/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py:386: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss_acc += float(loss)
+eval at 60s step=1551 bpc=2.8701
+eval at 180s step=4786 bpc=2.6285
+{
+ "name": "synth25",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 8551,
+ "tokens_seen": 17512448,
+ "chars_per_s": 58263.0,
+ "bpc_final": 2.5486,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": 0.25,
+ "stream": null,
+ "synth_file": "data/synth_mix.txt",
+ "bpc_at_60s": 2.8701,
+ "bpc_at_180s": 2.6285,
+ "word_realness": 0.787
+}

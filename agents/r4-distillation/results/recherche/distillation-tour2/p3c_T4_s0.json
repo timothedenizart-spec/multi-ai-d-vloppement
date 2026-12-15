@@ -1,0 +1,30 @@
+{
+ "name": "p3c_T4_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 302.5,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 48743.4,
+ "bpc_final": 2.7097,
+ "temp": 4.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.898,
+ "samples": [
+  "\npour Pour Maond, et M. Dieu l'echait a une monde cause il etait deux ce sans de l'oeil dans toutes les ces eaux amoureux.\n\n--Mais vous a trouver lui peut comme ",
+  "\nMais de tenait donc un vieille de la liberte contre se par sur le rester de ces marches de connaisser sa table precieux:\n\n\"--Essentant une trouve que cet eparti",
+  "\nde faire au plus de la femme qui, etaient ou viens de ce mort, de conseil de voir de la paraisse ne me rendre cette sure de pitie de l'arture contre ou a son tr"
+ ],
+ "bpc_at_60s": 2.9568,
+ "bpc_at_180s": 2.7736
+}

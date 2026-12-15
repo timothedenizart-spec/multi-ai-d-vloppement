@@ -1,0 +1,25 @@
+eval 60s step=1281 bpc=2.7893
+{
+ "name": "p1c3600_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 163.3,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 45138.8,
+ "bpc_final": 2.5419,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.723,
+ "bpc_at_60s": 2.7893
+}

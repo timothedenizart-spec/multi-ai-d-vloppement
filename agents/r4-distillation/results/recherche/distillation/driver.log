@@ -1,0 +1,23 @@
+24 arms to run
+start ce_s0
+start ce_s1
+done ce_s0 rc=0 305s
+done ce_s1 rc=0 305s
+start ce_s2
+start kdT1_s0
+done ce_s2 rc=0 305s
+done kdT1_s0 rc=0 305s
+start kdT1_s1
+start kdT1_s2
+done kdT1_s1 rc=0 310s
+done kdT1_s2 rc=0 310s
+start kdT2_s0
+start kdT2_s1
+done kdT2_s0 rc=1 5s
+done kdT2_s1 rc=1 5s
+start kdT2_s2
+start kdT2h_s0
+done kdT2_s2 rc=0 305s
+done kdT2h_s0 rc=0 305s
+start kdT2h_s1
+start kdT2h_s2

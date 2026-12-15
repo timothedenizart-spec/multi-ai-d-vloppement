@@ -1,0 +1,27 @@
+eval 60s step=1076 bpc=2.8126
+eval 180s step=3205 bpc=2.5328
+{
+ "name": "q_newkd_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 443.6,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 33239.3,
+ "bpc_final": 2.4211,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.876,
+ "bpc_at_60s": 2.8126,
+ "bpc_at_180s": 2.5328
+}

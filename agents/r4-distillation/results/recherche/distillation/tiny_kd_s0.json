@@ -1,0 +1,31 @@
+{
+ "name": "tiny_kd_s0",
+ "params": 30228,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 44,
+  "layers": 1,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 2.5,
+ "elapsed_s": 150.2,
+ "steps": 12095,
+ "tokens_seen": 24770560,
+ "chars_per_s": 164964.3,
+ "bpc_final": 2.9505,
+ "temp": 2.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.0561,
+ "word_realness": 0.695,
+ "samples": [
+  "\nplus le rentent de la montere de vie d'aboucher en destines d'etait de contier, comme et main son du Marque l'on avait des de la prolet a cette le repondit etai",
+  "\n--- Nous avez par de petite aime de contra de la fallait qui l'admine plus profonde l'arropondit de casse en moi sur le morte un nates tranque et au pas dans la",
+  "\n------------------------------------------------------------------------------------ Renez de sates profonde, repondit la constant d'aille de sur rele de pleure"
+ ]
+}

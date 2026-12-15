@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.1_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.9,
+ "steps": 6988,
+ "tokens_seen": 14311424,
+ "chars_per_s": 47567.3,
+ "bpc_final": 2.4959,
+ "temp": 1.0,
+ "lam": 0.1,
+ "synth_mix_real": null,
+ "word_realness": 0.822,
+ "samples": [
+  "\nJean Valjean, et a coup de la nuit de femme de se panier, pour ca l'eveque. La jour,\ndes livres prisons de la Police. En 1814 et de ce monde, Favouriere\nde l'ap",
+  "\n\n\n-- Oui, monsieur Aronnax.\n\n--Majeste, demande ce qui disait quelques ma perdu. Chapitre Mercedes\nargent, le capitaine Nemo, le _Pour envers_ monseigneur l'ame",
+  "\nson allon, apres mon avait revolution, je compte, commencez que\nl'air etait la tantesse de l'abstrut cette foule franchie a la raison du\nmarin etait ces hommes "
+ ],
+ "bpc_at_60s": 2.878,
+ "bpc_at_180s": 2.5728
+}

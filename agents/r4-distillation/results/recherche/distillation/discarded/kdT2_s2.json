@@ -1,0 +1,32 @@
+{
+ "name": "kdT2_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.5,
+ "steps": 1526,
+ "tokens_seen": 3125248,
+ "chars_per_s": 10399.3,
+ "bpc_final": 2.8923,
+ "temp": 2.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.516,
+ "bpc_at_180s": 3.0059,
+ "word_realness": 0.703,
+ "samples": [
+  "\nou restent avait de la point des pretions les des sorts aux les\narnibres, son dit par la doute dentiere, cropas de la cannissaient destifines avait\nsention de l",
+  "\nCes qui l'entendre de mon un peut-etre la cache a batteriere de la de\nla de la destines, lui se devenire avait en avale reste d'assion\nde l'etait avec et de la ",
+  "\n\nLangeant en treplitaine de monsieur d'homme d'un boucet manger avec de la\nmallisse etre de la soulles, et que a sepecine au avec et de ces ches.\n\nEndons de ava"
+ ]
+}

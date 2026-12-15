@@ -1,0 +1,25 @@
+eval 60s step=1439 bpc=2.8553
+{
+ "name": "p1t3600_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 145.0,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 50844.3,
+ "bpc_final": 2.6214,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.638,
+ "bpc_at_60s": 2.8553
+}

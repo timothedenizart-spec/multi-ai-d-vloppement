@@ -1,0 +1,27 @@
+eval 60s step=312 bpc=3.2533
+eval 180s step=927 bpc=2.8188
+{
+ "name": "p3d_T1_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 356.6,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 10336.5,
+ "bpc_final": 2.676,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.61,
+ "bpc_at_60s": 3.2533,
+ "bpc_at_180s": 2.8188
+}

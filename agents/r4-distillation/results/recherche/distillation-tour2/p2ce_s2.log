@@ -1,0 +1,27 @@
+eval 60s step=961 bpc=2.8071
+eval 180s step=3143 bpc=2.4913
+{
+ "name": "p2ce_s2",
+ "params": 320320,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 112,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 301.2,
+ "steps": 5203,
+ "tokens_seen": 10655744,
+ "chars_per_s": 35383.1,
+ "bpc_final": 2.4083,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.796,
+ "bpc_at_60s": 2.8071,
+ "bpc_at_180s": 2.4913
+}

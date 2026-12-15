@@ -1,0 +1,32 @@
+{
+ "name": "kdcH_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.4,
+ "steps": 10551,
+ "tokens_seen": 21608448,
+ "chars_per_s": 71931.7,
+ "bpc_final": 2.5098,
+ "temp": 2.0,
+ "kd_alpha": 0.5,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.7754,
+ "bpc_at_180s": 2.5692,
+ "word_realness": 0.779,
+ "samples": [
+  "\nJe vous avoir ete aux Frances, et c'est un jour pour importer un\nentre de cinquante, et l'eveque a l'esperance, le chair de l'etat prober de l'armateur sur\nles ",
+  "\n\nChapitre VII Le cortid donc on ne revenait pas ce qu'on se\nparler ce qui n'etait pas de la promissante et les petites.\n\n\"L'homme donc, vous voulez ce que l'ame",
+  "\nsubstant au cathement incrimer dans sa machine.\n\n-- Je ne suis pas meme a perce de Villefort les venebres marins frais\ndes plus de rien vingt beau a ces hommes "
+ ]
+}

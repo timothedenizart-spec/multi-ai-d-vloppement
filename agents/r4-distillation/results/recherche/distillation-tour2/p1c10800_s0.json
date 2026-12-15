@@ -1,0 +1,30 @@
+{
+ "name": "p1c10800_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 10800,
+ "elapsed_s": 354.0,
+ "steps": 10800,
+ "tokens_seen": 22118400,
+ "chars_per_s": 62488.5,
+ "bpc_final": 2.4144,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.878,
+ "samples": [
+  "\n--Je vous ne me demandez pas a coup par les premiers qui perdrent un instant\nde femme est pote de tres ces dangereuses en souriant des introduires de\nPlaclou de",
+  "\nen place a la porte, et il reconnait d'apprendre de la contenir torte sur le\ncapitaine Nemo, en etait si trompe de la main de sa point une trouve\nque cet homme,",
+  "\n l'animalat du moment de ce bruit qui se possede sur le courant de la mort. Il\nallait de dix-neuf que les derniers du meme et s'enveloppa par ce\nmot ou les feux"
+ ],
+ "bpc_at_60s": 2.6267,
+ "bpc_at_180s": 2.4869
+}

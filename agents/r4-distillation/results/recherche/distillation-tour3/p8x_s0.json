@@ -1,0 +1,31 @@
+{
+ "name": "p8x_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 90.0,
+ "max_steps": 28800,
+ "elapsed_s": 835.2,
+ "steps": 28800,
+ "tokens_seen": 58982400,
+ "chars_per_s": 70621.6,
+ "bpc_final": 2.3908,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.809,
+ "samples": [
+  "\npour Paris, et que le regardait sur la porte de l'autre; personna un instant de\nferages, dont les jambes a laquelles ses paroles, et l'interrogent de\nl'avenues ",
+  "\nen sortit d'argent, et vous soyez le dire de cette partie de l'attradagons\net de l'Ocean des gens de cent cinquante et les pareilles de la mer ramener le contre",
+  "\n \" C'etait un condamnant. L'eveque regard et dire qui contrait de l'homme dans l'humain\nqui est ans de la derniere du meme et sur les eaux jours entrees, et\nsan"
+ ],
+ "bpc_at_60s": 2.4037,
+ "bpc_at_180s": 2.5865,
+ "bpc_at_600s": 2.4037
+}

@@ -1,0 +1,29 @@
+{
+ "name": "p1t3600_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 134.5,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 54830.0,
+ "bpc_final": 2.6352,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.729,
+ "samples": [
+  "\nJe veux de la pour le Farrage, et cette je me bruis nimage pris qu'il voix\nd'animal, et que le corduit les grands de torces de revers un coupe\nde de partistatio",
+  "\n\n\n--Vous partez point de mauvoir du momensieur que j'ai trais que vous ma perdu\nde voyage: et la de l'eveque par cette des portes deux coupes parands ans mon ch",
+  "\nsubles regards comphes de sortinant sur la son affirme des yeux\nhommes et le conversent compreneur etait et cela franchie a la raige de voir les\nmontenues de l'"
+ ],
+ "bpc_at_60s": 2.8911
+}

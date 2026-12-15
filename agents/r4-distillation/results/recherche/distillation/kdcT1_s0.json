@@ -1,0 +1,32 @@
+{
+ "name": "kdcT1_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 301.1,
+ "steps": 5664,
+ "tokens_seen": 11599872,
+ "chars_per_s": 38528.5,
+ "bpc_final": 2.4561,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.7759,
+ "bpc_at_180s": 2.5228,
+ "word_realness": 0.728,
+ "samples": [
+  "\n--Je vous ne me dites regards le disparu\nmoment accuserieux qu'il ne pu sait plus de peraines les jambeses dans la\ncompagnoire de la ville, et au somme.\n\n--Oui ",
+  "\nmoi il n'a pas donc a l'instant la distance a la marine en suivit:\n\n--La Porte d'une tour etonnage de l'attendron, il fallait sans allons,\nl'arrivant de ces ari",
+  "\n L'animalait de l'abbeine de cette roisse est de proisculer que le placon de voir. Il\nva dit-il ans de la derniere du meme et s'en me regardait de professeur,\nc"
+ ]
+}

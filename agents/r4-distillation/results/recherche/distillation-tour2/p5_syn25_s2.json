@@ -1,0 +1,29 @@
+{
+ "name": "p5_syn25_s2",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.5,
+ "steps": 3891,
+ "tokens_seen": 7968768,
+ "chars_per_s": 52944.7,
+ "bpc_final": 2.6405,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.25,
+ "word_realness": 0.728,
+ "samples": [
+  "\n\n-- Pas? dit sile n'est de la porte de la seraigience de marine, et se rappelle. Carlan, dis-je,\nparfait a ses, et desle resteriements et de cent se des sagents",
+  "\n-- Les propintes doutes sous la particuler des persons de Blacas, le nous nous fons autour\nde son avait un sournieur de l'inspecteur. Au chambre de solier, mais",
+  "\n --Eh bien, monsieur le pris cette fois des conseils\net de langer croitudes dans les comme quelques vait unalourires par une\ndiable a quelque que ce qui etait d"
+ ],
+ "bpc_at_60s": 2.8168
+}

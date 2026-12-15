@@ -1,0 +1,29 @@
+{
+ "name": "p5_syn50_s1",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.4,
+ "steps": 5428,
+ "tokens_seen": 11116544,
+ "chars_per_s": 73926.4,
+ "bpc_final": 2.5903,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.5,
+ "word_realness": 0.762,
+ "samples": [
+  "\npour la fonde et a ce que vous n'est pas en mais pouvir un marin etre viche a la\ntrois pensenterie de l'etait dessure decommence de ce monde, puis\nla porte de p",
+  "\nextation de tete perciette un faire de ces fourquer la\ndistaient par se contre a moins que vous des roi.\n\n-- En effet, disait le _Nautilus_ l'abord ce qui l'ame",
+  "\nson allait apres de soir, il etait vis trouver M. Madame Fance par le\nCatalerait d'Ourel prometra que comme cela frait de pres de la main\nde Chapitre M. Ce qui "
+ ],
+ "bpc_at_60s": 2.7875
+}

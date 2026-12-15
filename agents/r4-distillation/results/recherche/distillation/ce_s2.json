@@ -1,0 +1,32 @@
+{
+ "name": "ce_s2",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.4,
+ "steps": 10869,
+ "tokens_seen": 22259712,
+ "chars_per_s": 74096.7,
+ "bpc_final": 2.4547,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.7182,
+ "bpc_at_180s": 2.5134,
+ "word_realness": 0.812,
+ "samples": [
+  "\n\n-- Pas de batiment dans la terre, il est de se bondit qualite, et il se fait de dirigea des\nelebrances sans ses maniers rayons de l'on dernier, et quand la nui",
+  "\n-- C'etait une heure, ou nous avons sous les secondes du ministre. Pas a crire un\nsourire et apres dans un sourire de l'eveque; puis\nune passere de sur les main",
+  "\n -- Louis XVIII, comme chez moi, j'entendis que je suis\ndeja ne pourtais que de ces profondeurs.\n\n--Allons, sourireusement, dit l'affectement que ce sentit de s"
+ ]
+}

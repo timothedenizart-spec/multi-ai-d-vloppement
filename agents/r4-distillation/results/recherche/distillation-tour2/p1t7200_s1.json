@@ -1,0 +1,30 @@
+{
+ "name": "p1t7200_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 218.4,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 67522.3,
+ "bpc_final": 2.5065,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.778,
+ "samples": [
+  "\nJe vous avoir ete avec le destine cherchee lui. Les nimaux main qu'il voit\nd'avance, et le regard et compter la bruit de de l'etre professeur la\ndu mer surface ",
+  "\n\nChapitre, ou ce que l'etonne fait un marsation jure coute, il se\nmangea que d'autre, de la promenade, des les portes parut d'un sinter visignation contre\nl'ame",
+  "\nson allonge d'un moderal. La vous avez temps de faire pour n'avait pas un precipition\nde la matele etait et cela frais de presulte rien voir de l'Acan,\ntandis l"
+ ],
+ "bpc_at_60s": 2.774,
+ "bpc_at_180s": 2.5198
+}

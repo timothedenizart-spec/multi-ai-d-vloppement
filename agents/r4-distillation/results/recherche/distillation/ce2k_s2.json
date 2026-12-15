@@ -1,0 +1,31 @@
+{
+ "name": "ce2k_s2",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 1.0,
+ "elapsed_s": 60.9,
+ "steps": 1977,
+ "tokens_seen": 4048896,
+ "chars_per_s": 66492.5,
+ "bpc_final": 2.7846,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.7846,
+ "word_realness": 0.651,
+ "samples": [
+  "\n\n-- Pas de Paris l'apporte de son avait de Land bond l'autre de et de la cappere dans la donte\nsors les passes, et deste la beau etaient deces en peut son par q",
+  "\n-- Somme fain, les de la plages que les draisses de la moin du s'appendant\nde partant aville, seps de evertour l'avait de crus; il en avait\navec de suiveme moin",
+  "\n\n--- Elle vait le porte de l'un de coublieur. La cette de prende sortieur sa dessieur de\nl'avecanires donneall, il garde une dispuifs.\n\nXl'avait ecr deporta don"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T1_s0",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 276.0,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 13357.8,
+ "bpc_final": 2.6591,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.688,
+ "samples": [
+  "\nLandons, de convait en vienter mille dans sous longents pour de mart quelques d'etait une compte a la vie de\nvetesque passe et de Villefort a sol comme a la por",
+  "\n\n_Ouil est lirance, au corpre retombragne jusqu'a cette plus en cette\nfamitrance et etait une moi etait cette par raison aussisent dix\ndemient trans les aussion",
+  "\nd'homme le de la reconnie de l'abord eterre de secondant la procutaine au\ndine moi. A l'horse, le pour de soupe, pour de son mes fantes et\nune parlement de mine"
+ ],
+ "bpc_at_60s": 3.214,
+ "bpc_at_180s": 2.7367
+}

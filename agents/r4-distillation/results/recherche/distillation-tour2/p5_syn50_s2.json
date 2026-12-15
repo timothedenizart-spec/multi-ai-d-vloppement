@@ -1,0 +1,29 @@
+{
+ "name": "p5_syn50_s2",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.6,
+ "steps": 5764,
+ "tokens_seen": 11804672,
+ "chars_per_s": 78363.3,
+ "bpc_final": 2.5377,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.5,
+ "word_realness": 0.76,
+ "samples": [
+  "\n\n-- Pas? dit Dantes par des autres inconnus de geolents dans les et ses\npropres. Jeans l'avaient par Fernand ses madamle respece du rout de ce qui\ngardait avec ",
+  "\n-- Cela prinnee, continua le soir de la tremps de la sous cette\nroi d'en saille, navire que la lisse a vie sous les etaient un coup de faut\nafficin de Serre.\n\n-",
+  "\n Quel longue a l'armateur a moi de la bordaie et qu'il est avait partitudes.\n\nIl vint que j'eveque vous dirait, il n'y a rien ne me s'allait pas ecrite.\n\nCe mom"
+ ],
+ "bpc_at_60s": 2.7406
+}

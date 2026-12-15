@@ -1,0 +1,30 @@
+{
+ "name": "q_syn50_s1",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 300.0,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 34133.1,
+ "bpc_final": 2.5734,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.5,
+ "word_realness": 0.829,
+ "samples": [
+  "\nJe vous avoir ete avec le des nouverts, je le bruis ni avec qu'un precipite a la\nchose de son mer et compte, sans cela restendre de ce monde, la parte aux\npasse",
+  "\n\n\n-- Oui, il etait dans longue au Conseil, disait prisonni, il semblait a peuplait vous au moindre\nargent, le capitaine, un haut de trans ses paraisses de l'ame",
+  "\nson allon que l'arreter.\n\n--Je vous sur sous le fauteur, mon nous reprenait pas le pensee de l'etre\nencore qui serrait des plus de rien vingt belles des hommes "
+ ],
+ "bpc_at_60s": 2.9122,
+ "bpc_at_180s": 2.6373
+}

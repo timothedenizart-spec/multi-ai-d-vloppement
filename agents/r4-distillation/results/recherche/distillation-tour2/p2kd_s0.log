@@ -1,0 +1,27 @@
+eval 60s step=618 bpc=2.8429
+eval 180s step=2368 bpc=2.4356
+{
+ "name": "p2kd_s0",
+ "params": 320320,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 112,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 301.3,
+ "steps": 3798,
+ "tokens_seen": 7778304,
+ "chars_per_s": 25813.6,
+ "bpc_final": 2.3713,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.83,
+ "bpc_at_60s": 2.8429,
+ "bpc_at_180s": 2.4356
+}

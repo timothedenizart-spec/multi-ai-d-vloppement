@@ -1,0 +1,32 @@
+{
+ "name": "kdT2_s1",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.9,
+ "steps": 1350,
+ "tokens_seen": 2764800,
+ "chars_per_s": 9188.7,
+ "bpc_final": 2.9577,
+ "temp": 2.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.62,
+ "bpc_at_180s": 3.1033,
+ "word_realness": 0.738,
+ "samples": [
+  "\nde devait autre que traint le cruite sa ce temps que se pas de toute,\nmon est sa vous de cette et\nl'ont s'amaine desantes arresses-vous le faire, et qui la cett",
+  "\nDantes a dermis agler au de la pourre des nous ou de cette le fatine, mon avec\nseraissant de l'homme qui enferes precent cent entre a un nous montre\npour commen",
+  "\n\n--- Jours le crois de l'impere pere de sur proponder l'abille; partit qui\nn'en ce des boutes, me tous cons petite de la vous sur pour ne vous\ndes entendre de m"
+ ]
+}

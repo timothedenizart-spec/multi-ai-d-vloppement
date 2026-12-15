@@ -1,0 +1,34 @@
+model params=109312
+teacher params=2467136
+/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py:383: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss_acc += float(loss)
+eval at 60s step=304 bpc=3.6317
+eval at 180s step=902 bpc=3.0350
+{
+ "name": "kdT2h_s0",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 1516,
+ "tokens_seen": 3104768,
+ "chars_per_s": 10328.9,
+ "bpc_final": 2.9229,
+ "temp": 2.0,
+ "kd_alpha": 0.5,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.6317,
+ "bpc_at_180s": 3.035,
+ "word_realness": 0.746
+}

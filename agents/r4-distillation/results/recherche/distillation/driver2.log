@@ -1,0 +1,56 @@
+27 arms to run
+start ce2k_s0
+start ce2k_s1
+done ce2k_s0 rc=0 65s
+done ce2k_s1 rc=0 65s
+start ce2k_s2
+start kdT1_s0
+done ce2k_s2 rc=0 65s
+start kdT1_s1
+done kdT1_s0 rc=0 305s
+start kdT1_s2
+done kdT1_s1 rc=0 305s
+start kdT2_s0
+done kdT1_s2 rc=0 305s
+start kdT2_s1
+done kdT2_s0 rc=0 310s
+start kdT2_s2
+done kdT2_s1 rc=0 305s
+start kdc_s0
+done kdT2_s2 rc=0 310s
+start kdc_s1
+done kdc_s0 rc=0 305s
+start kdc_s2
+done kdc_s1 rc=0 310s
+start kdcH_s0
+done kdc_s2 rc=0 305s
+start kdcH_s1
+done kdcH_s0 rc=0 305s
+start kdcH_s2
+done kdcH_s1 rc=0 305s
+start synth00
+done kdcH_s2 rc=0 305s
+start synth25
+done synth00 rc=0 305s
+start synth50
+done synth25 rc=0 305s
+start synth100
+done synth50 rc=0 305s
+start currEasy
+done synth100 rc=0 305s
+start currRand
+done currEasy rc=0 310s
+start tiny_ce_s0
+done currRand rc=0 305s
+start tiny_ce_s1
+done tiny_ce_s0 rc=0 155s
+start tiny_ce_s2
+done tiny_ce_s1 rc=0 155s
+start tiny_kd_s0
+done tiny_ce_s2 rc=0 155s
+start tiny_kd_s1
+done tiny_kd_s0 rc=0 155s
+start tiny_kd_s2
+done tiny_kd_s1 rc=0 155s
+done tiny_kd_s2 rc=0 155s
+all arms done

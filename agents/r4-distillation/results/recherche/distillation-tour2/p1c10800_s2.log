@@ -1,0 +1,27 @@
+eval 60s step=1697 bpc=2.6863
+eval 180s step=4835 bpc=2.5021
+{
+ "name": "p1c10800_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 10800,
+ "elapsed_s": 400.8,
+ "steps": 10800,
+ "tokens_seen": 22118400,
+ "chars_per_s": 55181.9,
+ "bpc_final": 2.4033,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.816,
+ "bpc_at_60s": 2.6863,
+ "bpc_at_180s": 2.5021
+}

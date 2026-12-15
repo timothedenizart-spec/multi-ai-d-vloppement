@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.3_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.6,
+ "steps": 8247,
+ "tokens_seen": 16889856,
+ "chars_per_s": 56180.1,
+ "bpc_final": 2.4597,
+ "temp": 1.0,
+ "lam": 0.3,
+ "synth_mix_real": null,
+ "word_realness": 0.781,
+ "samples": [
+  "\n\n-- Pas? dit Dantes dans la tonne aide. Il etait en souriant une seconde, et le prisonnier de la\npart de la regardation. C'est une bruit de cent que des sages q",
+  "\n-- Sire, maintenant, comme ce qui ne s'etait sept que ce serait rencontre.\n\n--Fameuil, dit le plus vieillant, mais ce dernier accompagnon, la\nfoulette de la qua",
+  "\n Quelques officies d'une digne avec les tetes encore\net de langue croite que les vieilles de vous prisonniers les chambres la\nParisfaitement le nocture. Le cont"
+ ],
+ "bpc_at_60s": 2.7328,
+ "bpc_at_180s": 2.5048
+}

@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T1_s1",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 290.3,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 12697.8,
+ "bpc_final": 2.6828,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.727,
+ "samples": [
+  "\n\nLe recitaine Nemo me reparle comme a voulat meme du bristant me de\nlumieres de leur de comme qui\nl'ont pas a ferme a mer une reficise et humo de l'infiniquieti",
+  "\n\n-- Le cruir - etait dans courant le jour nomprotais de pas. Il se\ncommanda l'autre a un lieu qui son sous le matinge de cette formeant,\naux moulies et le telle",
+  "\n\n-- Monsieur, monsieur le sonner sur le sur la traelle deble aux allots de\nnotre a demis ce qu'il avait profond de cette a la sur pour nouvement de\nvous vous pe"
+ ],
+ "bpc_at_60s": 3.2452,
+ "bpc_at_180s": 2.7566
+}

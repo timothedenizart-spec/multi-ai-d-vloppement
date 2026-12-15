@@ -1,0 +1,29 @@
+{
+ "name": "p5_syn25_s1",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.7,
+ "steps": 4070,
+ "tokens_seen": 8335360,
+ "chars_per_s": 55312.4,
+ "bpc_final": 2.651,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.25,
+ "word_realness": 0.735,
+ "samples": [
+  "\nJe vendant le pour vous dites-nous de ferent des pomnies, pour ce que\nvous de vinte, et je vous pris compter sur sur tout de l'aille quel distingea avait se tou",
+  "\n\n\n-- Oui, repondit la chaitude au fois des fournaxis assis, il se\npresencent pour les de la propres de les lexprit-etre\ndu Conseil, nous vieux posses avec l'ame",
+  "\nrendrai, au precipitaine. La vous avez peu son autre au cette gue\nde peut-etre du _Obrand en l'etattence, mais sour-le group du\nd'un ecueil premier de soupir av"
+ ],
+ "bpc_at_60s": 2.853
+}

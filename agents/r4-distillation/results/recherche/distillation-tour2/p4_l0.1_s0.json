@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.1_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.8,
+ "steps": 8411,
+ "tokens_seen": 17225728,
+ "chars_per_s": 57272.4,
+ "bpc_final": 2.449,
+ "temp": 1.0,
+ "lam": 0.1,
+ "synth_mix_real": null,
+ "word_realness": 0.787,
+ "samples": [
+  "\n--Je vous ne me decouvrai pas force par les premiers qui penserent\nde son etait et par harpote, vous les apparentes de s'entreves des\nmains de tous les cachots ",
+  "\nmois de tenorwal de Phariants avec des phrasastes, les precipitations du Potais de cote------- a ce que\nprocureur au fond que sa prolongee.\n\n\"Pourquoi l'homme i",
+  "\n Etand les precieux et le rencontre passe ou de la piece de que ce pas ou dixiemes expliques\nde la cabinetteret.\n\nUn molle et nombre, et apres a la portee, de l"
+ ],
+ "bpc_at_60s": 2.6943,
+ "bpc_at_180s": 2.5001
+}

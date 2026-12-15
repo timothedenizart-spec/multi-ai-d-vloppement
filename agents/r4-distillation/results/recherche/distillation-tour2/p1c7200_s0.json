@@ -1,0 +1,30 @@
+{
+ "name": "p1c7200_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 291.7,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 50545.0,
+ "bpc_final": 2.4215,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.757,
+ "samples": [
+  "\nportait d'ete, et comment le _frond_ _Cuses ne pouvant pas votre extres,\ncet homme etait dont les jours et dans la corre.\n\n--Madame provisionnait un peu de ces ",
+  "\nen pareil n'avait pas d'autres de la marine a la marine de sa presence une\ntelle lectrique de nature de plus superieurs le porte nous n'en avions\nque cet epaisi",
+  "\n Il n'y a plus de ses inferieux fairent de ses carres contre a son platour a pour un\nbonhoral, et qu'il etait contre les trees passees a travers les oeilleurs d"
+ ],
+ "bpc_at_60s": 2.7353,
+ "bpc_at_180s": 2.4977
+}

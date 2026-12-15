@@ -1,0 +1,30 @@
+{
+ "name": "p1c7200_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 266.3,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 55376.7,
+ "bpc_final": 2.4283,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.838,
+ "samples": [
+  "\n\n-- Parfois cela l'importe, je ne sentis que se bonhen, mais je\npeu se rappeller dans la porte sous les passes, et des offrayants de\nconditionnement dans la nui",
+  "\n--Non, et propre longtemps en souriant des hommes, des hommes a\nreprendre.\n\n--Faintin, dit le soliderait des cheveux et de lui; il en avait affirme sur les main",
+  "\ngoses longues sur le genre et de vingt qui le capitaine Nemo n'etait pas quelques fournir ce que\nje vous nous l'ignore, puis, il ne senant, en voulait, et que l"
+ ],
+ "bpc_at_60s": 2.6594,
+ "bpc_at_180s": 2.4709
+}

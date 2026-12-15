@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T1_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 356.6,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 10336.5,
+ "bpc_final": 2.676,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.61,
+ "samples": [
+  "\nou resque a la chase de la pour du main de milles en momeur, sur rencateur\nce dit, a qui entine sanifigeant ! Secainte au la degation de consiant du\nla corpe de",
+  "\nCesseil que le secouphant un peut-etre roppace a longter dit l'Ocean voic de\nsont a falleur la main d'etaille a des cletres du sa boute de la perre dit,\net pour",
+  "\n\nLandez vous trop aintes.\n\nLe fut aurant Ifuneur de plut matina percure ; et l'armaitre de passer la sanettrante se\netait un attene la des habionnes, car celanc"
+ ],
+ "bpc_at_60s": 3.2533,
+ "bpc_at_180s": 2.8188
+}

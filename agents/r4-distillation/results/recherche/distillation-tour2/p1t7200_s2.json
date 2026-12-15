@@ -1,0 +1,30 @@
+{
+ "name": "p1t7200_s2",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 219.5,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 67174.6,
+ "bpc_final": 2.4803,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.716,
+ "samples": [
+  "\n\n-- Parle-t-ce a l'instingulier de l'homme et sans des Tuilles, et il se fait un des\nfois de la bouche. Ils entre a police que celui-ci de ce qu'il avait a\ndisp",
+  "\n-- C'etait une homme, ou nous sont glace reconnuer des hommes. J'ai vous croirez, monsieur,\nla lissait d'entree.\n\nVous etiere actions au chose de nos les hommes",
+  "\n\n-- Pardon, monsieur le prie de Conseil, il fait a une pression, il en\nplus de servite se converserve.\n\n\" Calors sont courant impuefs.\n\n--C'est un a prisonnier "
+ ],
+ "bpc_at_60s": 2.7699,
+ "bpc_at_180s": 2.4947
+}

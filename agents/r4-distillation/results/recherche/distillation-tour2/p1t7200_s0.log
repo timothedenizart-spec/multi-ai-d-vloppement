@@ -1,0 +1,27 @@
+eval 60s step=1947 bpc=2.7812
+eval 180s step=5045 bpc=2.5550
+{
+ "name": "p1t7200_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 259.1,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 56918.5,
+ "bpc_final": 2.5023,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.775,
+ "bpc_at_60s": 2.7812,
+ "bpc_at_180s": 2.555
+}

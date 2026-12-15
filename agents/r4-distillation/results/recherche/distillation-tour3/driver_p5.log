@@ -1,0 +1,27 @@
+12 arms to run in phase p5
+{"tag": "p5_q_syn75_s0", "ts": "02:30:40", "threads": 2, "cfg": "d64L2c64b32", "steps_per_s": 42.72, "chars_per_s": 87495.0}
+start q_syn75_s0 at 02:30:40
+start q_syn75_s1 at 02:30:40
+done q_syn75_s0 rc=0 215s
+start q_syn75_s2 at 02:34:15
+done q_syn75_s1 rc=0 220s
+start q_syn50_s0 at 02:34:20
+done q_syn75_s2 rc=0 310s
+start q_syn50_s1 at 02:39:25
+done q_syn50_s0 rc=0 330s
+start q_syn50_s2 at 02:39:50
+done q_syn50_s1 rc=0 310s
+start q_syn25_s0 at 02:44:35
+done q_syn50_s2 rc=0 305s
+start q_syn25_s1 at 02:44:55
+done q_syn25_s0 rc=0 290s
+start q_syn25_s2 at 02:49:25
+done q_syn25_s1 rc=0 290s
+start q_ce_s0 at 02:49:45
+done q_syn25_s2 rc=0 225s
+start q_ce_s1 at 02:53:10
+done q_ce_s0 rc=0 220s
+start q_ce_s2 at 02:53:25
+done q_ce_s1 rc=0 190s
+done q_ce_s2 rc=0 185s
+phase done

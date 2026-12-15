@@ -1,0 +1,30 @@
+{
+ "name": "p1c10800_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 10800,
+ "elapsed_s": 400.8,
+ "steps": 10800,
+ "tokens_seen": 22118400,
+ "chars_per_s": 55181.9,
+ "bpc_final": 2.4033,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.816,
+ "samples": [
+  "\n\n-- Pas de la lamenation de l'etrange, sur les gens du train de personne, et l'attaquable par le\nparfait a ses passes le royaliste de Jean Valjean etait sa vie.",
+  "\n--Non, et propre consequent personne bon revis de la profondeur\nd'accorde.\n\n--Fernand, dit le sommeil.\n\n-- Et qu'il eut dit un coup de faire fut de solie, dit l",
+  "\n\n-- Paroussa a l'armateur de cette fois, et contra une pression pour celles\nde lever la place de la vie du lieu de la chambre impulace de main.\n\nPar cepete de b"
+ ],
+ "bpc_at_60s": 2.6863,
+ "bpc_at_180s": 2.5021
+}

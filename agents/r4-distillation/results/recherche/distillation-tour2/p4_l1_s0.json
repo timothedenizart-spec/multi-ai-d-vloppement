@@ -1,0 +1,30 @@
+{
+ "name": "p4_l1_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.5,
+ "steps": 8115,
+ "tokens_seen": 16619520,
+ "chars_per_s": 55301.4,
+ "bpc_final": 2.4404,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.792,
+ "samples": [
+  "\nparmi de l'homme et du premier conduit une monde cause il etait vendre les\ndeux femmes habittes de l'arcere apres du service de Dantes s'ouvrit, la\nfaterne pour",
+  "\nen place a la pourte humiere de la main de marin, ce professeur tort de\nla tete de cote, deux natures de transformations de peines allonge.\n\n\" Mais ce que j'ai ",
+  "\n Enfaites perdues de l'ame. On ne s'en se fait des pieces de temps de longitudes...\n\n--Feuille-cinq cents derrieres, mon cher n'a peu et approche, des\npaleines "
+ ],
+ "bpc_at_60s": 2.7337,
+ "bpc_at_180s": 2.4919
+}

@@ -1,0 +1,30 @@
+{
+ "name": "ce5_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.6,
+ "steps": 8098,
+ "tokens_seen": 16584704,
+ "chars_per_s": 55165.0,
+ "bpc_final": 2.4672,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.833,
+ "samples": [
+  "\nJe vous avoir donc une voix dents ces forets partismes, verites que\nvous ne savez rester le pas a Marcee, monsieur le commandant il connait\nles portes avaient p",
+  "\n\n\nConseil, ou ce que la touche au Catalans, que je fais trois que vous ma poigne mon\nd'ordiner, ils reventionna sonnit.\n\n\"L'harpon, mon vieillarde a la bord d'h",
+  "\nson alors que l'omperait remettravais que ce parfait a des yeux\nhommes et les yeux que le rempletes et du monde qu'a faire plus\nd'un mur, au moment de soupir le"
+ ],
+ "bpc_at_60s": 2.8519,
+ "bpc_at_180s": 2.529
+}

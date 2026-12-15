@@ -1,0 +1,30 @@
+{
+ "name": "q_newkd_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 439.8,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 33526.6,
+ "bpc_final": 2.4277,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.821,
+ "samples": [
+  "\nJe voudrai le compagne vous avez la brusqueur des phenomies qu'il n'envoiageait\npas, et que le car a comptoissance de cette idee de ce monde, puisque par ce qu'",
+  "\n\n\n-- Oui, repondit la petite faire mon cher ce que j'ai trois que vous marcher a moi, dont le\nmains, dit le sentiment parut d'un _Nautilus_ et monseigneur l'ame",
+  "\nson allemait fucure soit remerciation, je compte, comme vous ne\npouvaient par leur pensee de l'explique. Mais vous avez de plus,\nle batiment de mer, ces mots il"
+ ],
+ "bpc_at_60s": 2.8673,
+ "bpc_at_180s": 2.5552
+}

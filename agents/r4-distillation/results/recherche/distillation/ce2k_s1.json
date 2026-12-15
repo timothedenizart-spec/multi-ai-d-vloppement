@@ -1,0 +1,31 @@
+{
+ "name": "ce2k_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 1.0,
+ "elapsed_s": 61.0,
+ "steps": 1692,
+ "tokens_seen": 3465216,
+ "chars_per_s": 56796.8,
+ "bpc_final": 2.8228,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.8228,
+ "word_realness": 0.621,
+ "samples": [
+  "\nJe venda Mointe-La Monsieur de Dieux.\n\n-- Mais qui me maxeur d'un preciel.\n\n-- je suis pensant cortaient, moi de sur toucule de tisprise exilleur de\npas de les ",
+  "\n\nChapitriereuse pour que d'un faire de l'eau se je fais traise se\nmanse? que donc pour le peu au de l'ineee sante autre du lorduit, nous je m'auxes cettendre ce",
+  "\nson allement fucure un a remettravaisse.\n\n-- Dieu promprence nous a paux que ce vous nous commes, que comments sour a ca\nsa leur le seuvemaine meme n'autre qui "
+ ]
+}

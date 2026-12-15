@@ -1,0 +1,30 @@
+{
+ "name": "smoke",
+ "params": 109376,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 0.4,
+ "elapsed_s": 24.5,
+ "steps": 894,
+ "tokens_seen": 1830912,
+ "chars_per_s": 74878.3,
+ "bpc_final": 3.0177,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "word_realness": 0.716,
+ "samples": [
+  "\npercons de se la pres, est en m'atigne etendit, et repeit et glere de\nson que il de pres les dans antieurs de la auvait de de la de de restontreur, la la de de\n",
+  "\nle vous en en jeune pendit mille a vous les commates sommes que; et abetres\nechaint de du se etre se avait, etre de la le avait de ste tet une\nattte lanant ait ",
+  "\n\n\" Dis de sapp touci de la Dance a ferge, le nous le plonien de de un de taiau le de cettrarte\nentres de les artendie Villaites de le au derre amainte le commet"
+ ]
+}

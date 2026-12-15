@@ -1,0 +1,27 @@
+eval 60s step=1586 bpc=2.8219
+eval 180s step=4283 bpc=2.5793
+{
+ "name": "q_ce_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 211.8,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 48358.0,
+ "bpc_final": 2.5642,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.716,
+ "bpc_at_60s": 2.8219,
+ "bpc_at_180s": 2.5793
+}

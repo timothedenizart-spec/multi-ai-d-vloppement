@@ -1,0 +1,30 @@
+{
+ "name": "p1c7200_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 290.8,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 50700.1,
+ "bpc_final": 2.4512,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.779,
+ "samples": [
+  "\nJe veux ancien ama vous dites, n'est-ce que j'ai pouvais en qu'il n'y avait pas\naurait pensant ce que je ne suis jamais comme cette charmante par de\nparticulier",
+  "\n\nC'est que l'eclaire de longuer a Conseil, et encore assis, il se\nmangement le grand de ce monstrerait de ces chevaux parut dans l'ouvrite. Avec ce conventionne",
+  "\nson allongeant comprends de Dignave sur son\nordre de son escant a l'homme de cette annonc de l'etre en fut la\nvieille d'etait un service souffrent a ces arbres "
+ ],
+ "bpc_at_60s": 2.7594,
+ "bpc_at_180s": 2.5213
+}

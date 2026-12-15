@@ -1,0 +1,30 @@
+{
+ "name": "p2kd_s1",
+ "params": 320320,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 112,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.9,
+ "steps": 5140,
+ "tokens_seen": 10526720,
+ "chars_per_s": 34985.7,
+ "bpc_final": 2.3482,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.836,
+ "samples": [
+  "\napres aux vieilles chausses, pendant les accents de deux yeux douze\ncent hommes et pont de la conscience, a moi, et mon appelle en communiquant\navec le profond.",
+  "\n\n\" Caderousse donc a moi ! mon Dieu! dis-je, il faut de la police\nentre - l'homme d'une importe dont les plus arbretes de l'opte souriante.\n\n--Qui demande de me",
+  "\n\n-- Oui.\n\n--C'est comme un enfant de ma disparaitre l'equipage se leva des batiments, et\ndecouverts, et je vous adresse dix mois admirait de notre cabine marcha"
+ ],
+ "bpc_at_60s": 2.7451,
+ "bpc_at_180s": 2.4447
+}

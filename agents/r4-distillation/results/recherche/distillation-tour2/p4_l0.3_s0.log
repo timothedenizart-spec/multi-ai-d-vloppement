@@ -1,0 +1,27 @@
+eval 60s step=1870 bpc=2.7498
+eval 180s step=6431 bpc=2.5078
+{
+ "name": "p4_l0.3_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.6,
+ "steps": 9853,
+ "tokens_seen": 20178944,
+ "chars_per_s": 67118.8,
+ "bpc_final": 2.452,
+ "temp": 1.0,
+ "lam": 0.3,
+ "synth_mix_real": null,
+ "word_realness": 0.72,
+ "bpc_at_60s": 2.7498,
+ "bpc_at_180s": 2.5078
+}

@@ -1,0 +1,29 @@
+eval 60s step=1238 bpc=2.9123
+eval 180s step=4222 bpc=2.5865
+eval 600s step=20286 bpc=2.4037
+{
+ "name": "p8x_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 90.0,
+ "max_steps": 28800,
+ "elapsed_s": 835.2,
+ "steps": 28800,
+ "tokens_seen": 58982400,
+ "chars_per_s": 70621.6,
+ "bpc_final": 2.3908,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.809,
+ "bpc_at_60s": 2.4037,
+ "bpc_at_180s": 2.5865,
+ "bpc_at_600s": 2.4037
+}

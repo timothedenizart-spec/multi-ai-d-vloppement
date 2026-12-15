@@ -1,0 +1,27 @@
+eval 60s step=1447 bpc=2.7353
+eval 180s step=4149 bpc=2.4977
+{
+ "name": "p1c7200_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 291.7,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 50545.0,
+ "bpc_final": 2.4215,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.757,
+ "bpc_at_60s": 2.7353,
+ "bpc_at_180s": 2.4977
+}

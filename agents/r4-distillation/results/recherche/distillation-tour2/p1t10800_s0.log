@@ -1,0 +1,27 @@
+eval 60s step=1772 bpc=2.8041
+eval 180s step=5051 bpc=2.5717
+{
+ "name": "p1t10800_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 10800,
+ "elapsed_s": 380.3,
+ "steps": 10800,
+ "tokens_seen": 22118400,
+ "chars_per_s": 58166.1,
+ "bpc_final": 2.4588,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.752,
+ "bpc_at_60s": 2.8041,
+ "bpc_at_180s": 2.5717
+}

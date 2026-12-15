@@ -1,0 +1,30 @@
+{
+ "name": "p4_l1_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.5,
+ "steps": 12514,
+ "tokens_seen": 25628672,
+ "chars_per_s": 85297.4,
+ "bpc_final": 2.389,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.802,
+ "samples": [
+  "\nJe vous demanderai vous dites pour des deux mains panies, pour executer chez Dantes,\ndes prononcer a contre les branchies de derniere, et la mer du moins qui ap",
+  "\n\nChapitre VII Le comtique lui faire de l'eau se charit\ndes\nsouvent de\nl'autre, a moins que vous devaige etaient sur les\ndu Chapitre I\n\nLe sembla est de l'algue,",
+  "\nson attre habitude, et d'un eveque\nssiete chose\nfait au contrage.\n\nLe jeune homme, Villefort les vent du Montaisme a travers cures relatives du milieu sourdi al"
+ ],
+ "bpc_at_60s": 2.621,
+ "bpc_at_180s": 2.4335
+}

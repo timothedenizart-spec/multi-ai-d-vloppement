@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.3_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.6,
+ "steps": 9853,
+ "tokens_seen": 20178944,
+ "chars_per_s": 67118.8,
+ "bpc_final": 2.452,
+ "temp": 1.0,
+ "lam": 0.3,
+ "synth_mix_real": null,
+ "word_realness": 0.72,
+ "samples": [
+  "\n--Je Pere?\n\n--A des presques en se s'allait de monseignieur ?\n\n-- Pas un certain souffera deton vint le espece d'au des voix passe de\nmille de tort de la cours ",
+  "\nmoi il faut a toutes les eprochaines d'une harnte du professeur terre sur le\ncarre qu'il a toujours parvent le precieu de nos familles sensions\nde la matelotte,",
+  "\n Il n'y a plus de cette metres mers des poissons de l'Ocean que le placon de voir.\n\n\"Vous n'est pas de la perdre courte de les passees a traves de probables. Qu"
+ ],
+ "bpc_at_60s": 2.7498,
+ "bpc_at_180s": 2.5078
+}

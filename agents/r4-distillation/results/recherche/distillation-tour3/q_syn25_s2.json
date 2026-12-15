@@ -1,0 +1,30 @@
+{
+ "name": "q_syn25_s2",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 217.6,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 47052.8,
+ "bpc_final": 2.5967,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.25,
+ "word_realness": 0.847,
+ "samples": [
+  "\n\n-- Pas? dit Conseil a ce coup de la cote de se bon allait, vous en se reconnaissant faire de la\nparfaite de la ville le resterrogable et de cette grande a vous",
+  "\n-- C'est un nordre de la plage.\n\n-- Il regardait-il.\n\n--Et cela son votait de plus des hideux, les vieux des cheveux de l'horizon.\n\nLe choheur de nom le promis ",
+  "\n -- Et ou vous demandez faire dans les yeux conseils\net de la belle et de sa main qui avait eveque vous durait, il n'y\nn'equipage, faite le plutot, de prit le b"
+ ],
+ "bpc_at_60s": 2.8448,
+ "bpc_at_180s": 2.6112
+}

@@ -1,0 +1,29 @@
+{
+ "name": "p5_ce_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.8,
+ "steps": 3771,
+ "tokens_seen": 7723008,
+ "chars_per_s": 51230.4,
+ "bpc_final": 2.6096,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.75,
+ "samples": [
+  "\npour Personne, capitaine Edmond aux paleines emportes dire de mon un inconnu\ndites agessants le vit de les eaches du ses boutes, depuis a rentotres de\nl'accupe ",
+  "\nmoi il n'a pas doit le vieille de la marche a ne mauvait des le terre sur les\nde leconnere en nattant la table precier a la pointe donne du sourd\nquelque en a r",
+  "\n Enfaites de la desespire de centions de la main de l'enverre, de l'habitude voir un\nbout.\n\n---Et que vous preclez vous ce qui vous entant jusqu'un dormate de\nl"
+ ],
+ "bpc_at_60s": 2.8322
+}

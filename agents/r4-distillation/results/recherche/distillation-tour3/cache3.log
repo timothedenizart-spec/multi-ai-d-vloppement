@@ -1,0 +1,5 @@
+0/15625 0s
+4000/15625 39s
+8000/15625 90s
+12000/15625 135s
+{"rows": 999937, "dim": 80, "out": "results/recherche/distillation-tour3/teacher_logits_t3.f16.npy", "MB": 160.0, "seconds": 169.9}

@@ -1,0 +1,30 @@
+{
+ "name": "p1t7200_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 259.1,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 56918.5,
+ "bpc_final": 2.5023,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.775,
+ "samples": [
+  "\n--Je vous non en pas que le pas mais cluisait de cette il eveque du\ngrefecte de l'eveque de ton vit etree priere a sa ferroupe de la\nvoix de la prochere.\n\nLe so",
+  "\nMoissonnes que lui dehors des yeux dispares a la marine\nen suiviter.\n\n-- Entreve les tourneurs a corps dans le precieur:\n\n--Toi de la monde, reprit la lieue a r",
+  "\n Puis, il perdrait etre le preve, qui se pourriez plus de la flotte sa oublicie\nde chambre, et la seconde de Paris de le coeur, et me la tuer contre\nles expliqu"
+ ],
+ "bpc_at_60s": 2.7812,
+ "bpc_at_180s": 2.555
+}

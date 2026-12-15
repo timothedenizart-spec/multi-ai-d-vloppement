@@ -1,0 +1,30 @@
+{
+ "name": "ce5_s2",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.8,
+ "steps": 7504,
+ "tokens_seen": 15368192,
+ "chars_per_s": 51084.9,
+ "bpc_final": 2.4694,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.82,
+ "samples": [
+  "\n\n-- Parfois, quand le tour de son aide. Il y avait de la marine, et se recueil a dans la possede\nparfaites ses ondes ile restaient de l'horsolier de la pression",
+  "\n-- Sire, maintenant, comme ce qui ne sortit de personne sur la s'approche.\n\n--Faint-tu dire la lisaisait des cheveux et de lui; il etait un afficin du genre\nqui",
+  "\n\n--Eh bout.\n\n-- Alors ! repondit Dantes, il fait qu'il en arrive de tout ses animaines son coeuvert,\nque nous l'interrogerient, lui avait dans le capitaine Nemo"
+ ],
+ "bpc_at_60s": 2.785,
+ "bpc_at_180s": 2.5334
+}

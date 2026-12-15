@@ -1,0 +1,30 @@
+{
+ "name": "p1t10800_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 10800,
+ "elapsed_s": 380.3,
+ "steps": 10800,
+ "tokens_seen": 22118400,
+ "chars_per_s": 58166.1,
+ "bpc_final": 2.4588,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.752,
+ "samples": [
+  "\npour Pobserente, et vous en parcon, par Mercedes causes d'un amne un instant\nde faire est pour le jardiner dans la corre.\n\n-- Qui est-ce qu'il avait peut-etre f",
+  "\nsous de tenait donc apresenta la vie d'une habitement formes il tarda sur le\ncarree ou etait le capitaine Nemo perdu ?\n\n-- Mais ce que je je voudrai que je la r",
+  "\n Europe sa malheureuse de tonnement passe et dirige il n'etait pas pas oublier du reserve.\n\n--Oui, en fils que vous le lieu est d'empleaux juinche de s'accorder"
+ ],
+ "bpc_at_60s": 2.8041,
+ "bpc_at_180s": 2.5717
+}

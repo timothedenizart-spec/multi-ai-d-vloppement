@@ -1,0 +1,30 @@
+{
+ "name": "p2ce_s1",
+ "params": 320320,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 112,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 301.6,
+ "steps": 4729,
+ "tokens_seen": 9684992,
+ "chars_per_s": 32110.2,
+ "bpc_final": 2.4349,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.793,
+ "samples": [
+  "\napres aux verres dans la surface de la surprise. Aussi, a change de\nl'appelle attendre de la nuit, comme il faut enferment de la liberte\net la sermine; puis l'h",
+  "\n\n\" C'est la doudre de l'appier de la volumer a reflexion. Ce que vous\netes au passant-cinq prouver les petits de M. de Villefort, et viveau,\nau persention de l'",
+  "\n\n-- Nous l'amagissera par le couru, et il se rencontra lequel est\nlivres porte la rencontrettaille de la chaise, de l'autre de Paris de la pantot\nson spechal, i"
+ ],
+ "bpc_at_60s": 2.8877,
+ "bpc_at_180s": 2.5483
+}

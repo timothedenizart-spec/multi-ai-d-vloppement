@@ -1,0 +1,30 @@
+{
+ "name": "p3c_T4_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 317.9,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 46381.2,
+ "bpc_final": 2.6978,
+ "temp": 4.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.846,
+ "samples": [
+  "\nde l'entendre la porte que la porte de la servire nous au savait en se retournant a la main serveille et a ses ordres, qu'il etait deux de cette engarde sa vie.",
+  "\nCistes entrent les decompres et que l'arrive sept que ce sont assez de sa notre, mais avec une liste aux ensembles de l'homme ici. On avait avec les plus de qui",
+  "\nNos avec pour l'esperant dans la vie de tete se resultation de la croire que l'accide que je vous avez le capitaine a cette plus defant de la plus a son vieux d"
+ ],
+ "bpc_at_60s": 3.1068,
+ "bpc_at_180s": 2.7881
+}

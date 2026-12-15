@@ -1,0 +1,32 @@
+{
+ "name": "kdT1_s0",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 2011,
+ "tokens_seen": 4118528,
+ "chars_per_s": 13700.1,
+ "bpc_final": 2.6449,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.1693,
+ "bpc_at_180s": 2.7377,
+ "word_realness": 0.679,
+ "samples": [
+  "\nLand cestents entres devires et de l'obscurite donc bassants, de trois le\ncapitaine du homme, de completion d'attenter aussite de Villefort a sol con capitaine\n",
+  "\n\n_O la confrance du cinquise\nquitte de nous demandant de les partes de la meme une lettre dans ce\nchose qu'il est ravant aussi. Des il y a vivait d'un avait pro",
+  "\nd'aille le de la recultique de la bien et que n'ecria: \"Ceux serveaux de\nla plainier de cette par que son est comple faces, chaut, le charge, au dete ses\nau-des"
+ ]
+}

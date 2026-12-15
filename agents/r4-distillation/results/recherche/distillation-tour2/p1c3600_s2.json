@@ -1,0 +1,29 @@
+{
+ "name": "p1c3600_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 150.4,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 49020.9,
+ "bpc_final": 2.5362,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.838,
+ "samples": [
+  "\n\n-- Par de la marin de la cuilliere de la secrigience, quand mes se fermatee les deux balands de\nMarseillans ses manques resseaux marches de cette grande apparo",
+  "\n-- Comment nos heures\nordres, si je ne pas que parler que vous etes vous crier une basorbe\nde son avait un sourir et en grand accepte au manger, des plus hommes",
+  "\n Que chose a la marche de ce qui vient que le capitaine\nde langue croisons de la vieille, j'etavais voila ma tout les chambres,\nl'affectionnel de ce qui etait d"
+ ],
+ "bpc_at_60s": 2.7526
+}

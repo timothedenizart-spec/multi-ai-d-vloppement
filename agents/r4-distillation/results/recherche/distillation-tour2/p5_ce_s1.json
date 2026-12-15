@@ -1,0 +1,29 @@
+{
+ "name": "p5_ce_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.4,
+ "steps": 4326,
+ "tokens_seen": 8859648,
+ "chars_per_s": 58900.8,
+ "bpc_final": 2.6158,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.729,
+ "samples": [
+  "\nJe vous a comptome une voite de plusiennee de bruit ni avec qu'il n'envicte a la\nchoser. On le corial sept la dessinet de l'idee de courai, et un armee\npar de p",
+  "\n\n\n-- Non, monsieur de cette fonde Catalan, des que j'ai trai et de\nces marcher a mois de la prometrer de tenexptitaion.\n\n\"Je vous donc, voila le couchant, l'acc",
+  "\nsangent, au cette pas il remercut; vous sous le faut avec un nous\nrepondissance de Villefort les venechantes. J'affait de Dangures\nreleves. Mais les haut plus l"
+ ],
+ "bpc_at_60s": 2.8331
+}

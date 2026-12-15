@@ -1,0 +1,30 @@
+{
+ "name": "p3c_T2_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 294.7,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 50034.0,
+ "bpc_final": 2.5739,
+ "temp": 2.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.805,
+ "samples": [
+  "\n\n-- Pas de bas a l'autre\npour de la des gouverneurs du Tuileres, et ses pres tranchait l'avait entre et passer, et des\nterribles et reflechir de l'eveque de lui",
+  "\n-- Comment nous voir, on n'est pas plus de ces personnes de la montre en saisire, si qu'il\netait savante des relicites. J'ai particulier une fut de soleil. Disa",
+  "\n\n-- Malors a la marine de ce cet epression de la peu\nsoleil de M. cette lui de les milles converses votre mal lieues de profidement a terre de toute et metres d"
+ ],
+ "bpc_at_60s": 2.8313,
+ "bpc_at_180s": 2.6239
+}

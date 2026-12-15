@@ -1,0 +1,29 @@
+{
+ "name": "p1c3600_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 136.3,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 54099.7,
+ "bpc_final": 2.5292,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.706,
+ "samples": [
+  "\npour deborne meme comme je comprends allons de monstrerieux que vous au savez la soufferait tout\nl'avait a la la mourage.\n\n--Mais vous a trompation de la coupe ",
+  "\npour de tenait donc le viendre de la marine a la marine\nen suiviter sa l'arretation ou en lui, a contre les merons.\n\n-- En ce sais allonge.\n\n\"Ponci, Renee plaii",
+  "\n Enfiants de la derniere. L'eveque le soupe etit de societre a son pas ou lieues. En\nbonhommes et qu'il etait cent vit les epint sembleaux jusqu'a l'ordre, de\nl"
+ ],
+ "bpc_at_60s": 2.7029
+}

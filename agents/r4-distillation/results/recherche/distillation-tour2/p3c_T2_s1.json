@@ -1,0 +1,30 @@
+{
+ "name": "p3c_T2_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 267.0,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 55235.2,
+ "bpc_final": 2.5605,
+ "temp": 2.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.903,
+ "samples": [
+  "\nJe voudrais de la baleine, et nous pouvons de brules. Il etait exemple dans son accorde en avant cette monsieur, je le repondis a l'impeche de\ncent appareil et ",
+  "\n\nChapitre VII Le comprendra donc du moment de la vie de trois que vous me propos qui en ce monseigneur de ces choses qui se rappeleraient se repondit le capitai",
+  "\nson attendu parcourux, de l'eveque visage qu'il faut a des yeux\nhommes et le conventionnel et francs comme la vie rapporte plus\nd'argent sa permis cette homme l"
+ ],
+ "bpc_at_60s": 2.8417,
+ "bpc_at_180s": 2.6235
+}

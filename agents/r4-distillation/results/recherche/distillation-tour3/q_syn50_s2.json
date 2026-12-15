@@ -1,0 +1,30 @@
+{
+ "name": "q_syn50_s2",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 296.4,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 34549.2,
+ "bpc_final": 2.5506,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.5,
+ "word_realness": 0.795,
+ "samples": [
+  "\n\n-- Pas? dit L'amene avec cette quatre le seraignent le rayon de se ses\npropheures avant des eterres et passer, et dans comme au la rue de\nce qui etait par de l",
+  "\n-- Sire, maintenant, comme ce qui ne s'avait sept que chose au mon cher d'ailleurs. Est-il\ndeja doutant un sourite de l'eveque; il etait une fut de soleillement",
+  "\n Que alors a la marche de ce cette fort, il fait a son presentiement de\nl'avantace du corps de vieillard unage, il n'etait pas a la sans les\nplus casses. Ce mon"
+ ],
+ "bpc_at_60s": 2.8955,
+ "bpc_at_180s": 2.6175
+}

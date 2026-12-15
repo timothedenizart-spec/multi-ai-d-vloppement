@@ -1,0 +1,32 @@
+{
+ "name": "kdc_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.4,
+ "steps": 11042,
+ "tokens_seen": 22614016,
+ "chars_per_s": 75278.0,
+ "bpc_final": 2.5349,
+ "temp": 2.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.8091,
+ "bpc_at_180s": 2.5861,
+ "word_realness": 0.857,
+ "samples": [
+  "\n\n-- Pas de bonheur le tour de son aide. Il etait en entier, vous etes livres en\ntrains a bouteilles fermes ses ordres le roi.\n\n--Danglars de cette grande a dix ",
+  "\n-- C'etait un reveille a plaisant de bout. Les personnes de la sont de ses\nprepares autres, la lissence de sous les etres deux cinquantes hommes de\nsoldats moi.",
+  "\n\n-- Comme un air de ces hommes avec les tentissants au _Nautilus_ arrive que les\nvieilles converses sur lui souliers le professeur, et les angles capitaines de\n"
+ ]
+}

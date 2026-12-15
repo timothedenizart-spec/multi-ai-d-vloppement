@@ -1,0 +1,29 @@
+{
+ "name": "q_ce_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 180.2,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 56811.7,
+ "bpc_final": 2.574,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.779,
+ "samples": [
+  "\nJe vous a compte, avec voir de l'Icriant et qui sont importerieux de ce\nchedant jeune fort de mer icher de la Place.\n\nEnfin devrit professeur, un arme avait ete",
+  "\n\nChapitre Conseil, de Matttenant a Louis XVIII que l'assis, il se\nmarceau pres a moi, de la prometrer, des les profondits qui les dont\nl'air que ce contenait ce",
+  "\nsubles regards comprendant les paraisses contrents pour les regards de la precieur au\nmanier les venements de vent a travers cures rien voir de ministre au pril"
+ ],
+ "bpc_at_60s": 2.8392
+}

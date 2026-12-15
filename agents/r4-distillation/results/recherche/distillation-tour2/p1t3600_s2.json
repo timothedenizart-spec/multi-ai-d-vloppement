@@ -1,0 +1,29 @@
+{
+ "name": "p1t3600_s2",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 131.2,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 56175.7,
+ "bpc_final": 2.6116,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.629,
+ "samples": [
+  "\n\n-- Pas? dit qu'il y avait un pour le juge et inspectriqua surfaise ses\nchappes. Caras madame le parferme de la couchele renconnait en et renconnait dans la sur",
+  "\n-- Comment nous vendres son generant bordre de personneur Bondant, c'etait\npres quatre l'emplait sa sa vie spressee et trouvement a ce fait\navec dont les hommes",
+  "\n\n--Eh Bombra a l'arriger dans la vie, je vais il y a\nete ete n'en croyant sa discule des professeurs que noait, il n'avait pas,\nl'affet, les yeux capitaines Con"
+ ],
+ "bpc_at_60s": 2.8755
+}

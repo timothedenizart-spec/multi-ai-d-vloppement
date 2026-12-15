@@ -1,0 +1,32 @@
+{
+ "name": "ce_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.4,
+ "steps": 11519,
+ "tokens_seen": 23590912,
+ "chars_per_s": 78525.8,
+ "bpc_final": 2.4901,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.7908,
+ "bpc_at_180s": 2.5434,
+ "word_realness": 0.823,
+ "samples": [
+  "\n--Je vous ne me demandez-moi le madame Magloire accuser l'eveque, un personne batiment\nhabitude son etre a la langue ses principites, qui restait un peu.\n\nLe so",
+  "\nmoi il n'a pas doigneur les souvent de plus a laquelle de cette terre sur le\ncarrestativement, a conscience de precieux de la face doux, Favourite\na Relervola e",
+  "\n Il n'y a plus de cette metre chercher son agent de son courat de l'homode. Il avait\nreprit l'eveque.\n\nSes graces fait entree sur les eaux jusqu'a des parties d"
+ ]
+}

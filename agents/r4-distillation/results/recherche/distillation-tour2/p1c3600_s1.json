@@ -1,0 +1,29 @@
+{
+ "name": "p1c3600_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 163.3,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 45138.8,
+ "bpc_final": 2.5419,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.723,
+ "samples": [
+  "\nJe vous avoir ete avec le destincts de son conscivime de la vine\nentre dine a la charmain du genir de sept fremier de cela, il revenir en contrait\nla porte de p",
+  "\n\n\nCatalan, ou cependant tout un prometre saute que j'assis, il sembla\netait le grande de la propidition etaient et un paysifique d'une\ncoupe qui est demier dang",
+  "\nson allon, il ecompait d'un etour avec un chose de pour venard parler\netaille et n'avait pas les ventaires qu'ils raisonnaient la lui du marin meme notre pas de"
+ ],
+ "bpc_at_60s": 2.7893
+}

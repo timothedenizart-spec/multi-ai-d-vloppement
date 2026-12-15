@@ -1,0 +1,25 @@
+eval 60s step=1542 bpc=2.8322
+{
+ "name": "p5_ce_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.8,
+ "steps": 3771,
+ "tokens_seen": 7723008,
+ "chars_per_s": 51230.4,
+ "bpc_final": 2.6096,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.75,
+ "bpc_at_60s": 2.8322
+}

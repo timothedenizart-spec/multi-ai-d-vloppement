@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T4_s0",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 276.0,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 13358.7,
+ "bpc_final": 2.9725,
+ "temp": 4.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.725,
+ "samples": [
+  "\nLandonner les repondes ni et et replait bessent de comme des de martes de\ncareter que de capitaine en dit la vite que passe tout tout s'ecriait le\nprechante a p",
+  "\n\n_O qu'il remanda la comprendre, s'avait un comme charde de se de\nmalier la vint etait la passe, et car cette palorie, et se toute dite\nla vie reconde avait les",
+  "\nd'amonsieur de de tout il a plus vait boute de vrois a dit ete cette\nles haintes la murente amander une de sagide de la toute du fait de\nrepondis d'un petite de"
+ ],
+ "bpc_at_60s": 3.7999,
+ "bpc_at_180s": 3.0895
+}

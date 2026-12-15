@@ -1,0 +1,29 @@
+{
+ "name": "p1t3600_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 3600,
+ "elapsed_s": 145.0,
+ "steps": 3600,
+ "tokens_seen": 7372800,
+ "chars_per_s": 50844.3,
+ "bpc_final": 2.6214,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.638,
+ "samples": [
+  "\npour de n'etait de la regarde l'ordouillement de causerieux autre un inconnu dition\napphit parleve a l'arriere a l'instentit passe de charge a tord de\nl'arrete ",
+  "\npoint du sa fraguit a poitre de la dispare dans le partier sur les\npassales, la faccote de la natine devant le precier a la poitin alleur\njuster le capitaine, i",
+  "\n branchisain dix maitres. L'ecriai la sur la milissait de la frois de courait\navec encore.\n\n---Eh bien, moi.\n\n--La vie ete! et Villefort au riche, des partines "
+ ],
+ "bpc_at_60s": 2.8553
+}

@@ -1,0 +1,32 @@
+{
+ "name": "kdT2_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.8,
+ "steps": 1410,
+ "tokens_seen": 2887680,
+ "chars_per_s": 9599.3,
+ "bpc_final": 2.9821,
+ "temp": 2.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.6341,
+ "bpc_at_180s": 3.1426,
+ "word_realness": 0.718,
+ "samples": [
+  "\nou reste la plus de la homme des prenesses et ses sonnet, des celant aux\netres laissait les demandes vites ces ecrietes, par avec entre lui pas de\nchermiere de ",
+  "\nCures de tres que l'ocche et personne a son comparte porte un sur en visere de la\nla moteur la main d'etait traisse que reste passantes de les premiers,\net vous",
+  "\n\nLand la mer la propher du la fut au d'homme d'un boute de vieux exconte\npendant l'instantes autre aussieux a de sa ces de propheses de\nchaut etait de l'entre d"
+ ]
+}

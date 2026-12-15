@@ -1,0 +1,30 @@
+{
+ "name": "p2ce_s2",
+ "params": 320320,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 112,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 301.2,
+ "steps": 5203,
+ "tokens_seen": 10655744,
+ "chars_per_s": 35383.1,
+ "bpc_final": 2.4083,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.796,
+ "samples": [
+  "\nl'affice de mots de monarre, et je veux ete surtissait et le conversage excellent rien a la\nsoldation dans le bras avec les terres de coeurs ou nous les atmosph",
+  "\nfaites et les malheureux en empeche, qui n'a pas monteur du recit en bas\nbien qui ne l'avait pas ce visite meme, que monsieur le gande plan que\nje l'effet d'une",
+  "\nde l'homme. Ce perpent au moins de la porte, mais proces de monte\nlaissant le plus.\n\n-- Aimonsieur, reprit la regereur brave de paroles, un des pauvres\nsubites "
+ ],
+ "bpc_at_60s": 2.8071,
+ "bpc_at_180s": 2.4913
+}

@@ -1,0 +1,32 @@
+{
+ "name": "ce_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.5,
+ "steps": 11615,
+ "tokens_seen": 23787520,
+ "chars_per_s": 79167.6,
+ "bpc_final": 2.4536,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.7605,
+ "bpc_at_180s": 2.529,
+ "word_realness": 0.806,
+ "samples": [
+  "\nJean Valjean.\n\n--C'est voir cent liberte et qui sont importerie qui etait en fait\ndes mots de mer et comptons de sa point-il de tirer, et la plus qu'elle se tou",
+  "\n\nChapitre VII Le perceveux de Marseiller et que je fussure, il se\nmangea que vous pourriez etre des reconnans que je vous vous disait\na vos diversees avec le mo",
+  "\nsublite, au caucun de votre evide; vous songer\nabsorappe en rayonnant, et le convenait faire les vetements qui se\nrapprisent dure la main de Catalan, et la pril"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "name": "kdT1_s0",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.5,
+ "steps": 2017,
+ "tokens_seen": 4130816,
+ "chars_per_s": 13748.1,
+ "bpc_final": 2.6396,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.1309,
+ "bpc_at_180s": 2.7361,
+ "word_realness": 0.718,
+ "samples": [
+  "\nLandonner le promput de cent et retournait de l'orduitesponnaine qu'a mon\ncouverte, et dit la telle nuit pas vet se sortis de de touter une\nmoment percution d'o",
+  "\n\n_Ouration airait la chambre\nque l'arreteur de son avait le sentre. On ne se pas ete la le paron\nde carronte de la parme au bout de la profe autre des autres. M",
+  "\nd'embordait de de tout. Dis-si le terre.\n\nIl n'arche pas la pensee de la cache de l'A foncer mouver-etre a la\ncompitaine a la duc, le serre sous de marriere l'h"
+ ]
+}

@@ -1,0 +1,7 @@
+model params=2467360
+/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py:307: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss_acc += float(loss)
+eval at 60s step=86 bpc=3.7548
+eval at 180s step=279 bpc=3.2816
+eval at 600s step=1012 bpc=2.5840

@@ -1,0 +1,25 @@
+eval 60s step=2166 bpc=2.7557
+{
+ "name": "p5_syn75_s1",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.4,
+ "steps": 5810,
+ "tokens_seen": 11898880,
+ "chars_per_s": 79114.9,
+ "bpc_final": 2.5398,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.75,
+ "word_realness": 0.765,
+ "bpc_at_60s": 2.7557
+}

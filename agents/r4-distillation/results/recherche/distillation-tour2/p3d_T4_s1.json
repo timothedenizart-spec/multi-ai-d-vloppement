@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T4_s1",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 263.0,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 14017.4,
+ "bpc_final": 2.9573,
+ "temp": 4.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.785,
+ "samples": [
+  "\nde devent autre la partiere de lui. A pres temps la songe la jours\nleur miniere pour de comme qui l'on prete de vers de Fauris des faires, fait\nen ce des minier",
+  "\nse partaine, mais les aurages, en merettres de l'arricer\nde le compte aucun qui se la faite de la bonne autre et pressete qui\nentretait avait de vous pas consti",
+  "\n\nLa Maderiere, reparte l'est accun de marine, dit etre les devants\nla capitaines au mais ce de maderouses de la point de la courte sur nous\npas et avec cable au"
+ ],
+ "bpc_at_60s": 3.6945,
+ "bpc_at_180s": 3.0566
+}

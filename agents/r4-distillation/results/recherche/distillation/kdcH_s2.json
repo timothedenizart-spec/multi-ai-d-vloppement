@@ -1,0 +1,32 @@
+{
+ "name": "kdcH_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.7,
+ "steps": 10546,
+ "tokens_seen": 21598208,
+ "chars_per_s": 71817.2,
+ "bpc_final": 2.4959,
+ "temp": 2.0,
+ "kd_alpha": 0.5,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.8023,
+ "bpc_at_180s": 2.5602,
+ "word_realness": 0.733,
+ "samples": [
+  "\n\n-- Par de Paris, n'est pas a son aide. Il y avait de la marine, et se respecterent a bon pere\nsous-marines de son caslot, que celui-ci de ce que monde ou par l",
+  "\n-- Savourite, repondit le monde de gens de ces persons de Branles.\n\n-- Pas pres que le siege, se sais-je, nous l'avons de ceux cinq cent\nphospheres du genrement",
+  "\n\n-- Pardon, monsieur le prisonnier de bords cette est appele n'etait pas sur les\nvieilles conventions de l'astherie, le profitier, faite le contre\na l'importe d"
+ ]
+}

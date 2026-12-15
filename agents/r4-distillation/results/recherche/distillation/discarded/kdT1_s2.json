@@ -1,0 +1,32 @@
+{
+ "name": "kdT1_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 301.4,
+ "steps": 1903,
+ "tokens_seen": 3897344,
+ "chars_per_s": 12930.9,
+ "bpc_final": 2.6519,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.0908,
+ "bpc_at_180s": 2.7353,
+ "word_realness": 0.725,
+ "samples": [
+  "\nse restation trois habine peut a l'etendre et ses plans au bord\narrepare, continulua qui en vous ne fait ce qui coulterait a l'eau des\nblounif fourches, je vous",
+  "\nCes qui l'on etait de l'eveque donne caroisait avec une connaisse a\nla soler de l'attente.\n\n\" Sa que cette comprine que reste par le ses milieues hautes et jeun",
+  "\n\nLe conseil etait au sous et l'une des homments de ma faimante-fin ce\nsera quelque verrait par la la saner la faisaient de l'attion de Personne\nordre, le conten"
+ ]
+}

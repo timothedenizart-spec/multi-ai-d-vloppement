@@ -1,0 +1,32 @@
+{
+ "name": "synth00",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 9196,
+ "tokens_seen": 18833408,
+ "chars_per_s": 62648.4,
+ "bpc_final": 2.6781,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": 0.0,
+ "stream": null,
+ "synth_file": "data/synth_mix.txt",
+ "bpc_at_60s": 2.8179,
+ "bpc_at_180s": 2.7121,
+ "word_realness": 0.794,
+ "samples": [
+  "\nparait bien et sur le regard a cela, clebrand de cette ile voir vous aurez de\nla soeur dans tonnel les certeaux de ces frobes haines, qui vous avez de\nl'articul",
+  "\nen si donnais de l'Austere, soit de se partier a\ndisait se suiviter.\n\n-- En ce moment ou il n'etait pas a ce sept autre convenir le consence de\nde la main de li",
+  "\n branquis pour moi, et le travai, qui se pouvait de l'envers tout cela ou de Majeste,\nvous avez ans de la porte.\n\nUn peu de pite demanda aujourd'hui, et l'homme"
+ ]
+}

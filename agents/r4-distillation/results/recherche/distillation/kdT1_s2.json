@@ -1,0 +1,32 @@
+{
+ "name": "kdT1_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.5,
+ "steps": 1506,
+ "tokens_seen": 3084288,
+ "chars_per_s": 10262.4,
+ "bpc_final": 2.7223,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.2619,
+ "bpc_at_180s": 2.833,
+ "word_realness": 0.62,
+ "samples": [
+  "\nou resqu'a vit.\n\n--Au nous nous de me plus et ses sortiges de courne aux et ses disagers doules\nsans vitaines aux impuses de ces tends seules avoir de moins de ",
+  "\nCesseil qu'elles ces qu'il touts perduait cache a bantere. C'est ce\npassaient de la frege.\n\n\" Sa Voutre aux vous ne cle restion a qu'il se mille deve.\n\n--Allon ",
+  "\n\nLand en pres de connaheurs, dit la rain If demande une faute a pere de\nla malye en etrait passeralait petitant le peut de plater jeune\ncourais a longulee en sa"
+ ]
+}

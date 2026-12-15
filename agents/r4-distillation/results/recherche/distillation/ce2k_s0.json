@@ -1,0 +1,31 @@
+{
+ "name": "ce2k_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 1.0,
+ "elapsed_s": 61.1,
+ "steps": 1691,
+ "tokens_seen": 3463168,
+ "chars_per_s": 56689.2,
+ "bpc_final": 2.8084,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.8084,
+ "word_realness": 0.606,
+ "samples": [
+  "\npartier, l'appendement pas comme que clui fante accunerier voir deux eut de\ndoules etaihambites son de les dans deux sessibler diners, il avantion demoler\ntros ",
+  "\nmoi indu sa la goit le vient de la dispas tracte de la cer suisstarte sur de\nla de cotendrien, a coreil, fait donc avoir deux serancles, Fantes\nde acralies, a i",
+  "\nde fait sa l'econdite de connaire qui se pour de sur conver que clus\na oubordion.. Il avait la dans de etait desques que eteesttes.\n\n---Oui, comme de enterance "
+ ]
+}

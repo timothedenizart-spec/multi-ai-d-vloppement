@@ -1,0 +1,30 @@
+{
+ "name": "q_syn75_s0",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 209.3,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 48926.7,
+ "bpc_final": 2.5639,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.75,
+ "word_realness": 0.771,
+ "samples": [
+  "\n--Je vous non en pas que le par la sur lieu de monstrerieux ainsi un infont de l'eveque,\ndont les jours et laches du ses point de la voi d'un attendre.\n\nDevous ",
+  "\nmois de tendant, il en viendrait de se particultement a se sur le\nrue sur les de lacotons et le capitaine Nemo precier a l'interieur\nde la morte de capitaine, i",
+  "\n branquisait de l'abberte de centiments de son coup il n'etait pas pas oublier de le\nbout.\n\n---Eh bien, moi. Parmi des echantines de l'armateur de professeur de"
+ ],
+ "bpc_at_60s": 2.8073,
+ "bpc_at_180s": 2.5696
+}

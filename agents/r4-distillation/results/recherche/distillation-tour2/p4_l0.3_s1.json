@@ -1,0 +1,30 @@
+{
+ "name": "p4_l0.3_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.6,
+ "steps": 9632,
+ "tokens_seen": 19726336,
+ "chars_per_s": 65620.3,
+ "bpc_final": 2.4419,
+ "temp": 1.0,
+ "lam": 0.3,
+ "synth_mix_real": null,
+ "word_realness": 0.836,
+ "samples": [
+  "\nJean Valjean, et a coup de la nuit de femme qui sont imbenient dans\nle places de cents pensants prisons de la Police. Enfin, des belles! \"\n\nPour au moins que Da",
+  "\n\nChapitre XII Le pere de la Police Louis XVIII que faisait\nsous le capitaine Nemo pour le peuple de l'eveque pres du _Nautilus_. _Pour la\nserviteau contre l'ame",
+  "\nson allon, apres de soir, soyez de vos peches habitudes, et qui\nappelait que ce qu'il sentra les veneches marives qui rient leur\ndernier marinee de nous autre l"
+ ],
+ "bpc_at_60s": 2.7249,
+ "bpc_at_180s": 2.5068
+}

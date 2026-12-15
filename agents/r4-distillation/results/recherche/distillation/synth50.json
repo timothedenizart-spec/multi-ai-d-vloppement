@@ -1,0 +1,32 @@
+{
+ "name": "synth50",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.7,
+ "steps": 9565,
+ "tokens_seen": 19589120,
+ "chars_per_s": 65150.1,
+ "bpc_final": 2.5014,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": 0.5,
+ "stream": null,
+ "synth_file": "data/synth_mix.txt",
+ "bpc_at_60s": 2.8839,
+ "bpc_at_180s": 2.5554,
+ "word_realness": 0.795,
+ "samples": [
+  "\npour Perouse de deux qui etaient la palute de mesures differents, un peu de\nl'inferente, dont les jamais a la porte de s'ecriration, l'intromportant pour\ncoupe ",
+  "\nen comprendre de l'Auster des yeux disparutes ne disait pas de cette boule et\nde l'est-errier, a conscience de precieux et une maniere se justerai a fait un arr",
+  "\n lui qui appreche a la fortune de l'ordre ou vieux qu'il etait de l'habitement des\nchambres du canot.\n\nSes precieux sur le peint semblez-vous contrer etait de c"
+ ]
+}

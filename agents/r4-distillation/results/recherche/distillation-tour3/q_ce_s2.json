@@ -1,0 +1,29 @@
+{
+ "name": "q_ce_s2",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 176.4,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 58052.1,
+ "bpc_final": 2.5592,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.751,
+ "samples": [
+  "\n\n-- Pas? dit qu'on le point au temps de son tregion des rayons, et il se contrait\na la main.\n\n\" Disecer la servie a lile regardait de fer de cette garde sa vie.",
+  "\n-- Comment nous voila pas les soirs sourireux par les chambres d'arres a carrete, sa\nqu'il est l'obscue de sous.\n\n\"Un des crups de vieille dans les baliens main",
+  "\n\n-- Pours vous de permir, comme son presention, je suis deja n'etaint du son\nautre du certaine vieillard une toute dans profonde de l'armateur.\n\n\" Montier a moi"
+ ],
+ "bpc_at_60s": 2.8496
+}

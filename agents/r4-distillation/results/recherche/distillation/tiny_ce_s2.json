@@ -1,0 +1,31 @@
+{
+ "name": "tiny_ce_s2",
+ "params": 30228,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 44,
+  "layers": 1,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 2.5,
+ "elapsed_s": 150.2,
+ "steps": 12547,
+ "tokens_seen": 25696256,
+ "chars_per_s": 171118.3,
+ "bpc_final": 2.7346,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.8261,
+ "word_realness": 0.746,
+ "samples": [
+  "\ndes l'ecrispere et de Land est une son vouler bruit parance de cette deorte enfermes et\ndire de l'eveque je ville pourra.\n\nSeules sa ce main.\n\n\" Morre son fatig",
+  "\nl'aux pas de la retourite au de la mateine de nous le paroleurs a et plus pas sentats ses des plistrant\nentraler.\n\n--Mon distinue en pour le faire de cette vous",
+  "\nles vainait en homme sur ne fait tout se on propose ! Je suis ce percuire de les\nd'admins prisonneche.\n\nLe verseur le sur sa tres par mon de son pour que j'ai e"
+ ]
+}

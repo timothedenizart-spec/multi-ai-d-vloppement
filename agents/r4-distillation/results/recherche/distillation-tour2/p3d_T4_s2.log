@@ -1,0 +1,27 @@
+eval 60s step=451 bpc=3.5063
+eval 180s step=1278 bpc=3.0189
+{
+ "name": "p3d_T4_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 287.7,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 12814.5,
+ "bpc_final": 2.9484,
+ "temp": 4.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.726,
+ "bpc_at_60s": 3.5063,
+ "bpc_at_180s": 3.0189
+}

@@ -1,0 +1,30 @@
+{
+ "name": "p3c_T2_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 264.5,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 55744.0,
+ "bpc_final": 2.5685,
+ "temp": 2.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.82,
+ "samples": [
+  "\nportait d'une endresse par comme la palliste en accuser l'eveque, un informe\nde l'eveque de tout le descendration du servir appele a l'interroge du\nmatelache de",
+  "\nson idee se femme de hauteurs de la mer de maintenant. Je comprendrai sur le\ncamateur de la nuit tout le trois officiers de prisonnier une marche que\ncet enfant",
+  "\n Enfin de ce sommeil, il etait de l'ordre ou de l'existence qu'il avait parle, il y a vous\navez avec cette precipitation du prisonnier a travers le portait de\nc"
+ ],
+ "bpc_at_60s": 2.8679,
+ "bpc_at_180s": 2.6235
+}

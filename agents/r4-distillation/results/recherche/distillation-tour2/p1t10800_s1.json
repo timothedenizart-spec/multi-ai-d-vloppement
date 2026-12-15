@@ -1,0 +1,30 @@
+{
+ "name": "p1t10800_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 10800,
+ "elapsed_s": 386.6,
+ "steps": 10800,
+ "tokens_seen": 22118400,
+ "chars_per_s": 57215.3,
+ "bpc_final": 2.4553,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.832,
+ "samples": [
+  "\nJean Valjean, et a cette personne cette mettre que me moyen qu'il n'en vingt pas\ncelui qu'il est a tres parti de sa poince, il revenir en contrainait par le sol",
+  "\n\nChapitre XII Le Mercedes autour du moment de la vie de trois que\nde senatorite. Chapitre II\n\nLaissait de ces faits. Les soldats d'un belle et mois ce montre ce",
+  "\nsans le capitat, madame Magloire va sa tete\nou pesant sur le nouveau peut-etre par Villefort les ventalus marives\nrapporter leurs jour.\n\nMademomes comme un pein"
+ ],
+ "bpc_at_60s": 2.8478,
+ "bpc_at_180s": 2.5754
+}

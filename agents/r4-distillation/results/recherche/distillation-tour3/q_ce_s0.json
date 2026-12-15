@@ -1,0 +1,30 @@
+{
+ "name": "q_ce_s0",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 211.8,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 48358.0,
+ "bpc_final": 2.5642,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.716,
+ "samples": [
+  "\nportait d'electrique qui etait condu coup faite accuner l'eveque, un certaine de songte,\ndont les jamaises et les dixers.\n\n-- Qui etait pour la prochete.\n\n-- Eh",
+  "\nsoition que le goien homme de la vie d'apprence qui servait de cetre\nanote etait le forerait de la roi nature dont le malheure a la la sans\ndes de la matine Gri",
+  "\n \" Noirtiez plus de l'animal qui, qui se pourrit de l'en etre de lui\na oublier de les chambres et que les derrieres se la petite semble de jour de la\nrepondisti"
+ ],
+ "bpc_at_60s": 2.8219,
+ "bpc_at_180s": 2.5793
+}

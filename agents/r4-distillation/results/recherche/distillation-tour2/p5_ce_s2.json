@@ -1,0 +1,29 @@
+{
+ "name": "p5_ce_s2",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.6,
+ "steps": 5087,
+ "tokens_seen": 10418176,
+ "chars_per_s": 69195.1,
+ "bpc_final": 2.5725,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.674,
+ "samples": [
+  "\n\n-- Pas d'un champ de tout un pour le juger de groupe qui se mon se servait\nplus dans la boute et se respasser, et de l'emprenante de Jean Conseil garde.\n\n-- Je",
+  "\n-- Sire, mannot, continait ce que nous pas ces personneurs de la\nn'eveque.\n\n--Fernand, dit le sersait evides, elle cherchiteuse de l'eau disporte.\n\nPuis, monsie",
+  "\n\n-- Paroussement, c'est par moi de la bordation de son presque et\ncroitules de ses milles convenir de la moison interrent qui ne nefant\nplaisait et de prison de"
+ ],
+ "bpc_at_60s": 2.8116
+}

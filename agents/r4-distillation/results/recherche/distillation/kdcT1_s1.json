@@ -1,0 +1,32 @@
+{
+ "name": "kdcT1_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 301.0,
+ "steps": 5635,
+ "tokens_seen": 11540480,
+ "chars_per_s": 38336.4,
+ "bpc_final": 2.4707,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 2.7776,
+ "bpc_at_180s": 2.5379,
+ "word_realness": 0.823,
+ "samples": [
+  "\nJean Valjean, et a coup de la nuit de nomme qui sont imbre qui et le\ncompagnonne. Il se trouva ce que se tournait de touche les tierres! \",\nnon souriait de l'ap",
+  "\n\nChapitre VII Le comte et lui faire de l'eau se charmande a la separe\netait le grande de la propression etaient a Conseil.\n\nParfait une visite pour l'abbe la me",
+  "\nrabonne, au coucher son arrasse de visage cet habitude des yeux\nhors peut-etre que Villefort les venements de vertiner des plus\nd'arbreuse. Mais je ne sais pas "
+ ]
+}

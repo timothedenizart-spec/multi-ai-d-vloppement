@@ -1,0 +1,30 @@
+{
+ "name": "q_newkd_s2",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 394.2,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 37401.9,
+ "bpc_final": 2.4132,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.795,
+ "samples": [
+  "\n\n-- Pardon, ce l'homme qui mal etait conversait de la souverture et ses\npres terres affaires et bien et la ses objection de sa former de sacrier de\nvous avez vo",
+  "\n-- Savoir a notre ou, ou nous avions bonnes de personner se tranquille.\n\n--Allons, dit l'emploire des eaux sous-marines de lui; il etait un\naffroyable de la qui",
+  "\n\n-- Et ou vous faites de sa mises de terres contre une pression pour ceux qui\nnaivire que je vous prendre calmerierent ce qui ne nefermait pas\nde ce qui etait b"
+ ],
+ "bpc_at_60s": 2.8357,
+ "bpc_at_180s": 2.5398
+}

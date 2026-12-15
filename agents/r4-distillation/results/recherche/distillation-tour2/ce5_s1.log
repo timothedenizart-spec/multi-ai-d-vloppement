@@ -1,0 +1,27 @@
+eval 60s step=1572 bpc=2.8519
+eval 180s step=5397 bpc=2.5290
+{
+ "name": "ce5_s1",
+ "params": 109312,
+ "mode": "ce",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 300.6,
+ "steps": 8098,
+ "tokens_seen": 16584704,
+ "chars_per_s": 55165.0,
+ "bpc_final": 2.4672,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.833,
+ "bpc_at_60s": 2.8519,
+ "bpc_at_180s": 2.529
+}

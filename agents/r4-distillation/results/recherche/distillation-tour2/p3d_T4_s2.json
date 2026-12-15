@@ -1,0 +1,30 @@
+{
+ "name": "p3d_T4_s2",
+ "params": 109312,
+ "mode": "kd",
+ "seed": 2,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 1800,
+ "elapsed_s": 287.7,
+ "steps": 1800,
+ "tokens_seen": 3686400,
+ "chars_per_s": 12814.5,
+ "bpc_final": 2.9484,
+ "temp": 4.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.726,
+ "samples": [
+  "\nouvrer de suit sa charine par l'encontre a l'est avec la Conseille etait\net sous la faire l'est sans vient de le pieds au de ces tentres connait le\nsentiter des",
+  "\nCureux poses d'encoure grand les peritaines, les pour de lieu sur le visait de la\ncarte des cares, et son entre des clesites qu'a qu'il etait un revir en de\nmar",
+  "\n\nLanderousse du propher du couvert, repondit d'un bout. Je vous pere pres\netait a l'est de passer la sans constre tout de l'eau de son de son\netait de la centio"
+ ],
+ "bpc_at_60s": 3.5063,
+ "bpc_at_180s": 3.0189
+}

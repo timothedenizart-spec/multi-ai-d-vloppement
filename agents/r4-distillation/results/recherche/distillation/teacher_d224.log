@@ -1,0 +1,24 @@
+model params=2467136
+/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py:303: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  loss_acc += float(loss)
+eval at 60s step=166 bpc=3.6061
+eval at 180s step=443 bpc=2.9301
+eval at 600s step=1381 bpc=2.4021
+eval at 1800s step=3892 bpc=2.3194
+Traceback (most recent call last):
+  File "/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py", line 472, in <module>
+    {"prep": cmd_prep, "bench": cmd_bench, "train": cmd_train,
+    ^^^^^^
+  File "/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py", line 467, in main
+    p.add_argument("--threads", type=int, default=1)
+  File "/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py", line 332, in cmd_train
+    if m in done_marks:
+       ^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/f1104599ba97498645f79690/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/f1104599ba97498645f79690/src/distill_lab.py", line 201, in sample_text
+    idx = torch.tensor([[prompt]])
+          ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: too many dimensions 'str'

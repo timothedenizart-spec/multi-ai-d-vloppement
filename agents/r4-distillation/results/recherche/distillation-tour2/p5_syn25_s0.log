@@ -1,0 +1,25 @@
+eval 60s step=2221 bpc=2.7823
+{
+ "name": "p5_syn25_s0",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 2.5,
+ "max_steps": 0,
+ "elapsed_s": 150.6,
+ "steps": 4542,
+ "tokens_seen": 9302016,
+ "chars_per_s": 61755.1,
+ "bpc_final": 2.6115,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.25,
+ "word_realness": 0.839,
+ "bpc_at_60s": 2.7823
+}

@@ -1,0 +1,30 @@
+{
+ "name": "p2ce_s0",
+ "params": 320320,
+ "mode": "ce",
+ "seed": 0,
+ "cfg": {
+  "d": 112,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 5.0,
+ "max_steps": 0,
+ "elapsed_s": 301.5,
+ "steps": 3881,
+ "tokens_seen": 7948288,
+ "chars_per_s": 26360.2,
+ "bpc_final": 2.4223,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.783,
+ "samples": [
+  "\n\nToliges ! c'etait avec une duc lettre chemin.\n\n-- En effet, vous avez dit bien, monsieur Dantes les mains croires au\nmorrible, je me dit la cherche d'un accabl",
+  "\nbien, lui crois seul son avarit au comme les plus verres en voisins\nautres de balieres commes au moins et qu'il n'etait pas la la coet entre qu'il etait\nrepondi",
+  "\n-- Alors ! et je ne restera pas de la cote de la concue vous les trois\netre a point sont assis incompagnons, se fetes des plaques, des point conventions les\ncab"
+ ],
+ "bpc_at_60s": 2.9478,
+ "bpc_at_180s": 2.5374
+}

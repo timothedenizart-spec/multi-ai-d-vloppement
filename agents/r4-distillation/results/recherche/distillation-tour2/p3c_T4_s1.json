@@ -1,0 +1,30 @@
+{
+ "name": "p3c_T4_s1",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 318.4,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 46308.6,
+ "bpc_final": 2.6891,
+ "temp": 4.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.89,
+ "samples": [
+  "\nJean Valjean, et a une voiture pression je me pressentai et qu'il n'en pas de\nla charge de vieillard de plus faire de ce de la reverite de se parole.\n\n--Par la ",
+  "\nComment le bouche de partieux de juste, et sous ce qu'il se\ndemandait en en front pour la mer.\n\n--Parfaitement pour moi, dit avec une besoin que ce commence per",
+  "\nson allongeant comprendre son hasard ses curieux, sur le son nourrit aux hommes ans en faire l'etre et du\nmarquis, a travers cure de la vie partie a ces anglais"
+ ],
+ "bpc_at_60s": 3.0737,
+ "bpc_at_180s": 2.7755
+}

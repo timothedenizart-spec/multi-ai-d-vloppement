@@ -1,0 +1,27 @@
+eval 60s step=1595 bpc=2.8631
+eval 180s step=4385 bpc=2.5644
+{
+ "name": "q_syn75_s1",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 1,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 5000,
+ "elapsed_s": 213.9,
+ "steps": 5000,
+ "tokens_seen": 10240000,
+ "chars_per_s": 47883.7,
+ "bpc_final": 2.5598,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": 0.75,
+ "word_realness": 0.746,
+ "bpc_at_60s": 2.8631,
+ "bpc_at_180s": 2.5644
+}

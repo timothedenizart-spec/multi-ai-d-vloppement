@@ -1,0 +1,32 @@
+{
+ "name": "synth25",
+ "params": 109312,
+ "mode": "synth",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 5.0,
+ "elapsed_s": 300.6,
+ "steps": 8551,
+ "tokens_seen": 17512448,
+ "chars_per_s": 58263.0,
+ "bpc_final": 2.5486,
+ "temp": 1.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": 0.25,
+ "stream": null,
+ "synth_file": "data/synth_mix.txt",
+ "bpc_at_60s": 2.8701,
+ "bpc_at_180s": 2.6285,
+ "word_realness": 0.787,
+ "samples": [
+  "\n--Je vous ne me decouvrera conscience lui faire accune interrompieux qui\navait les pays, dont les jours et dans la salle.\n\n-- Sans dix interre ?\n\n-- Oui, comme ",
+  "\nmoi il n'a pas doit a l'impressible de parti. Et manger au salont reste\nla terre de l'aventure a coquisiage en precieux le portait allonge.\n\n\" Mais ce que j'ai ",
+  "\n eut qui avait un air de ce bruit qui se pouvait de l'envole a peu par oubliait\nproche de navire nourrite de Paris, se les epintes.\n\n-- Cependant, dit la surfac"
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "name": "tiny_kd_s1",
+ "params": 30228,
+ "mode": "kdc",
+ "seed": 1,
+ "cfg": {
+  "d": 44,
+  "layers": 1,
+  "heads": 4,
+  "ctx": 64,
+  "drop": 0.0
+ },
+ "budget_min": 2.5,
+ "elapsed_s": 150.2,
+ "steps": 11003,
+ "tokens_seen": 22534144,
+ "chars_per_s": 149986.8,
+ "bpc_final": 2.9342,
+ "temp": 2.0,
+ "kd_alpha": 0.0,
+ "synth_mix_real": null,
+ "stream": null,
+ "synth_file": null,
+ "bpc_at_60s": 3.0249,
+ "word_realness": 0.806,
+ "samples": [
+  "\ntous ceux malheureuse de par comme les on a mouritait a mais peres des toute repondit qui l'abord, dit Chapitre de cette le croider que toute trapeau et air a s",
+  "\nla faire temps paronons de des toutes, et les instres presque donc sercent contre a que le sous de l'est bien, vous et s'emperier le charite avec que le sous le",
+  "\nl'etait n'etait son avec qui n'est a sautoire et son se pour ce que nous nous se chercher qui se vous de l'eveque je vingt aniffet d'impres a vieux, de siles et"
+ ]
+}

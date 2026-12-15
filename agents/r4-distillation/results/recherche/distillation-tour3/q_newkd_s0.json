@@ -1,0 +1,30 @@
+{
+ "name": "q_newkd_s0",
+ "params": 109312,
+ "mode": "kdc",
+ "seed": 0,
+ "cfg": {
+  "d": 64,
+  "layers": 2,
+  "heads": 4,
+  "ctx": 64
+ },
+ "budget_min": 30.0,
+ "max_steps": 7200,
+ "elapsed_s": 443.6,
+ "steps": 7200,
+ "tokens_seen": 14745600,
+ "chars_per_s": 33239.3,
+ "bpc_final": 2.4211,
+ "temp": 1.0,
+ "lam": 1.0,
+ "synth_mix_real": null,
+ "word_realness": 0.876,
+ "samples": [
+  "\npour Perouse et de l'oreil faire dans le\nmoment accusarient a son faire sans dix mois moitions de tres certeaux de\nsortes sont de la ville, et au sommeil, vous ",
+  "\nmoi il n'a pas du bouleve des yeux de la langue qui servirait patermi sur le\ncapitaine Nemo ne pouvait rien de precieux a Fantine, alors, je voudrai que\nje la r",
+  "\n Il ne semblait pas trop de ce moi? La soeur dire.\n\n-- Parce fer, ou l'on ne voit pas de dix-neuf que vous precieuses\nelle et s'enversez apres de monseigneur a "
+ ],
+ "bpc_at_60s": 2.8126,
+ "bpc_at_180s": 2.5328
+}
