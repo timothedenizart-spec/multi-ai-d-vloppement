@@ -1,0 +1,51 @@
+--- 01 | T=0.2 | seed=0 | mots_valides=1.000 | trigrammes=0.929 | premiere_faute=aucune ---
+il ' le monde, et le monde, et il etait de la porte, et le soir, et il n'y avait ete, et il ne me faire, et le monde, et
+
+--- 02 | T=0.2 | seed=1 | mots_valides=1.000 | trigrammes=0.897 | premiere_faute=aucune ---
+il ' le plus de la vie, et le monde, et il ne n'est pas, et il y avait pas, et le monde, et la main, et qu'il avait eu, 
+
+--- 03 | T=0.2 | seed=2 | mots_valides=1.000 | trigrammes=0.926 | premiere_faute=aucune ---
+il '
+c'est pas, et le soir, et il avait ete, et le monde, et le monde, et le comte, et elle n'y avait ete, et la chambre
+
+--- 04 | T=0.2 | seed=3 | mots_valides=1.000 | trigrammes=0.828 | premiere_faute=aucune ---
+il 'a pas, et le premier qu'il avait ete, et il ne suis, et il ne sais pas, et il avait ete, et j'ai pas, et le monde, e
+
+--- 05 | T=0.2 | seed=4 | mots_valides=1.000 | trigrammes=0.966 | premiere_faute=aucune ---
+il ' le monde, et il se mit a la porte, et il etait la, et l'autre, et je ne sais pas, et il avait ete, et il etait de l
+
+--- 06 | T=0.2 | seed=5 | mots_valides=1.000 | trigrammes=0.923 | premiere_faute=aucune ---
+il ' le monde, et le soir, et les yeux, et il avait ete, et le marquis, et l'autre, et il avait ete, et il avait ete, et
+
+--- 07 | T=0.2 | seed=6 | mots_valides=1.000 | trigrammes=0.897 | premiere_faute=aucune ---
+il ' le roi, et je ne me dit, et le pont de la porte, et le roi, et de la porte, et la porte, et le monde, et le ciel, e
+
+--- 08 | T=0.2 | seed=7 | mots_valides=1.000 | trigrammes=0.929 | premiere_faute=aucune ---
+il ' le monde, et il ne se mit a la tete, il avait ete, et la, et les deux fois, et il se mit a l'autre, et la voiture, 
+
+--- 09 | T=0.2 | seed=8 | mots_valides=1.000 | trigrammes=0.885 | premiere_faute=aucune ---
+il ' le coeur.
+le comte, et elle avait ete, et la porte, et le monde, et la tete, et le premier qu'il avait ete, et je n
+
+--- 10 | T=0.2 | seed=9 | mots_valides=1.000 | trigrammes=0.880 | premiere_faute=aucune ---
+il ' le marquis, et les yeux, et le marquis, et je ne sais pas, et le marquis, et la tete, et les yeux, et il avait ete,
+
+--- 11 | T=0.2 | seed=10 | mots_valides=1.000 | trigrammes=0.852 | premiere_faute=aucune ---
+il '
+le, il ne se mit a l'autre, et il avait ete, et l'autre, et l'autre, et les yeux, et le marquis, et le marquis, la 
+
+--- 12 | T=0.2 | seed=11 | mots_valides=1.000 | trigrammes=0.875 | premiere_faute=aucune ---
+il 'a pas, et il s'en, et l'on ne sais pas, et il ne s'en, et la tete, et il etait dans le jour, et il n'y avait ete, et
+
+--- 13 | T=0.2 | seed=12 | mots_valides=1.000 | trigrammes=0.920 | premiere_faute=aucune ---
+il ' le prince, et la tete, et le cardinal, et il avait ete, et je ne sais pas, et les femmes, et l'autre, et le temps, 
+
+--- 14 | T=0.2 | seed=13 | mots_valides=1.000 | trigrammes=0.893 | premiere_faute=aucune ---
+il ' le capitaine nemo, et je ne lui dit, et la porte, et la main, et il ne ne sais pas, et la, et il ne sais pas, et le
+
+--- 15 | T=0.2 | seed=14 | mots_valides=1.000 | trigrammes=0.900 | premiere_faute=aucune ---
+il 'a pas, et il se mit a la, et le comte, et il etait de la porte de la fenetre, et il se mit a la main, et il avait et
+
+--- 16 | T=0.2 | seed=15 | mots_valides=1.000 | trigrammes=0.704 | premiere_faute=aucune ---
+il ' le roi, et le comte, et il ne me donner dans la vie, et je suis, et la tete, et elle avait ete, il etait de la main
+

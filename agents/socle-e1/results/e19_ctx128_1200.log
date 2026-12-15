@@ -1,0 +1,32 @@
+step   500 | train 4.737 | val_bpc 2.286624 |  153.4s
+step  1000 | train 4.089 | val_bpc 2.174781 |  320.9s
+{
+  "run": "e19_ctx128_1200",
+  "objective": "next",
+  "seed": 0,
+  "d_model": 48,
+  "params": 605538,
+  "horizons": 1,
+  "step": 1121,
+  "planned_steps": 1200,
+  "stop_reason": "time",
+  "elapsed_s": 360.1,
+  "tokens_seen": 1147904,
+  "target_positions": 1147904,
+  "chars_seen": 3301046,
+  "target_chars_seen": 3301046,
+  "context_chars_seen": 3301046,
+  "val_bpc": 2.10252,
+  "test_bpc": 2.296437,
+  "train_loss": 4.08936,
+  "last_eval_bpc": 2.174781,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "batch_size": 8,
+  "seq_len": 128,
+  "threads": 1,
+  "checkpoint": "results/e17_runs/e19_ctx128_1200/checkpoint.pt"
+}

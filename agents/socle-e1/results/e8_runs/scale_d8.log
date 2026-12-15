@@ -1,0 +1,28 @@
+step     0 | train    nan | val  9.309 | bpc 5.261 |    3.7s
+step   100 | train  6.175 | val  3.646 | bpc 2.060 |   40.6s
+step   200 | train  3.385 | val  3.344 | bpc 1.890 |   77.8s
+step   300 | train  3.237 | val  3.238 | bpc 1.830 |  101.2s
+step   400 | train  3.164 | val  3.165 | bpc 1.789 |  130.5s
+step   500 | train  3.088 | val  3.110 | bpc 1.758 |  162.6s
+step   581 | train  3.056 | val  3.082 | bpc 1.742 |  183.7s
+{
+  "run": "scale_d8",
+  "variant": "word",
+  "seed": 0,
+  "data": "data/corpus2/tok_word.pt",
+  "params": 137288,
+  "minutes": 3.06,
+  "steps": 581,
+  "elapsed_s": 183.7,
+  "tokens_seen": 594944,
+  "chars_seen": 1514472,
+  "tokens_per_s": 3238.44,
+  "chars_per_s": 8243.67,
+  "val_bpc_32": 1.741555,
+  "val_bpc_full": 1.720105,
+  "stop_reason": "time",
+  "best_step": 581,
+  "checkpoint": "results/e8_runs/scale_d8/checkpoint.pt",
+  "notes": "scale"
+}
+D8_EXIT 0

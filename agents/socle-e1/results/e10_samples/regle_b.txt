@@ -1,0 +1,7 @@
+Règle B E10, écrite avant la lecture des échantillons.
+
+Un échantillon vaut 1 si, hors invite « il », il contient au moins une phrase ou
+un segment de 4 mots français ou plus, grammaticalement correct, sans mot
+inventé, sans répétition immédiate d'un mot ou d'un trigramme, et avec un sens
+complet. Les listes, fragments et boucles ne comptent pas. Un échantillon vaut
+au plus 1. Seuil B : 20 / 30.

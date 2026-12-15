@@ -1,0 +1,2 @@
+seed,config,n_bytes,n_patches,flops_per_byte,ratio
+0,byte_vs_patch,4096,2046,361566.5625,0.517161986366029

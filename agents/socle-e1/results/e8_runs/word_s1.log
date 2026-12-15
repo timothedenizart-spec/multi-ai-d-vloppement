@@ -1,0 +1,45 @@
+step     0 | train    nan | val  9.049 | bpc 5.114 |    2.1s
+step   100 | train  6.376 | val  4.061 | bpc 2.295 |   19.6s
+step   200 | train  3.562 | val  3.412 | bpc 1.928 |   39.2s
+step   300 | train  3.292 | val  3.286 | bpc 1.857 |   61.2s
+step   400 | train  3.219 | val  3.232 | bpc 1.827 |   83.3s
+step   500 | train  3.174 | val  3.195 | bpc 1.805 |  111.9s
+step   600 | train  3.145 | val  3.165 | bpc 1.789 |  136.2s
+step   700 | train  3.112 | val  3.136 | bpc 1.772 |  160.7s
+step   800 | train  3.088 | val  3.107 | bpc 1.756 |  185.1s
+step   900 | train  3.060 | val  3.079 | bpc 1.740 |  209.1s
+step  1000 | train  3.036 | val  3.066 | bpc 1.733 |  238.5s
+step  1100 | train  3.008 | val  3.032 | bpc 1.714 |  271.6s
+step  1200 | train  2.993 | val  3.018 | bpc 1.705 |  297.7s
+step  1300 | train  2.966 | val  2.999 | bpc 1.695 |  334.0s
+step  1400 | train  2.950 | val  2.988 | bpc 1.688 |  361.1s
+step  1500 | train  2.944 | val  2.979 | bpc 1.684 |  387.7s
+step  1600 | train  2.941 | val  2.967 | bpc 1.677 |  413.5s
+step  1700 | train  2.938 | val  2.962 | bpc 1.674 |  441.9s
+step  1800 | train  2.913 | val  2.954 | bpc 1.669 |  466.7s
+step  1900 | train  2.911 | val  2.945 | bpc 1.664 |  492.6s
+step  2000 | train  2.905 | val  2.938 | bpc 1.661 |  519.7s
+step  2100 | train  2.894 | val  2.934 | bpc 1.658 |  542.2s
+step  2200 | train  2.888 | val  2.926 | bpc 1.653 |  579.6s
+step  2254 | train  2.874 | val  2.924 | bpc 1.653 |  604.4s
+{
+  "run": "word_s1",
+  "variant": "word",
+  "seed": 1,
+  "data": "data/corpus2/tok_word.pt",
+  "params": 125096,
+  "minutes": 10.07,
+  "steps": 2254,
+  "elapsed_s": 604.4,
+  "tokens_seen": 2308096,
+  "chars_seen": 5874307,
+  "tokens_per_s": 3818.64,
+  "chars_per_s": 9718.76,
+  "val_bpc_32": 1.652617,
+  "val_bpc_full": 1.635986,
+  "stop_reason": "time",
+  "best_step": 2254,
+  "checkpoint": "results/e8_runs/word_s1/checkpoint.pt",
+  "notes": "pulse"
+}
+S1_EXIT 0

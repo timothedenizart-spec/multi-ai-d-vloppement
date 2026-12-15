@@ -1,0 +1,47 @@
+/workspace/chats/a23a42a9181a2205276a6cff/experiments/e15_autopsy.py:91: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  nll_total += float(nll)
+{
+  "run": "d24_s0",
+  "tokenizer": "bpe4000",
+  "d_model": 24,
+  "params": 297066,
+  "expected_bpc": 1.94953,
+  "measured_bpc": 1.94953,
+  "bpc_delta": 0.0,
+  "val_tokens": 427264,
+  "val_chars": 1462968,
+  "top1": 0.194142,
+  "top5": 0.38175,
+  "roundtrip_sentences": 100,
+  "roundtrip_exact": 100,
+  "roundtrip_characters": 9306,
+  "roundtrip_exact_characters": 9306,
+  "forced_prefixes": 30,
+  "forced_exact4": 0,
+  "forced_token_hits": 4,
+  "forced_dictionary_tokens": 90,
+  "forced_proposed_tokens": 120
+}
+{
+  "run": "e13_s0_120",
+  "tokenizer": "bpe1024",
+  "d_model": 10,
+  "params": 125104,
+  "expected_bpc": 2.17015,
+  "measured_bpc": 2.17015,
+  "bpc_delta": -0.0,
+  "val_tokens": 522880,
+  "val_chars": 1462816,
+  "top1": 0.199581,
+  "top5": 0.394569,
+  "roundtrip_sentences": 100,
+  "roundtrip_exact": 100,
+  "roundtrip_characters": 9306,
+  "roundtrip_exact_characters": 9306,
+  "forced_prefixes": 30,
+  "forced_exact4": 0,
+  "forced_token_hits": 3,
+  "forced_dictionary_tokens": 89,
+  "forced_proposed_tokens": 120
+}

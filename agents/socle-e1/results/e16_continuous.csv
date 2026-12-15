@@ -1,0 +1,6 @@
+run,bpe,d_model,params,step,chars_seen,elapsed_s,val_bpc,top1,top5,exact4,forced_token_hits,dictionary_tokens,proposed_tokens,samples_txt
+d48_s0,bpe4000,48,605538,5309,19374437,900.0,1.879502,0.215962,0.413215,0,3,78,120,results/e16_samples/d48_s0.txt
+d64_s0,bpe4000,64,820786,4471,16317126,900.1,1.857339,0.220295,0.42008,0,3,77,120,results/e16_samples/d64_s0.txt
+data_lr005_s0,bpe1024,10,125104,2931,9049466,900.0,2.197889,0.172307,0.387209,0,4,91,120,results/e16_samples/data_lr005_s0.txt
+data_lr005_s1,bpe1024,10,125104,3465,10698290,900.0,2.204303,0.172625,0.386131,0,5,89,120,results/e16_samples/data_lr005_s1.txt
+d16_s0,bpe4000,16,198082,6205,22644843,900.1,2.022047,0.175002,0.349262,0,4,88,120,results/e16_samples/d16_s0.txt

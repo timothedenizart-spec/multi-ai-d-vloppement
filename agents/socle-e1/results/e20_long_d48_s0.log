@@ -1,0 +1,30 @@
+step   500 | train 4.633 | val_bpc 2.363253 |   59.7s
+step  1000 | train 4.002 | val_bpc 2.270583 |  119.7s
+step  1500 | train 3.806 | val_bpc 2.209908 |  178.7s
+step  2000 | train 3.680 | val_bpc 2.158491 |  239.7s
+step  2500 | train 3.610 | val_bpc 2.139456 |  300.4s
+{
+  "run": "e20_long_d48_s0",
+  "seed": 0,
+  "d_model": 48,
+  "params": 605538,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 340.2,
+  "data": "long",
+  "data_path": "data/corpus2/e20_long_tok.pt",
+  "tokens_seen": 2867200,
+  "chars_seen": 8172823,
+  "val_bpc": 2.062463,
+  "test_bpc": 2.173632,
+  "train_loss": 3.609831,
+  "last_eval_bpc": 2.139456,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "batch_size": 8,
+  "seq_len": 128,
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "checkpoint": "results/e20_runs/e20_long_d48_s0/checkpoint.pt"
+}

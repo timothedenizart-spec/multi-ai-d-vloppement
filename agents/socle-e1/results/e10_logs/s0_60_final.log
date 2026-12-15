@@ -1,0 +1,51 @@
+resume seed 0: step 14170, 1800.1s
+step  14500 | train 4.402 | bpc 3.638 | lr 0.862 | 1845.7s
+step  15000 | train 4.404 | bpc 3.638 | lr 0.852 | 1911.2s
+step  15500 | train 4.398 | bpc 3.637 | lr 0.842 | 1984.4s
+step  16000 | train 4.396 | bpc 3.637 | lr 0.828 | 2072.8s
+step  16500 | train 4.387 | bpc 3.637 | lr 0.813 | 2171.8s
+step  17000 | train 4.387 | bpc 3.636 | lr 0.801 | 2246.0s
+step  17500 | train 4.378 | bpc 3.636 | lr 0.790 | 2309.8s
+step  18000 | train 4.372 | bpc 3.636 | lr 0.780 | 2373.2s
+step  18500 | train 4.373 | bpc 3.636 | lr 0.767 | 2448.4s
+step  19000 | train 4.373 | bpc 3.636 | lr 0.753 | 2529.8s
+step  19500 | train 4.360 | bpc 3.636 | lr 0.737 | 2617.1s
+step  20000 | train 4.349 | bpc 3.636 | lr 0.723 | 2697.5s
+step  20500 | train 4.349 | bpc 3.636 | lr 0.708 | 2778.7s
+step  21000 | train 4.343 | bpc 3.636 | lr 0.692 | 2863.9s
+step  21500 | train 4.337 | bpc 3.636 | lr 0.678 | 2941.3s
+step  22000 | train 4.344 | bpc 3.636 | lr 0.658 | 3047.6s
+step  22500 | train 4.331 | bpc 3.636 | lr 0.638 | 3151.9s
+step  23000 | train 4.321 | bpc 3.637 | lr 0.621 | 3236.0s
+step  23500 | train 4.316 | bpc 3.637 | lr 0.610 | 3295.4s
+step  24000 | train 4.315 | bpc 3.637 | lr 0.592 | 3385.9s
+step  24500 | train 4.307 | bpc 3.637 | lr 0.579 | 3452.6s
+step  25000 | train 4.312 | bpc 3.638 | lr 0.566 | 3517.3s
+step  25500 | train 4.290 | bpc 3.638 | lr 0.556 | 3571.4s
+{
+  "run": "e10_s0",
+  "seed": 0,
+  "target_minutes": 60.0,
+  "session_elapsed_s": 1800.1,
+  "total_elapsed_s": 3600.2,
+  "step": 25754,
+  "tokens_seen": 26372096,
+  "chars_seen": 75900712,
+  "params": 125104,
+  "val_bpc_eval": 3.638426,
+  "val_bpc_full": 3.619231,
+  "bits_per_token": 10.12481,
+  "stop_reason": "time",
+  "best_step": 14170,
+  "checkpoint": "results/e10_runs/s0/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791,
+  "test_bpc": 3.462143,
+  "test_ppl_char": 11.0207,
+  "test_trigram_rate": 0.243802
+}
+{
+  "sample_file": "results/e10_samples/s0_60.0.txt",
+  "sample_csv": "results/e10_samples_s0_60.0.csv"
+}

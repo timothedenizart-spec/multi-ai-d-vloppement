@@ -1,0 +1,34 @@
+Verdict B, seed 0, 30 échantillons, règle lue dans regle_b.txt.
+Seuil : 20 / 30. Compte : 1 / 30.
+
+01. OUI — « il prit quelque chose » : 4 mots, sujet, verbe, objet, sens complet.
+02. NON — pas de segment correct de 4 mots ; « un familles » est fautif.
+03. NON — « aime enestmets » et « imprieuchot » sont inventés.
+04. NON — « c'est la duchesse » fait 3 mots ; le reste est fautif.
+05. NON — « s'abandonments » est inventé.
+06. NON — « le chanent tressent » n'a pas de sens.
+07. NON — « je vais l'eau est bien faire » est fautif.
+08. NON — « on y dans un oeil » est fautif.
+09. NON — « cement qu'il le m'a fait un art » est fautif.
+10. NON — « le comte son ame de l'instant » est fautif.
+11. NON — « il n'est et l'il allait » est fautif.
+12. NON — « il ne jouerent » est fautif.
+13. NON — « emistait concen » est inventé.
+14. NON — « il etre trop de paix » est fautif.
+15. NON — « ailleurs enmere » est inventé.
+16. NON — « aignait » et « rapalner » sont inventés.
+17. NON — « grapalain » est inventé ; le segment est incomplet.
+18. NON — « je la regique » est inventé.
+19. NON — « fut etoit sa fenetre » est fautif.
+20. NON — « s'enfbutiaient » est inventé.
+21. NON — « je t'epouville » est inventé.
+22. NON — « elle faut que cette reponse » est fautif.
+23. NON — « il y avait un peu de la petite fille » n'a pas de sens complet.
+24. NON — « le tasses dans la vieille » est fautif.
+25. NON — « une convaine » est inventé.
+26. NON — « agant la guerre de la pensee » est fautif.
+27. NON — « c'est sinie » est inventé.
+28. NON — « ramene une louis le penchee » est fautif.
+29. NON — « elle n'etait pas » fait 4 mots mais le sens est incomplet.
+30. NON — « eve avait ete dans ses idees » est grammatical mais le sens est
+    étrange et « boberent » est inventé ; je ne le compte pas.

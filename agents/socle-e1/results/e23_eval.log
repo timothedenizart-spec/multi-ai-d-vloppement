@@ -1,0 +1,72 @@
+{
+  "arms": [
+    {
+      "run": "multi_s0",
+      "params": 605778,
+      "head_params": 192,
+      "boundary_params": 48,
+      "elapsed_s": 752.0,
+      "seconds_per_step": 0.268584,
+      "max_rss_mb": 867.9,
+      "val_bpc_within": 2.065963,
+      "test_bpc": 2.280815,
+      "top1_p1": 0.03,
+      "teacher_exact": 0,
+      "teacher_exact_30": 0,
+      "free_exact_30": 0
+    },
+    {
+      "run": "multi_s1",
+      "params": 605778,
+      "head_params": 192,
+      "boundary_params": 48,
+      "elapsed_s": 815.5,
+      "seconds_per_step": 0.291255,
+      "max_rss_mb": 865.5,
+      "val_bpc_within": 2.03855,
+      "test_bpc": 2.294082,
+      "top1_p1": 0.015,
+      "teacher_exact": 0,
+      "teacher_exact_30": 0,
+      "free_exact_30": 0
+    },
+    {
+      "run": "multi_s2",
+      "params": 605778,
+      "head_params": 192,
+      "boundary_params": 48,
+      "elapsed_s": 913.3,
+      "seconds_per_step": 0.326175,
+      "max_rss_mb": 832.6,
+      "val_bpc_within": 2.030059,
+      "test_bpc": 2.245577,
+      "top1_p1": 0.025,
+      "teacher_exact": 0,
+      "teacher_exact_30": 0,
+      "free_exact_30": 0
+    },
+    {
+      "run": "next_s0",
+      "params": 605778,
+      "head_params": 192,
+      "boundary_params": 48,
+      "elapsed_s": 812.9,
+      "seconds_per_step": 0.290327,
+      "max_rss_mb": 855.1,
+      "val_bpc_within": 1.958976,
+      "test_bpc": 2.168103,
+      "top1_p1": 0.04,
+      "teacher_exact": 0,
+      "teacher_exact_30": 0,
+      "free_exact_30": 0
+    }
+  ],
+  "decision": {
+    "p16_best_p1": 6.0,
+    "multi_seeds": 3,
+    "teacher_hits": 0,
+    "top1_gain_seeds": 0,
+    "retained": 0,
+    "criterion": "teacher_exact>=1/200 OR top-1 p1 >= p16_best+3 on >=2/3 seeds"
+  }
+}

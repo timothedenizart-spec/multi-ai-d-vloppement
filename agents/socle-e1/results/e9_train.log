@@ -1,0 +1,751 @@
+=== seed 0 chunk 1 2026-12-13T21:21:15+00:00 ===
+step     0 | train    nan | val  8.554 | bpc 3.631 |    1.3s
+step   100 | train  7.031 | val  6.284 | bpc 2.667 |   11.3s
+step   200 | train  6.197 | val  6.044 | bpc 2.566 |   20.7s
+step   300 | train  6.012 | val  5.911 | bpc 2.509 |   30.6s
+step   400 | train  5.889 | val  5.789 | bpc 2.458 |   39.8s
+step   500 | train  5.762 | val  5.669 | bpc 2.407 |   50.1s
+step   600 | train  5.661 | val  5.567 | bpc 2.363 |   61.5s
+step   700 | train  5.565 | val  5.485 | bpc 2.329 |   72.4s
+step   800 | train  5.462 | val  5.420 | bpc 2.301 |   84.1s
+step   900 | train  5.392 | val  5.384 | bpc 2.286 |   94.6s
+step  1000 | train  5.349 | val  5.339 | bpc 2.267 |  108.8s
+step  1100 | train  5.311 | val  5.297 | bpc 2.249 |  120.9s
+step  1200 | train  5.292 | val  5.270 | bpc 2.237 |  134.3s
+step  1300 | train  5.244 | val  5.257 | bpc 2.232 |  149.3s
+step  1400 | train  5.213 | val  5.245 | bpc 2.227 |  166.3s
+step  1500 | train  5.203 | val  5.215 | bpc 2.214 |  180.3s
+step  1600 | train  5.207 | val  5.195 | bpc 2.205 |  193.5s
+step  1700 | train  5.171 | val  5.181 | bpc 2.199 |  207.7s
+step  1800 | train  5.147 | val  5.169 | bpc 2.194 |  220.7s
+step  1900 | train  5.132 | val  5.175 | bpc 2.197 |  233.9s
+step  2000 | train  5.110 | val  5.145 | bpc 2.184 |  248.8s
+step  2100 | train  5.116 | val  5.150 | bpc 2.186 |  265.3s
+step  2200 | train  5.091 | val  5.129 | bpc 2.177 |  281.6s
+step  2300 | train  5.077 | val  5.125 | bpc 2.175 |  297.9s
+step  2400 | train  5.089 | val  5.119 | bpc 2.173 |  312.5s
+step  2500 | train  5.055 | val  5.113 | bpc 2.171 |  325.4s
+step  2600 | train  5.057 | val  5.103 | bpc 2.166 |  337.0s
+step  2700 | train  5.028 | val  5.103 | bpc 2.166 |  348.8s
+step  2800 | train  5.031 | val  5.093 | bpc 2.162 |  361.4s
+step  2900 | train  5.009 | val  5.066 | bpc 2.151 |  373.8s
+step  3000 | train  5.031 | val  5.064 | bpc 2.150 |  387.3s
+step  3100 | train  4.999 | val  5.051 | bpc 2.144 |  404.6s
+step  3200 | train  5.031 | val  5.053 | bpc 2.145 |  422.4s
+step  3300 | train  5.005 | val  5.053 | bpc 2.145 |  437.9s
+step  3400 | train  5.003 | val  5.049 | bpc 2.143 |  450.0s
+step  3500 | train  5.007 | val  5.038 | bpc 2.139 |  460.6s
+step  3600 | train  4.968 | val  5.039 | bpc 2.139 |  470.8s
+step  3700 | train  5.000 | val  5.024 | bpc 2.133 |  482.0s
+step  3800 | train  4.974 | val  5.016 | bpc 2.129 |  492.0s
+step  3900 | train  4.967 | val  5.021 | bpc 2.132 |  503.3s
+step  4000 | train  4.973 | val  5.031 | bpc 2.136 |  516.2s
+step  4100 | train  4.984 | val  5.017 | bpc 2.130 |  528.8s
+step  4200 | train  4.938 | val  5.014 | bpc 2.128 |  539.7s
+step  4300 | train  4.962 | val  5.011 | bpc 2.127 |  550.3s
+step  4400 | train  4.946 | val  5.011 | bpc 2.127 |  560.0s
+step  4500 | train  4.946 | val  5.007 | bpc 2.125 |  569.7s
+step  4600 | train  4.944 | val  4.997 | bpc 2.121 |  579.7s
+step  4700 | train  4.942 | val  4.986 | bpc 2.117 |  589.4s
+step  4800 | train  4.941 | val  4.999 | bpc 2.122 |  599.3s
+step  4900 | train  4.923 | val  4.989 | bpc 2.118 |  608.8s
+step  5000 | train  4.926 | val  4.985 | bpc 2.116 |  618.1s
+step  5100 | train  4.916 | val  4.993 | bpc 2.120 |  630.1s
+step  5200 | train  4.920 | val  4.986 | bpc 2.117 |  641.0s
+step  5300 | train  4.917 | val  4.991 | bpc 2.119 |  651.8s
+step  5400 | train  4.923 | val  4.981 | bpc 2.115 |  661.3s
+step  5500 | train  4.926 | val  4.972 | bpc 2.111 |  671.0s
+step  5600 | train  4.908 | val  4.975 | bpc 2.112 |  682.1s
+step  5700 | train  4.920 | val  4.972 | bpc 2.111 |  692.3s
+step  5800 | train  4.887 | val  4.965 | bpc 2.108 |  703.3s
+step  5900 | train  4.880 | val  4.962 | bpc 2.107 |  714.0s
+step  6000 | train  4.898 | val  4.960 | bpc 2.106 |  725.3s
+step  6100 | train  4.875 | val  4.964 | bpc 2.107 |  736.6s
+step  6200 | train  4.904 | val  4.960 | bpc 2.106 |  746.4s
+step  6300 | train  4.899 | val  4.963 | bpc 2.107 |  757.3s
+step  6400 | train  4.876 | val  4.967 | bpc 2.109 |  768.4s
+step  6500 | train  4.898 | val  4.958 | bpc 2.105 |  781.5s
+step  6600 | train  4.892 | val  4.952 | bpc 2.102 |  792.7s
+step  6700 | train  4.882 | val  4.964 | bpc 2.107 |  803.9s
+step  6800 | train  4.871 | val  4.962 | bpc 2.106 |  816.3s
+step  6900 | train  4.881 | val  4.952 | bpc 2.102 |  828.4s
+step  7000 | train  4.883 | val  4.950 | bpc 2.101 |  841.5s
+step  7100 | train  4.869 | val  4.953 | bpc 2.103 |  853.0s
+step  7200 | train  4.859 | val  4.938 | bpc 2.096 |  864.0s
+step  7300 | train  4.875 | val  4.952 | bpc 2.102 |  875.1s
+step  7400 | train  4.858 | val  4.947 | bpc 2.100 |  888.8s
+step  7500 | train  4.882 | val  4.938 | bpc 2.096 |  900.5s
+step  7500 | train    nan | val  4.938 | bpc 2.096 |  901.9s
+{
+  "run": "bpe_oov_s0",
+  "seed": 0,
+  "chunk": 1,
+  "session_elapsed_s": 901.9,
+  "total_elapsed_s": 901.9,
+  "step": 7500,
+  "tokens_seen": 7680000,
+  "chars_seen": 27366345,
+  "params": 125104,
+  "val_bpc_eval": 2.096355,
+  "val_bpc_full": 2.090252,
+  "bits_per_token": 7.156646,
+  "stop_reason": "time",
+  "best_step": 7200,
+  "checkpoint": "results/e9_runs/bpe_oov_s0/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 0 chunk 1 stop_reason=time
+=== seed 0 chunk 2 2026-12-13T21:37:03+00:00 ===
+resume: step 7500, 901.9s already used
+step  7500 | train    nan | val  4.938 | bpc 2.096 |  904.5s
+step  7600 | train  4.875 | val  4.952 | bpc 2.102 |  917.7s
+step  7700 | train  4.836 | val  4.940 | bpc 2.097 |  930.1s
+step  7800 | train  4.845 | val  4.944 | bpc 2.099 |  942.5s
+step  7900 | train  4.848 | val  4.935 | bpc 2.095 |  957.4s
+step  8000 | train  4.870 | val  4.931 | bpc 2.093 |  972.3s
+step  8100 | train  4.877 | val  4.934 | bpc 2.095 |  985.2s
+step  8200 | train  4.847 | val  4.939 | bpc 2.097 |  997.5s
+step  8300 | train  4.852 | val  4.932 | bpc 2.094 | 1010.9s
+step  8400 | train  4.876 | val  4.929 | bpc 2.093 | 1024.5s
+step  8500 | train  4.850 | val  4.931 | bpc 2.093 | 1038.1s
+step  8600 | train  4.836 | val  4.942 | bpc 2.098 | 1051.2s
+step  8700 | train  4.863 | val  4.928 | bpc 2.092 | 1063.4s
+step  8800 | train  4.845 | val  4.930 | bpc 2.093 | 1076.0s
+step  8900 | train  4.833 | val  4.936 | bpc 2.095 | 1089.0s
+step  9000 | train  4.852 | val  4.924 | bpc 2.090 | 1101.7s
+step  9100 | train  4.864 | val  4.925 | bpc 2.091 | 1113.3s
+step  9200 | train  4.849 | val  4.912 | bpc 2.085 | 1124.5s
+step  9300 | train  4.841 | val  4.932 | bpc 2.094 | 1136.0s
+step  9400 | train  4.841 | val  4.923 | bpc 2.090 | 1148.7s
+step  9500 | train  4.829 | val  4.913 | bpc 2.086 | 1160.0s
+step  9600 | train  4.834 | val  4.927 | bpc 2.092 | 1171.0s
+step  9700 | train  4.834 | val  4.929 | bpc 2.092 | 1180.8s
+step  9800 | train  4.819 | val  4.924 | bpc 2.090 | 1190.5s
+step  9900 | train  4.828 | val  4.923 | bpc 2.090 | 1200.3s
+step 10000 | train  4.810 | val  4.922 | bpc 2.089 | 1210.5s
+step 10100 | train  4.843 | val  4.925 | bpc 2.091 | 1221.0s
+step 10200 | train  4.825 | val  4.915 | bpc 2.086 | 1231.8s
+step 10300 | train  4.827 | val  4.909 | bpc 2.084 | 1242.0s
+step 10400 | train  4.819 | val  4.921 | bpc 2.089 | 1253.2s
+step 10500 | train  4.822 | val  4.910 | bpc 2.084 | 1264.3s
+step 10600 | train  4.839 | val  4.918 | bpc 2.088 | 1276.3s
+step 10700 | train  4.818 | val  4.921 | bpc 2.089 | 1289.1s
+step 10800 | train  4.830 | val  4.917 | bpc 2.087 | 1302.3s
+step 10900 | train  4.818 | val  4.909 | bpc 2.084 | 1314.9s
+step 11000 | train  4.839 | val  4.899 | bpc 2.080 | 1327.4s
+step 11100 | train  4.826 | val  4.915 | bpc 2.086 | 1339.7s
+step 11200 | train  4.822 | val  4.893 | bpc 2.077 | 1351.6s
+step 11300 | train  4.792 | val  4.915 | bpc 2.087 | 1363.4s
+step 11400 | train  4.836 | val  4.912 | bpc 2.085 | 1377.4s
+step 11500 | train  4.818 | val  4.918 | bpc 2.088 | 1389.9s
+step 11600 | train  4.828 | val  4.904 | bpc 2.082 | 1402.4s
+step 11700 | train  4.801 | val  4.907 | bpc 2.083 | 1413.2s
+step 11800 | train  4.808 | val  4.923 | bpc 2.090 | 1427.7s
+step 11900 | train  4.808 | val  4.908 | bpc 2.084 | 1441.1s
+step 12000 | train  4.837 | val  4.909 | bpc 2.084 | 1454.4s
+step 12100 | train  4.797 | val  4.904 | bpc 2.082 | 1465.1s
+step 12200 | train  4.799 | val  4.899 | bpc 2.080 | 1476.2s
+step 12300 | train  4.793 | val  4.898 | bpc 2.079 | 1486.7s
+step 12400 | train  4.787 | val  4.906 | bpc 2.083 | 1497.2s
+step 12500 | train  4.802 | val  4.901 | bpc 2.080 | 1508.6s
+step 12600 | train  4.806 | val  4.904 | bpc 2.082 | 1518.6s
+step 12700 | train  4.814 | val  4.905 | bpc 2.082 | 1528.5s
+step 12800 | train  4.817 | val  4.909 | bpc 2.084 | 1537.7s
+step 12900 | train  4.810 | val  4.897 | bpc 2.079 | 1547.7s
+step 13000 | train  4.802 | val  4.902 | bpc 2.081 | 1557.2s
+step 13100 | train  4.813 | val  4.886 | bpc 2.074 | 1568.5s
+step 13200 | train  4.766 | val  4.898 | bpc 2.079 | 1579.7s
+step 13300 | train  4.788 | val  4.900 | bpc 2.080 | 1592.1s
+step 13400 | train  4.794 | val  4.890 | bpc 2.076 | 1602.4s
+step 13500 | train  4.822 | val  4.897 | bpc 2.079 | 1612.5s
+step 13600 | train  4.797 | val  4.896 | bpc 2.078 | 1623.0s
+step 13700 | train  4.798 | val  4.902 | bpc 2.081 | 1632.9s
+step 13800 | train  4.810 | val  4.888 | bpc 2.075 | 1642.6s
+step 13900 | train  4.800 | val  4.891 | bpc 2.076 | 1653.2s
+step 14000 | train  4.787 | val  4.901 | bpc 2.080 | 1663.0s
+step 14100 | train  4.805 | val  4.887 | bpc 2.074 | 1672.5s
+step 14200 | train  4.804 | val  4.895 | bpc 2.078 | 1682.1s
+step 14300 | train  4.793 | val  4.890 | bpc 2.076 | 1694.2s
+step 14400 | train  4.807 | val  4.892 | bpc 2.077 | 1704.9s
+step 14500 | train  4.790 | val  4.885 | bpc 2.074 | 1716.5s
+step 14600 | train  4.782 | val  4.889 | bpc 2.075 | 1726.1s
+step 14700 | train  4.802 | val  4.883 | bpc 2.073 | 1735.3s
+step 14800 | train  4.779 | val  4.890 | bpc 2.076 | 1744.1s
+step 14900 | train  4.793 | val  4.892 | bpc 2.077 | 1753.0s
+step 15000 | train  4.800 | val  4.892 | bpc 2.077 | 1762.2s
+step 15100 | train  4.790 | val  4.890 | bpc 2.076 | 1771.2s
+step 15200 | train  4.774 | val  4.880 | bpc 2.071 | 1780.3s
+step 15300 | train  4.784 | val  4.884 | bpc 2.073 | 1789.4s
+step 15400 | train  4.794 | val  4.885 | bpc 2.074 | 1798.8s
+step 15441 | train  4.772 | val  4.889 | bpc 2.075 | 1803.1s
+{
+  "run": "bpe_oov_s0",
+  "seed": 0,
+  "chunk": 2,
+  "session_elapsed_s": 901.2,
+  "total_elapsed_s": 1803.1,
+  "step": 15441,
+  "tokens_seen": 15811584,
+  "chars_seen": 56346353,
+  "params": 125104,
+  "val_bpc_eval": 2.071444,
+  "val_bpc_full": 2.065175,
+  "bits_per_token": 7.070787,
+  "stop_reason": "time",
+  "best_step": 15200,
+  "checkpoint": "results/e9_runs/bpe_oov_s0/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 0 chunk 2 stop_reason=time
+=== seed 0 chunk 3 2026-12-13T21:52:40+00:00 ===
+resume: step 15441, 1803.1s already used
+step 15441 | train    nan | val  4.889 | bpc 2.075 | 1805.0s
+step 15500 | train  4.777 | val  4.888 | bpc 2.075 | 1814.0s
+step 15600 | train  4.776 | val  4.881 | bpc 2.072 | 1824.8s
+step 15700 | train  4.783 | val  4.886 | bpc 2.074 | 1838.0s
+step 15800 | train  4.800 | val  4.873 | bpc 2.069 | 1847.6s
+step 15900 | train  4.811 | val  4.875 | bpc 2.070 | 1857.8s
+step 16000 | train  4.768 | val  4.874 | bpc 2.069 | 1871.4s
+step 16100 | train  4.777 | val  4.888 | bpc 2.075 | 1884.0s
+step 16200 | train  4.786 | val  4.872 | bpc 2.068 | 1895.7s
+step 16300 | train  4.785 | val  4.882 | bpc 2.072 | 1906.5s
+step 16400 | train  4.761 | val  4.874 | bpc 2.069 | 1916.7s
+step 16500 | train  4.764 | val  4.875 | bpc 2.069 | 1925.7s
+step 16600 | train  4.772 | val  4.880 | bpc 2.072 | 1934.5s
+step 16700 | train  4.795 | val  4.864 | bpc 2.065 | 1943.5s
+step 16800 | train  4.779 | val  4.864 | bpc 2.065 | 1952.3s
+step 16900 | train  4.773 | val  4.874 | bpc 2.069 | 1962.1s
+step 17000 | train  4.773 | val  4.877 | bpc 2.070 | 1971.7s
+step 17100 | train  4.772 | val  4.868 | bpc 2.066 | 1985.0s
+step 17200 | train  4.786 | val  4.871 | bpc 2.068 | 1998.0s
+step 17300 | train  4.771 | val  4.881 | bpc 2.072 | 2009.8s
+step 17400 | train  4.782 | val  4.864 | bpc 2.065 | 2021.3s
+step 17500 | train  4.778 | val  4.887 | bpc 2.074 | 2030.2s
+step 17600 | train  4.780 | val  4.872 | bpc 2.068 | 2039.8s
+step 17700 | train  4.784 | val  4.871 | bpc 2.068 | 2050.6s
+step 17800 | train  4.767 | val  4.873 | bpc 2.069 | 2061.0s
+step 17900 | train  4.771 | val  4.879 | bpc 2.071 | 2071.5s
+step 18000 | train  4.760 | val  4.885 | bpc 2.074 | 2083.4s
+step 18100 | train  4.790 | val  4.866 | bpc 2.066 | 2095.8s
+step 18200 | train  4.781 | val  4.867 | bpc 2.066 | 2109.6s
+step 18300 | train  4.788 | val  4.861 | bpc 2.063 | 2124.5s
+step 18400 | train  4.791 | val  4.857 | bpc 2.062 | 2134.8s
+step 18500 | train  4.760 | val  4.864 | bpc 2.065 | 2145.2s
+step 18600 | train  4.788 | val  4.870 | bpc 2.067 | 2158.5s
+step 18700 | train  4.759 | val  4.873 | bpc 2.069 | 2168.1s
+step 18800 | train  4.765 | val  4.858 | bpc 2.062 | 2178.4s
+step 18900 | train  4.765 | val  4.854 | bpc 2.061 | 2187.8s
+step 19000 | train  4.760 | val  4.863 | bpc 2.064 | 2196.5s
+step 19100 | train  4.774 | val  4.869 | bpc 2.067 | 2205.4s
+step 19200 | train  4.766 | val  4.876 | bpc 2.070 | 2214.4s
+step 19300 | train  4.765 | val  4.866 | bpc 2.066 | 2223.4s
+step 19400 | train  4.763 | val  4.861 | bpc 2.063 | 2232.6s
+step 19500 | train  4.768 | val  4.873 | bpc 2.069 | 2241.8s
+step 19600 | train  4.765 | val  4.865 | bpc 2.065 | 2251.0s
+step 19700 | train  4.758 | val  4.860 | bpc 2.063 | 2259.7s
+step 19800 | train  4.744 | val  4.867 | bpc 2.066 | 2268.4s
+step 19900 | train  4.761 | val  4.854 | bpc 2.061 | 2277.1s
+step 20000 | train  4.771 | val  4.854 | bpc 2.061 | 2285.9s
+step 20100 | train  4.751 | val  4.859 | bpc 2.063 | 2294.5s
+step 20200 | train  4.763 | val  4.860 | bpc 2.063 | 2303.3s
+step 20300 | train  4.764 | val  4.861 | bpc 2.064 | 2312.2s
+step 20400 | train  4.757 | val  4.851 | bpc 2.060 | 2322.6s
+step 20500 | train  4.765 | val  4.865 | bpc 2.065 | 2334.0s
+step 20600 | train  4.755 | val  4.864 | bpc 2.065 | 2345.8s
+step 20700 | train  4.746 | val  4.866 | bpc 2.066 | 2356.3s
+step 20800 | train  4.764 | val  4.864 | bpc 2.065 | 2367.9s
+step 20900 | train  4.773 | val  4.860 | bpc 2.063 | 2377.4s
+step 21000 | train  4.754 | val  4.853 | bpc 2.060 | 2386.4s
+step 21100 | train  4.764 | val  4.861 | bpc 2.063 | 2396.0s
+step 21200 | train  4.743 | val  4.852 | bpc 2.060 | 2405.9s
+step 21300 | train  4.745 | val  4.852 | bpc 2.060 | 2415.6s
+step 21400 | train  4.742 | val  4.856 | bpc 2.061 | 2426.4s
+step 21500 | train  4.748 | val  4.855 | bpc 2.061 | 2438.8s
+step 21600 | train  4.756 | val  4.843 | bpc 2.056 | 2450.4s
+step 21700 | train  4.757 | val  4.845 | bpc 2.057 | 2461.4s
+step 21800 | train  4.761 | val  4.847 | bpc 2.057 | 2472.4s
+step 21900 | train  4.756 | val  4.854 | bpc 2.061 | 2482.1s
+step 22000 | train  4.762 | val  4.848 | bpc 2.058 | 2494.5s
+step 22100 | train  4.743 | val  4.849 | bpc 2.059 | 2504.7s
+step 22200 | train  4.768 | val  4.843 | bpc 2.056 | 2515.6s
+step 22300 | train  4.769 | val  4.855 | bpc 2.061 | 2526.5s
+step 22400 | train  4.746 | val  4.849 | bpc 2.058 | 2539.4s
+step 22500 | train  4.753 | val  4.870 | bpc 2.067 | 2551.3s
+step 22600 | train  4.735 | val  4.855 | bpc 2.061 | 2561.3s
+step 22700 | train  4.753 | val  4.842 | bpc 2.055 | 2572.9s
+step 22800 | train  4.762 | val  4.856 | bpc 2.061 | 2586.9s
+step 22900 | train  4.750 | val  4.854 | bpc 2.060 | 2598.5s
+step 23000 | train  4.746 | val  4.854 | bpc 2.060 | 2611.8s
+step 23100 | train  4.739 | val  4.855 | bpc 2.061 | 2627.6s
+step 23200 | train  4.739 | val  4.847 | bpc 2.058 | 2639.4s
+step 23300 | train  4.725 | val  4.860 | bpc 2.063 | 2655.3s
+step 23400 | train  4.754 | val  4.859 | bpc 2.063 | 2671.5s
+step 23500 | train  4.739 | val  4.842 | bpc 2.056 | 2686.6s
+step 23600 | train  4.745 | val  4.845 | bpc 2.057 | 2700.9s
+step 23619 | train  4.726 | val  4.850 | bpc 2.059 | 2704.7s
+{
+  "run": "bpe_oov_s0",
+  "seed": 0,
+  "chunk": 3,
+  "session_elapsed_s": 901.6,
+  "total_elapsed_s": 2704.7,
+  "step": 23619,
+  "tokens_seen": 24185856,
+  "chars_seen": 86177343,
+  "params": 125104,
+  "val_bpc_eval": 2.055487,
+  "val_bpc_full": 2.047934,
+  "bits_per_token": 7.011757,
+  "stop_reason": "time",
+  "best_step": 22700,
+  "checkpoint": "results/e9_runs/bpe_oov_s0/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 0 chunk 3 stop_reason=time
+=== seed 0 chunk 4 2026-12-13T22:08:28+00:00 ===
+resume: step 23619, 2704.7s already used
+step 23619 | train    nan | val  4.850 | bpc 2.059 | 2706.5s
+step 23700 | train  4.747 | val  4.853 | bpc 2.060 | 2720.5s
+step 23800 | train  4.750 | val  4.853 | bpc 2.060 | 2735.0s
+step 23900 | train  4.758 | val  4.850 | bpc 2.059 | 2746.0s
+step 24000 | train  4.723 | val  4.852 | bpc 2.060 | 2755.5s
+step 24100 | train  4.745 | val  4.837 | bpc 2.053 | 2766.2s
+step 24200 | train  4.740 | val  4.842 | bpc 2.055 | 2775.1s
+step 24300 | train  4.741 | val  4.838 | bpc 2.054 | 2785.0s
+step 24400 | train  4.752 | val  4.840 | bpc 2.055 | 2796.8s
+step 24500 | train  4.726 | val  4.860 | bpc 2.063 | 2810.2s
+step 24600 | train  4.723 | val  4.844 | bpc 2.056 | 2825.9s
+step 24700 | train  4.742 | val  4.843 | bpc 2.056 | 2839.3s
+step 24800 | train  4.726 | val  4.846 | bpc 2.057 | 2851.7s
+step 24900 | train  4.749 | val  4.849 | bpc 2.058 | 2862.0s
+step 25000 | train  4.740 | val  4.846 | bpc 2.057 | 2872.6s
+step 25100 | train  4.734 | val  4.835 | bpc 2.053 | 2885.1s
+step 25200 | train  4.729 | val  4.853 | bpc 2.060 | 2898.6s
+step 25300 | train  4.738 | val  4.841 | bpc 2.055 | 2911.7s
+step 25400 | train  4.735 | val  4.840 | bpc 2.055 | 2925.2s
+step 25500 | train  4.749 | val  4.851 | bpc 2.059 | 2938.9s
+step 25600 | train  4.748 | val  4.841 | bpc 2.055 | 2953.2s
+step 25700 | train  4.752 | val  4.841 | bpc 2.055 | 2967.1s
+step 25800 | train  4.744 | val  4.834 | bpc 2.052 | 2980.5s
+step 25900 | train  4.712 | val  4.833 | bpc 2.052 | 2992.9s
+step 26000 | train  4.733 | val  4.835 | bpc 2.052 | 3006.7s
+step 26100 | train  4.735 | val  4.839 | bpc 2.054 | 3020.6s
+step 26200 | train  4.727 | val  4.839 | bpc 2.054 | 3033.5s
+step 26300 | train  4.766 | val  4.842 | bpc 2.056 | 3046.5s
+step 26400 | train  4.721 | val  4.855 | bpc 2.061 | 3059.4s
+step 26500 | train  4.720 | val  4.842 | bpc 2.055 | 3072.9s
+step 26600 | train  4.731 | val  4.854 | bpc 2.061 | 3085.4s
+step 26700 | train  4.730 | val  4.831 | bpc 2.051 | 3097.4s
+step 26800 | train  4.727 | val  4.846 | bpc 2.057 | 3109.4s
+step 26900 | train  4.730 | val  4.839 | bpc 2.054 | 3121.5s
+step 27000 | train  4.734 | val  4.842 | bpc 2.055 | 3132.7s
+step 27100 | train  4.735 | val  4.840 | bpc 2.055 | 3144.0s
+step 27200 | train  4.724 | val  4.836 | bpc 2.053 | 3155.4s
+step 27300 | train  4.737 | val  4.832 | bpc 2.051 | 3166.0s
+step 27400 | train  4.728 | val  4.837 | bpc 2.053 | 3176.6s
+step 27500 | train  4.735 | val  4.833 | bpc 2.052 | 3187.2s
+step 27600 | train  4.742 | val  4.833 | bpc 2.052 | 3198.9s
+step 27700 | train  4.742 | val  4.841 | bpc 2.055 | 3211.1s
+step 27800 | train  4.748 | val  4.837 | bpc 2.053 | 3221.4s
+step 27900 | train  4.721 | val  4.849 | bpc 2.058 | 3231.6s
+step 28000 | train  4.762 | val  4.849 | bpc 2.058 | 3242.5s
+step 28100 | train  4.715 | val  4.833 | bpc 2.051 | 3254.4s
+step 28200 | train  4.714 | val  4.850 | bpc 2.059 | 3263.7s
+step 28300 | train  4.743 | val  4.845 | bpc 2.057 | 3272.5s
+step 28400 | train  4.742 | val  4.835 | bpc 2.053 | 3281.3s
+step 28500 | train  4.716 | val  4.838 | bpc 2.054 | 3290.2s
+step 28600 | train  4.724 | val  4.834 | bpc 2.052 | 3301.8s
+step 28700 | train  4.714 | val  4.835 | bpc 2.052 | 3314.2s
+step 28800 | train  4.745 | val  4.826 | bpc 2.049 | 3328.9s
+step 28900 | train  4.745 | val  4.836 | bpc 2.053 | 3343.5s
+step 29000 | train  4.738 | val  4.823 | bpc 2.048 | 3361.1s
+step 29100 | train  4.730 | val  4.842 | bpc 2.055 | 3375.5s
+step 29200 | train  4.715 | val  4.835 | bpc 2.052 | 3389.3s
+step 29300 | train  4.741 | val  4.827 | bpc 2.049 | 3403.2s
+step 29400 | train  4.725 | val  4.838 | bpc 2.054 | 3418.6s
+step 29500 | train  4.717 | val  4.840 | bpc 2.055 | 3434.2s
+step 29600 | train  4.727 | val  4.832 | bpc 2.051 | 3448.0s
+step 29700 | train  4.725 | val  4.827 | bpc 2.049 | 3459.7s
+step 29800 | train  4.735 | val  4.826 | bpc 2.049 | 3472.1s
+step 29900 | train  4.727 | val  4.829 | bpc 2.050 | 3484.3s
+step 30000 | train  4.690 | val  4.834 | bpc 2.052 | 3496.1s
+step 30100 | train  4.725 | val  4.825 | bpc 2.048 | 3508.1s
+step 30200 | train  4.715 | val  4.842 | bpc 2.056 | 3519.9s
+step 30300 | train  4.722 | val  4.833 | bpc 2.051 | 3533.9s
+step 30400 | train  4.718 | val  4.832 | bpc 2.051 | 3548.6s
+step 30500 | train  4.728 | val  4.836 | bpc 2.053 | 3566.6s
+step 30600 | train  4.753 | val  4.826 | bpc 2.049 | 3582.6s
+step 30700 | train  4.731 | val  4.832 | bpc 2.051 | 3600.1s
+step 30731 | train  4.733 | val  4.834 | bpc 2.052 | 3607.1s
+{
+  "run": "bpe_oov_s0",
+  "seed": 0,
+  "chunk": 4,
+  "session_elapsed_s": 902.4,
+  "total_elapsed_s": 3607.1,
+  "step": 30731,
+  "tokens_seen": 31468544,
+  "chars_seen": 112114932,
+  "params": 125104,
+  "val_bpc_eval": 2.047629,
+  "val_bpc_full": 2.040667,
+  "bits_per_token": 6.986875,
+  "stop_reason": "time",
+  "best_step": 29000,
+  "checkpoint": "results/e9_runs/bpe_oov_s0/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 0 chunk 4 stop_reason=time
+=== seed 1 chunk 1 2026-12-13T22:24:26+00:00 ===
+step     0 | train    nan | val  8.627 | bpc 3.662 |    2.1s
+step   100 | train  7.183 | val  6.221 | bpc 2.641 |   17.6s
+step   200 | train  6.099 | val  5.980 | bpc 2.539 |   33.5s
+step   300 | train  5.934 | val  5.833 | bpc 2.476 |   48.3s
+step   400 | train  5.797 | val  5.683 | bpc 2.412 |   62.6s
+step   500 | train  5.643 | val  5.571 | bpc 2.365 |   76.8s
+step   600 | train  5.550 | val  5.492 | bpc 2.331 |   91.8s
+step   700 | train  5.468 | val  5.432 | bpc 2.306 |  106.9s
+step   800 | train  5.424 | val  5.392 | bpc 2.289 |  121.3s
+step   900 | train  5.376 | val  5.349 | bpc 2.271 |  136.1s
+step  1000 | train  5.337 | val  5.328 | bpc 2.262 |  151.4s
+step  1100 | train  5.316 | val  5.300 | bpc 2.250 |  164.7s
+step  1200 | train  5.277 | val  5.273 | bpc 2.239 |  178.0s
+step  1300 | train  5.256 | val  5.265 | bpc 2.235 |  191.4s
+step  1400 | train  5.235 | val  5.242 | bpc 2.225 |  204.9s
+step  1500 | train  5.201 | val  5.219 | bpc 2.216 |  219.5s
+step  1600 | train  5.188 | val  5.216 | bpc 2.214 |  235.7s
+step  1700 | train  5.176 | val  5.195 | bpc 2.205 |  249.7s
+step  1800 | train  5.179 | val  5.177 | bpc 2.198 |  260.9s
+step  1900 | train  5.176 | val  5.177 | bpc 2.198 |  272.9s
+step  2000 | train  5.128 | val  5.162 | bpc 2.191 |  285.4s
+step  2100 | train  5.118 | val  5.153 | bpc 2.187 |  297.4s
+step  2200 | train  5.128 | val  5.134 | bpc 2.180 |  310.9s
+step  2300 | train  5.092 | val  5.131 | bpc 2.178 |  323.5s
+step  2400 | train  5.090 | val  5.129 | bpc 2.177 |  337.5s
+step  2500 | train  5.085 | val  5.127 | bpc 2.177 |  351.2s
+step  2600 | train  5.057 | val  5.104 | bpc 2.167 |  364.4s
+step  2700 | train  5.077 | val  5.090 | bpc 2.161 |  378.3s
+step  2800 | train  5.050 | val  5.088 | bpc 2.160 |  396.8s
+step  2900 | train  5.071 | val  5.089 | bpc 2.160 |  414.4s
+step  3000 | train  5.049 | val  5.076 | bpc 2.155 |  430.8s
+step  3100 | train  5.038 | val  5.071 | bpc 2.153 |  449.6s
+step  3200 | train  5.011 | val  5.072 | bpc 2.153 |  463.4s
+step  3300 | train  5.018 | val  5.075 | bpc 2.154 |  478.0s
+step  3400 | train  4.986 | val  5.070 | bpc 2.152 |  491.4s
+step  3500 | train  4.997 | val  5.065 | bpc 2.150 |  504.8s
+step  3600 | train  4.992 | val  5.056 | bpc 2.147 |  518.2s
+step  3700 | train  4.988 | val  5.051 | bpc 2.144 |  530.7s
+step  3800 | train  5.020 | val  5.036 | bpc 2.138 |  541.9s
+step  3900 | train  4.992 | val  5.042 | bpc 2.141 |  553.5s
+step  4000 | train  4.984 | val  5.030 | bpc 2.135 |  563.5s
+step  4100 | train  4.950 | val  5.035 | bpc 2.137 |  574.3s
+step  4200 | train  4.980 | val  5.023 | bpc 2.132 |  585.9s
+step  4300 | train  4.997 | val  5.038 | bpc 2.139 |  598.7s
+step  4400 | train  4.973 | val  5.023 | bpc 2.132 |  612.3s
+step  4500 | train  4.970 | val  5.028 | bpc 2.135 |  626.2s
+step  4600 | train  4.919 | val  5.011 | bpc 2.127 |  639.7s
+step  4700 | train  4.949 | val  5.013 | bpc 2.128 |  653.4s
+step  4800 | train  4.957 | val  4.999 | bpc 2.122 |  667.3s
+step  4900 | train  4.938 | val  5.006 | bpc 2.125 |  679.5s
+step  5000 | train  4.942 | val  5.002 | bpc 2.124 |  693.8s
+step  5100 | train  4.938 | val  4.994 | bpc 2.120 |  707.9s
+step  5200 | train  4.931 | val  4.985 | bpc 2.116 |  722.4s
+step  5300 | train  4.932 | val  4.997 | bpc 2.121 |  738.9s
+step  5400 | train  4.919 | val  4.988 | bpc 2.118 |  750.8s
+step  5500 | train  4.955 | val  4.983 | bpc 2.115 |  765.0s
+step  5600 | train  4.941 | val  4.982 | bpc 2.115 |  780.5s
+step  5700 | train  4.917 | val  4.991 | bpc 2.119 |  802.7s
+step  5800 | train  4.911 | val  4.986 | bpc 2.117 |  822.0s
+step  5900 | train  4.912 | val  4.990 | bpc 2.118 |  838.3s
+step  6000 | train  4.906 | val  4.977 | bpc 2.113 |  853.0s
+step  6100 | train  4.917 | val  4.974 | bpc 2.112 |  865.2s
+step  6200 | train  4.916 | val  4.982 | bpc 2.115 |  879.0s
+step  6300 | train  4.914 | val  4.979 | bpc 2.114 |  897.6s
+step  6315 | train  4.901 | val  4.987 | bpc 2.117 |  902.5s
+{
+  "run": "bpe_oov_s1",
+  "seed": 1,
+  "chunk": 1,
+  "session_elapsed_s": 902.5,
+  "total_elapsed_s": 902.5,
+  "step": 6315,
+  "tokens_seen": 6466560,
+  "chars_seen": 23023215,
+  "params": 125104,
+  "val_bpc_eval": 2.111641,
+  "val_bpc_full": 2.111031,
+  "bits_per_token": 7.227788,
+  "stop_reason": "time",
+  "best_step": 6100,
+  "checkpoint": "results/e9_runs/bpe_oov_s1/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 1 chunk 1 stop_reason=time
+=== seed 1 chunk 2 2026-12-13T22:40:40+00:00 ===
+resume: step 6315, 902.5s already used
+step  6315 | train    nan | val  4.987 | bpc 2.117 |  905.2s
+step  6400 | train  4.916 | val  4.976 | bpc 2.112 |  918.5s
+step  6500 | train  4.885 | val  4.972 | bpc 2.111 |  931.5s
+step  6600 | train  4.923 | val  4.976 | bpc 2.113 |  944.2s
+step  6700 | train  4.896 | val  4.975 | bpc 2.112 |  957.7s
+step  6800 | train  4.873 | val  4.973 | bpc 2.111 |  972.9s
+step  6900 | train  4.890 | val  4.969 | bpc 2.109 |  986.5s
+step  7000 | train  4.878 | val  4.970 | bpc 2.110 | 1000.3s
+step  7100 | train  4.886 | val  4.979 | bpc 2.114 | 1013.4s
+step  7200 | train  4.887 | val  4.969 | bpc 2.109 | 1026.6s
+step  7300 | train  4.900 | val  4.960 | bpc 2.105 | 1040.9s
+step  7400 | train  4.899 | val  4.959 | bpc 2.105 | 1056.2s
+step  7500 | train  4.898 | val  4.959 | bpc 2.105 | 1070.4s
+step  7600 | train  4.877 | val  4.955 | bpc 2.103 | 1083.0s
+step  7700 | train  4.883 | val  4.956 | bpc 2.104 | 1099.5s
+step  7800 | train  4.874 | val  4.961 | bpc 2.106 | 1115.3s
+step  7900 | train  4.867 | val  4.949 | bpc 2.101 | 1130.2s
+step  8000 | train  4.876 | val  4.949 | bpc 2.101 | 1145.3s
+step  8100 | train  4.872 | val  4.958 | bpc 2.105 | 1159.7s
+step  8200 | train  4.884 | val  4.944 | bpc 2.099 | 1174.4s
+step  8300 | train  4.886 | val  4.937 | bpc 2.096 | 1190.2s
+step  8400 | train  4.856 | val  4.939 | bpc 2.097 | 1205.5s
+step  8500 | train  4.850 | val  4.961 | bpc 2.106 | 1218.9s
+step  8600 | train  4.861 | val  4.934 | bpc 2.095 | 1229.8s
+step  8700 | train  4.873 | val  4.938 | bpc 2.096 | 1241.0s
+step  8800 | train  4.872 | val  4.929 | bpc 2.092 | 1252.5s
+step  8900 | train  4.862 | val  4.942 | bpc 2.098 | 1264.1s
+step  9000 | train  4.863 | val  4.941 | bpc 2.097 | 1280.0s
+step  9100 | train  4.841 | val  4.941 | bpc 2.097 | 1293.8s
+step  9200 | train  4.849 | val  4.926 | bpc 2.091 | 1307.4s
+step  9300 | train  4.836 | val  4.934 | bpc 2.094 | 1321.7s
+step  9400 | train  4.839 | val  4.932 | bpc 2.094 | 1337.7s
+step  9500 | train  4.829 | val  4.934 | bpc 2.094 | 1354.7s
+step  9600 | train  4.850 | val  4.931 | bpc 2.093 | 1374.4s
+step  9700 | train  4.842 | val  4.925 | bpc 2.091 | 1393.0s
+step  9800 | train  4.840 | val  4.920 | bpc 2.089 | 1411.2s
+step  9900 | train  4.845 | val  4.926 | bpc 2.091 | 1427.0s
+step 10000 | train  4.856 | val  4.926 | bpc 2.091 | 1438.9s
+step 10100 | train  4.851 | val  4.930 | bpc 2.093 | 1448.2s
+step 10200 | train  4.832 | val  4.923 | bpc 2.090 | 1457.6s
+step 10300 | train  4.841 | val  4.924 | bpc 2.090 | 1467.8s
+step 10400 | train  4.854 | val  4.932 | bpc 2.094 | 1477.5s
+step 10500 | train  4.824 | val  4.914 | bpc 2.086 | 1486.8s
+step 10600 | train  4.834 | val  4.938 | bpc 2.096 | 1495.9s
+step 10700 | train  4.839 | val  4.927 | bpc 2.091 | 1505.2s
+step 10800 | train  4.819 | val  4.917 | bpc 2.087 | 1514.9s
+step 10900 | train  4.839 | val  4.922 | bpc 2.089 | 1524.3s
+step 11000 | train  4.828 | val  4.911 | bpc 2.085 | 1533.8s
+step 11100 | train  4.861 | val  4.904 | bpc 2.082 | 1543.4s
+step 11200 | train  4.830 | val  4.922 | bpc 2.090 | 1553.6s
+step 11300 | train  4.843 | val  4.917 | bpc 2.087 | 1563.2s
+step 11400 | train  4.817 | val  4.905 | bpc 2.082 | 1572.8s
+step 11500 | train  4.845 | val  4.910 | bpc 2.084 | 1582.8s
+step 11600 | train  4.839 | val  4.905 | bpc 2.082 | 1592.8s
+step 11700 | train  4.811 | val  4.903 | bpc 2.081 | 1602.4s
+step 11800 | train  4.817 | val  4.917 | bpc 2.087 | 1611.8s
+step 11900 | train  4.832 | val  4.914 | bpc 2.086 | 1621.0s
+step 12000 | train  4.830 | val  4.906 | bpc 2.083 | 1630.2s
+step 12100 | train  4.801 | val  4.912 | bpc 2.085 | 1639.4s
+step 12200 | train  4.810 | val  4.908 | bpc 2.083 | 1648.5s
+step 12300 | train  4.811 | val  4.899 | bpc 2.080 | 1657.7s
+step 12400 | train  4.803 | val  4.905 | bpc 2.082 | 1667.4s
+step 12500 | train  4.812 | val  4.905 | bpc 2.082 | 1676.7s
+step 12600 | train  4.807 | val  4.909 | bpc 2.084 | 1686.2s
+step 12700 | train  4.809 | val  4.903 | bpc 2.081 | 1695.9s
+step 12800 | train  4.822 | val  4.891 | bpc 2.076 | 1706.8s
+step 12900 | train  4.790 | val  4.904 | bpc 2.082 | 1718.9s
+step 13000 | train  4.782 | val  4.900 | bpc 2.080 | 1729.7s
+step 13100 | train  4.818 | val  4.902 | bpc 2.081 | 1740.8s
+step 13200 | train  4.819 | val  4.885 | bpc 2.074 | 1752.1s
+step 13300 | train  4.783 | val  4.892 | bpc 2.077 | 1762.9s
+step 13400 | train  4.811 | val  4.903 | bpc 2.082 | 1775.3s
+step 13500 | train  4.807 | val  4.899 | bpc 2.080 | 1785.5s
+step 13600 | train  4.809 | val  4.897 | bpc 2.079 | 1797.6s
+step 13645 | train  4.820 | val  4.904 | bpc 2.082 | 1804.6s
+{
+  "run": "bpe_oov_s1",
+  "seed": 1,
+  "chunk": 2,
+  "session_elapsed_s": 902.1,
+  "total_elapsed_s": 1804.6,
+  "step": 13645,
+  "tokens_seen": 13972480,
+  "chars_seen": 49763669,
+  "params": 125104,
+  "val_bpc_eval": 2.073638,
+  "val_bpc_full": 2.074667,
+  "bits_per_token": 7.103284,
+  "stop_reason": "time",
+  "best_step": 13200,
+  "checkpoint": "results/e9_runs/bpe_oov_s1/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 1 chunk 2 stop_reason=time
+=== seed 1 chunk 3 2026-12-13T22:56:38+00:00 ===
+resume: step 13645, 1804.6s already used
+step 13645 | train    nan | val  4.904 | bpc 2.082 | 1805.8s
+step 13700 | train  4.813 | val  4.893 | bpc 2.077 | 1812.8s
+step 13800 | train  4.820 | val  4.898 | bpc 2.079 | 1823.1s
+step 13900 | train  4.807 | val  4.888 | bpc 2.075 | 1833.2s
+step 14000 | train  4.799 | val  4.894 | bpc 2.078 | 1843.4s
+step 14100 | train  4.791 | val  4.906 | bpc 2.083 | 1854.1s
+step 14200 | train  4.783 | val  4.887 | bpc 2.075 | 1865.8s
+step 14300 | train  4.806 | val  4.893 | bpc 2.077 | 1877.8s
+step 14400 | train  4.800 | val  4.894 | bpc 2.077 | 1889.1s
+step 14500 | train  4.799 | val  4.902 | bpc 2.081 | 1903.0s
+step 14600 | train  4.812 | val  4.882 | bpc 2.072 | 1914.4s
+step 14700 | train  4.803 | val  4.891 | bpc 2.076 | 1926.4s
+step 14800 | train  4.789 | val  4.893 | bpc 2.077 | 1937.2s
+step 14900 | train  4.797 | val  4.883 | bpc 2.073 | 1948.5s
+step 15000 | train  4.779 | val  4.899 | bpc 2.080 | 1959.6s
+step 15100 | train  4.797 | val  4.892 | bpc 2.077 | 1969.5s
+step 15200 | train  4.771 | val  4.890 | bpc 2.076 | 1981.7s
+step 15300 | train  4.812 | val  4.891 | bpc 2.076 | 1995.8s
+step 15400 | train  4.789 | val  4.885 | bpc 2.074 | 2010.4s
+step 15500 | train  4.780 | val  4.883 | bpc 2.073 | 2025.0s
+step 15600 | train  4.782 | val  4.880 | bpc 2.072 | 2039.5s
+step 15700 | train  4.785 | val  4.882 | bpc 2.073 | 2052.5s
+step 15800 | train  4.787 | val  4.889 | bpc 2.075 | 2067.0s
+step 15900 | train  4.790 | val  4.888 | bpc 2.075 | 2081.4s
+step 16000 | train  4.773 | val  4.878 | bpc 2.071 | 2095.2s
+step 16100 | train  4.782 | val  4.871 | bpc 2.068 | 2104.8s
+step 16200 | train  4.793 | val  4.883 | bpc 2.073 | 2114.4s
+step 16300 | train  4.796 | val  4.883 | bpc 2.073 | 2124.0s
+step 16400 | train  4.789 | val  4.892 | bpc 2.077 | 2133.8s
+step 16500 | train  4.775 | val  4.878 | bpc 2.071 | 2143.9s
+step 16600 | train  4.771 | val  4.886 | bpc 2.074 | 2154.4s
+step 16700 | train  4.791 | val  4.879 | bpc 2.071 | 2163.9s
+step 16800 | train  4.773 | val  4.878 | bpc 2.071 | 2173.1s
+step 16900 | train  4.788 | val  4.879 | bpc 2.071 | 2182.6s
+step 17000 | train  4.780 | val  4.882 | bpc 2.073 | 2192.1s
+step 17100 | train  4.777 | val  4.883 | bpc 2.073 | 2202.8s
+step 17200 | train  4.780 | val  4.880 | bpc 2.072 | 2212.0s
+step 17300 | train  4.793 | val  4.874 | bpc 2.069 | 2221.3s
+step 17400 | train  4.793 | val  4.874 | bpc 2.069 | 2230.5s
+step 17500 | train  4.774 | val  4.865 | bpc 2.065 | 2240.2s
+step 17600 | train  4.784 | val  4.880 | bpc 2.072 | 2250.2s
+step 17700 | train  4.768 | val  4.878 | bpc 2.071 | 2260.1s
+step 17800 | train  4.786 | val  4.878 | bpc 2.071 | 2269.4s
+step 17900 | train  4.749 | val  4.878 | bpc 2.071 | 2279.7s
+step 18000 | train  4.774 | val  4.871 | bpc 2.068 | 2288.7s
+step 18100 | train  4.783 | val  4.869 | bpc 2.067 | 2298.2s
+step 18200 | train  4.785 | val  4.863 | bpc 2.065 | 2307.8s
+step 18300 | train  4.784 | val  4.875 | bpc 2.070 | 2317.1s
+step 18400 | train  4.786 | val  4.876 | bpc 2.070 | 2326.1s
+step 18500 | train  4.778 | val  4.881 | bpc 2.072 | 2335.4s
+step 18600 | train  4.774 | val  4.871 | bpc 2.068 | 2344.5s
+step 18700 | train  4.789 | val  4.863 | bpc 2.064 | 2353.8s
+step 18800 | train  4.768 | val  4.883 | bpc 2.073 | 2362.9s
+step 18900 | train  4.764 | val  4.880 | bpc 2.072 | 2372.6s
+step 19000 | train  4.771 | val  4.873 | bpc 2.069 | 2384.9s
+step 19100 | train  4.778 | val  4.866 | bpc 2.066 | 2400.2s
+step 19200 | train  4.777 | val  4.877 | bpc 2.070 | 2413.7s
+step 19300 | train  4.764 | val  4.878 | bpc 2.071 | 2426.5s
+step 19400 | train  4.759 | val  4.871 | bpc 2.068 | 2440.4s
+step 19500 | train  4.778 | val  4.872 | bpc 2.068 | 2453.0s
+step 19600 | train  4.744 | val  4.869 | bpc 2.067 | 2462.8s
+step 19700 | train  4.763 | val  4.875 | bpc 2.070 | 2474.6s
+step 19800 | train  4.760 | val  4.863 | bpc 2.064 | 2485.0s
+step 19900 | train  4.759 | val  4.874 | bpc 2.069 | 2494.0s
+step 20000 | train  4.768 | val  4.878 | bpc 2.071 | 2503.2s
+step 20100 | train  4.760 | val  4.867 | bpc 2.066 | 2513.0s
+step 20200 | train  4.763 | val  4.873 | bpc 2.069 | 2523.6s
+step 20300 | train  4.771 | val  4.858 | bpc 2.062 | 2532.5s
+step 20400 | train  4.759 | val  4.871 | bpc 2.068 | 2541.6s
+step 20500 | train  4.766 | val  4.858 | bpc 2.062 | 2551.3s
+step 20600 | train  4.773 | val  4.859 | bpc 2.063 | 2566.1s
+step 20700 | train  4.763 | val  4.859 | bpc 2.063 | 2576.1s
+step 20800 | train  4.751 | val  4.854 | bpc 2.061 | 2585.9s
+step 20900 | train  4.770 | val  4.862 | bpc 2.064 | 2595.5s
+step 21000 | train  4.758 | val  4.852 | bpc 2.060 | 2605.5s
+step 21100 | train  4.753 | val  4.863 | bpc 2.065 | 2614.8s
+step 21200 | train  4.758 | val  4.869 | bpc 2.067 | 2624.3s
+step 21300 | train  4.762 | val  4.877 | bpc 2.070 | 2633.8s
+step 21400 | train  4.781 | val  4.857 | bpc 2.062 | 2644.0s
+step 21500 | train  4.751 | val  4.867 | bpc 2.066 | 2653.2s
+step 21600 | train  4.746 | val  4.849 | bpc 2.058 | 2662.4s
+step 21700 | train  4.756 | val  4.861 | bpc 2.064 | 2672.7s
+step 21800 | train  4.775 | val  4.849 | bpc 2.059 | 2682.3s
+step 21900 | train  4.772 | val  4.876 | bpc 2.070 | 2691.8s
+step 22000 | train  4.753 | val  4.853 | bpc 2.060 | 2701.3s
+step 22036 | train  4.745 | val  4.860 | bpc 2.063 | 2705.9s
+{
+  "run": "bpe_oov_s1",
+  "seed": 1,
+  "chunk": 3,
+  "session_elapsed_s": 901.3,
+  "total_elapsed_s": 2705.9,
+  "step": 22036,
+  "tokens_seen": 22564864,
+  "chars_seen": 80396402,
+  "params": 125104,
+  "val_bpc_eval": 2.058449,
+  "val_bpc_full": 2.056956,
+  "bits_per_token": 7.042646,
+  "stop_reason": "time",
+  "best_step": 21600,
+  "checkpoint": "results/e9_runs/bpe_oov_s1/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 1 chunk 3 stop_reason=time
+=== seed 1 chunk 4 2026-12-13T23:12:15+00:00 ===
+resume: step 22036, 2705.9s already used
+step 22036 | train    nan | val  4.860 | bpc 2.063 | 2707.3s
+step 22100 | train  4.763 | val  4.863 | bpc 2.064 | 2714.6s
+step 22200 | train  4.754 | val  4.864 | bpc 2.065 | 2724.2s
+step 22300 | train  4.756 | val  4.858 | bpc 2.062 | 2735.4s
+step 22400 | train  4.768 | val  4.838 | bpc 2.054 | 2750.7s
+step 22500 | train  4.737 | val  4.856 | bpc 2.061 | 2763.2s
+step 22600 | train  4.755 | val  4.856 | bpc 2.062 | 2776.6s
+step 22700 | train  4.760 | val  4.855 | bpc 2.061 | 2788.3s
+step 22800 | train  4.745 | val  4.855 | bpc 2.061 | 2799.3s
+step 22900 | train  4.745 | val  4.867 | bpc 2.066 | 2809.6s
+step 23000 | train  4.759 | val  4.849 | bpc 2.059 | 2820.3s
+step 23100 | train  4.741 | val  4.844 | bpc 2.056 | 2839.7s
+step 23200 | train  4.732 | val  4.848 | bpc 2.058 | 2862.6s
+step 23300 | train  4.757 | val  4.852 | bpc 2.060 | 2881.5s
+step 23400 | train  4.763 | val  4.864 | bpc 2.065 | 2905.6s
+step 23500 | train  4.732 | val  4.863 | bpc 2.064 | 2929.7s
+step 23600 | train  4.759 | val  4.860 | bpc 2.063 | 2957.4s
+step 23700 | train  4.749 | val  4.852 | bpc 2.060 | 2985.5s
+step 23800 | train  4.740 | val  4.853 | bpc 2.060 | 3018.6s
+step 23900 | train  4.751 | val  4.857 | bpc 2.062 | 3053.3s
+step 24000 | train  4.758 | val  4.851 | bpc 2.059 | 3082.0s
+step 24100 | train  4.741 | val  4.840 | bpc 2.055 | 3114.2s
+step 24200 | train  4.738 | val  4.853 | bpc 2.060 | 3143.9s
+step 24300 | train  4.750 | val  4.856 | bpc 2.061 | 3167.7s
+step 24400 | train  4.756 | val  4.847 | bpc 2.058 | 3181.9s
+step 24500 | train  4.752 | val  4.840 | bpc 2.055 | 3197.7s
+step 24600 | train  4.753 | val  4.843 | bpc 2.056 | 3211.6s
+{
+  "run": "bpe_oov_s1",
+  "seed": 1,
+  "chunk": 4,
+  "session_elapsed_s": 505.7,
+  "total_elapsed_s": 3211.6,
+  "step": 24600,
+  "tokens_seen": 25190400,
+  "chars_seen": 89740068,
+  "params": 125104,
+  "val_bpc_eval": 2.05387,
+  "val_bpc_full": 2.049039,
+  "bits_per_token": 7.01554,
+  "stop_reason": "early",
+  "best_step": 22400,
+  "checkpoint": "results/e9_runs/bpe_oov_s1/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}
+seed 1 chunk 4 stop_reason=early
+=== all done 2026-12-13T23:21:28+00:00 ===

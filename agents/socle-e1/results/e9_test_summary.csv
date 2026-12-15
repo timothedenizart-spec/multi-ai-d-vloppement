@@ -1,0 +1,3 @@
+run,seed,phrases,chars,raw_chars,tokens,bpc,ppl_char,ppl_token,trigram_rate,trigrams,oov_word_rate
+bpe_oov_s0,0,24,947,1005,276,2.118373,4.342,154.1805,0.608108,148,0.010204
+bpe_oov_s1,1,24,947,1005,276,2.105884,4.3046,149.6683,0.608108,148,0.010204

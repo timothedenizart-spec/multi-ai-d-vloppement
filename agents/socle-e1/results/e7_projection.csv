@@ -1,0 +1,3 @@
+target,target_bpc,params,tokens,hours_cpu,assumption
+B (indice bpc<=1.5),1.50,181413084,3628261677,263813.87,"courbe mesurée (n=4, R2=0.985, alpha=0.065); 20 jetons/paramètre; débit CPU mesuré à 125100 paramètres"
+C (indice bpc<=1.0),1.00,91831661719,1836633234381,67599783743.67,"courbe mesurée (n=4, R2=0.985, alpha=0.065); 20 jetons/paramètre; débit CPU mesuré à 125100 paramètres"

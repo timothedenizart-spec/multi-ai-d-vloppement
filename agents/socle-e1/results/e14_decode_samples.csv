@@ -1,0 +1,200 @@
+kind,mode,sample,prompt,continuation,word_validity,trigram_hit_rate,sentence_rate
+prefix,greedy,1,produced by laurent le," papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la p",1.0,0.518519,1.0
+prefix,greedy,2,spelling of the edition,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,3,footnotes have been retained,"er, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+prefix,greedy,4,footnote are indicated by,"sterieure, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la",0.964286,0.5,0.0
+prefix,greedy,5,text encoding is iso,"re, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+prefix,greedy,6,l avare comedie personnages,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,7,cleante fils d harpagon,"
+c'est pas, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la",1.0,0.571429,1.0
+prefix,greedy,8,elise fille d harpagon,"
+c'est pas, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la",1.0,0.571429,1.0
+prefix,greedy,9,valere fils d anselme,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,10,mariane amante de cleante,"
+vous avez pas, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et",1.0,0.5,1.0
+prefix,greedy,11,anselme pere de valere,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,12,frosine femme d intrigue,"e, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+prefix,greedy,13,maitre jacques cuisinier et," de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de",1.0,0.481481,1.0
+prefix,greedy,14,la fleche valet de," la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la",1.0,0.518519,1.0
+prefix,greedy,15,dame claude servante d,"'un homme, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la",1.0,0.555556,1.0
+prefix,greedy,16,brindavoine la merluche laquais,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,17,un commissaire et son," ami, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la pap",1.0,0.518519,1.0
+prefix,greedy,18,la scene est a," la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la",1.0,0.518519,1.0
+prefix,greedy,19,charmante elise vous devenez," vous, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la pap",1.0,0.518519,1.0
+prefix,greedy,20,je vous vois soupirer,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,21,au milieu de ma,"chine, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la pap",1.0,0.481481,1.0
+prefix,greedy,22,est ce du regret,"te, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+prefix,greedy,23,et vous repentez vous,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,24,elise non valere je," ne sais pas, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de",1.0,0.555556,1.0
+prefix,greedy,25,je m y sens,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,26,mais a vous dire,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,27,que pouvez vous craindre,", et il se trouvait, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.538462,1.0
+prefix,greedy,28,cent choses a la," papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la p",1.0,0.518519,1.0
+prefix,greedy,29,ne me faites pas,", et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier,",1.0,0.5,1.0
+prefix,greedy,30,soupconnez moi de tout," la faute, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la",1.0,0.518519,1.0
+prefix,sample,1,produced by laurent le," bernerait un chacun n'est pas a la favience, c'est dans le langues et s'il avait parmure dit le bonheur a de l'offillement",0.846154,0.458333,0.0
+prefix,sample,2,spelling of the edition,", s'agir, et il ne m'a lui faire l'insistible de sa petite, en l'extrai le tivet, vous avez ete siffre au veille, en se t",0.857143,0.269231,0.0
+prefix,sample,3,footnotes have been retained,"er a la vie et du gosete, dit l'aimais, et des haute, mais les bras, et s'etait de l'ava et de sa femme.
+c'etait de la porte",0.967742,0.517241,1.0
+prefix,sample,4,footnote are indicated by,"ci,
+le marbats, je me moutre sur les theacement dans sa vie avec l'autre, le millent le redoutai l'ennevre.
+jeanne.
+le g",0.75,0.227273,0.0
+prefix,sample,5,text encoding is iso,"rude, s'interet, et les lumiere, et l'ennema un air, dit il, je ne suis, il ne s'epouse de chatnres maitresse, et je l'ai",0.925926,0.28,0.0
+prefix,sample,6,l avare comedie personnages,".
+posis de s'inlevee en train. un musique, mais la grogait un coup de la fasselle, c'est pas, un peu de l'evequ'un etrange",0.807692,0.291667,0.0
+prefix,sample,7,cleante fils d harpagon,"ir, la main, le regardait, ou les deux et l'hamelises.
+pomueuses pour me dit il, elle se mit a bergee des loup, d'un bel",0.846154,0.416667,0.0
+prefix,sample,8,elise fille d harpagon,"
+je suis un hurte, je pin, les mouterent une marbalte!
+on est un grand, des masatre, parfois.
+il se fit elle, de ces anci",0.791667,0.363636,0.0
+prefix,sample,9,valere fils d anselme,".
+le jour, il avait eussentait.
+fouillait pas achenez, d'avoir la main, la desoffrare, on se seruante dans la blous, pour",0.761905,0.263158,0.0
+prefix,sample,10,mariane amante de cleante,"
+nous n'en avante, la mauvais qu'il faisait a l'accure de la demegir sur laquelle il s'assir dans le burlait de la liber",0.769231,0.25,0.0
+prefix,sample,11,anselme pere de valere," et, vous avez faire, et qui s'assie, il n'est la bisquerait a son fenetre. je suis de l'hanneau, et elle, mais le goses",0.846154,0.375,0.0
+prefix,sample,12,frosine femme d intrigue," de la pure, mais de la vieillez vous, les coterait de fenetre, de sa vie faude.
+frobont, le monde de laquelle de l'un. un",0.84,0.304348,0.0
+prefix,sample,13,maitre jacques cuisinier et," de la main, c'etait une lettre, je me trouve, le metlillant! les mauvaise, qui a l'orreur, la patroues, de la cotes est",0.875,0.318182,0.0
+prefix,sample,14,la fleche valet de," l'etre au monde, et d'abord par la tete, et s'effaire, dans la veille, il s'etait a le musnanite.
+le de l'arriere.
+elle",0.925926,0.64,1.0
+prefix,sample,15,dame claude servante d,"'elle. mais il nous aime, et de l'hitchite, il ne pouvait faire de la toives, et, le gaial, et il n'en se plus de moi, et",0.892857,0.461538,0.0
+prefix,sample,16,brindavoine la merluche laquais," de l'implition et ce du soir, la pole d'indez pas, je l'on se sentage.
+portee, que vous me trouva, mais un toits.
+le qu",0.888889,0.16,1.0
+prefix,sample,17,un commissaire et son," mari!
+nouvez d'ennr, mais il y agelinies de sa chambre,
+c'est un pere de mes yeux theagers, comme l'emgira de lui, vous",0.8,0.391304,0.0
+prefix,sample,18,la scene est a," l'histoire, et de mauvais, ne le sentir, c'etait l'aimee de berneuse de l'y avait, les moyen de son sartit a un de ces autres",0.928571,0.384615,0.0
+prefix,sample,19,charmante elise vous devenez,", un orteche,
+qu'une fils, la tete.
+je ne saises, et la pure et la fenetre, le jeune homme, j'aime la lac, et et de ce d",0.928571,0.384615,0.0
+prefix,sample,20,je vous vois soupirer,", achevequ'un, dit il, et degicerant et la,
+fonte, l'occupe, il lui semblait de la gosete.
+la femme l'ennaire. il se trouv",0.791667,0.272727,0.0
+prefix,sample,21,au milieu de ma,"hels, il avait fait pas l'excusant les mette, et.
+le pere, et, il ne ne s'est a la viller, signo?
+le pas sa femme.
+mais le",0.892857,0.461538,1.0
+prefix,sample,22,est ce du regret,"te.
+j'en s'arrete et la. il allait se m'en en l'hit de morceau, parce que la vure de cette faude que les echenie, en tot",0.896552,0.185185,1.0
+prefix,sample,23,et vous repentez vous," pas des eaux, en sejour d'une de ces choses. elle s'est que son pere, et il venait, s'il eut tents, et je n'y avait ete",0.965517,0.592593,1.0
+prefix,sample,24,elise non valere je,"anne, il s'est pas d'un amour. cette horrible de mehela, et en tirer, et l'endies, dit neroit de la tete de la marmis, et",0.851852,0.36,1.0
+prefix,sample,25,je m y sens,", et les venleur.
+carre!
+monsieur, il semblait plus, que sa fille, de sa femme.
+doute au lieues, et de n'etait pas.
+mady",0.913043,0.333333,1.0
+prefix,sample,26,mais a vous dire,", ce qui avait dit, mais il ne disait, il venait, de ses eglompt de l'entriptatier, a la patouri, et le premier chacun, il",0.875,0.318182,0.0
+prefix,sample,27,que pouvez vous craindre," de l'etre a sa tete, et de la premiere.
+decergale.
+et le qu'il ne se cousine, je suis d'un homme, il lui s'etait en reorte",0.931034,0.62963,1.0
+prefix,sample,28,cent choses a la," maison.
+j'entendu qu'elle le coeur, l'expotence, je ne suis pas et de chardie de sablaire, sincent, il fut a la main, le",0.84,0.434783,0.0
+prefix,sample,29,ne me faites pas," pour le tard, n'avait pas la ville, d'un peue.
+au velacr. s'aldit les benorville, et que les coutuche, ils ont a la premiere",0.807692,0.291667,0.0
+prefix,sample,30,soupconnez moi de tout,".
+sonte, ayant, de la terrez, sur ce monde. cette heure l'autre d'artagnan, on etait si le vaudes de l'avant de racune. il",0.84,0.347826,0.0
+cold,greedy,1,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,2,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,3,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,4,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,5,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,6,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,7,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,8,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,9,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,10,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,11,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,12,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,13,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,14,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,15,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,16,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,17,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,18,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,19,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,20,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,21,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,22,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,23,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,24,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,25,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,26,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,27,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,28,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,29,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,greedy,30,il,"i, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier, et de la papier",1.0,0.481481,1.0
+cold,sample,1,il,", au fond.
+v'ai l'officeaux de pain, comme un coup, j'ax de vata.
+eh autres?
+alors que mele de tes qui, que c'est pas taille",0.892857,0.153846,1.0
+cold,sample,2,il,"ier du fourde, et de l'emdie, qu'il etait pas, signes.
+le que je l'avait en prestue, et de la hurminait, au lieu que je ne",0.821429,0.269231,0.0
+cold,sample,3,il,"ie, je suis vrai dans la tete, l'on fallait pas, il lui est fala, pour lui, que songea de transparerait un mauvais, a mon",0.88,0.26087,0.0
+cold,sample,4,il,"es pour s'etait miblis, la vie de l'attit a son coeur de tours d'or, la vaigne, une fois de l'enfant, et le curuersement",0.851852,0.4,0.0
+cold,sample,5,il,", dit, et des comme d'une soulier, c'etait elle les lorrette de le premier de ces buchates, la bouche, il s'on yux avec une",0.884615,0.208333,0.0
+cold,sample,6,il,", au pain avec un petit siine.
+mais enfin.
+fraces, achetes de vous s'ennuz.
+cet.
+c'etait un homme de sa tete, et ne s'etait",0.884615,0.458333,1.0
+cold,sample,7,il,"it, la gouter ses musiver,
+pompte que qu'un cousine, et le chavas, et il faut pas de la premiere fois que l'interait les",0.84,0.26087,0.0
+cold,sample,8,il," a un camestent comme la ligne.
+elle ne ne l'inquieter la mates fils de tertorable, le pere, qui se s'aurais vous, mais d",0.92,0.130435,0.0
+cold,sample,9,il,".
+le temps, il avait eussentait.
+fouillait pas achenez, d'avoir la main, la desoffrare, on se seruante dans la blous, pour",0.761905,0.263158,0.0
+cold,sample,10,il,"ieration, la choixions a un mettre le loup,
+le de la ville.
+le cours. tu as bien vorchre a l'indoute d'un s'en s'il y avait",0.862069,0.259259,0.0
+cold,sample,11,il,"ic, nous sommes que je t'a couton.
+pour vous dit ou la lendemains a la fala, il lui avait m'effent le monde.
+c'est que la",0.892857,0.346154,1.0
+cold,sample,12,il,".
+c'est a l'esces de l'escre, il me tirer.
+le peu, comme le schoir le coutai que je n'ai pas, et pour moi? vous valaient",0.857143,0.384615,0.0
+cold,sample,13,il,"i, dit il, qui me faver, je me trouve, le metlillant! les mauvaise, qui a l'orreur, la patroues, de la cotes est par une",0.84,0.26087,0.0
+cold,sample,14,il,", comme ils etait s'en rire qu'il ne se grumeur et l'houtaient le chaufferation.
+le poetnes, ah!
+le biscrivent d'une tri",0.791667,0.136364,0.0
+cold,sample,15,il," de rapidement qui ne s'etait s'affait a un moment, il faut l'homer sur les mettent le carrive, il s'etait pas au bout, et",0.925926,0.44,0.0
+cold,sample,16,il,", il n'est pas les cacait des vosera a la rendre au sodentait plus.
+le hoine et des totenes d'impartout, et de sacrote de",0.72,0.130435,0.0
+cold,sample,17,il,"t de l'etendai le cardinal, a la vaud et et toilette de la rendoir.
+monsieur de houillevenue, les vatombler.
+il avait fait",0.782609,0.190476,0.0
+cold,sample,18,il,". a la maison, vous etes un poet, ne les lisut qu'il n'etait pas la benes, qui lui dit qui.
+ah!
+c'etaient un burrait des",0.851852,0.36,0.0
+cold,sample,19,il,", j'ai le pitait, a la vieilles et, il fils, et le jeune homme, il n'est pas de la tete!
+elle me ne s'il fut fait, et, comme",0.966667,0.535714,1.0
+cold,sample,20,il,"i de des rassoissait d'etendue de la vesite, et que le jour, j'a cette fois, nous s'approcha, et il faut pas pas la cuere",0.851852,0.32,0.0
+cold,sample,21,il," ne se vards,
+parerneres d'une femme, vous avez rassennenie et de l'habita, mais de l'emdrasci en medotte, et il me l'en",0.76,0.26087,0.0
+cold,sample,22,il,"iait,
+a l'insbrime d'un air n'est pas, il etait a la veos.
+c'est pas, il avait songeez, et, de cabes, et que ce fut et les",0.833333,0.464286,0.0
+cold,sample,23,il,", que l'y n'y se mouche, je l'y avait tiraient que la s'inveiller de la porte, et de la brogeaient une liselee, comme la",0.888889,0.24,0.0
+cold,sample,24,il,", ennarante ans. il y avait et et de haute, il etait pour s'etait occaussa, et je te dises.
+d'y dit la fogg a la tete. il",0.928571,0.423077,1.0
+cold,sample,25,il,".
+la nuit, c'est pas pas des tennemaines faudrait, l'houcez vous, le moyenment.
+madame, en le moyencer de la camolait encore",0.772727,0.15,0.0
+cold,sample,26,il,"ier.
+j'ai.
+bait, il nous se sentir, mais sifflee a l'avenir, et elle s'avancait une ame, je ne dit,
+l'harmaveilla la mac",0.846154,0.208333,0.0
+cold,sample,27,il,".
+pottait, le papier en melante, et par l'homme, je piet de la petite fille, et le jour etait a la pure.
+il nous avons r",0.884615,0.541667,1.0
+cold,sample,28,il," d'aller.
+mamants, si il avait dit que je me navue.
+la femme, il faisait fait, elle etait si le pain. il s'etait d'un fasse",0.925926,0.44,1.0
+cold,sample,29,il,"ot de m'avait six heures, par les misere, et que s'il serait coulan, et et se borne.
+j'avais l'honles et la voix, et tout",0.892857,0.269231,0.0
+cold,sample,30,il,"es, que d'un poudre, de la rees de les laitveaux, une cotent de sa voix, et des hatisereau, d'une triin. il tenir pour n",0.807692,0.166667,1.0

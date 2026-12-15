@@ -1,0 +1,25 @@
+id,text,words,chars,raw_chars,tokens,bpc,ppl_char,ppl_token,trigram_hits,trigrams,trigram_rate,oov_words
+1,prenez garde a ce que vous allez dire.,8,36,38,9,1.497983,2.8245,63.6431,6,6,1.0,0
+2,"lui dit un de ces rats, parlez.",7,30,31,11,2.755953,6.755,183.0679,4,5,0.8,0
+3,il fait une chute a menilmontant.,6,31,33,11,3.231509,9.3925,551.4095,2,4,0.5,0
+4,alors la vie lui apparut sous un nouveau jour.,9,41,46,10,1.848742,3.6019,191.3199,4,7,0.571429,0
+5,"il convoitait deja la pairie, et alors.",7,37,39,20,4.692808,25.8628,410.6298,0,5,0.0,1
+6,de l'homme qu'on hait rien ne touche.,9,35,37,12,2.159383,4.4672,78.695,4,7,0.571429,0
+7,c'est une chose qu'il faut que je vous dise.,11,43,44,14,1.444407,2.7215,21.6515,9,9,1.0,0
+8,"a huit heures, les vomissements reparurent.",6,42,43,10,1.799348,3.4806,188.3485,2,4,0.5,0
+9,on le vit pendant une semaine entrer le soir a l'eglise.,12,54,56,13,1.860603,3.6316,212.1084,6,10,0.6,0
+10,"a vingt reprises, il s'enteta.",6,29,30,10,2.378523,5.2,119.2393,2,4,0.5,0
+11,"mon cher enfant, je viens te supplier de revenir aupres de moi.",12,60,63,14,1.726967,3.3103,169.0477,4,10,0.4,0
+12,"la coque en fer et la machine, monsieur.",8,38,40,10,2.021154,4.0591,205.1287,1,6,0.166667,0
+13,"conseil et moi, nous primes deux haches.",7,37,40,13,2.607218,6.0933,171.3193,3,5,0.6,0
+14,il me parut plus sombre que jamais.,7,33,35,7,1.745909,3.3541,300.3939,4,5,0.8,0
+15,"la, je revetis de solides vetements de mer.",8,41,43,18,3.670419,12.7323,328.648,0,6,0.0,1
+16,vous etes bonne et je vous remercie.,7,32,36,9,1.878016,3.6757,102.3515,4,5,0.8,0
+17,ils sortirent de la chambre en meme temps.,8,39,42,9,1.476376,2.7825,84.3098,5,6,0.833333,0
+18,"cela fait, elle se retira a reculons en le regardant toujours.",11,58,62,14,1.663265,3.1673,118.6584,5,9,0.555556,0
+19,"tout en causant, on s'enfonce dans le pays.",9,39,43,13,1.680358,3.2051,32.9242,5,7,0.714286,0
+20,on eut cru voir un epouvantable sauve qui peut.,9,45,47,12,2.375927,5.1907,480.9446,3,7,0.428571,0
+21,"et puis, il ne la voyait plus.",7,28,30,8,2.096557,4.2769,161.7867,5,5,1.0,0
+22,ils etaient arrives au sommet de la colline.,8,41,44,11,1.587348,3.005,60.4001,5,6,0.833333,0
+23,"tout de suite, il reconnut la fine ecriture.",8,40,44,10,1.797757,3.4768,146.122,3,6,0.5,0
+24,marianne fait un mouvement de surprise.,6,38,39,8,1.528042,2.8839,153.086,4,4,1.0,0

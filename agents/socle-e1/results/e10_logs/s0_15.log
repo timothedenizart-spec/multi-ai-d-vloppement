@@ -1,0 +1,10 @@
+step    500 | train 5.308 | bpc 3.621 | lr 1.000 |   62.1s
+step   1000 | train 4.890 | bpc 3.622 | lr 0.999 |  125.0s
+step   1500 | train 4.773 | bpc 3.630 | lr 0.998 |  190.1s
+step   2000 | train 4.713 | bpc 3.638 | lr 0.997 |  257.5s
+step   2500 | train 4.669 | bpc 3.645 | lr 0.995 |  343.0s
+step   3000 | train 4.635 | bpc 3.648 | lr 0.993 |  391.9s
+step   3500 | train 4.609 | bpc 3.650 | lr 0.992 |  442.3s
+step   4000 | train 4.598 | bpc 3.650 | lr 0.989 |  509.3s
+step   4500 | train 4.581 | bpc 3.649 | lr 0.987 |  559.6s
+step   5000 | train 4.564 | bpc 3.647 | lr 0.984 |  618.7s

@@ -1,0 +1,9 @@
+metric,pure_bpe,hybrid_char_fallback
+val_tokens,414822,430669
+val_chars,1474533,1474533
+token_per_char,0.281,0.292
+oov_words,0,2625
+oov_word_rate,0,0.009791
+oov_chars,0,22092
+bpc_15min,2.012171,2.090252
+bpc_60min,,2.040667

@@ -1,0 +1,103 @@
+step    500 | train 4.737 |   92.5s
+step   1000 | train 4.089 |  178.8s
+step   1500 | train 3.891 |  276.7s
+step   2000 | train 3.774 |  371.3s
+step   2500 | train 3.693 |  469.1s
+step   3000 | train 3.635 |  577.9s
+step   3500 | train 3.589 |  681.2s
+step   4000 | train 3.562 |  785.5s
+step   4500 | train 3.531 |  880.5s
+milestone 15 min | step 4628 | bpc 1.919142 |  900.1s
+step   5000 | train 3.505 | 1020.3s
+step   5500 | train 3.493 | 1140.7s
+step   6000 | train 3.471 | 1248.9s
+step   6500 | train 3.453 | 1328.6s
+step   7000 | train 3.446 | 1407.8s
+step   7500 | train 3.434 | 1494.9s
+step   8000 | train 3.424 | 1574.9s
+step   8500 | train 3.406 | 1653.8s
+step   9000 | train 3.394 | 1728.9s
+milestone 30 min | step 9486 | bpc 1.867928 | 1800.1s
+step   9500 | train 3.388 | 1869.8s
+step  10000 | train 3.388 | 1949.5s
+step  10500 | train 3.366 | 2025.8s
+step  11000 | train 3.373 | 2094.7s
+step  11500 | train 3.359 | 2176.9s
+step  12000 | train 3.346 | 2257.1s
+step  12500 | train 3.356 | 2344.3s
+step  13000 | train 3.340 | 2464.6s
+step  13500 | train 3.344 | 2573.6s
+step  14000 | train 3.329 | 2662.2s
+milestone 45 min | step 14194 | bpc 1.850129 | 2700.1s
+step  14500 | train 3.324 | 2810.9s
+step  15000 | train 3.329 | 2883.8s
+step  15500 | train 3.322 | 2964.8s
+step  16000 | train 3.318 | 3035.9s
+step  16500 | train 3.312 | 3116.1s
+step  17000 | train 3.315 | 3198.0s
+step  17500 | train 3.312 | 3266.3s
+step  18000 | train 3.304 | 3332.1s
+step  18500 | train 3.308 | 3403.7s
+step  19000 | train 3.303 | 3472.7s
+step  19500 | train 3.302 | 3538.2s
+milestone 60 min | step 19954 | bpc 1.834803 | 3600.1s
+{
+  "run": "e18_budget_d48_s0",
+  "seed": 0,
+  "minutes": 60.0,
+  "step": 19954,
+  "elapsed_s": 3652.0,
+  "params": 605538,
+  "tokens_seen": 20432896,
+  "chars_seen": 58809133,
+  "stop_reason": "time",
+  "milestones": [
+    {
+      "minutes": 15,
+      "step": 4628,
+      "elapsed_s": 900.1,
+      "tokens_seen": 4739072,
+      "chars_seen": 13640015,
+      "val_bpc": 1.919142,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s0/checkpoint_15.pt"
+    },
+    {
+      "minutes": 30,
+      "step": 9486,
+      "elapsed_s": 1800.1,
+      "tokens_seen": 9713664,
+      "chars_seen": 27961340,
+      "val_bpc": 1.867928,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s0/checkpoint_30.pt"
+    },
+    {
+      "minutes": 45,
+      "step": 14194,
+      "elapsed_s": 2700.1,
+      "tokens_seen": 14534656,
+      "chars_seen": 41836060,
+      "val_bpc": 1.850129,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s0/checkpoint_45.pt"
+    },
+    {
+      "minutes": 60,
+      "step": 19954,
+      "elapsed_s": 3600.1,
+      "tokens_seen": 20432896,
+      "chars_seen": 58809133,
+      "val_bpc": 1.834803,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s0/checkpoint_60.pt"
+    }
+  ],
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "batch_size": 8,
+  "seq_len": 128,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "resumed_from": ""
+}

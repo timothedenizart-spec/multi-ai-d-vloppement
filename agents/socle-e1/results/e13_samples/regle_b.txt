@@ -1,0 +1,5 @@
+Règle B E13, écrite avant lecture.
+Un échantillon vaut 1 si, hors invite « il », il contient un segment de
+4 mots français ou plus, grammaticalement correct, sans mot inventé,
+sans répétition immédiate, avec un sens complet. Les tags de citation
+fautifs et les fragments ne comptent pas. Seuil B : 20 / 30.

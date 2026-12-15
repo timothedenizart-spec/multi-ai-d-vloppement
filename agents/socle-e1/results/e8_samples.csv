@@ -1,0 +1,33 @@
+variant,temperature,sample,seed,word_validity,strict_word_validity,question_marks,trigram_hit_rate,first_fault,sentence_rate,text,no_fault
+bpe,0.7,1,0,0.88,0.88,0,0.173913,3.0,0.0,"il uite, et plus a l'engrot, et m'entend de guerie, il s'echapper et couvert, il lui faire un grosai voulu tu retrouver,",0
+bpe,0.7,2,1,0.961538,0.961538,0,0.458333,3.0,0.0,"il olieur, qu'on dressait qu'il faut comme dans la tante par la, que ses autres de son mouvement, ses bras de l'autre, d",0
+bpe,0.7,3,2,0.925926,0.925926,0,0.32,42.0,1.0,"il '\npar descendre, il y a l'amita, il me renouver. dis, contre l'enterne. il voyait nous n'a pas que je dis, il eut tou",0
+bpe,0.7,4,3,0.807692,0.807692,0,0.458333,3.0,0.0,"il ission dans le coeur, le beaux de ses bras a etre une bonnequer le voyagette, et.\ncleante\nc'est pas.\net il l'eusse l'",0
+bpe,0.7,5,4,0.884615,0.884615,0,0.375,36.0,0.0,"il ' un temps que le silence, que j'eusse, mais et la premiere eve, et et d'un air des la porte, excepte un couguse etai",0
+bpe,0.7,6,5,0.875,0.875,0,0.318182,36.0,0.0,"il ' consuelo. a, cela, ils ne nous ressourg. il ne sera bien de s'indue de ferme, et, de fraipartaires, repondit d'un g",0
+bpe,0.7,7,6,0.884615,0.884615,0,0.291667,3.0,0.0,"il embleonts, il ne crois, mais de coryes et, une demi.\nc' nos un petit vigoires, et il se trouvait, ou j'avais n'ai pas",0
+bpe,0.7,8,7,0.923077,0.923077,0,0.25,52.0,0.0,"il aut, la rue, a son nez, presque je me trouve pas revacer le haut.\nle conseil, dans l'oeil qui me laisser tous les yeu",0
+bpe,0.7,9,8,1.0,1.0,0,0.36,0.0,1.0,"il  ils que l'histoire. plus tout, elle ne se trouvait d'un mot par moi, plus plus de mes levres.\nle baron, j'ai avec ce",1
+bpe,0.7,10,9,0.884615,0.884615,0,0.375,19.0,0.0,"il ete. il s'il se sentions de mon temps la, s'il avait achevait par le tour la pluiement, les mains, et la fenetre, qua",0
+bpe,0.7,11,10,0.892857,0.892857,0,0.5,3.0,1.0,"il ostume.\na lui m'attendilite, et elle se sentable! il avait vu une belle de l'un de la peine peut etre, et, et en le c",0
+bpe,0.7,12,11,0.928571,0.928571,0,0.192308,3.0,0.0,"il ine. il avait a fait s'adressee en partante ou a temps, je pense m'y avons signe, et avec un grand que je m'elle comp",0
+bpe,0.7,13,12,0.962963,0.962963,0,0.44,21.0,1.0,il ain tomba dans un grandoigne pour nos sa foule dans un fils de reve.\nil ne devait besoin de l'air qu'aujourd'hui la f,0
+bpe,0.7,14,13,0.962963,0.962963,0,0.48,65.0,1.0,"il is.\npin, son coeur, comme je suis une curieux une loin de son imagina. durant la peau d'un peu, on n'avait pas a ces ",0
+bpe,0.7,15,14,0.896552,0.896552,0,0.37037,3.0,1.0,"il ot dans le succes s'a, puis. l'un de l'air de l'anglin.\netre a l'homme, son souvenir. elle se tures de la chaleur, ce",0
+bpe,0.7,16,15,0.888889,0.888889,0,0.2,3.0,0.0,"il ot a ses yeux.\nt des volume, et la baste, et la surface de sa rage, dans votre propre, bont oncle, je dois eu plus.\nc",0
+bpe,0.2,1,0,1.0,1.0,0,0.928571,0.0,1.0,"il ' le monde, et le monde, et il etait de la porte, et le soir, et il n'y avait ete, et il ne me faire, et le monde, et",1
+bpe,0.2,2,1,1.0,1.0,0,0.896552,0.0,1.0,"il ' le plus de la vie, et le monde, et il ne n'est pas, et il y avait pas, et le monde, et la main, et qu'il avait eu, ",1
+bpe,0.2,3,2,1.0,1.0,0,0.925926,0.0,1.0,"il '\nc'est pas, et le soir, et il avait ete, et le monde, et le monde, et le comte, et elle n'y avait ete, et la chambre",1
+bpe,0.2,4,3,1.0,1.0,0,0.827586,0.0,1.0,"il 'a pas, et le premier qu'il avait ete, et il ne suis, et il ne sais pas, et il avait ete, et j'ai pas, et le monde, e",1
+bpe,0.2,5,4,1.0,1.0,0,0.965517,0.0,1.0,"il ' le monde, et il se mit a la porte, et il etait la, et l'autre, et je ne sais pas, et il avait ete, et il etait de l",1
+bpe,0.2,6,5,1.0,1.0,0,0.923077,0.0,1.0,"il ' le monde, et le soir, et les yeux, et il avait ete, et le marquis, et l'autre, et il avait ete, et il avait ete, et",1
+bpe,0.2,7,6,1.0,1.0,0,0.896552,0.0,1.0,"il ' le roi, et je ne me dit, et le pont de la porte, et le roi, et de la porte, et la porte, et le monde, et le ciel, e",1
+bpe,0.2,8,7,1.0,1.0,0,0.928571,0.0,1.0,"il ' le monde, et il ne se mit a la tete, il avait ete, et la, et les deux fois, et il se mit a l'autre, et la voiture, ",1
+bpe,0.2,9,8,1.0,1.0,0,0.884615,0.0,1.0,"il ' le coeur.\nle comte, et elle avait ete, et la porte, et le monde, et la tete, et le premier qu'il avait ete, et je n",1
+bpe,0.2,10,9,1.0,1.0,0,0.88,0.0,1.0,"il ' le marquis, et les yeux, et le marquis, et je ne sais pas, et le marquis, et la tete, et les yeux, et il avait ete,",1
+bpe,0.2,11,10,1.0,1.0,0,0.851852,0.0,1.0,"il '\nle, il ne se mit a l'autre, et il avait ete, et l'autre, et l'autre, et les yeux, et le marquis, et le marquis, la ",1
+bpe,0.2,12,11,1.0,1.0,0,0.875,0.0,1.0,"il 'a pas, et il s'en, et l'on ne sais pas, et il ne s'en, et la tete, et il etait dans le jour, et il n'y avait ete, et",1
+bpe,0.2,13,12,1.0,1.0,0,0.92,0.0,1.0,"il ' le prince, et la tete, et le cardinal, et il avait ete, et je ne sais pas, et les femmes, et l'autre, et le temps, ",1
+bpe,0.2,14,13,1.0,1.0,0,0.892857,0.0,1.0,"il ' le capitaine nemo, et je ne lui dit, et la porte, et la main, et il ne ne sais pas, et la, et il ne sais pas, et le",1
+bpe,0.2,15,14,1.0,1.0,0,0.9,0.0,1.0,"il 'a pas, et il se mit a la, et le comte, et il etait de la porte de la fenetre, et il se mit a la main, et il avait et",1
+bpe,0.2,16,15,1.0,1.0,0,0.703704,0.0,1.0,"il ' le roi, et le comte, et il ne me donner dans la vie, et je suis, et la tete, et elle avait ete, il etait de la main",1

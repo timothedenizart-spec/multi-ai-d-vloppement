@@ -1,0 +1,60 @@
+step   500 | train 4.705 | val_bpc 2.272701 |   52.7s
+step  1000 | train 4.036 | val_bpc 2.142973 |  104.7s
+step  1500 | train 3.815 | val_bpc 2.070431 |  156.6s
+step  2000 | train 3.692 | val_bpc 2.022685 |  208.3s
+step  2500 | train 3.619 | val_bpc 2.000575 |  262.6s
+{
+  "run": "e22_lstm_s1",
+  "seed": 1,
+  "d_model": 48,
+  "params": 617153,
+  "param_mb": 2.354,
+  "max_rss_mb": 567.0,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 294.0,
+  "seconds_per_step": 0.105017,
+  "self_refine": false,
+  "improved_lstm": true,
+  "shared_cycle": true,
+  "n_cells": 2,
+  "passes": 2,
+  "tokens_seen": 2867200,
+  "chars_seen": 8254453,
+  "val_bpc": 1.933868,
+  "test_bpc": 2.148826,
+  "train_loss": 3.619035,
+  "last_eval_bpc": 2.000575,
+  "checkpoint": "results/e21_runs/e22_lstm_s1/checkpoint.pt"
+}
+step   500 | train 4.718 | val_bpc 2.274906 |   55.1s
+step  1000 | train 4.032 | val_bpc 2.146457 |  109.6s
+step  1500 | train 3.823 | val_bpc 2.074489 |  167.5s
+step  2000 | train 3.691 | val_bpc 2.029194 |  226.8s
+step  2500 | train 3.622 | val_bpc 1.990607 |  296.8s
+{
+  "run": "e22_lstm_s2",
+  "seed": 2,
+  "d_model": 48,
+  "params": 617153,
+  "param_mb": 2.354,
+  "max_rss_mb": 570.7,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 337.3,
+  "seconds_per_step": 0.120462,
+  "self_refine": false,
+  "improved_lstm": true,
+  "shared_cycle": true,
+  "n_cells": 2,
+  "passes": 2,
+  "tokens_seen": 2867200,
+  "chars_seen": 8256922,
+  "val_bpc": 1.934258,
+  "test_bpc": 2.177936,
+  "train_loss": 3.622166,
+  "last_eval_bpc": 1.990607,
+  "checkpoint": "results/e21_runs/e22_lstm_s2/checkpoint.pt"
+}

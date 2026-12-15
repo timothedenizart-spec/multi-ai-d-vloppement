@@ -1,0 +1,6 @@
+kind,bpc,detail
+uniform_byte,5.044394,33-symbol uniform
+char3gram,2.587247,same 32 windows
+char3gram_full,2.287597,full validation
+uniform_bpe,3.366266,log2(4000)/3.555 chars per token
+uniform_word,5.08833,log2(8000)/2.548 chars per token

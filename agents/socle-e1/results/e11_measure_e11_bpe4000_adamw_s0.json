@@ -1,0 +1,29 @@
+{
+  "run": "e11_bpe4000_adamw_s0",
+  "formula": "bpc = sum NLL nats / (source_chars * ln 2); bpc = bits_per_token / chars_per_token",
+  "validation": {
+    "nll_nats": 2156295.485229492,
+    "tokens": 427264,
+    "chars": 1462968,
+    "bits_per_token": 7.280924213675502,
+    "chars_per_token": 3.4240375973636907,
+    "bpc": 2.1264147973379113
+  },
+  "test": {
+    "nll_nats": 2510.0248413085938,
+    "tokens": 422,
+    "chars": 1608,
+    "bpc": 2.2519902929502584
+  },
+  "stored": {
+    "val_bpc": 2.126415,
+    "val_nll_nats": 2156295.4877929688,
+    "val_tokens": 427264,
+    "val_chars": 1462968,
+    "test_bpc": 2.25199
+  },
+  "check": {
+    "val_bpc_match": true,
+    "test_bpc_match": true
+  }
+}

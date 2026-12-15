@@ -1,0 +1,41 @@
+id,text,chars,tokens,nll_nats,bpc,ppl_char
+1,la petite fille pose un livre sur la table.,41,11,44.541294,1.567305,2.963506
+2,mon voisin cultive des tomates derriere sa maison.,47,21,107.08757,3.287121,9.761626
+3,le train vert arrive avec un peu de retard.,41,13,56.173176,1.976604,3.935656
+4,nous cherchons une cle sous le banc du jardin.,45,15,56.445328,1.809631,3.505526
+5,elle ecrit une lettre a sa cousine de lyon.,39,15,51.242989,1.89559,3.720741
+6,le chien noir dort au pied du vieux mur.,38,12,55.339901,2.101016,4.290113
+7,ce matin le boulanger a prepare du pain chaud.,44,15,62.84771,2.060684,4.171839
+8,les enfants courent autour de la vieille ecole.,44,13,53.160019,1.743039,3.347394
+9,un homme porte une caisse jusqu au grenier.,41,11,65.498055,2.304725,4.940732
+10,la pluie tombe doucement sur les toits gris.,42,16,51.13319,1.756419,3.378585
+11,il faut fermer la porte avant de partir.,38,10,44.007629,1.670779,3.183864
+12,ma soeur range ses chaussures dans le placard.,44,15,74.18187,2.432314,5.397585
+13,le facteur passe devant la maison chaque matin.,45,10,53.178711,1.704904,3.260072
+14,nous avons vu un oiseau sur la branche.,38,13,45.652512,1.733228,3.324708
+15,le vieux chat cherche un coin chaud.,34,11,56.127544,2.381616,5.2112
+16,elle prepare une soupe avec des legumes du jardin.,46,16,52.620201,1.650324,3.139041
+17,les voyageurs attendent le bateau sur le quai.,43,15,51.776981,1.737172,3.33381
+18,un enfant dessine une maison au crayon rouge.,43,14,61.631107,2.067788,4.192434
+19,le vent pousse les feuilles vers la riviere.,42,13,50.78231,1.744366,3.350477
+20,mon oncle repare une chaise dans son atelier.,42,14,56.53199,1.941867,3.842026
+21,la lune brille au dessus des champs.,34,10,41.816006,1.774345,3.420828
+22,ils prennent le chemin qui longe le bois.,38,14,53.474052,2.030178,4.084551
+23,le marchand vend des pommes et des poires.,40,14,60.613632,2.186175,4.550972
+24,je range mes livres sur l etagere du haut.,40,13,77.849976,2.807844,7.002375
+25,la voisine arrose les fleurs avant le repas.,42,13,53.639122,1.842498,3.586303
+26,un chat gris dort sur le fauteuil.,32,12,47.343346,2.134438,4.39066
+27,nous entendons une cloche au loin.,33,11,41.921795,1.832738,3.562126
+28,le cuisinier coupe des carottes dans la cuisine.,46,22,111.12207,3.485114,11.197574
+29,elle ouvre la fenetre pour laisser entrer l air.,44,14,62.103596,2.036285,4.10188
+30,les eleves lisent un texte court en classe.,40,17,75.529625,2.724155,6.607733
+31,le berger marche avec son chien dans la plaine.,45,14,54.13686,1.735622,3.33023
+32,un bateau blanc quitte le port ce soir.,37,12,51.878082,2.022818,4.063767
+33,la serveuse apporte deux tasses sur le plateau.,45,21,130.417282,4.181164,18.140769
+34,il pleut sans arret depuis hier soir.,35,10,54.409451,2.24275,4.732983
+35,mon pere plante un arbre pres du mur.,34,10,49.072823,2.082268,4.234725
+36,les oiseaux chantent dans le jardin calme.,39,14,45.188141,1.671608,3.185694
+37,elle prend un parapluie avant de sortir.,36,13,43.764359,1.753851,3.372575
+38,le garcon remplit un seau avec de l eau.,38,14,75.599945,2.870202,7.311674
+39,nous regardons les nuages depuis la fenetre.,43,13,44.585789,1.4959,2.8204
+40,la vieille dame tricote pres de la cheminee.,42,16,62.837852,2.158473,4.46442

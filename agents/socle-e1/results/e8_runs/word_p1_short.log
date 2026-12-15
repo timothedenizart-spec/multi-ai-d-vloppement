@@ -1,0 +1,30 @@
+step     0 | train    nan | val  9.646 | bpc 5.358 |    2.5s
+step   100 | train  6.572 | val  4.132 | bpc 2.295 |   28.0s
+step   200 | train  3.552 | val  3.383 | bpc 1.879 |   50.2s
+step   300 | train  3.252 | val  3.220 | bpc 1.788 |   76.5s
+step   400 | train  3.134 | val  3.147 | bpc 1.748 |  100.3s
+step   500 | train  3.071 | val  3.107 | bpc 1.726 |  126.7s
+step   600 | train  3.045 | val  3.062 | bpc 1.701 |  153.1s
+step   700 | train  3.018 | val  3.036 | bpc 1.686 |  178.6s
+step   707 | train  2.996 | val  3.034 | bpc 1.685 |  182.4s
+{
+  "run": "word_p1_short",
+  "variant": "word",
+  "seed": 0,
+  "data": "data/corpus/tok_word.pt",
+  "params": 125096,
+  "minutes": 3.04,
+  "steps": 707,
+  "elapsed_s": 182.4,
+  "tokens_seen": 723968,
+  "chars_seen": 1921588,
+  "tokens_per_s": 3968.42,
+  "chars_per_s": 10533.16,
+  "val_bpc_32": 1.68512,
+  "val_bpc_full": 1.68021,
+  "stop_reason": "time",
+  "best_step": 707,
+  "checkpoint": "results/e8_runs/word_p1_short/checkpoint.pt",
+  "notes": "pulse"
+}
+P1S_EXIT 0

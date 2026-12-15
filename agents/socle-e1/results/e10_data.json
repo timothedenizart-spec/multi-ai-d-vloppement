@@ -1,0 +1,22 @@
+{
+  "vocab": 1024,
+  "known_words": 55739,
+  "train_chars": 13251160,
+  "val_chars": 1474533,
+  "train_tokens": 4603786,
+  "val_tokens": 527089,
+  "train_token_per_char": 0.3474251310828637,
+  "val_token_per_char": 0.35746165057004486,
+  "val_oov_words": 2625,
+  "val_oov_chars": 22092,
+  "val_oov_rate": 0.009791451410155506,
+  "test_chars": 1751,
+  "test_tokens": 629,
+  "test_oov_words": 3,
+  "test_oov_chars": 23,
+  "test_oov_rate": 0.009316770186335404,
+  "test_trigram_hits": 59,
+  "test_trigrams": 242,
+  "test_trigram_rate": 0.24380165289256198,
+  "test_sha256": "1153f2ff98ed8f64e2b2c0ebefd2359f1995375073cc822156272049315b5c30"
+}

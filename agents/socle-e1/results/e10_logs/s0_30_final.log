@@ -1,0 +1,42 @@
+resume seed 0: step 7398, 900.1s
+step   7500 | train 4.515 | bpc 3.645 | lr 0.965 |  911.3s
+step   8000 | train 4.503 | bpc 3.645 | lr 0.960 |  969.0s
+step   8500 | train 4.491 | bpc 3.644 | lr 0.956 | 1026.9s
+step   9000 | train 4.481 | bpc 3.643 | lr 0.951 | 1084.7s
+step   9500 | train 4.472 | bpc 3.642 | lr 0.945 | 1147.7s
+step  10000 | train 4.476 | bpc 3.641 | lr 0.938 | 1221.4s
+step  10500 | train 4.455 | bpc 3.640 | lr 0.930 | 1293.8s
+step  11000 | train 4.455 | bpc 3.640 | lr 0.921 | 1375.8s
+step  11500 | train 4.442 | bpc 3.639 | lr 0.913 | 1453.0s
+step  12000 | train 4.438 | bpc 3.639 | lr 0.904 | 1523.3s
+step  12500 | train 4.440 | bpc 3.638 | lr 0.896 | 1591.1s
+step  13000 | train 4.417 | bpc 3.638 | lr 0.888 | 1654.2s
+step  13500 | train 4.432 | bpc 3.638 | lr 0.879 | 1721.8s
+step  14000 | train 4.416 | bpc 3.638 | lr 0.871 | 1778.9s
+{
+  "run": "e10_s0",
+  "seed": 0,
+  "target_minutes": 30.0,
+  "session_elapsed_s": 900.0,
+  "total_elapsed_s": 1800.1,
+  "step": 14170,
+  "tokens_seen": 14510080,
+  "chars_seen": 41765002,
+  "params": 125104,
+  "val_bpc_eval": 3.637873,
+  "val_bpc_full": 3.618775,
+  "bits_per_token": 10.123535,
+  "stop_reason": "time",
+  "best_step": 14170,
+  "checkpoint": "results/e10_runs/s0/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791,
+  "test_bpc": 3.461376,
+  "test_ppl_char": 11.0148,
+  "test_trigram_rate": 0.243802
+}
+{
+  "sample_file": "results/e10_samples/s0_30.0.txt",
+  "sample_csv": "results/e10_samples_s0_30.0.csv"
+}

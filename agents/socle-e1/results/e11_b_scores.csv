@@ -1,0 +1,3 @@
+run,seed,b_correct,b_total,note
+e11_arch_d16_s0,0,2,30,manual read; samples 01 and 23 contain a correct 4+ word segment; threshold 20
+e11_arch_d16_s1,1,0,30,manual read; only quotation tags/fragments, no complete 4-word segment; threshold 20

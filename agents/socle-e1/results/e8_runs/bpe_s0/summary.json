@@ -1,0 +1,20 @@
+{
+  "run": "bpe_s0",
+  "variant": "bpe",
+  "seed": 0,
+  "data": "data/corpus2/tok_bpe.pt",
+  "params": 125104,
+  "minutes": 5.0,
+  "steps": 4675,
+  "elapsed_s": 922.0,
+  "tokens_seen": 4787200,
+  "chars_seen": 17060946,
+  "tokens_per_s": 5192.23,
+  "chars_per_s": 18504.44,
+  "val_bpc_32": 2.020852,
+  "val_bpc_full": 2.012171,
+  "stop_reason": "time",
+  "best_step": 4675,
+  "checkpoint": "results/e8_runs/bpe_s0/checkpoint.pt",
+  "notes": "pulse"
+}

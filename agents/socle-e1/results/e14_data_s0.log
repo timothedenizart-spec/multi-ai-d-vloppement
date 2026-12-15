@@ -1,0 +1,25 @@
+filtered: 9402/129735 sentences, 378322 chars, 125430 tokens
+/workspace/chats/a23a42a9181a2205276a6cff/experiments/e14_data.py:174: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  writer.writerow({"step": step, "train_loss": round(float(loss), 6),
+step 500 val_bpc 2.432592 279.4s
+step 1000 val_bpc 2.477190 608.2s
+step 1500 val_bpc 2.504736 907.6s
+{
+  "run": "e14_data_filtered_s0",
+  "init": "results/e13_runs/s0/current_120.pt",
+  "seed": 0,
+  "minutes": 15.0,
+  "step": 1500,
+  "elapsed_s": 906.2,
+  "params": 125104,
+  "val_bpc": 2.460082,
+  "test_bpc": 2.427238,
+  "test_ppl_char": 5.3786,
+  "sentences_total": 129735,
+  "sentences_kept": 9402,
+  "train_chars": 378322,
+  "train_tokens": 125430,
+  "samples_txt": "results/e14_runs/data_filtered_s0/samples.txt",
+  "samples_csv": "results/e14_runs/data_filtered_s0/samples.csv"
+}

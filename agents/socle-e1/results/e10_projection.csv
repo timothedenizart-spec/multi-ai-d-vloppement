@@ -1,0 +1,2 @@
+status,reason,hours_point,hours_p05,hours_p95,slope_seed_0,last_seed_0,slope_seed_1,last_seed_1
+aucune projection credible,"B is flat or does not rise (last by seed: {0: 0.0, 1: 0.0}); the recipe or the model size must change, not the duration",,,,0.0,0.0,0.0,0.0

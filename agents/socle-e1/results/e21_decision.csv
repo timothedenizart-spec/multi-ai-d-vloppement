@@ -1,0 +1,5 @@
+run,control_top1_p1,top1_p1,delta_top1_points,control_bpc,val_bpc,delta_bpc,control_test_bpc,test_bpc,delta_test_bpc,test_bpc_pass,teacher_exact_30,criterion_top1,criterion_teacher,criterion_bpc,retained,reasons,note
+b_self,0.025,0.035,1.0,1.972247,1.963683,-0.008564,2.193953,2.179208,-0.014745,0,0,0,0,0,0,none,rejected
+c_lstm,0.025,0.03,0.5,1.972247,1.932749,-0.039498,2.193953,2.139791,-0.054162,1,0,0,0,0,0,none,validation_rejected;test_bpc_pass
+c_lstm_unshared,0.025,0.03,0.5,1.972247,1.929357,-0.04289,2.193953,2.154146,-0.039807,0,0,0,0,0,0,none,rejected
+d_both,0.025,0.035,1.0,1.972247,1.928675,-0.043572,2.193953,2.169444,-0.024509,0,0,0,0,0,0,none,rejected

@@ -1,0 +1,20 @@
+{
+  "run": "scale_d8",
+  "variant": "word",
+  "seed": 0,
+  "data": "data/corpus2/tok_word.pt",
+  "params": 137288,
+  "minutes": 3.06,
+  "steps": 581,
+  "elapsed_s": 183.7,
+  "tokens_seen": 594944,
+  "chars_seen": 1514472,
+  "tokens_per_s": 3238.44,
+  "chars_per_s": 8243.67,
+  "val_bpc_32": 1.741555,
+  "val_bpc_full": 1.720105,
+  "stop_reason": "time",
+  "best_step": 581,
+  "checkpoint": "results/e8_runs/scale_d8/checkpoint.pt",
+  "notes": "scale"
+}

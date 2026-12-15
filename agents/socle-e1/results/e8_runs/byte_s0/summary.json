@@ -1,0 +1,20 @@
+{
+  "run": "byte_s0",
+  "variant": "byte",
+  "seed": 0,
+  "data": "data/corpus2/tok_byte.pt",
+  "params": 125040,
+  "minutes": 10.0,
+  "steps": 2256,
+  "elapsed_s": 603.0,
+  "tokens_seen": 2310144,
+  "chars_seen": 2310144,
+  "tokens_per_s": 3831.23,
+  "chars_per_s": 3831.23,
+  "val_bpc_32": 2.336743,
+  "val_bpc_full": 2.299101,
+  "stop_reason": "time",
+  "best_step": 2200,
+  "checkpoint": "results/e8_runs/byte_s0/checkpoint.pt",
+  "notes": "pulse"
+}

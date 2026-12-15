@@ -1,0 +1,41 @@
+id,text,chars,tokens,bpc,ppl_char,trigram_hits,trigrams
+1,la petite fille pose un livre sur la table.,41,11,2.842946,7.1748,4,7
+2,mon voisin cultive des tomates derriere sa maison.,47,21,4.431457,21.5775,1,6
+3,le train vert arrive avec un peu de retard.,41,13,3.167073,8.9822,2,7
+4,nous cherchons une cle sous le banc du jardin.,45,15,3.394356,10.5148,4,7
+5,elle ecrit une lettre a sa cousine de lyon.,39,15,3.955971,15.5191,3,7
+6,le chien noir dort au pied du vieux mur.,38,12,3.05814,8.329,1,7
+7,ce matin le boulanger a prepare du pain chaud.,44,15,3.424787,10.739,3,7
+8,les enfants courent autour de la vieille ecole.,44,13,3.060019,8.3398,2,6
+9,un homme porte une caisse jusqu au grenier.,41,11,2.614014,6.122,0,6
+10,la pluie tombe doucement sur les toits gris.,42,16,3.85133,14.4333,2,6
+11,il faut fermer la porte avant de partir.,38,10,2.618466,6.141,3,6
+12,ma soeur range ses chaussures dans le placard.,44,15,3.477639,11.1397,1,6
+13,le facteur passe devant la maison chaque matin.,45,10,2.126969,4.368,2,6
+14,nous avons vu un oiseau sur la branche.,38,13,3.441629,10.8651,2,6
+15,le vieux chat cherche un coin chaud.,34,11,3.162377,8.953,1,5
+16,elle prepare une soupe avec des legumes du jardin.,46,16,3.442502,10.8717,0,7
+17,les voyageurs attendent le bateau sur le quai.,43,15,3.495423,11.2779,1,6
+18,un enfant dessine une maison au crayon rouge.,43,14,3.429061,10.7709,0,6
+19,le vent pousse les feuilles vers la riviere.,42,13,3.207953,9.2404,1,6
+20,mon oncle repare une chaise dans son atelier.,42,14,3.324105,10.0151,1,6
+21,la lune brille au dessus des champs.,34,10,2.953453,7.746,1,5
+22,ils prennent le chemin qui longe le bois.,38,14,3.758628,13.535,2,6
+23,le marchand vend des pommes et des poires.,40,14,3.238986,9.4413,1,6
+24,je range mes livres sur l etagere du haut.,40,13,3.340234,10.1277,1,7
+25,la voisine arrose les fleurs avant le repas.,42,13,3.177929,9.0501,1,6
+26,un chat gris dort sur le fauteuil.,32,12,3.79014,13.8339,1,5
+27,nous entendons une cloche au loin.,33,11,3.414677,10.664,0,4
+28,le cuisinier coupe des carottes dans la cuisine.,46,22,4.775632,27.391,1,6
+29,elle ouvre la fenetre pour laisser entrer l air.,44,14,3.19628,9.1659,3,7
+30,les eleves lisent un texte court en classe.,40,17,4.277641,19.3954,0,6
+31,le berger marche avec son chien dans la plaine.,45,14,3.146366,8.8542,3,7
+32,un bateau blanc quitte le port ce soir.,37,12,3.212539,9.2698,0,6
+33,la serveuse apporte deux tasses sur le plateau.,45,21,4.553946,23.4895,1,6
+34,il pleut sans arret depuis hier soir.,35,10,2.979704,7.8882,1,5
+35,mon pere plante un arbre pres du mur.,34,10,2.845487,7.1875,1,6
+36,les oiseaux chantent dans le jardin calme.,39,14,3.505342,11.3557,1,5
+37,elle prend un parapluie avant de sortir.,36,13,3.690277,12.9087,1,5
+38,le garcon remplit un seau avec de l eau.,38,14,3.760114,13.549,2,7
+39,nous regardons les nuages depuis la fenetre.,43,13,3.195605,9.1616,1,5
+40,la vieille dame tricote pres de la cheminee.,42,16,3.826189,14.184,3,6

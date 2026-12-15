@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P.U.L.S.E. — parlez-lui</title>
+  <meta name="description" content="Interface locale pour parler à P.U.L.S.E., petit modèle CPU de 106 037 paramètres.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><path d="M4 23h7l3-8 4 17 4-22 4 17 3-4h7"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>P.U.L.S.E.</h1>
+          <p>petit modèle, vraies mesures</p>
+        </div>
+      </div>
+
+      <section class="card model-card" aria-label="Fiche du modèle">
+        <div class="card-head">
+          <span>Cerveau</span>
+          <span class="dot" id="status-dot" aria-hidden="true"></span>
+        </div>
+        <dl class="stats">
+          <div><dt>Paramètres</dt><dd id="stat-params">—</dd></div>
+          <div><dt>Matériel</dt><dd>CPU · 1 thread</dd></div>
+          <div><dt>Copie exacte</dt><dd id="stat-copy">—</dd></div>
+          <div><dt>Chaîne de 3</dt><dd id="stat-compose">—</dd></div>
+        </dl>
+        <p class="card-note" id="stat-note">Chiffres mesurés sur des données tenues à l'écart.</p>
+      </section>
+
+      <section class="skills" aria-label="Compétences">
+        <h2>Ce qu'il sait faire</h2>
+        <div class="skill">
+          <span class="skill-icon" aria-hidden="true">↺</span>
+          <div><strong>Répéter</strong><p>Recopie jusqu'à 16 lettres, une par une.</p></div>
+        </div>
+        <div class="skill">
+          <span class="skill-icon" aria-hidden="true">⇄</span>
+          <div><strong>Enchaîner</strong><p>Applique trois règles fixes à une lettre.</p></div>
+        </div>
+        <div class="skill">
+          <span class="skill-icon" aria-hidden="true">∅</span>
+          <div><strong>Le reste</strong><p>Il ne comprend pas le sens. Il répète.</p></div>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        P.U.L.S.E. n'est pas un modèle de langage. Chaque réponse du modèle vient
+        d'un passage réel dans le réseau de neurones. Les messages d'aide et les
+        erreurs sont produits par l'interface, et le disent.
+      </p>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="avatar" aria-hidden="true"><span></span></div>
+        <div class="who">
+          <strong>P.U.L.S.E.</strong>
+          <span id="top-status">connexion…</span>
+        </div>
+        <span class="mobile-meta" id="mobile-meta"></span>
+        <button class="ghost" id="help-btn" type="button">Aide</button>
+      </header>
+
+      <div class="chat" id="chat" aria-live="polite" aria-label="Conversation">
+        <div class="empty" id="empty">
+          <div class="orb" aria-hidden="true">
+            <svg viewBox="0 0 220 80" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="pulse-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#5eead4" stop-opacity=".2"/>
+                  <stop offset=".45" stop-color="#5eead4"/>
+                  <stop offset="1" stop-color="#38bdf8"/>
+                </linearGradient>
+              </defs>
+              <path class="pulse-line" d="M0 40h34l7 0 5-22 8 44 7-34 6 24 4-12h18l6 0 5-16 8 34 6-26 4 8h22l7 0 5-14 8 30 6-20 4 4h40"/>
+            </svg>
+          </div>
+          <h2>Parlez-lui simplement.</h2>
+          <p>Il ne comprend pas le sens. Mais il fait deux choses pour de vrai :
+            il répète, et il enchaîne trois règles. Tout le reste, il le répète aussi.</p>
+          <div class="suggestions">
+            <button type="button" data-send="Répète BONJOUR">« Répète BONJOUR »</button>
+            <button type="button" data-send="Chaîne 1 2 3 puis A">« Chaîne 1 2 3 puis A »</button>
+            <button type="button" data-send="Qu'est-ce que tu sais faire ?">« Qu'est-ce que tu sais faire ? »</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="input-wrap">
+          <textarea id="input" rows="1" maxlength="200" placeholder="Écrivez quelque chose…"
+                    aria-label="Votre message" disabled></textarea>
+          <span class="counter" aria-hidden="true"><span id="counter">0</span>/16</span>
+        </div>
+        <button type="submit" id="send" aria-label="Envoyer le message" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="hint">Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne · 16 lettres lues au maximum</p>
+      </form>
+    </main>
+  </div>
+
+  <div class="boot" id="boot">
+    <div class="boot-card">
+      <div class="boot-orb" aria-hidden="true">
+        <svg viewBox="0 0 120 40"><path d="M2 21h16l5-10 6 20 6-26 6 20 5-6h14"/></svg>
+      </div>
+      <p class="boot-kicker">P.U.L.S.E. · CPU</p>
+      <h2 id="boot-title">Réveil du modèle</h2>
+      <p class="boot-msg" id="boot-msg">Connexion au serveur local…</p>
+      <div class="boot-bar"><i id="boot-bar"></i></div>
+      <div class="boot-row"><span id="boot-pct">0 %</span><span>deux petits modèles</span></div>
+      <p class="boot-note" id="boot-note">
+        Premier lancement : les poids s'entraînent puis sont gardés dans
+        <code>data/chat/</code>. Ensuite, le démarrage prend moins d'une seconde.
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

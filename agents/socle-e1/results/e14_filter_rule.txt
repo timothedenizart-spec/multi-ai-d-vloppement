@@ -1,0 +1,6 @@
+Filtre E14, écrit avant le run.
+Phrase retenue si : 5 à 12 mots (maximum fixé à 12), 90 caractères au plus,
+aucune virgule, aucun chiffre, aucun guillemet, aucun deux-points ou
+point-virgule, tous les mots dans le dictionnaire français fourni,
+aucun mot de plus de 12 lettres, aucune répétition immédiate du même mot.
+Les phrases sont jointes par un espace. Validation et test inchangés.

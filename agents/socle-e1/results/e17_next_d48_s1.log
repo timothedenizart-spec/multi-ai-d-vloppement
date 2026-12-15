@@ -1,0 +1,42 @@
+step   500 | train 4.726 | val_bpc 2.287377 |   63.2s
+step  1000 | train 4.102 | val_bpc 2.176516 |  124.2s
+step  1500 | train 3.893 | val_bpc 2.109071 |  185.5s
+step  2000 | train 3.768 | val_bpc 2.063826 |  256.2s
+step  2500 | train 3.693 | val_bpc 2.039546 |  330.2s
+step  3000 | train 3.627 | val_bpc 2.021700 |  403.7s
+step  3500 | train 3.594 | val_bpc 2.005095 |  479.1s
+step  4000 | train 3.563 | val_bpc 1.989181 |  550.9s
+step  4500 | train 3.524 | val_bpc 1.979597 |  624.8s
+step  5000 | train 3.507 | val_bpc 1.965926 |  691.4s
+step  5500 | train 3.487 | val_bpc 1.964700 |  778.0s
+{
+  "run": "e17_next_d48_s1",
+  "objective": "next",
+  "seed": 1,
+  "d_model": 48,
+  "params": 605538,
+  "horizons": 1,
+  "step": 5500,
+  "planned_steps": 5500,
+  "stop_reason": "steps",
+  "elapsed_s": 778.0,
+  "tokens_seen": 5632000,
+  "target_positions": 5632000,
+  "chars_seen": 16212943,
+  "target_chars_seen": 16212943,
+  "context_chars_seen": 16212943,
+  "val_bpc": 1.904859,
+  "test_bpc": 2.122702,
+  "train_loss": 3.487095,
+  "last_eval_bpc": 1.9647,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "batch_size": 8,
+  "seq_len": 128,
+  "checkpoint": "results/e17_runs/e17_next_d48_s1/checkpoint.pt",
+  "samples": "results/e17_runs/e17_next_d48_s1/samples.txt",
+  "samples_csv": "results/e17_runs/e17_next_d48_s1/samples.csv"
+}

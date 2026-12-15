@@ -1,0 +1,36 @@
+step   500 | train 4.737 | val_bpc 2.286624 |   98.8s
+step  1000 | train 4.089 | val_bpc 2.174781 |  190.6s
+step  1500 | train 3.891 | val_bpc 2.101298 |  277.0s
+step  2000 | train 3.774 | val_bpc 2.061529 |  366.0s
+step  2500 | train 3.693 | val_bpc 2.032323 |  450.2s
+{
+  "run": "e17_next2800_d48_s0",
+  "objective": "next",
+  "seed": 0,
+  "d_model": 48,
+  "params": 605538,
+  "horizons": 1,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 497.5,
+  "tokens_seen": 2867200,
+  "target_positions": 2867200,
+  "chars_seen": 8252209,
+  "target_chars_seen": 8252209,
+  "context_chars_seen": 8252209,
+  "val_bpc": 1.972247,
+  "test_bpc": 2.193953,
+  "train_loss": 3.692543,
+  "last_eval_bpc": 2.032323,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "batch_size": 8,
+  "seq_len": 128,
+  "checkpoint": "results/e17_runs/e17_next2800_d48_s0/checkpoint.pt",
+  "samples": "results/e17_runs/e17_next2800_d48_s0/samples.txt",
+  "samples_csv": "results/e17_runs/e17_next2800_d48_s0/samples.csv"
+}

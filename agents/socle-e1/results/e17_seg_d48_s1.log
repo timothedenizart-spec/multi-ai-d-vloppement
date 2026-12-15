@@ -1,0 +1,36 @@
+step   500 | train 23.407 | val_bpc 2.783516 |  102.0s
+step  1000 | train 22.615 | val_bpc 2.503755 |  237.2s
+step  1500 | train 21.942 | val_bpc 2.299422 |  366.7s
+step  2000 | train 21.370 | val_bpc 2.174271 |  474.5s
+step  2500 | train 21.065 | val_bpc 2.115516 |  570.5s
+{
+  "run": "e17_seg_d48_s1",
+  "objective": "segment",
+  "seed": 1,
+  "d_model": 48,
+  "params": 605730,
+  "horizons": 4,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 624.2,
+  "tokens_seen": 2867200,
+  "target_positions": 11468800,
+  "chars_seen": 8254645,
+  "target_chars_seen": 33018098,
+  "context_chars_seen": 8512310,
+  "val_bpc": 2.035326,
+  "test_bpc": 2.269437,
+  "train_loss": 21.06457,
+  "last_eval_bpc": 2.115516,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "grad_clip": 4.0,
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "batch_size": 8,
+  "seq_len": 128,
+  "checkpoint": "results/e17_runs/e17_seg_d48_s1/checkpoint.pt",
+  "samples": "results/e17_runs/e17_seg_d48_s1/samples.txt",
+  "samples_csv": "results/e17_runs/e17_seg_d48_s1/samples.csv"
+}

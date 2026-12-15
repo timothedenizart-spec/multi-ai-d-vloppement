@@ -1,0 +1,32 @@
+{
+  "decoder": "greedy",
+  "exact": 0,
+  "n": 32,
+  "candidate_exact": 0,
+  "top1": [
+    0.0625,
+    0.0625,
+    0.0,
+    0.0
+  ],
+  "paths_scored_per_phrase": 4.0,
+  "sampling_forwards_per_phrase": 0.0,
+  "final_candidates_per_phrase": 1.0,
+  "seconds": 0.6670646667480469,
+  "max_rss_mb": 321.7,
+  "split": "test",
+  "teacher_exact": 0,
+  "teacher_top1": [
+    0.0625,
+    0.09375,
+    0.3125,
+    0.1875
+  ],
+  "teacher_top1_counts": [
+    2,
+    3,
+    10,
+    6
+  ],
+  "checkpoint": "results/e17_runs/e22_ctrl_s2/checkpoint.pt"
+}

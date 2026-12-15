@@ -1,0 +1,2 @@
+minutes,step,elapsed_s,tokens_seen,chars_seen,val_bpc,params,checkpoint
+15,4777,900.1,4891648,14079132,1.916788,605538,results/e18_runs/e18_budget_d48_s0/checkpoint_15.pt

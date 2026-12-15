@@ -1,0 +1,58 @@
+sample,text,word_validity,trigram_hit_rate,sentence_rate
+1,"il otton, d'harchevees que les emis, le roi, dit il.
+le s'etait habit de la verite, et, et la clotisme, j'etait cru je n",0.888889,0.16,0.0
+2,"il ailleurs, aime en c'etait bien mettre une jeune garcon c'est bien bien que d'un air que la fois seduction, de la.
+on ",1.0,0.416667,1.0
+3,"il o, comme la honte de la plaine, mais il a le t'antee, la langue.
+il y le m'etait vu a la veuve. en cela comme coup, a",0.966667,0.357143,1.0
+4,"il rait a cette borer, les banite pour l'offrit. mais en riant qu'il y avait dans un mot, on n'avait pas mieux donner la",0.888889,0.4,1.0
+5,"il ors du lendemain, il y avait tres courait.
+le van.
+un homme qu'aucune nouvelle, mais et aussi.
+le crois, la table, et",0.958333,0.272727,1.0
+6,"il otton, je vais, le suivue.
+la montagne, au grand d'ailleurs, s'approchantz!
+c'etait un vaste et n'est pas bien peu de",0.88,0.391304,1.0
+7,"il ailleurs, on y entrait plus loin, il ne me dit ce que j'ai pas que, en lui lui etait convainsion, ils la traversernit",0.92,0.391304,0.0
+8,"il ais que de joie, ce moment qu'il le diable de se reveelle, la tete.
+la chose.
+que jeanne, dit le jour du serre comme ",0.961538,0.333333,1.0
+9,"il ailleurs, et l'het. mais je ne me rappun, le clane, du jetaidribes, je ne levait la petite soeur, la femme de la haut",0.84,0.26087,0.0
+10,"il ailleurs, c'est qu'elle ne lui avait ete la regretsant, elle etait d'une piece et toutes la prevenait de cette convai",0.875,0.545455,0.0
+11,"il europez, le jouette, leurs viniers, la charge, dit on! je ne sais jamais? les yeux, de l'autre.
+pendant la dire bien ",0.869565,0.333333,1.0
+12,"il emis, concore de la des yeux, les deux annees? comme un homme, la tristesse, il y eut eu sa main a la goutte, des gat",0.923077,0.583333,0.0
+13,"il ottus, le souvenir d'une voix qui y apporta en le secours. le grand moins, vous avez vu dans un petit enfant, consult",0.916667,0.363636,0.0
+14,"il ailleurs, elle en presence du roi s'amertement, et,
+les paysos, elle avait la robe de la place et ces frotte, ils ont",0.916667,0.409091,0.0
+15,"il unis de fatigue, dit le premier roi, messieurs. un pretexte ou un fils de l'air, il ne me regarde pas l'air, s'il eta",1.0,0.44,1.0
+16,"il ombres a reveiller.
+le lendemain sur la chambre.
+eh bien! si voustoutredra, la roilement?
+mais la jeune, j'ai en dang",0.909091,0.45,1.0
+17,"il europe. le nous, je la regolier, je m'en aiguine,.
+d'artagnan etait ce que j'avais sans jamais, j'ai eu mon droit et ",0.923077,0.458333,1.0
+18,"il ailleurs, t'en joue, il y etait tres, dit charles.
+c'est.
+la fille! vous voudrez, vous avez raison, si, je suis il n'",1.0,0.478261,1.0
+19,"il ottons, les se rencontrer, un grand petit coup de temps a les seche.
+il est jacques
+dans lui que d'habit l'autre, qui",0.96,0.173913,1.0
+20,"il ailleurs, je t'avais jamais la recompquee, et le ciel.
+demme, la misere, que j'espere bien, une table, un petit paysa",0.869565,0.333333,0.0
+21,"il ottorations, et elle, j'ai le roi de l'un a la laquais le lendemain, mais le meme chose, mais soles, il faut plutot d",0.923077,0.416667,0.0
+22,"il ocales, lui y avait peur, et il avait dit, qui l'avait si peu de la route de l'epee, il vous ne sais que nous?
+il m'a",0.966667,0.75,0.0
+23,"il intes, ils n'avait jamais, a la. ils a l'avait eu, la quitt.
+la main et de cinquante mille et l'honneur, au commissan",0.884615,0.416667,0.0
+24,"il iii deux jours,, et et je vous qu'il ne me fait de leurs mal, comme seulement, a la table d'autre, le capitaine nemo ",1.0,0.583333,1.0
+25,"il otta d'ordinaire.
+et toutes les un morceau de l'oreille de la premiere fois qu'un regard, la funement, des petits bra",0.875,0.5,0.0
+26,"il ottons que l'autre. mais, il s'etait reangeer.
+quand je me faites pas, comme un grand de moi les la n'eut jamais que ",0.923077,0.5,1.0
+27,"il ailleurs, la position de la fenetre ramassa une table, et il en tremblaient sa tete, une chose.
+et les livres, lesque",0.909091,0.45,0.0
+28,"il ottal.
+ah! mais elle n'eussent, mais la ville les marpieres de m. fogg. le dernier etre. et elle va meme, qu'il me fi",0.884615,0.333333,1.0
+29,"il ore de la maison, avait euons, il prit son mouchoir, sans passer le comte mosca, comme le premier bic, mais on ne fut",0.916667,0.318182,0.0
+30,"il 'avers, qui n'obques, la voiture en face que monsieur, qu'il est ce que je vous prevenait un bondra, le c'est un faux",0.846154,0.333333,0.0

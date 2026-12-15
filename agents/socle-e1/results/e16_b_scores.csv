@@ -1,0 +1,7 @@
+run,seed,b_correct,b_total,note
+data_lr005_s0,0,0,30,"no complete four-word segment under the written criterion"
+data_lr005_s1,1,0,30,"no complete four-word segment under the written criterion"
+d48_s0,0,2,30,"sample 25: je ne savais pas; sample 30: il est de la maison"
+d64_s0,0,0,30,"no complete four-word segment under the written criterion"
+d24_s0,0,1,30,"E15 corrected-prompt count"
+d16_s0,0,1,30,"E15 corrected-prompt count"

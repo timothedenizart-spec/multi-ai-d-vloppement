@@ -1,0 +1,55 @@
+step     0 | train    nan | val  9.646 | bpc 5.358 |    3.0s
+step   100 | train  6.572 | val  4.132 | bpc 2.295 |   34.3s
+step   200 | train  3.552 | val  3.383 | bpc 1.879 |   61.6s
+step   300 | train  3.252 | val  3.220 | bpc 1.788 |   94.9s
+step   400 | train  3.134 | val  3.147 | bpc 1.748 |  123.9s
+step   500 | train  3.071 | val  3.107 | bpc 1.726 |  149.9s
+step   600 | train  3.045 | val  3.062 | bpc 1.701 |  171.5s
+step   700 | train  3.018 | val  3.036 | bpc 1.686 |  191.5s
+step   800 | train  2.994 | val  3.002 | bpc 1.668 |  211.0s
+step   900 | train  2.944 | val  2.976 | bpc 1.653 |  230.0s
+step  1000 | train  2.921 | val  2.959 | bpc 1.643 |  251.4s
+step  1100 | train  2.901 | val  2.933 | bpc 1.629 |  274.5s
+step  1200 | train  2.864 | val  2.912 | bpc 1.617 |  297.7s
+step  1300 | train  2.866 | val  2.896 | bpc 1.608 |  320.4s
+step  1400 | train  2.841 | val  2.886 | bpc 1.603 |  338.3s
+step  1500 | train  2.832 | val  2.878 | bpc 1.599 |  358.7s
+step  1600 | train  2.815 | val  2.864 | bpc 1.591 |  378.6s
+step  1700 | train  2.796 | val  2.859 | bpc 1.588 |  404.7s
+step  1800 | train  2.795 | val  2.855 | bpc 1.586 |  433.8s
+step  1900 | train  2.780 | val  2.840 | bpc 1.578 |  466.8s
+step  2000 | train  2.770 | val  2.845 | bpc 1.580 |  493.9s
+step  2100 | train  2.773 | val  2.831 | bpc 1.573 |  523.7s
+step  2200 | train  2.744 | val  2.822 | bpc 1.567 |  554.6s
+step  2300 | train  2.765 | val  2.816 | bpc 1.564 |  586.4s
+step  2400 | train  2.752 | val  2.817 | bpc 1.564 |  614.6s
+step  2500 | train  2.738 | val  2.814 | bpc 1.563 |  644.3s
+step  2600 | train  2.735 | val  2.803 | bpc 1.557 |  672.7s
+step  2700 | train  2.721 | val  2.805 | bpc 1.558 |  703.0s
+step  2800 | train  2.719 | val  2.793 | bpc 1.551 |  742.1s
+step  2900 | train  2.712 | val  2.789 | bpc 1.549 |  779.3s
+step  3000 | train  2.727 | val  2.791 | bpc 1.550 |  813.9s
+step  3100 | train  2.706 | val  2.791 | bpc 1.550 |  845.7s
+step  3200 | train  2.706 | val  2.777 | bpc 1.543 |  883.5s
+step  3248 | train  2.702 | val  2.779 | bpc 1.543 |  903.7s
+{
+  "run": "word_p1_long",
+  "variant": "word",
+  "seed": 0,
+  "data": "data/corpus/tok_word.pt",
+  "params": 125096,
+  "minutes": 15.0,
+  "steps": 3248,
+  "elapsed_s": 903.8,
+  "tokens_seen": 3325952,
+  "chars_seen": 8829448,
+  "tokens_per_s": 3680.16,
+  "chars_per_s": 9769.76,
+  "val_bpc_32": 1.54272,
+  "val_bpc_full": 1.541548,
+  "stop_reason": "time",
+  "best_step": 3200,
+  "checkpoint": "results/e8_runs/word_p1_long/checkpoint.pt",
+  "notes": "pulse"
+}
+P1L_EXIT 0

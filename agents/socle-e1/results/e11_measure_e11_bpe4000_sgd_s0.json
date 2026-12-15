@@ -1,0 +1,29 @@
+{
+  "run": "e11_bpe4000_sgd_s0",
+  "formula": "bpc = sum NLL nats / (source_chars * ln 2); bpc = bits_per_token / chars_per_token",
+  "validation": {
+    "nll_nats": 2192573.3686523438,
+    "tokens": 427264,
+    "chars": 1462968,
+    "bits_per_token": 7.403419725836826,
+    "chars_per_token": 3.4240375973636907,
+    "bpc": 2.16218996296566
+  },
+  "test": {
+    "nll_nats": 2611.266288757324,
+    "tokens": 422,
+    "chars": 1608,
+    "bpc": 2.342823958476816
+  },
+  "stored": {
+    "val_bpc": 2.16219,
+    "val_nll_nats": 2192573.36907959,
+    "val_tokens": 427264,
+    "val_chars": 1462968,
+    "test_bpc": 2.342824
+  },
+  "check": {
+    "val_bpc_match": true,
+    "test_bpc_match": true
+  }
+}

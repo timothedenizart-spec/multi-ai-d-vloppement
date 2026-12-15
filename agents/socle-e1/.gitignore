@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.orch/
+
+# Checkpoints d'entraînement : reconstruire avec experiments/e17_train.py (voir README).
+results/**/*.pt
+
+# Exception : fixture de test E15, petite et nécessaire aux 218 tests.
+!results/e13_runs/s0/current_120.pt
+
+# Token arrays et tokenizers binaires : reconstruire avec experiments/e10_data.py (voir README).
+data/**/*.pt
+
+# Fixtures de test du chat, petites et nécessaires aux 218 tests.
+!data/chat/copy.pt
+!data/chat/compose.pt
+
+# Livres bruts téléchargés : URLs dans data/corpus2/sources.csv (Project Gutenberg).
+# Télécharger chaque url puis lancer :
+# PYTHONPATH=. .venv/bin/python -m pulse.corpus --root data/corpus2 --manifest data/corpus2/sources.csv --rebuild
+data/**/raw/

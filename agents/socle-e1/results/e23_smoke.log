@@ -1,0 +1,20 @@
+{
+  "run": "e23_smoke",
+  "seed": 0,
+  "objective": "multi",
+  "params": 605778,
+  "head_params": 240,
+  "boundary_params": 48,
+  "step": 10,
+  "planned_steps": 10,
+  "stop_reason": "steps",
+  "elapsed_s": 2.4,
+  "seconds_per_step": 0.243152,
+  "max_rss_mb": 618.4,
+  "val_bpc_within": 3.163831,
+  "test_bpc": 3.192108,
+  "train_loss": NaN,
+  "last_eval_bpc": NaN,
+  "boundary_train": 136272,
+  "boundary_val": 16457
+}

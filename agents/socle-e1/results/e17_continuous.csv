@@ -1,0 +1,7 @@
+run,objective,seed,d_model,params,step,chars_seen,target_chars_seen,elapsed_s,val_bpc,test_bpc,top1,top5,exact4,forced_token_hits,exact4_words,exact4_words_total,dictionary_tokens,proposed_tokens,samples_txt
+next_d48_s0,next,0,48,605538,2800,8252209,8252209,497.5,1.972247,2.193953,0.249713,0.466419,0,1,0,30,74,120,results/e17_samples/next_d48_s0.txt
+next_d48_s1,next,1,48,605538,2800,8254453,8254453,431.5,1.97355,2.172328,0.249656,0.46477,0,2,0,30,83,120,results/e17_samples/next_d48_s1.txt
+seg_d48_s0,segment,0,48,605730,2800,8251003,33002197,568.4,2.059703,2.25022,0.233855,0.435544,0,2,0,30,89,120,results/e17_samples/seg_d48_s0.txt
+seg_d48_s1,segment,1,48,605730,2800,8254645,33018098,624.2,2.035326,2.269437,0.23833,0.444102,0,3,0,30,94,120,results/e17_samples/seg_d48_s1.txt
+next5500_d48_s0,next,0,48,605538,5500,16211473,16211473,686.6,1.905602,2.125984,0.268679,0.486087,0,1,0,30,88,120,results/e17_samples/next5500_d48_s0.txt
+next5500_d48_s1,next,1,48,605538,5500,16212943,16212943,778.0,1.904859,2.122702,0.268452,0.488322,0,2,0,30,90,120,results/e17_samples/next5500_d48_s1.txt

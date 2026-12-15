@@ -1,0 +1,20 @@
+{
+  "run": "e23_multi_s0",
+  "seed": 0,
+  "objective": "multi",
+  "params": 605778,
+  "head_params": 192,
+  "boundary_params": 48,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 752.0,
+  "seconds_per_step": 0.268584,
+  "max_rss_mb": 867.9,
+  "val_bpc_within": 2.06185,
+  "test_bpc": 2.280815,
+  "train_loss": 21.113181,
+  "last_eval_bpc": 2.06185,
+  "boundary_train": 136272,
+  "boundary_val": 16457
+}

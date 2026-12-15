@@ -1,0 +1,61 @@
+--- 01 | T=0.7 | seed=0 | mots_valides=0.880 | trigrammes=0.174 | premiere_faute=3.0 ---
+il uite, et plus a l'engrot, et m'entend de guerie, il s'echapper et couvert, il lui faire un grosai voulu tu retrouver,
+
+--- 02 | T=0.7 | seed=1 | mots_valides=0.962 | trigrammes=0.458 | premiere_faute=3.0 ---
+il olieur, qu'on dressait qu'il faut comme dans la tante par la, que ses autres de son mouvement, ses bras de l'autre, d
+
+--- 03 | T=0.7 | seed=2 | mots_valides=0.926 | trigrammes=0.320 | premiere_faute=42.0 ---
+il '
+par descendre, il y a l'amita, il me renouver. dis, contre l'enterne. il voyait nous n'a pas que je dis, il eut tou
+
+--- 04 | T=0.7 | seed=3 | mots_valides=0.808 | trigrammes=0.458 | premiere_faute=3.0 ---
+il ission dans le coeur, le beaux de ses bras a etre une bonnequer le voyagette, et.
+cleante
+c'est pas.
+et il l'eusse l'
+
+--- 05 | T=0.7 | seed=4 | mots_valides=0.885 | trigrammes=0.375 | premiere_faute=36.0 ---
+il ' un temps que le silence, que j'eusse, mais et la premiere eve, et et d'un air des la porte, excepte un couguse etai
+
+--- 06 | T=0.7 | seed=5 | mots_valides=0.875 | trigrammes=0.318 | premiere_faute=36.0 ---
+il ' consuelo. a, cela, ils ne nous ressourg. il ne sera bien de s'indue de ferme, et, de fraipartaires, repondit d'un g
+
+--- 07 | T=0.7 | seed=6 | mots_valides=0.885 | trigrammes=0.292 | premiere_faute=3.0 ---
+il embleonts, il ne crois, mais de coryes et, une demi.
+c' nos un petit vigoires, et il se trouvait, ou j'avais n'ai pas
+
+--- 08 | T=0.7 | seed=7 | mots_valides=0.923 | trigrammes=0.250 | premiere_faute=52.0 ---
+il aut, la rue, a son nez, presque je me trouve pas revacer le haut.
+le conseil, dans l'oeil qui me laisser tous les yeu
+
+--- 09 | T=0.7 | seed=8 | mots_valides=1.000 | trigrammes=0.360 | premiere_faute=aucune ---
+il  ils que l'histoire. plus tout, elle ne se trouvait d'un mot par moi, plus plus de mes levres.
+le baron, j'ai avec ce
+
+--- 10 | T=0.7 | seed=9 | mots_valides=0.885 | trigrammes=0.375 | premiere_faute=19.0 ---
+il ete. il s'il se sentions de mon temps la, s'il avait achevait par le tour la pluiement, les mains, et la fenetre, qua
+
+--- 11 | T=0.7 | seed=10 | mots_valides=0.893 | trigrammes=0.500 | premiere_faute=3.0 ---
+il ostume.
+a lui m'attendilite, et elle se sentable! il avait vu une belle de l'un de la peine peut etre, et, et en le c
+
+--- 12 | T=0.7 | seed=11 | mots_valides=0.929 | trigrammes=0.192 | premiere_faute=3.0 ---
+il ine. il avait a fait s'adressee en partante ou a temps, je pense m'y avons signe, et avec un grand que je m'elle comp
+
+--- 13 | T=0.7 | seed=12 | mots_valides=0.963 | trigrammes=0.440 | premiere_faute=21.0 ---
+il ain tomba dans un grandoigne pour nos sa foule dans un fils de reve.
+il ne devait besoin de l'air qu'aujourd'hui la f
+
+--- 14 | T=0.7 | seed=13 | mots_valides=0.963 | trigrammes=0.480 | premiere_faute=65.0 ---
+il is.
+pin, son coeur, comme je suis une curieux une loin de son imagina. durant la peau d'un peu, on n'avait pas a ces 
+
+--- 15 | T=0.7 | seed=14 | mots_valides=0.897 | trigrammes=0.370 | premiere_faute=3.0 ---
+il ot dans le succes s'a, puis. l'un de l'air de l'anglin.
+etre a l'homme, son souvenir. elle se tures de la chaleur, ce
+
+--- 16 | T=0.7 | seed=15 | mots_valides=0.889 | trigrammes=0.200 | premiere_faute=3.0 ---
+il ot a ses yeux.
+t des volume, et la baste, et la surface de sa rage, dans votre propre, bont oncle, je dois eu plus.
+c
+

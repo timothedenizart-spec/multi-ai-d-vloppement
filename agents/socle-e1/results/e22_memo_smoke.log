@@ -1,0 +1,18 @@
+{
+  "seed": 16,
+  "phrases": 20,
+  "step": 5,
+  "converged_step": null,
+  "max_steps": 5,
+  "seconds": 1.9,
+  "token_correct": 155,
+  "token_total": 880,
+  "token_accuracy": 0.176136,
+  "prompt_exact4": 0,
+  "free_exact4": 0,
+  "sliding_exact4": 5,
+  "sliding_total": 820,
+  "params": 605538,
+  "max_rss_mb": 704.7,
+  "checkpoint": "results/e22_memo/checkpoint.pt"
+}

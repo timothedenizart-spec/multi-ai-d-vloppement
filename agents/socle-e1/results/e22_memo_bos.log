@@ -1,0 +1,4 @@
+step  100 | loss 0.0760 | token_acc 0.9767 | 20.6s
+step  200 | loss 0.0706 | token_acc 0.9767 | 41.1s
+step  300 | loss 0.0687 | token_acc 0.9767 | 61.5s
+step  400 | loss 0.0680 | token_acc 0.9767 | 82.2s

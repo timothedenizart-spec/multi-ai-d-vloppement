@@ -1,0 +1,4 @@
+arm,window,steps,params,val_bpc,test_bpc,p1,p2,p3,p4,exact_200,teacher_exact_200,elapsed_s,sec_per_step,rss_mb,rss_source
+baseline_p16,128,2800,605538,1.972247,2.193953,0.025,0.005,0.005,0.005,0,0,497.5,0.1777,525.2,eval process
+ctx128_941,128,941,605538,2.133797,2.303827,0.035,0.005,0.005,0.0,0,0,238.8,0.2538,584.2,train peak observed
+ctx256_941,256,941,605538,2.056314,2.260946,0.03,0.0,0.015,0.0,0,0,660.4,0.7018,592.7,train peak observed

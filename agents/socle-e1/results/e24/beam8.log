@@ -1,0 +1,31 @@
+{
+  "decoder": "beam8",
+  "exact": 0,
+  "n": 200,
+  "candidate_exact": 0,
+  "top1": [
+    0.035,
+    0.005,
+    0.005,
+    0.005
+  ],
+  "paths_scored_per_phrase": 25.0,
+  "sampling_forwards_per_phrase": 0.0,
+  "final_candidates_per_phrase": 8.0,
+  "seconds": 18.616291284561157,
+  "max_rss_mb": 525.1,
+  "teacher_exact": 0,
+  "teacher_top1": [
+    0.04,
+    0.13,
+    0.215,
+    0.14
+  ],
+  "teacher_top1_counts": [
+    8,
+    26,
+    43,
+    28
+  ],
+  "checkpoint": "results/e17_runs/e22_ctrl_s2/checkpoint.pt"
+}

@@ -1,0 +1,40 @@
+step    500 | train 6.178 | val_bpc 2.456533 |  144.1s
+step   1000 | train 5.486 | val_bpc 2.317612 |  275.4s
+step   1500 | train 5.253 | val_bpc 2.265811 |  431.4s
+step   2000 | train 5.153 | val_bpc 2.236158 |  573.9s
+step   2500 | train 5.086 | val_bpc 2.224123 |  696.1s
+step   3000 | train 5.031 | val_bpc 2.202959 |  780.7s
+step   3500 | train 5.009 | val_bpc 2.192325 |  866.3s
+{
+  "run": "e11_bpe4000_adamw_s0",
+  "tokenizer": "bpe4000",
+  "optimizer": "adamw",
+  "seed": 0,
+  "minutes": 15.0,
+  "step": 3740,
+  "elapsed_s": 900.1,
+  "tokens_seen": 3829760,
+  "chars_seen": 13651465,
+  "params": 125104,
+  "val_nll_nats": 2156295.4877929688,
+  "val_tokens": 427264,
+  "val_chars": 1462968,
+  "val_bpc": 2.126415,
+  "val_bits_per_token": 7.280924,
+  "val_chars_per_token": 3.424038,
+  "train_loss": 5.009038,
+  "test_bpc": 2.25199,
+  "test_ppl_char": 4.7634,
+  "test_chars": 1608,
+  "test_tokens": 422,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "momentum": 0.0,
+  "nesterov": false,
+  "batch_size": 8,
+  "seq_len": 128,
+  "warmup": false,
+  "cosine": false,
+  "ema": false,
+  "checkpoint": "results/e11_runs/e11_bpe4000_adamw_s0/checkpoint.pt"
+}

@@ -1,0 +1,5 @@
+minutes,step,elapsed_s,tokens_seen,chars_seen,val_bpc,params,checkpoint
+15,7298,900.1,7473152,21515842,1.884654,605538,results/e18_runs/e18_budget_d48_s1/checkpoint_15.pt
+30,14047,1800.1,14384128,41398422,1.848577,605538,results/e18_runs/e18_budget_d48_s1/checkpoint_30.pt
+45,19914,2700.3,20391936,58701615,1.832993,605538,results/e18_runs/e18_budget_d48_s1/checkpoint_45.pt
+60,25995,3600.1,26618880,76626973,1.826217,605538,results/e18_runs/e18_budget_d48_s1/checkpoint_60.pt

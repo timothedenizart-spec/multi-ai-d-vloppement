@@ -1,0 +1,13 @@
+run,variant,seed,data,params,minutes,steps,elapsed_s,tokens_seen,chars_seen,tokens_per_s,chars_per_s,val_bpc_eval,val_bpc_full,bits_per_token,stop_reason,best_step,checkpoint,notes
+word_s0,word,0,data/corpus2/tok_word.pt,125096,13.97,3200,838.2,3276800,8347650,3909.28,9958.9,1.64052,1.624193,4.137633,early,3000,results/e8_runs/word_s0/checkpoint.pt,pulse
+bpe_s0,bpe,0,data/corpus2/tok_bpe.pt,125104,15.37,4675,922.0,4787200,17060946,5192.23,18504.44,2.020852,2.012171,7.171111,time,4675,results/e8_runs/bpe_s0/checkpoint.pt,pulse
+byte_s0,byte,0,data/corpus2/tok_byte.pt,125040,10.05,2256,603.0,2310144,2310144,3831.23,3831.23,2.336743,2.299101,2.299101,time,2200,results/e8_runs/byte_s0/checkpoint.pt,pulse
+word_p1_long,word,0,data/corpus/tok_word.pt,125096,15.06,3248,903.8,3325952,8829448,3680.16,9769.76,1.54272,1.541548,4.092368,time,3200,results/e8_runs/word_p1_long/checkpoint.pt,pulse
+word_short,word,0,data/corpus2/tok_word.pt,125096,3.04,654,182.4,669696,1704992,3671.41,9347.13,1.77679,1.76114,4.48372,time,654,results/e8_runs/word_short/checkpoint.pt,pulse
+word_p1_short,word,0,data/corpus/tok_word.pt,125096,3.04,707,182.4,723968,1921588,3968.42,10533.16,1.68512,1.68021,4.459688,time,707,results/e8_runs/word_p1_short/checkpoint.pt,pulse
+word_gru,word,0,data/corpus2/tok_word.pt,136432,10.02,5844,601.1,5984256,15240484,9955.56,25354.45,1.786702,1.77044,4.508892,time,5800,results/e8_runs/word_gru/checkpoint.pt,gru
+word_s1,word,1,data/corpus2/tok_word.pt,125096,10.07,2254,604.4,2308096,5874307,3818.64,9718.76,1.652617,1.635986,4.163728,time,2254,results/e8_runs/word_s1/checkpoint.pt,pulse
+scale_d4,word,0,data/corpus2/tok_word.pt,72398,3.07,558,184.2,571392,1454659,3102.14,7897.49,1.846048,1.824187,4.644045,time,558,results/e8_runs/scale_d4/checkpoint.pt,scale
+scale_d12,word,0,data/corpus2/tok_word.pt,202648,3.08,518,184.5,530432,1350977,2875.52,7323.76,1.734554,1.715506,4.369286,time,500,results/e8_runs/scale_d12/checkpoint.pt,scale
+scale_d8,word,0,data/corpus2/tok_word.pt,137288,3.06,581,183.7,594944,1514472,3238.44,8243.67,1.741555,1.720105,4.378649,time,581,results/e8_runs/scale_d8/checkpoint.pt,scale
+scale_d16,word,0,data/corpus2/tok_word.pt,268556,3.05,559,182.9,572416,1457301,3128.99,7966.02,1.680404,1.662738,4.233127,time,559,results/e8_runs/scale_d16/checkpoint.pt,scale

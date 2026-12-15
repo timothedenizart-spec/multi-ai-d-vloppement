@@ -1,0 +1,3 @@
+run,tokenizer,d_model,params,expected_bpc,measured_bpc,bpc_delta,val_tokens,val_chars,top1,top5,roundtrip_sentences,roundtrip_exact,roundtrip_characters,roundtrip_exact_characters,forced_prefixes,forced_exact4,forced_token_hits,forced_dictionary_tokens,forced_proposed_tokens
+d24_s0,bpe4000,24,297066,1.94953,1.94953,0.0,427264,1462968,0.194142,0.38175,100,100,9306,9306,30,0,4,90,120
+e13_s0_120,bpe1024,10,125104,2.17015,2.17015,-0.0,522880,1462816,0.199581,0.394569,100,100,9306,9306,30,0,3,89,120

@@ -1,0 +1,33 @@
+resume: step 2200, 616.3s already used
+step  2200 | train    nan | val  2.941 | bpc 1.662 |  618.2s
+step  2300 | train  2.894 | val  2.939 | bpc 1.661 |  636.7s
+step  2400 | train  2.892 | val  2.931 | bpc 1.657 |  655.1s
+step  2500 | train  2.891 | val  2.927 | bpc 1.654 |  674.7s
+step  2600 | train  2.888 | val  2.922 | bpc 1.651 |  694.0s
+step  2700 | train  2.883 | val  2.915 | bpc 1.647 |  716.4s
+step  2800 | train  2.858 | val  2.913 | bpc 1.646 |  736.1s
+step  2900 | train  2.871 | val  2.908 | bpc 1.644 |  757.5s
+step  3000 | train  2.864 | val  2.903 | bpc 1.641 |  781.9s
+step  3100 | train  2.852 | val  2.903 | bpc 1.641 |  809.3s
+step  3200 | train  2.857 | val  2.904 | bpc 1.641 |  838.2s
+{
+  "run": "word_s0",
+  "variant": "word",
+  "seed": 0,
+  "data": "data/corpus2/tok_word.pt",
+  "params": 125096,
+  "minutes": 5.0,
+  "steps": 3200,
+  "elapsed_s": 838.2,
+  "tokens_seen": 3276800,
+  "chars_seen": 8347650,
+  "tokens_per_s": 3909.28,
+  "chars_per_s": 9958.9,
+  "val_bpc_32": 1.64052,
+  "val_bpc_full": 1.624193,
+  "stop_reason": "early",
+  "best_step": 3000,
+  "checkpoint": "results/e8_runs/word_s0/checkpoint.pt",
+  "notes": "pulse"
+}
+WORD_EXIT 0

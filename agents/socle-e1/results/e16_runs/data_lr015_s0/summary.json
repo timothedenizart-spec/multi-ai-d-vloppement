@@ -1,0 +1,71 @@
+{
+  "run": "data_lr015_s0",
+  "seed": 0,
+  "init": "results/e13_runs/s0/current_120.pt",
+  "minutes": 15.0,
+  "step": 1600,
+  "elapsed_s": 563.1,
+  "lr_max": 0.0015,
+  "lr_min": 0.00015,
+  "band": [
+    2.12,
+    2.22
+  ],
+  "stop_reason": "outside_band",
+  "val_bpc": 2.220518,
+  "test_bpc": 2.359169,
+  "tokens_seen": 1638400,
+  "chars_seen": 4938646,
+  "params": 125104,
+  "samples_txt": "results/e16_runs/data_lr015_s0/samples.txt",
+  "history": [
+    {
+      "step": 200,
+      "val_bpc": 2.17601,
+      "lr": 0.0014982,
+      "elapsed_s": 73.6
+    },
+    {
+      "step": 400,
+      "val_bpc": 2.18931,
+      "lr": 0.0014651,
+      "elapsed_s": 139.6
+    },
+    {
+      "step": 600,
+      "val_bpc": 2.200517,
+      "lr": 0.0013963,
+      "elapsed_s": 229.5
+    },
+    {
+      "step": 800,
+      "val_bpc": 2.207237,
+      "lr": 0.0012496,
+      "elapsed_s": 325.3
+    },
+    {
+      "step": 1000,
+      "val_bpc": 2.211664,
+      "lr": 0.0010688,
+      "elapsed_s": 392.8
+    },
+    {
+      "step": 1200,
+      "val_bpc": 2.215994,
+      "lr": 0.0009232,
+      "elapsed_s": 450.0
+    },
+    {
+      "step": 1400,
+      "val_bpc": 2.219175,
+      "lr": 0.0007895,
+      "elapsed_s": 504.5
+    },
+    {
+      "step": 1600,
+      "val_bpc": 2.220518,
+      "lr": 0.0006692,
+      "elapsed_s": 563.1
+    }
+  ]
+}

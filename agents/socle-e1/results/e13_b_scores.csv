@@ -1,0 +1,9 @@
+run,seed,minutes,weights,b_correct,b_total,note
+e13_s0,0,15,current,0,30,lecture stricte; aucun segment complet de 4 mots sans faute
+e13_s0,0,15,ema,0,30,lecture stricte; mots collés et inventions
+e13_s0,0,30,current,0,30,lecture stricte; aucun segment complet
+e13_s0,0,30,ema,0,30,lecture stricte; aucun segment complet
+e13_s0,0,60,current,0,30,lecture stricte; aucun segment complet
+e13_s0,0,60,ema,0,30,lecture stricte; aucun segment complet
+e13_s0,0,120,current,0,30,lecture stricte; aucun segment complet
+e13_s0,0,120,ema,0,30,lecture stricte; aucun segment complet

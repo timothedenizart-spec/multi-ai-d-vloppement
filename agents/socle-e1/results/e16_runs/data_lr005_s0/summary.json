@@ -1,0 +1,107 @@
+{
+  "run": "data_lr005_s0",
+  "seed": 0,
+  "init": "results/e13_runs/s0/current_120.pt",
+  "minutes": 15.0,
+  "step": 2931,
+  "elapsed_s": 900.0,
+  "lr_max": 0.0005,
+  "lr_min": 5e-05,
+  "band": [
+    2.12,
+    2.22
+  ],
+  "stop_reason": "time",
+  "val_bpc": 2.197889,
+  "test_bpc": 2.359335,
+  "tokens_seen": 3001344,
+  "chars_seen": 9049466,
+  "params": 125104,
+  "samples_txt": "results/e16_runs/data_lr005_s0/samples.txt",
+  "history": [
+    {
+      "step": 200,
+      "val_bpc": 2.168279,
+      "lr": 0.0004995,
+      "elapsed_s": 61.2
+    },
+    {
+      "step": 400,
+      "val_bpc": 2.171522,
+      "lr": 0.000492,
+      "elapsed_s": 118.9
+    },
+    {
+      "step": 600,
+      "val_bpc": 2.175876,
+      "lr": 0.0004746,
+      "elapsed_s": 185.4
+    },
+    {
+      "step": 800,
+      "val_bpc": 2.179926,
+      "lr": 0.000445,
+      "elapsed_s": 256.5
+    },
+    {
+      "step": 1000,
+      "val_bpc": 2.183592,
+      "lr": 0.000403,
+      "elapsed_s": 324.1
+    },
+    {
+      "step": 1200,
+      "val_bpc": 2.18771,
+      "lr": 0.0003596,
+      "elapsed_s": 384.3
+    },
+    {
+      "step": 1400,
+      "val_bpc": 2.190534,
+      "lr": 0.0003141,
+      "elapsed_s": 446.3
+    },
+    {
+      "step": 1600,
+      "val_bpc": 2.192611,
+      "lr": 0.0002616,
+      "elapsed_s": 535.7
+    },
+    {
+      "step": 1800,
+      "val_bpc": 2.194041,
+      "lr": 0.0001903,
+      "elapsed_s": 598.4
+    },
+    {
+      "step": 2000,
+      "val_bpc": 2.195153,
+      "lr": 0.0001534,
+      "elapsed_s": 653.0
+    },
+    {
+      "step": 2200,
+      "val_bpc": 2.196169,
+      "lr": 0.0001196,
+      "elapsed_s": 712.9
+    },
+    {
+      "step": 2400,
+      "val_bpc": 2.19677,
+      "lr": 8.93e-05,
+      "elapsed_s": 772.0
+    },
+    {
+      "step": 2600,
+      "val_bpc": 2.197233,
+      "lr": 6.72e-05,
+      "elapsed_s": 828.7
+    },
+    {
+      "step": 2800,
+      "val_bpc": 2.197597,
+      "lr": 5.43e-05,
+      "elapsed_s": 886.5
+    }
+  ]
+}

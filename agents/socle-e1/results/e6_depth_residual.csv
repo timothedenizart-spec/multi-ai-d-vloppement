@@ -1,0 +1,49 @@
+seed,task,config,depth,acc,note
+0,compose_seq,train_depth1,1,0.666015625,
+0,compose_seq,train_depth8,1,0.66796875,test-time depth
+0,compose_seq,train_depth8,2,0.671875,test-time depth
+0,compose_seq,train_depth8,4,0.673828125,test-time depth
+0,compose_seq,train_depth8,8,0.673828125,test-time depth
+0,compose_seq,untrained_depth8,8,0.017578125,no training
+0,compose_seq,bptt_full,8,0.556640625,"300 steps, full BPTT"
+0,compose_seq,bptt_full,8,0.673828125,"300 steps, 1-step grad"
+1,compose_seq,train_depth1,1,0.703125,
+1,compose_seq,train_depth8,1,0.69921875,test-time depth
+1,compose_seq,train_depth8,2,0.701171875,test-time depth
+1,compose_seq,train_depth8,4,0.705078125,test-time depth
+1,compose_seq,train_depth8,8,0.708984375,test-time depth
+1,compose_seq,untrained_depth8,8,0.041015625,no training
+1,compose_seq,bptt_full,8,0.5703125,"300 steps, full BPTT"
+1,compose_seq,bptt_full,8,0.708984375,"300 steps, 1-step grad"
+2,compose_seq,train_depth1,1,0.658203125,
+2,compose_seq,train_depth8,1,0.66796875,test-time depth
+2,compose_seq,train_depth8,2,0.673828125,test-time depth
+2,compose_seq,train_depth8,4,0.6796875,test-time depth
+2,compose_seq,train_depth8,8,0.669921875,test-time depth
+2,compose_seq,untrained_depth8,8,0.029296875,no training
+2,compose_seq,bptt_full,8,0.560546875,"300 steps, full BPTT"
+2,compose_seq,bptt_full,8,0.669921875,"300 steps, 1-step grad"
+0,compose_seq:6,train_depth1,1,0.4609375,
+0,compose_seq:6,train_depth8,1,0.4583333333333333,test-time depth
+0,compose_seq:6,train_depth8,2,0.4596354166666667,test-time depth
+0,compose_seq:6,train_depth8,4,0.4609375,test-time depth
+0,compose_seq:6,train_depth8,8,0.4622395833333333,test-time depth
+0,compose_seq:6,untrained_depth8,8,0.013020833333333334,no training
+0,compose_seq:6,bptt_full,8,0.3671875,"300 steps, full BPTT"
+0,compose_seq:6,bptt_full,8,0.4622395833333333,"300 steps, 1-step grad"
+1,compose_seq:6,train_depth1,1,0.4388020833333333,
+1,compose_seq:6,train_depth8,1,0.44140625,test-time depth
+1,compose_seq:6,train_depth8,2,0.4401041666666667,test-time depth
+1,compose_seq:6,train_depth8,4,0.4388020833333333,test-time depth
+1,compose_seq:6,train_depth8,8,0.4361979166666667,test-time depth
+1,compose_seq:6,untrained_depth8,8,0.029947916666666668,no training
+1,compose_seq:6,bptt_full,8,0.3658854166666667,"300 steps, full BPTT"
+1,compose_seq:6,bptt_full,8,0.4361979166666667,"300 steps, 1-step grad"
+2,compose_seq:6,train_depth1,1,0.4778645833333333,
+2,compose_seq:6,train_depth8,1,0.4427083333333333,test-time depth
+2,compose_seq:6,train_depth8,2,0.4466145833333333,test-time depth
+2,compose_seq:6,train_depth8,4,0.4466145833333333,test-time depth
+2,compose_seq:6,train_depth8,8,0.4466145833333333,test-time depth
+2,compose_seq:6,untrained_depth8,8,0.037760416666666664,no training
+2,compose_seq:6,bptt_full,8,0.3880208333333333,"300 steps, full BPTT"
+2,compose_seq:6,bptt_full,8,0.4466145833333333,"300 steps, 1-step grad"

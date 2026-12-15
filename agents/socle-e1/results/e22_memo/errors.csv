@@ -1,0 +1,5 @@
+phrase_id,prediction_position,context_length,context_token,predicted,target,sentence
+2,1,1,57,193,285,"il annoncait celui qui allait le suivre, ou elle m'aurait quitte, ou elle serait redescendue."
+7,1,1,3,20,99,"dans les ormes du cours, blancs de poussiere, les cigales chantaient comme en pleine crau."
+8,1,1,478,473,137,"je vous aime trop pour cela, et c'est du fond du coeur que je vous parle."
+15,1,1,478,473,235,"je distinguai nettement sa lisiere cultivee, les diverses chaines de montagnes qui courent parallelement a la cote, et ses volcans que domine le mouna rea, eleve de cinq mille metres au dessus du niveau de la mer."

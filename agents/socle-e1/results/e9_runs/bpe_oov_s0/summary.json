@@ -1,0 +1,20 @@
+{
+  "run": "bpe_oov_s0",
+  "seed": 0,
+  "chunk": 4,
+  "session_elapsed_s": 902.4,
+  "total_elapsed_s": 3607.1,
+  "step": 30731,
+  "tokens_seen": 31468544,
+  "chars_seen": 112114932,
+  "params": 125104,
+  "val_bpc_eval": 2.047629,
+  "val_bpc_full": 2.040667,
+  "bits_per_token": 6.986875,
+  "stop_reason": "time",
+  "best_step": 29000,
+  "checkpoint": "results/e9_runs/bpe_oov_s0/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791
+}

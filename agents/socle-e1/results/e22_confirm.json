@@ -1,0 +1,13 @@
+{
+  "a_seeds": 4,
+  "c_seeds": 3,
+  "a_test_mean": 2.18438,
+  "c_test_mean": 2.155518,
+  "gain_test": 0.028863,
+  "c_test_spread": 0.038145,
+  "a_test_spread": 0.021625,
+  "threshold_gain": 0.05,
+  "spread_smaller_than_gain": 0,
+  "c_retained": 0,
+  "note": "rejected: test gain < 0.05"
+}

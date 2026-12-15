@@ -1,0 +1,5 @@
+run,seed,minutes,b_correct,b_total,note
+budget_d48_s0_15,0,15,1,30,"sample 29: il se dressait encore"
+budget_d48_s0_60,0,60,1,30,"sample 09: il y avait une heure; sample 20: il ne pouvait pas aller"
+budget_d48_s1_15,1,15,1,30,"sample 06: il avait vu le cou"
+budget_d48_s1_60,1,60,1,30,"sample 18: il venait de le rejoindre; sample 24: nous ne pouvons pas"

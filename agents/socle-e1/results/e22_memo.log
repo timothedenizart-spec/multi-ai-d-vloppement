@@ -1,0 +1,48 @@
+step  100 | loss 0.0161 | token_acc 0.9955 | 25.1s
+step  200 | loss 0.0106 | token_acc 0.9955 | 51.9s
+step  300 | loss 0.0090 | token_acc 0.9955 | 77.6s
+step  400 | loss 0.0083 | token_acc 0.9955 | 102.9s
+step  500 | loss 0.0079 | token_acc 0.9955 | 127.7s
+step  600 | loss 0.0077 | token_acc 0.9955 | 151.9s
+step  700 | loss 0.0075 | token_acc 0.9955 | 176.9s
+step  800 | loss 0.0074 | token_acc 0.9955 | 201.4s
+step  900 | loss 0.0073 | token_acc 0.9955 | 225.9s
+step 1000 | loss 0.0073 | token_acc 0.9955 | 250.4s
+step 1100 | loss 0.0072 | token_acc 0.9955 | 273.1s
+step 1200 | loss 0.0072 | token_acc 0.9955 | 295.6s
+step 1300 | loss 0.0071 | token_acc 0.9955 | 317.7s
+step 1400 | loss 0.0071 | token_acc 0.9955 | 340.2s
+step 1500 | loss 0.0071 | token_acc 0.9955 | 362.7s
+step 1600 | loss 0.0071 | token_acc 0.9955 | 385.4s
+step 1700 | loss 0.0071 | token_acc 0.9955 | 407.3s
+step 1800 | loss 0.0070 | token_acc 0.9955 | 428.7s
+step 1900 | loss 0.0070 | token_acc 0.9955 | 450.2s
+step 2000 | loss 0.0070 | token_acc 0.9955 | 471.3s
+step 2100 | loss 0.0070 | token_acc 0.9955 | 493.3s
+step 2200 | loss 0.0071 | token_acc 0.9955 | 514.9s
+step 2300 | loss 0.0070 | token_acc 0.9955 | 536.3s
+step 2400 | loss 0.0070 | token_acc 0.9955 | 558.9s
+step 2500 | loss 0.0070 | token_acc 0.9955 | 579.9s
+step 2600 | loss 0.0070 | token_acc 0.9955 | 601.0s
+step 2700 | loss 0.0070 | token_acc 0.9955 | 622.3s
+step 2800 | loss 0.0070 | token_acc 0.9955 | 643.4s
+step 2900 | loss 0.0070 | token_acc 0.9955 | 664.5s
+step 3000 | loss 0.0070 | token_acc 0.9955 | 685.6s
+{
+  "seed": 16,
+  "phrases": 20,
+  "step": 3000,
+  "converged_step": null,
+  "max_steps": 3000,
+  "seconds": 686.0,
+  "token_correct": 876,
+  "token_total": 880,
+  "token_accuracy": 0.995455,
+  "prompt_exact4": 20,
+  "free_exact4": 20,
+  "sliding_exact4": 816,
+  "sliding_total": 820,
+  "params": 605538,
+  "max_rss_mb": 752.4,
+  "checkpoint": "results/e22_memo/checkpoint.pt"
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "cell": "small_data_short",
+    "run": "word_p1_short",
+    "params": "125096",
+    "minutes": "3.04",
+    "chars_seen": "1921588",
+    "val_bpc_large": 1.825517
+  },
+  {
+    "cell": "large_data_short",
+    "run": "word_short",
+    "params": "125096",
+    "minutes": "3.04",
+    "chars_seen": "1704992",
+    "val_bpc_large": 1.76114
+  },
+  {
+    "cell": "small_data_long",
+    "run": "word_p1_long",
+    "params": "125096",
+    "minutes": "15.0",
+    "chars_seen": "8829448",
+    "val_bpc_large": 1.752043
+  },
+  {
+    "cell": "large_data_long",
+    "run": "word_s0",
+    "params": "125096",
+    "minutes": "5.0",
+    "chars_seen": "8347650",
+    "val_bpc_large": 1.624193
+  },
+  {
+    "cell": "architecture_gru",
+    "run": "word_gru",
+    "params": "136432",
+    "minutes": "10.02",
+    "chars_seen": "15240484",
+    "val_bpc_large": 1.77044
+  },
+  {
+    "cell": "effet_donnees",
+    "run": "large_short - small_short",
+    "params": "",
+    "minutes": "",
+    "chars_seen": "",
+    "val_bpc_large": -0.064377
+  },
+  {
+    "cell": "effet_calcul",
+    "run": "small_long - small_short",
+    "params": "",
+    "minutes": "",
+    "chars_seen": "",
+    "val_bpc_large": -0.073474
+  },
+  {
+    "cell": "effet_architecture",
+    "run": "gru - pulse_large_long",
+    "params": "",
+    "minutes": "",
+    "chars_seen": "",
+    "val_bpc_large": 0.146247
+  }
+]
+ABL_EXIT 0

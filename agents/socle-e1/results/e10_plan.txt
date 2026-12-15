@@ -1,0 +1,14 @@
+E10 plan and stop rule (recorded 2026-12-13; the test set was frozen before training).
+
+Test set: 40 sentences written for E10, frozen in data/corpus2/e10_test_phrases.csv
+before any E10 training; SHA-256 in e10_test_phrases.sha256; no 5-gram in train.
+Tokenizer: BPE 1 024 (first 1 024 merges of E9 BPE), explicit character fallback.
+Corpus: corpus2, 13 251 160 training chars + 1 474 533 validation chars, 33 books.
+Model: 125 104 parameters, comparable to E9.
+Optimizer: SGD lr 1.0, momentum 0.9, nesterov, clip 1.0, cosine to floor 0.1,
+EMA 0.999 for evaluation. Evaluation at 15/30/60/120 cumulative minutes.
+Stop rule: if the first palier is worse than E9 and B is 0/30, stop; do not spend
+2 h on a flat curve. Projection only if B rises; otherwise no credible projection.
+Update 2026-12-14: after the audit, the full 15/30/60/120 curve was required, so
+the four tiers were run. The stop rule then applies to the 6 h run: B is 0/30 at
+120 min, so no long run.

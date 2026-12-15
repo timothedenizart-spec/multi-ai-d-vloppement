@@ -1,0 +1,31 @@
+sample,text,word_validity,trigram_hit_rate,sentence_rate,first_fault,no_fault
+1,il  parort seulementenc epetaitie at com bruit certep suiv mesables ri renoc env pereils bout refonne boisistoyonne foup,0.333333,0.0,0.0,4.0,0
+2,il  long maitre'andenu reconn sur eutunangeroque maitre elle coonsieur at dou saint inble prriereaisse secteign vois que,0.611111,0.0,0.0,16.0,0
+3,il ct pal nonions viuer vos peine chambre terif nature ep devantchait mar n nousaient ver vousaire fagnan luiopheorendui,0.526316,0.0,0.0,10.0,0
+4,il emree dereutours nom ses av rel seulementd inter prentmeingt ins aussi as praud fabriceons caups jeut ieux ju port tr,0.47619,0.0,0.0,3.0,0
+5,"il etre res cau donne femmes liv, mom eut comp dess al pays ferob maitre re vers nuit homme fait auringt dev br habance ",0.75,0.0,0.0,12.0,0
+6,il endait or tonmais voi mainaitre capitaine cinqence freoil am vingt repure ansuer deja h laiss aurompaient dis seuleme,0.473684,0.0,0.0,3.0,0
+7,il  indra celuiingt fais u meme choseementsande murcheations belle compourd insalog grand gl paris point comment an fit ,0.666667,0.0,0.0,10.0,0
+8,il  fre tre mainserc prain eux parchaff presque clesormqueerentcha avaient un madeterquesquiis certtantine chambre quit ,0.466667,0.0,0.0,4.0,0
+9,il ersommeiqueappenuper maintenantb assezpar pendant rent pr pays demandatementgne ind nous ligneseondeilleardat ap lais,0.5,0.0,0.0,3.0,0
+10,il  quandhommeistque seu suis cote mario mains pere seciens. livoulrit me tro euementsytermonqignureailraisz momentaudab,0.5,0.0,0.0,4.0,0
+11,il uxineissac comte camutophommeo alors ca reprit ch comteonneit eclaires serait souv vosiqugonneeam airenduablesdre dem,0.6,0.0,0.0,3.0,0
+12,il char coname bois conv monteauav nature venait trav fregne juetaientheurayux pays au repondit sainhommeeurdreah vivhom,0.5625,0.0,0.0,8.0,0
+13,il  savorm depuis bienoil imposesieuxendaittant petite dessusienneigne notregnve cau inter vou resquions mit jusandge la,0.466667,0.0,0.0,4.0,0
+14,il  nousre madame minob perileuiautre ser matinsunils nuitercett iciass petitutchant natureaisse autre reconniendait com,0.357143,0.0,0.0,4.0,0
+15,il  am reconn dejaassingt reconn travol voya capit bois certs celuiobitude memedre toutes vous les petitgne n reconnontu,0.388889,0.0,0.0,7.0,0
+16,il  iciqu moicheruis peu touteil aob pouv devant plais nature faisaitmaissichar crcesart indann madame at  det jeu trois,0.555556,0.0,0.0,4.0,0
+17,il ay aurlaauses descit trouv franc yert alorsature hum comment tout pere vos avait pro semblaitattouiion. pas futrir fe,0.631579,0.0,0.0,6.0,0
+18,il  cheroses car tete jusj vers ec feu retoerent vie frw quit in servilurentffableau avoir deritainsiiseic leun chambreu,0.444444,0.0,0.0,4.0,0
+19,il ex cre homme chezirent toutomct quatrealeall visurentui suiv dejauxuesille voix par grande propque perdchave sur soir,0.470588,0.0,0.0,6.0,0
+20,il  vosceuit par acc juageain vos pal  entaud. nouserentui alorsoid premiere donneoutaientieres fr comprtant ellesourden,0.466667,0.0,0.0,4.0,0
+21,il  amsetais vingtresagn ref inter bois brsible phacriere penerenteedents repetre avait semblait! paroil maitreauv fl re,0.375,0.0,0.0,4.0,0
+22,il ' rec comte cam nousolephe capitaineuesenaitleur premier as etesches ilsoii etettoses asalaiavoaut auc peuchesuiv ph ,0.4,0.0,0.0,5.0,0
+23,il air parl nousitrai es foisaintes nous res cet mad gav.gelezanc cinq!ave puisirequuhomme par deellbreures filleuer gro,0.526316,0.0,0.0,7.0,0
+24,il  moment fem votrecha ind' aprescha luichar resqui lere at pleez tuons avecat ap soufois ainsi ce vouendu temp pr pein,0.380952,0.0,0.0,11.0,0
+25,il wai es grosale femcheils quit j suivantes petit sent ouv pe'enant toute mon pays sem eu inter jeu forgl port dev conn,0.708333,0.0,0.0,10.0,0
+26,il  et demandivtout fity c vit terreore roisi der sour sent cependantre nous ep ependantavoir semblait bois faisaitheur ,0.555556,0.0,0.0,7.0,0
+27,il an cet forceoidph toutesper chambreose boisouv toutesci parl milieu petitgn etesgespl aur ciel def quit fi seu doncut,0.368421,0.0,0.0,10.0,0
+28,il  ici etaient infulet aussiil bois ind yeuxilaires prd eu cette voschcha ule cette prom ses ind pen ent ne grandetre r,0.545455,0.0,0.0,16.0,0
+29,il  trop serables voulartagnanenaitition vieus quit br ind bois tu semblait pen frk dernrirqueontencandeiquesideeenduiqu,0.5,0.0,0.0,9.0,0
+30,il ionsond aur mille memezehommevheientdre pen madhomme an fitoapp rentpt sontementserentiques ad vouteslezau pouvaitpen,0.357143,0.0,0.0,3.0,0

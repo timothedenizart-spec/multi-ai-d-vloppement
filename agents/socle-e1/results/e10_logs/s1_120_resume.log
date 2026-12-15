@@ -1,0 +1,86 @@
+resume seed 1: step 35500, 4468.2s
+step  36000 | train 4.239 | bpc 3.632 | lr 0.375 | 4514.4s
+step  36500 | train 4.232 | bpc 3.632 | lr 0.368 | 4554.1s
+step  37000 | train 4.225 | bpc 3.632 | lr 0.357 | 4616.0s
+step  37500 | train 4.222 | bpc 3.633 | lr 0.347 | 4674.7s
+step  38000 | train 4.220 | bpc 3.633 | lr 0.336 | 4735.4s
+step  38500 | train 4.221 | bpc 3.634 | lr 0.328 | 4784.6s
+step  39000 | train 4.216 | bpc 3.634 | lr 0.320 | 4829.7s
+step  39500 | train 4.215 | bpc 3.635 | lr 0.312 | 4879.6s
+step  40000 | train 4.204 | bpc 3.635 | lr 0.304 | 4925.7s
+step  40500 | train 4.208 | bpc 3.636 | lr 0.297 | 4967.4s
+step  41000 | train 4.208 | bpc 3.636 | lr 0.290 | 5014.9s
+step  41500 | train 4.197 | bpc 3.637 | lr 0.283 | 5058.5s
+step  42000 | train 4.192 | bpc 3.637 | lr 0.276 | 5098.7s
+step  42500 | train 4.201 | bpc 3.638 | lr 0.270 | 5140.7s
+step  43000 | train 4.198 | bpc 3.638 | lr 0.263 | 5185.2s
+step  43500 | train 4.192 | bpc 3.638 | lr 0.256 | 5231.4s
+step  44000 | train 4.186 | bpc 3.638 | lr 0.249 | 5278.6s
+step  44500 | train 4.176 | bpc 3.639 | lr 0.243 | 5318.6s
+step  45000 | train 4.187 | bpc 3.640 | lr 0.238 | 5359.5s
+step  45500 | train 4.179 | bpc 3.640 | lr 0.232 | 5400.7s
+step  46000 | train 4.177 | bpc 3.640 | lr 0.225 | 5446.5s
+step  46500 | train 4.172 | bpc 3.641 | lr 0.220 | 5490.2s
+step  47000 | train 4.167 | bpc 3.641 | lr 0.213 | 5538.1s
+step  47500 | train 4.171 | bpc 3.641 | lr 0.208 | 5578.6s
+step  48000 | train 4.166 | bpc 3.642 | lr 0.203 | 5619.2s
+step  48500 | train 4.170 | bpc 3.642 | lr 0.198 | 5659.7s
+step  49000 | train 4.158 | bpc 3.643 | lr 0.193 | 5700.7s
+step  49500 | train 4.153 | bpc 3.643 | lr 0.188 | 5744.3s
+step  50000 | train 4.161 | bpc 3.644 | lr 0.182 | 5791.6s
+step  50500 | train 4.158 | bpc 3.644 | lr 0.177 | 5841.5s
+step  51000 | train 4.153 | bpc 3.645 | lr 0.171 | 5891.3s
+step  51500 | train 4.156 | bpc 3.645 | lr 0.167 | 5934.8s
+step  52000 | train 4.148 | bpc 3.645 | lr 0.163 | 5974.7s
+step  52500 | train 4.157 | bpc 3.646 | lr 0.159 | 6014.8s
+step  53000 | train 4.151 | bpc 3.646 | lr 0.155 | 6055.5s
+step  53500 | train 4.150 | bpc 3.646 | lr 0.151 | 6097.9s
+step  54000 | train 4.136 | bpc 3.647 | lr 0.147 | 6143.6s
+step  54500 | train 4.142 | bpc 3.647 | lr 0.143 | 6184.6s
+step  55000 | train 4.135 | bpc 3.648 | lr 0.140 | 6224.7s
+step  55500 | train 4.138 | bpc 3.648 | lr 0.137 | 6265.2s
+step  56000 | train 4.131 | bpc 3.649 | lr 0.134 | 6309.7s
+step  56500 | train 4.126 | bpc 3.650 | lr 0.130 | 6353.4s
+step  57000 | train 4.133 | bpc 3.650 | lr 0.127 | 6396.8s
+step  57500 | train 4.131 | bpc 3.650 | lr 0.125 | 6438.2s
+step  58000 | train 4.125 | bpc 3.651 | lr 0.122 | 6479.2s
+step  58500 | train 4.123 | bpc 3.652 | lr 0.118 | 6543.5s
+step  59000 | train 4.124 | bpc 3.652 | lr 0.115 | 6607.3s
+step  59500 | train 4.121 | bpc 3.652 | lr 0.112 | 6677.4s
+step  60000 | train 4.119 | bpc 3.653 | lr 0.109 | 6738.4s
+step  60500 | train 4.121 | bpc 3.653 | lr 0.107 | 6801.6s
+step  61000 | train 4.111 | bpc 3.653 | lr 0.105 | 6859.7s
+step  61500 | train 4.111 | bpc 3.654 | lr 0.104 | 6908.1s
+step  62000 | train 4.119 | bpc 3.654 | lr 0.103 | 6951.9s
+step  62500 | train 4.110 | bpc 3.654 | lr 0.102 | 6998.9s
+step  63000 | train 4.110 | bpc 3.654 | lr 0.101 | 7052.4s
+step  63500 | train 4.114 | bpc 3.655 | lr 0.100 | 7095.9s
+step  64000 | train 4.109 | bpc 3.655 | lr 0.100 | 7140.8s
+step  64500 | train 4.109 | bpc 3.655 | lr 0.100 | 7183.1s
+{
+  "run": "e10_s1",
+  "seed": 1,
+  "target_minutes": 120.0,
+  "session_elapsed_s": 3599.9,
+  "total_elapsed_s": 7200.0,
+  "step": 64717,
+  "tokens_seen": 66270208,
+  "chars_seen": 190766962,
+  "params": 125104,
+  "val_bpc_eval": 3.655407,
+  "val_bpc_full": 3.63322,
+  "bits_per_token": 10.163943,
+  "stop_reason": "time",
+  "best_step": 500,
+  "checkpoint": "results/e10_runs/s1/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791,
+  "test_bpc": 3.414458,
+  "test_ppl_char": 10.6624,
+  "test_trigram_rate": 0.243802
+}
+{
+  "sample_file": "results/e10_samples/s1_120.0.txt",
+  "sample_csv": "results/e10_samples_s1_120.0.csv"
+}

@@ -1,0 +1,5 @@
+run,tokenizer,optimizer,seed,minutes,step,elapsed_s,params,val_bpc,test_bpc,test_ppl_char,test_chars,test_tokens,lr,weight_decay,momentum,batch_size,seq_len,warmup,cosine,ema
+e12_bpe1024_sgd_s0,bpe1024,sgd,0,15.0,10014,900.0,125104,2.331933,2.48998,5.6177,1620,550,1.0,0.0,0.9,8,128,False,False,False
+e12_bpe1024_sgd_s1,bpe1024,sgd,1,15.0,10660,900.0,125104,2.339829,2.532556,5.786,1620,550,1.0,0.0,0.9,8,128,False,False,False
+e12_bpe4000_adamw_s0,bpe4000,adamw,0,15.0,7557,900.0,125104,2.089704,2.252193,4.7641,1608,422,0.003,0.01,0.0,8,128,False,False,False
+e12_bpe4000_adamw_s1,bpe4000,adamw,1,15.0,7667,900.1,125104,2.099013,2.23294,4.7009,1608,422,0.003,0.01,0.0,8,128,False,False,False

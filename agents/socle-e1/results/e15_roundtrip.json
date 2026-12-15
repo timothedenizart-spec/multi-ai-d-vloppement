@@ -1,0 +1,18 @@
+{
+  "runs": [
+    {
+      "run": "d24_s0",
+      "sentences": 100,
+      "exact": 100,
+      "characters": 9306,
+      "exact_characters": 9306
+    },
+    {
+      "run": "e13_s0_120",
+      "sentences": 100,
+      "exact": 100,
+      "characters": 9306,
+      "exact_characters": 9306
+    }
+  ]
+}

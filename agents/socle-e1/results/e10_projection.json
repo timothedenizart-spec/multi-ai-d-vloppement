@@ -1,0 +1,66 @@
+{
+  "status": "aucune projection credible",
+  "reason": "B is flat or does not rise (last by seed: {0: 0.0, 1: 0.0}); the recipe or the model size must change, not the duration",
+  "points": [
+    {
+      "seed": "0",
+      "minutes": "15",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    },
+    {
+      "seed": "0",
+      "minutes": "30",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    },
+    {
+      "seed": "0",
+      "minutes": "60",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    },
+    {
+      "seed": "0",
+      "minutes": "120",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    },
+    {
+      "seed": "1",
+      "minutes": "15",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    },
+    {
+      "seed": "1",
+      "minutes": "30",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    },
+    {
+      "seed": "1",
+      "minutes": "60",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    },
+    {
+      "seed": "1",
+      "minutes": "120",
+      "b_correct": "0",
+      "b_total": "30",
+      "note": "manual read; invented words/fragments only"
+    }
+  ],
+  "slope_seed_0": 0.0,
+  "last_seed_0": 0.0,
+  "slope_seed_1": 0.0,
+  "last_seed_1": 0.0
+}

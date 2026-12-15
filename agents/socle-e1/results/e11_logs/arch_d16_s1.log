@@ -1,0 +1,8 @@
+step    500 | train 5.958 | val_bpc 2.355806 |  127.8s
+step   1000 | train 5.262 | val_bpc 2.245493 |  279.7s
+step   1500 | train 5.063 | val_bpc 2.195934 |  418.4s
+step   2000 | train 4.961 | val_bpc 2.170602 |  498.7s
+step   2500 | train 4.881 | val_bpc 2.149586 |  562.1s
+step   3000 | train 4.833 | val_bpc 2.129469 |  623.8s
+step   3500 | train 4.773 | val_bpc 2.119525 |  685.9s
+step   4000 | train 4.758 | val_bpc 2.104789 |  757.3s

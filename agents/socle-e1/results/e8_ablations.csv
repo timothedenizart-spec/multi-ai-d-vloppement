@@ -1,0 +1,9 @@
+cell,run,params,minutes,chars_seen,val_bpc_large
+small_data_short,word_p1_short,125096,3.04,1921588,1.825517
+large_data_short,word_short,125096,3.04,1704992,1.76114
+small_data_long,word_p1_long,125096,15.0,8829448,1.752043
+large_data_long,word_s0,125096,13.97,8347650,1.624193
+architecture_gru,word_gru,136432,10.02,15240484,1.77044
+effet_donnees,large_short - small_short,,,,-0.064377
+effet_calcul,small_long - small_short,,,,-0.073474
+effet_architecture,gru - pulse_large_long,,,,0.146247

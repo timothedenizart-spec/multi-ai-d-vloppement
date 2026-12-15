@@ -1,0 +1,50 @@
+step    500 | train 6.178 | val_bpc 2.456533 |   84.9s
+step   1000 | train 5.486 | val_bpc 2.317612 |  143.5s
+step   1500 | train 5.253 | val_bpc 2.265811 |  200.7s
+step   2000 | train 5.153 | val_bpc 2.236158 |  266.0s
+step   2500 | train 5.086 | val_bpc 2.224123 |  341.9s
+step   3000 | train 5.031 | val_bpc 2.202959 |  401.8s
+step   3500 | train 5.009 | val_bpc 2.192325 |  458.7s
+step   4000 | train 4.977 | val_bpc 2.186290 |  519.0s
+step   4500 | train 4.955 | val_bpc 2.176476 |  583.3s
+step   5000 | train 4.935 | val_bpc 2.168047 |  633.7s
+step   5500 | train 4.920 | val_bpc 2.161433 |  683.7s
+step   6000 | train 4.898 | val_bpc 2.158439 |  737.5s
+step   6500 | train 4.890 | val_bpc 2.158113 |  793.5s
+step   7000 | train 4.882 | val_bpc 2.153438 |  844.1s
+step   7500 | train 4.869 | val_bpc 2.145484 |  894.7s
+{
+  "run": "e12_bpe4000_adamw_s0",
+  "tokenizer": "bpe4000",
+  "optimizer": "adamw",
+  "seed": 0,
+  "minutes": 15.0,
+  "step": 7557,
+  "elapsed_s": 900.0,
+  "tokens_seen": 7738368,
+  "chars_seen": 27573993,
+  "params": 125104,
+  "val_nll_nats": 2119068.990753174,
+  "val_tokens": 427264,
+  "val_chars": 1462968,
+  "val_bpc": 2.089704,
+  "val_bits_per_token": 7.155226,
+  "val_chars_per_token": 3.424038,
+  "train_loss": 4.868543,
+  "test_bpc": 2.252193,
+  "test_ppl_char": 4.7641,
+  "test_chars": 1608,
+  "test_tokens": 422,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "momentum": 0.0,
+  "nesterov": false,
+  "batch_size": 8,
+  "seq_len": 128,
+  "warmup": false,
+  "cosine": false,
+  "ema": false,
+  "checkpoint": "results/e11_runs/e12_bpe4000_adamw_s0/checkpoint.pt",
+  "d_model": 10,
+  "adapter_hidden": 1866
+}

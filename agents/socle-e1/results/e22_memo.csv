@@ -1,0 +1,2 @@
+seed,phrases,tokens_all,predictions,predictions_correct,prediction_accuracy,all_token_accuracy_with_given_starts,accuracy_from_third_token,errors,errors_at_second_prediction,prompt_exact4,free_exact4,sliding_exact4,sliding_total,params,step,seconds,max_rss_mb,selection,checkpoint
+16,20,900,880,876,0.995455,0.973333,1.0,4,4,20,20,816,820,605538,3000,686.0,752.4,seed 16; 10-60 words; 20-100 BPE; prompt is exact prefix,results/e22_memo/checkpoint.pt

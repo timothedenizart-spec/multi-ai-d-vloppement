@@ -1,0 +1,20 @@
+{
+  "run": "word_short",
+  "variant": "word",
+  "seed": 0,
+  "data": "data/corpus2/tok_word.pt",
+  "params": 125096,
+  "minutes": 3.04,
+  "steps": 654,
+  "elapsed_s": 182.4,
+  "tokens_seen": 669696,
+  "chars_seen": 1704992,
+  "tokens_per_s": 3671.41,
+  "chars_per_s": 9347.13,
+  "val_bpc_32": 1.77679,
+  "val_bpc_full": 1.76114,
+  "stop_reason": "time",
+  "best_step": 654,
+  "checkpoint": "results/e8_runs/word_short/checkpoint.pt",
+  "notes": "pulse"
+}

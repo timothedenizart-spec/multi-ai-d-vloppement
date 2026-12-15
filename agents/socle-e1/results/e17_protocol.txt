@@ -1,0 +1,17 @@
+Pièce 11 — protocole écrit avant les runs de résultat
+
+Modèle : d48, 605 538 paramètres avec BPE 1024 (adaptateur 4 842) ; le segment ajoute 4 codes d'offset de 48 valeurs, soit 605 730 paramètres.
+Corpus : data/corpus2, split E10 inchangé ; tokeniseur BPE 1024 avec repli caractère ; test gelé SHA 1153f2ff98ed8f64e2b2c0ebefd2359f1995375073cc822156272049315b5c30.
+Optimiseur : AdamW, lr 3e-3, weight decay 0,01, batch 8, seq_len 128.
+Budget : 2 800 pas pour chaque run, plafond mural 900 s. Les deux objectifs font donc le même nombre de mises à jour sur le même corpus et le même split ; les fenêtres aléatoires sont indépendantes d'un run à l'autre, et le segment ajoute seulement 4 cibles futures par position. Le premier budget de 5 500 pas a été abandonné après le run de mesure : le segment coûte 0,304 s/pas et dépasserait 900 s. Les runs baseline à 5 500 pas sont des runs de timing, pas la baseline de comparaison.
+Objectif baseline : entropie croisée sur t+1, clip de gradient 1,0.
+Objectif segment : tête de sortie partagée + quatre codes d'offset appris ; une passe avant produit les distributions de t+1 à t+4 ; perte = somme des quatre entropies croisées ; clip de gradient 4,0 pour garder l'échelle par horizon.
+Graines : 0 et 1 pour chaque objectif, quatre runs séparés, un seul run lourd à la fois.
+Mesures : top-1 et top-5 du jeton suivant sur toute la validation ; suites de 4 jetons exactes en génération forcée sur 30 préfixes ; 4-grammes de mots exacts ; B manuel sur 30 échantillons avec invite corrigée.
+Critère de décision, fixé avant les runs :
+  * gain moyen de top-1 (segment moins baseline) >= +3,0 points : objectif retenu, pièce 12 dessus ;
+  * gain < +1,0 point : objectif rejeté, piste budget/calcul ;
+  * entre +1,0 et +3,0 : incertain, chiffre publié, pas de promesse.
+Le gain est la moyenne des deux graines ; la variance est l'étendue observée sur les deux graines.
+B : un segment d'au moins 4 mots consécutifs, syntaxiquement complet, sans mot malformé ni fragment de nom propre ; B=1 si au moins un segment passe.
+Run optionnel : un seul run du meilleur objectif sur d24 (297 066 paramètres, adaptateur 4 842), même budget, si le temps le permet.

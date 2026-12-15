@@ -1,0 +1,42 @@
+resume seed 1: step 7440, 900.1s
+step   7500 | train 4.501 | bpc 3.631 | lr 0.965 |  907.4s
+step   8000 | train 4.501 | bpc 3.631 | lr 0.961 |  965.1s
+step   8500 | train 4.491 | bpc 3.631 | lr 0.956 | 1022.3s
+step   9000 | train 4.484 | bpc 3.631 | lr 0.951 | 1081.5s
+step   9500 | train 4.482 | bpc 3.631 | lr 0.945 | 1145.2s
+step  10000 | train 4.467 | bpc 3.631 | lr 0.938 | 1220.7s
+step  10500 | train 4.464 | bpc 3.630 | lr 0.930 | 1295.4s
+step  11000 | train 4.455 | bpc 3.630 | lr 0.921 | 1379.8s
+step  11500 | train 4.451 | bpc 3.629 | lr 0.912 | 1457.2s
+step  12000 | train 4.442 | bpc 3.629 | lr 0.904 | 1529.7s
+step  12500 | train 4.438 | bpc 3.629 | lr 0.895 | 1600.0s
+step  13000 | train 4.430 | bpc 3.629 | lr 0.886 | 1665.1s
+step  13500 | train 4.430 | bpc 3.628 | lr 0.877 | 1732.8s
+step  14000 | train 4.426 | bpc 3.628 | lr 0.870 | 1786.5s
+{
+  "run": "e10_s1",
+  "seed": 1,
+  "target_minutes": 30.0,
+  "session_elapsed_s": 900.0,
+  "total_elapsed_s": 1800.1,
+  "step": 14093,
+  "tokens_seen": 14431232,
+  "chars_seen": 41534195,
+  "params": 125104,
+  "val_bpc_eval": 3.628045,
+  "val_bpc_full": 3.604152,
+  "bits_per_token": 10.082627,
+  "stop_reason": "time",
+  "best_step": 500,
+  "checkpoint": "results/e10_runs/s1/checkpoint.pt",
+  "oov_words": 2625,
+  "oov_chars": 22092,
+  "oov_word_rate": 0.009791,
+  "test_bpc": 3.405027,
+  "test_ppl_char": 10.5929,
+  "test_trigram_rate": 0.243802
+}
+{
+  "sample_file": "results/e10_samples/s1_30.0.txt",
+  "sample_csv": "results/e10_samples_s1_30.0.csv"
+}

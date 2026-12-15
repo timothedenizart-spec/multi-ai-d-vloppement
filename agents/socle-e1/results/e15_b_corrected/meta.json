@@ -1,0 +1,56 @@
+[
+  {
+    "run": "d16_s0",
+    "checkpoint": "results/e11_runs/e14_arch_d16_s0/checkpoint.pt",
+    "tokenizer": "bpe4000",
+    "prompt": "il",
+    "samples": 30,
+    "seed": 100,
+    "file": "results/e15_b_corrected/d16_s0.txt"
+  },
+  {
+    "run": "d16_s1",
+    "checkpoint": "results/e11_runs/e14_arch_d16_s1/checkpoint.pt",
+    "tokenizer": "bpe4000",
+    "prompt": "il",
+    "samples": 30,
+    "seed": 100,
+    "file": "results/e15_b_corrected/d16_s1.txt"
+  },
+  {
+    "run": "d24_s0",
+    "checkpoint": "results/e11_runs/e12_arch_d24_s0/checkpoint.pt",
+    "tokenizer": "bpe4000",
+    "prompt": "il",
+    "samples": 30,
+    "seed": 100,
+    "file": "results/e15_b_corrected/d24_s0.txt"
+  },
+  {
+    "run": "d24_s1",
+    "checkpoint": "results/e11_runs/e13_arch_d24_s1/checkpoint.pt",
+    "tokenizer": "bpe4000",
+    "prompt": "il",
+    "samples": 30,
+    "seed": 100,
+    "file": "results/e15_b_corrected/d24_s1.txt"
+  },
+  {
+    "run": "e13_current_120",
+    "checkpoint": "results/e13_runs/s0/current_120.pt",
+    "tokenizer": "bpe1024",
+    "prompt": "il",
+    "samples": 30,
+    "seed": 100,
+    "file": "results/e15_b_corrected/e13_current_120.txt"
+  },
+  {
+    "run": "data_filtered_s0",
+    "checkpoint": "results/e14_runs/data_filtered_s0/checkpoint.pt",
+    "tokenizer": "bpe1024",
+    "prompt": "il",
+    "samples": 30,
+    "seed": 100,
+    "file": "results/e15_b_corrected/data_filtered_s0.txt"
+  }
+]

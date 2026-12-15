@@ -1,0 +1,5 @@
+kind,mode,b_correct,b_total,note
+prefix,greedy,0,30,prefix given; B on continuation only; repetitive "et de la papier"
+prefix,sample,0,30,prefix given; B on continuation only; no complete 4-word segment
+cold,greedy,0,30,cold "il "; repetitive "xx, et de la papier"
+cold,sample,0,30,cold "il "; fragments and invented words

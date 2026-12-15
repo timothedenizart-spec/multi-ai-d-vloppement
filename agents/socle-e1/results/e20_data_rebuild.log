@@ -1,0 +1,23 @@
+{
+  "sentences_seen": 129735,
+  "sentences_kept": 78072,
+  "duplicates_removed": 15,
+  "min_words": 10,
+  "max_words": 60,
+  "characters": 10185066,
+  "words": 1860787,
+  "source": "data/corpus2/train.txt",
+  "tokens": 3572358,
+  "current_tokens": 4603786,
+  "token_fraction": 0.7759609156463833,
+  "epochs_at_2800": 0.8026071295206135,
+  "control_epochs_at_2800": 0.6227917631271306,
+  "tokenizer": "bpe1024",
+  "text_path": "data/corpus2/e20_long_train.txt",
+  "tokenized_path": "data/corpus2/e20_long_tok.pt",
+  "first": [
+    "produced by laurent le guillou source, jean baptiste poquelin, alias moliere, oeuvres de moliere, avec des notes de tous les commentateurs, tome second, paris, librarie de firmin didot et cie, imprimeurs de l'institut, rue jacob,,.",
+    "footnotes have been retained because they provide the meanings of old french words or expressions.",
+    "footnote are indicated by numbers in brackets, and are grouped at the end of the etext."
+  ]
+}

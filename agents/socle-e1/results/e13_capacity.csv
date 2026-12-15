@@ -1,0 +1,5 @@
+run,seed,params,steps,val_bpc,test_bpc,b_correct,b_total,protocol,note
+e11_arch_d16_s0,0,198082,5746,2.027668,2.192625,2,30,parallel,pièce 5; B samples 01 and 23
+e11_arch_d16_s1,1,198082,5745,2.027395,2.226153,0,30,parallel,pièce 5
+e12_arch_d24_s0,0,297066,7347,1.949530,2.160200,1,30,solo,pièce 6; B sample 04
+e13_arch_d24_s1,1,297066,6826,1.955379,2.176492,0,30,solo,E13; 4 threads

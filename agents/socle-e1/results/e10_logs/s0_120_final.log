@@ -1,0 +1,21 @@
+resume seed 0: step 25754, 3600.2s
+step  26000 | train 4.297 | bpc 3.639 | lr 0.544 | 3629.4s
+step  26500 | train 4.289 | bpc 3.639 | lr 0.534 | 3682.4s
+step  27000 | train 4.287 | bpc 3.640 | lr 0.524 | 3732.1s
+step  27500 | train 4.280 | bpc 3.640 | lr 0.515 | 3779.1s
+step  28000 | train 4.282 | bpc 3.639 | lr 0.505 | 3827.4s
+step  28500 | train 4.271 | bpc 3.640 | lr 0.497 | 3870.4s
+step  29000 | train 4.273 | bpc 3.640 | lr 0.489 | 3913.1s
+step  29500 | train 4.271 | bpc 3.640 | lr 0.481 | 3954.3s
+step  30000 | train 4.268 | bpc 3.640 | lr 0.472 | 3997.7s
+step  30500 | train 4.256 | bpc 3.641 | lr 0.464 | 4041.3s
+step  31000 | train 4.256 | bpc 3.641 | lr 0.455 | 4086.7s
+step  31500 | train 4.248 | bpc 3.641 | lr 0.447 | 4129.8s
+step  32000 | train 4.251 | bpc 3.641 | lr 0.439 | 4172.4s
+step  32500 | train 4.256 | bpc 3.642 | lr 0.431 | 4215.3s
+step  33000 | train 4.237 | bpc 3.642 | lr 0.423 | 4257.7s
+step  33500 | train 4.243 | bpc 3.642 | lr 0.415 | 4300.4s
+step  34000 | train 4.250 | bpc 3.642 | lr 0.407 | 4340.8s
+step  34500 | train 4.247 | bpc 3.642 | lr 0.399 | 4384.5s
+step  35000 | train 4.236 | bpc 3.643 | lr 0.391 | 4428.2s
+step  35500 | train 4.242 | bpc 3.643 | lr 0.383 | 4469.6s

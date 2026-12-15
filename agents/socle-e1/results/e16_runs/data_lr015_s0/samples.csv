@@ -1,0 +1,33 @@
+sample,text,word_validity,trigram_hit_rate,sentence_rate
+1,"il. elle etait vesierme demandeau d'ennemi.
+non. n'etait pas pas sur l'an. je vous aime. je me swann a songea. elle s'ec",0.846154,0.25,1.0
+2,il. c'est la chambre. la postiques. la. les tatour. tu n'aimera. il en tourna. elle ne lui voudras d'un amieure. il ne d,0.884615,0.208333,1.0
+3,il. je n'avais toujours assez partie. elle ne ne trandille. les pensee. cela me repaliette. il fit qu'un peu si de la ch,0.92,0.26087,1.0
+4,"ilo. de chance au premier de mesure de plusieurs fois son ennemi, et il se venleur et qu'elle ravide. l'arrete. je n'en ",0.88,0.217391,0.0
+5,il subliga. je me ronds a la loups. je l'avais ete l'autre des choses. l'eglise. il se papier. c'est le pays. il repondi,0.925926,0.32,1.0
+6,ilgea pas. je n'ai pas! c'est et une morceau. je ne suis pas le vierets. elle fut arrete d'abord. il avait avons le roi.,0.925926,0.4,1.0
+7,il. jusqu'ai passe bien gourde. c'etait un autre. la princesse de cuses. vous ne savait pas catherite de morceau madame ,0.909091,0.3,1.0
+8,il. pour que la porte de la braces. je l'y avait la. il ne fit la moyen. le charber de tout elle donnait avec le dembliz,0.888889,0.4,1.0
+9,il de moi. je ne n'eut pu mangeait comment plus des resutpendant nous. il en n'est et le furuer de la place et libre. el,0.925926,0.32,0.0
+10,il parvir. mais de l'attendrai jamais. il ne m'ai environ. m'attendue. le regardait ce que le sbenains. c'etait une raco,0.875,0.272727,1.0
+11,"il, il m'a reconnait. un vochint elle vais athos. le folnan. les yeux. le fuse les fosse. mais le trotes. j'ai aigue. si",0.84,0.086957,1.0
+12,il. il faut pas le long et s'alluits. j'ai a paris la verite de falaine. c'est tout a l'en faire en lui. ce n'est le bra,0.903226,0.517241,1.0
+13,il. la manchins. l'ecdend. elle d'un autre aspectiffons a l'autre ortee. vous me faire lui. il ne se fonctrice. mais la ,0.791667,0.272727,1.0
+14,il. il s'attention. tu n'en provobes.. le roi. il faut bien fait. nous ne l'aimeau. le ciel. c'est pas surtout une fue d,0.888889,0.32,1.0
+15,il. mr? voici. c'est le temps que je repriminues de goses. il se levent a la memoire de m'obscura la broli! lui dit il. ,0.846154,0.375,0.0
+16,il. il etait a la fumee. je m'y repondu a moi. elle dit de paris. on avait ete sa vie. il le gomperson de la petite conf,0.928571,0.5,1.0
+17,il. mais je suis un tranquille. la cretice. un miro. il faut plus lointains de m'a coup. le pendi. je n'ai pas plus auti,0.884615,0.333333,1.0
+18,il du fogg. elle agode. je suis pas le ben. nous l'en tourna un matin. je ne suis pas a majenmiter les meterd. vous le t,0.888889,0.32,1.0
+19,il. il ne sais pas de cote. il n'avais pas. il avait paraissait avoir eu les proterri. il ne faut pas le comte. bard. ma,0.923077,0.541667,1.0
+20,"il ne pouvait voir l'effopte, n'etait pas sa maison. il y en souvenait. il est aussi. je ne sais mille jours. mais il fa",0.961538,0.458333,1.0
+21,il. ils n'etait pas que le mauvaise freveur a la manger. les genoux. j'ai sur les besoin dont nous avaient pu lui a fait,0.961538,0.291667,1.0
+22,il dormait bien que je n'attrees. c'est pas m. cette voudrais faire un faibtes. mais que vous fete. elle ne vint a la ch,0.923077,0.333333,1.0
+23,il ne peut qu'il eut la rencontre et par une nuit. c'etait la bourgs de la. il fut caicterations. je ne suis pas fort di,0.925926,0.56,1.0
+24,il. le borne. il ne lui avait la nuit. il ne ne serai une benive. il en fut au moment. je ne veux pas. et qui refuse. il,0.964286,0.461538,1.0
+25,il de l'angle d'un jeune homme. je n'y aime de crupta. madame. elle trouva sur un coup de sute de l'incere. tu veux ne j,0.896552,0.444444,1.0
+26,ilte. tous l'int. il y avait a terre. la jeune amour avait se fattendant. il est m'en progamer. elle ne dit. cela lui fi,0.846154,0.25,1.0
+27,il de m'etais l'autre. et il ne verrassa qu'il n'aurait pas avoir derriere le qui. le courait que que c'est le pilit toi,0.928571,0.346154,1.0
+28,"il n'est pas grace. je l'allant.
+pourquoi des murs. la proprement s'effitable. n'y avantes de vous. elle ne le contrait ",0.875,0.272727,1.0
+29,il. qui pouvait pas le rassaintions. je veux. nous ne pouvons. mais qu'on s'ecria et je n'ai pas. c'etait la tribua a pa,0.888889,0.4,0.0
+30,"il. la siral. il n'aurais pas la soctied. il fallait toujours le paral. j'ai la conversations des haltis, elle n'avait p",0.833333,0.272727,0.0

@@ -1,0 +1,9 @@
+run,seed,minutes,weights,step,elapsed_s,tokens_seen,chars_seen,val_bpc,val_nll_nats,val_tokens,val_chars,test_bpc,test_ppl_char,samples_txt,samples_csv,checkpoint
+e13_s0,0,15,current,10852,900.1,11112448,31985864,2.320988,2353358.541199,522880,1462816,2.496054,5.6414,results/e13_samples/s0_15_current.txt,results/e13_samples/s0_15_current.csv,results/e13_runs/s0/current_15.pt
+e13_s0,0,15,ema,10852,900.1,11112448,31985864,3.620658,3671154.528992,522880,1462816,3.462429,11.0229,results/e13_samples/s0_15_ema.txt,results/e13_samples/s0_15_ema.csv,results/e13_runs/s0/ema_15.pt
+e13_s0,0,30,current,19017,1800.1,19473408,56046983,2.292614,2324588.103821,522880,1462816,2.476977,5.5673,results/e13_samples/s0_30_current.txt,results/e13_samples/s0_30_current.csv,results/e13_runs/s0/current_30.pt
+e13_s0,0,30,ema,19017,1800.1,19473408,56046983,3.618233,3668695.288696,522880,1462816,3.457106,10.9823,results/e13_samples/s0_30_ema.txt,results/e13_samples/s0_30_ema.csv,results/e13_runs/s0/ema_30.pt
+e13_s0,0,60,current,38106,3600.0,39020544,112306845,2.251324,2282722.596924,522880,1462816,2.447152,5.4534,results/e13_samples/s0_60_current.txt,results/e13_samples/s0_60_current.csv,results/e13_runs/s0/current_60.pt
+e13_s0,0,60,ema,38106,3600.0,39020544,112306845,3.619453,3669932.982056,522880,1462816,3.456129,10.9748,results/e13_samples/s0_60_ema.txt,results/e13_samples/s0_60_ema.csv,results/e13_runs/s0/ema_60.pt
+e13_s0,0,120,current,78299,7200.1,80178176,230747998,2.17015,2200416.124207,522880,1462816,2.394883,5.2593,results/e13_samples/s0_120_current.txt,results/e13_samples/s0_120_current.csv,results/e13_runs/s0/current_120.pt
+e13_s0,0,120,ema,78299,7200.1,80178176,230747998,3.647082,3697947.342285,522880,1462816,3.479554,11.1545,results/e13_samples/s0_120_ema.txt,results/e13_samples/s0_120_ema.csv,results/e13_runs/s0/ema_120.pt

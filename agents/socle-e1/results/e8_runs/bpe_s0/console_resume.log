@@ -1,0 +1,41 @@
+resume: step 2900, 619.0s already used
+step  2900 | train    nan | val  5.033 | bpc 2.056 |  620.5s
+step  3000 | train  5.031 | val  5.029 | bpc 2.055 |  634.2s
+step  3100 | train  4.999 | val  5.025 | bpc 2.053 |  648.0s
+step  3200 | train  5.031 | val  5.015 | bpc 2.049 |  661.6s
+step  3300 | train  5.005 | val  5.017 | bpc 2.050 |  675.2s
+step  3400 | train  5.003 | val  5.004 | bpc 2.044 |  689.7s
+step  3500 | train  5.007 | val  4.997 | bpc 2.042 |  703.4s
+step  3600 | train  4.968 | val  5.003 | bpc 2.044 |  720.4s
+step  3700 | train  5.000 | val  4.990 | bpc 2.039 |  734.4s
+step  3800 | train  4.974 | val  4.984 | bpc 2.036 |  749.2s
+step  3900 | train  4.967 | val  4.976 | bpc 2.033 |  765.2s
+step  4000 | train  4.973 | val  4.977 | bpc 2.034 |  783.4s
+step  4100 | train  4.984 | val  4.969 | bpc 2.030 |  804.7s
+step  4200 | train  4.938 | val  4.966 | bpc 2.029 |  826.1s
+step  4300 | train  4.962 | val  4.962 | bpc 2.027 |  845.9s
+step  4400 | train  4.946 | val  4.961 | bpc 2.027 |  865.0s
+step  4500 | train  4.946 | val  4.955 | bpc 2.025 |  887.8s
+step  4600 | train  4.944 | val  4.949 | bpc 2.022 |  906.1s
+step  4675 | train  4.951 | val  4.946 | bpc 2.021 |  922.0s
+{
+  "run": "bpe_s0",
+  "variant": "bpe",
+  "seed": 0,
+  "data": "data/corpus2/tok_bpe.pt",
+  "params": 125104,
+  "minutes": 5.0,
+  "steps": 4675,
+  "elapsed_s": 922.0,
+  "tokens_seen": 4787200,
+  "chars_seen": 17060946,
+  "tokens_per_s": 5192.23,
+  "chars_per_s": 18504.44,
+  "val_bpc_32": 2.020852,
+  "val_bpc_full": 2.012171,
+  "stop_reason": "time",
+  "best_step": 4675,
+  "checkpoint": "results/e8_runs/bpe_s0/checkpoint.pt",
+  "notes": "pulse"
+}
+BPE_EXIT 0

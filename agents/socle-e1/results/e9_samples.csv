@@ -1,0 +1,31 @@
+sample,text,word_validity,trigram_hit_rate,sentence_rate,first_fault,no_fault
+1,"il ager, il prit quelque chose,. mais le roi.\ncharles, et je me disait on, il etait difficile, il m'envations, et l'etan",0.875,0.409091,0.0,3.0,0
+2,"il ' un familles, mais quand il cherchait a faire chose?\ncharles, il n'etait pas cela, mais vous vous de la melayre, et ",0.956522,0.47619,1.0,55.0,0
+3,"il ailleurs, aime enestmets qui s'envieuse c'est le bien que des imprieuchot, et sedument, de la.\nje veux pas ce crope d",0.791667,0.181818,0.0,18.0,0
+4,"il o, comme la honte.\nc'est la duchesse, et, laissois, la langue de son fauteuil, le m'en adbe, est plus que la pensee d",0.923077,0.375,1.0,45.0,0
+5,"il ombres, il devait s'abandonments, trois mille fois, il n'etait pas ce qui l'entoura.\nmais le silence, quand je ne don",0.916667,0.454545,1.0,23.0,0
+6,"il anne.\nle chanent tressent sur le mot, il l'enquarderent bycoument, et aussi.\nle capitaine, et, mon ami, ce que la gre",0.826087,0.285714,1.0,12.0,0
+7,"il age, et je vais l'eau est bien faire, s'ecria, s'etant considef!\nje ne lui repude?\nmaitre et n'est bien, mais l'ardeu",0.851852,0.32,0.0,43.0,0
+8,"il ailleurs, on y dans un oeil sur son livre du commpres que j'ai pas meme, en hanches.\nmonsieur le tenait en prevenir a",0.96,0.26087,1.0,48.0,0
+9,"il anne, de joie, cement qu'il le m'a fait un art.\nje te parlant a mon fisgees! dit le reste du gros gasse de ce qu'a la",0.9,0.25,0.0,18.0,0
+10,"il age, et l'het. le comte son ame de l'instant.\nje ne jetai il. ils n'avait pas grande femme, dit moi la femme de la ca",0.931034,0.37037,1.0,13.0,0
+11,"il ' un enfances, et votre ami ne pas la porte de la table, le plus. il n'est et l'il allait passer le temps, comme une ",0.962963,0.56,1.0,8.0,0
+12,"il  pere, il ne jouerent, je devuir, il se charge.\njeanne de la dame.\nle grand nombre de l'autre.\nsur la direque, et vou",0.88,0.347826,1.0,16.0,0
+13,"il emistait concen avait bien desinterpade de ses bras.\nle vieux la tristesse, et, elle voulut supvente, gout, et des ru",0.809524,0.368421,0.0,3.0,0
+14,"il etre trop de paix et le comte et ses prient, il ne pouvait en t il, les abavine royale, car charles, conspit a l'hini",0.884615,0.291667,0.0,75.0,0
+15,"il ailleurs enmere.\noui, s'ecria la cour, et,\nmais je suis bien, voila la robe de la bouche et ces fage, il y avait donc",0.884615,0.458333,0.0,12.0,0
+16,il aignait.\nles coups de jouer un crime de ses yeux l'etranger et les rapalner.\nle n'elle me observe s'enages de l'ombre,0.884615,0.291667,0.0,3.0,0
+17,"il umes reveiller.\nle gentilhomme sur la chambre.\neh bien! si vous, grapalain, et des maisons ou les parties se fait, la",0.909091,0.45,1.0,3.0,0
+18,"il aignait le nous, je la regique, je m'en aiguau,\nque le meunants, il ne dit, sans jamais, j'etais que mon droit de ses",0.846154,0.25,0.0,3.0,0
+19,"il ' un tie, dans moi!\noh!\nle capitaine fut etoit sa fenetre, lorsqu'il venait du renverres.\nah! je puis bien, je suis q",0.875,0.181818,1.0,44.0,0
+20,"il ' un mouchoir, je ne demande de la fenetre, qui s'enfbutiaient d'un homme pour lui! on vous avait ete plus de t'etait",0.96,0.434783,1.0,53.0,0
+21,"il aille, je t'epouville. elle habitaient, et le souverain.\nbracait sur la tete, il ne recaltant une table, un petit pay",0.863636,0.2,1.0,15.0,0
+22,"il idialbroit, elle faut que cette reponse, mais de l'un a la pluie de le jeune homme qu'il lui disait, solait, il faut,",0.92,0.608696,0.0,3.0,0
+23,"il igaret, il y avait un peu de la petite fille, qui l'avait si peu de la route, et l'avait eu.\nil ne se passe, comme el",0.965517,0.740741,1.0,3.0,0
+24,"il int et de l'ombre, j'ai rien.\nque marchait que l'orage, que je ne s'est pas! car le tasses dans la vieille, de la for",0.965517,0.444444,1.0,3.0,0
+25,"il ' une convaine, et etan qui qu'il ne se fait de ma joue, dit il, a la bague.\net le prisonnoge du sept heures a la por",0.892857,0.307692,0.0,9.0,0
+26,"il agant la guerre de la pensee, toutes les un mot.\nmais le rat ensuite, elle avait accord, la et le sourd, des carmes.\n",0.916667,0.318182,0.0,3.0,0
+27,"il oignee. l'autre.\na la route, ou les etudier, le monde, c'est sinie. hennebeau, les la n'eut pas que je la meme tracai",0.846154,0.375,0.0,3.0,0
+28,"il ailleurs, et. de la fenetre ramene une louis le penchee en tremblait sa tete, a mis les cinq heures de ce logis de sa",1.0,0.434783,1.0,0.0,1
+29,"il zele.\nah! mais elle n'etait pas, et la ville les marco, il se fit ce que vous etes encore et des tracal, et, et comme",0.962963,0.48,0.0,100.0,0
+30,"il oreaux, eve avait ete dans ses idees boberent, je ne vous dirige en maitre.\nquand le ne me donnait, repondit le ne fu",0.916667,0.227273,1.0,3.0,0

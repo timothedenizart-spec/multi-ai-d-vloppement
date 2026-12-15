@@ -1,0 +1,5 @@
+run,seed,params,steps,val_bpc,test_bpc,b_correct,b_total,protocol,note
+e14_arch_d16_s0,0,198082,6205,2.022047,2.201016,1,30,solo,E14; sample 01
+e14_arch_d16_s1,1,198082,6018,2.025265,2.196794,0,30,solo,E14
+e12_arch_d24_s0,0,297066,7347,1.949530,2.160200,1,30,solo,E12; sample 04
+e13_arch_d24_s1,1,297066,6826,1.955379,2.176492,0,30,solo,E13

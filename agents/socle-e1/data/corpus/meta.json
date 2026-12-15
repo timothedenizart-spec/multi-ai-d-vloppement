@@ -1,0 +1,88 @@
+{
+  "ratio": 0.9,
+  "books": [
+    {
+      "key": "candide",
+      "title": "Candide, ou l'optimisme",
+      "author": "Voltaire",
+      "year": 1759,
+      "url": "https://www.gutenberg.org/ebooks/4650",
+      "licence": "domaine public (Project Gutenberg)",
+      "raw_sha256": "1cc10ab3268a76aa01bd3f9722ae2ae0e5e36b869a18b0bb0832b75bc0327806",
+      "raw_bytes": 234120,
+      "clean_characters": 193492,
+      "clean_words": 35331,
+      "train_characters": 174338,
+      "val_characters": 19153
+    },
+    {
+      "key": "tour_du_monde",
+      "title": "Le Tour du monde en quatre-vingts jours",
+      "author": "Jules Verne",
+      "year": 1872,
+      "url": "https://www.gutenberg.org/ebooks/800",
+      "licence": "domaine public (Project Gutenberg)",
+      "raw_sha256": "bd89ef4c406ae063a1eeba2ec0689532e8c83ecfb1fce742cdd22bc47cb888da",
+      "raw_bytes": 462173,
+      "clean_characters": 415085,
+      "clean_words": 72384,
+      "train_characters": 373315,
+      "val_characters": 41769
+    },
+    {
+      "key": "vingt_mille_lieues",
+      "title": "Vingt mille lieues sous les mers",
+      "author": "Jules Verne",
+      "year": 1870,
+      "url": "https://www.gutenberg.org/ebooks/5097",
+      "licence": "domaine public (Project Gutenberg)",
+      "raw_sha256": "53507b025cd3580f4fbfa546baabb36f25adfb48b581c5b5016d91ad69d36c68",
+      "raw_bytes": 942632,
+      "clean_characters": 860372,
+      "clean_words": 148917,
+      "train_characters": 774332,
+      "val_characters": 86039
+    }
+  ],
+  "clean_sha256": "7a70fa8ba90a17507e794d8352907ec5fc93ce8ae52b46eddbdd441918e59ba8",
+  "train_sha256": "8a65447a0471b7880a6ad53f96599f287fdee8d2bee887ae392de5cd4854cead",
+  "val_sha256": "fb9da3f247eeb541d0ec8c2982faa64a9f9b63741b534b5dcb1e86953fade9b4",
+  "characters": 1468951,
+  "words": 256632,
+  "sentences": 15898,
+  "paragraphs": 6133,
+  "char_vocab": 33,
+  "word_vocab": 19477,
+  "train_characters": 1321987,
+  "val_characters": 146963,
+  "train_words": 230549,
+  "val_words": 26083,
+  "train_sentences": 14035,
+  "val_sentences": 1863,
+  "sources": [
+    {
+      "key": "candide",
+      "title": "Candide, ou l'optimisme",
+      "author": "Voltaire",
+      "year": 1759,
+      "url": "https://www.gutenberg.org/ebooks/4650",
+      "licence": "domaine public (Project Gutenberg)"
+    },
+    {
+      "key": "tour_du_monde",
+      "title": "Le Tour du monde en quatre-vingts jours",
+      "author": "Jules Verne",
+      "year": 1872,
+      "url": "https://www.gutenberg.org/ebooks/800",
+      "licence": "domaine public (Project Gutenberg)"
+    },
+    {
+      "key": "vingt_mille_lieues",
+      "title": "Vingt mille lieues sous les mers",
+      "author": "Jules Verne",
+      "year": 1870,
+      "url": "https://www.gutenberg.org/ebooks/5097",
+      "licence": "domaine public (Project Gutenberg)"
+    }
+  ]
+}

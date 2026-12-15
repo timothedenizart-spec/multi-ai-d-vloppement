@@ -1,0 +1,11 @@
+Protocole E16, écrit avant le premier run.
+
+Données : reprise du checkpoint E13 current_120 (2,170150 bpc validation).
+Sous-corpus : data/corpus2/e14_filtered_train.txt, 9 402 phrases de 5 à 12 mots.
+Optimiseur : SGD, momentum 0,9, Nesterov.
+Learning rate : 0,003 au départ, décroissance cosinus jusqu'à 0,0003 sur 900 s.
+Durée maximale : 900 s par graine.
+Arrêt : premier bpc de validation hors de [2,12 ; 2,22], ou 900 s.
+Graines : 0 puis 1, un run à la fois.
+Validation et test : ensembles gelés d'origine, inchangés.
+Mesures : top-1, top-5, 4 jetons exacts sur 30 préfixes, B corrigé.

@@ -1,0 +1,10 @@
+{
+  "sentences_total": 129735,
+  "sentences_kept": 9402,
+  "train_chars": 378322,
+  "train_tokens": 125430,
+  "max_words": 12,
+  "min_words": 5,
+  "max_chars": 90,
+  "vocab": 1024
+}

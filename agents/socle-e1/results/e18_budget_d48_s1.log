@@ -1,0 +1,118 @@
+step    500 | train 4.726 |   60.2s
+step   1000 | train 4.102 |  119.9s
+step   1500 | train 3.893 |  183.6s
+step   2000 | train 3.768 |  246.5s
+step   2500 | train 3.693 |  311.2s
+step   3000 | train 3.627 |  367.6s
+step   3500 | train 3.594 |  426.7s
+step   4000 | train 3.563 |  499.9s
+step   4500 | train 3.524 |  560.6s
+step   5000 | train 3.507 |  621.4s
+step   5500 | train 3.487 |  688.3s
+step   6000 | train 3.468 |  746.9s
+step   6500 | train 3.460 |  806.9s
+step   7000 | train 3.438 |  865.0s
+milestone 15 min | step 7298 | bpc 1.884654 |  900.1s
+step   7500 | train 3.428 |  969.1s
+step   8000 | train 3.417 | 1027.0s
+step   8500 | train 3.402 | 1085.3s
+step   9000 | train 3.401 | 1147.6s
+step   9500 | train 3.387 | 1212.6s
+step  10000 | train 3.380 | 1278.0s
+step  10500 | train 3.376 | 1339.0s
+step  11000 | train 3.368 | 1400.4s
+step  11500 | train 3.366 | 1462.4s
+step  12000 | train 3.357 | 1524.3s
+step  12500 | train 3.351 | 1598.6s
+step  13000 | train 3.339 | 1662.6s
+step  13500 | train 3.344 | 1724.6s
+step  14000 | train 3.336 | 1792.8s
+milestone 30 min | step 14047 | bpc 1.848577 | 1800.1s
+step  14500 | train 3.335 | 1914.1s
+step  15000 | train 3.322 | 1989.5s
+step  15500 | train 3.321 | 2048.1s
+step  16000 | train 3.316 | 2109.2s
+step  16500 | train 3.322 | 2177.8s
+step  17000 | train 3.310 | 2253.7s
+step  17500 | train 3.308 | 2329.5s
+step  18000 | train 3.300 | 2400.2s
+step  18500 | train 3.305 | 2479.7s
+step  19000 | train 3.300 | 2568.0s
+step  19500 | train 3.301 | 2635.3s
+milestone 45 min | step 19914 | bpc 1.832993 | 2700.3s
+step  20000 | train 3.297 | 2767.8s
+step  20500 | train 3.294 | 2832.6s
+step  21000 | train 3.283 | 2893.6s
+step  21500 | train 3.292 | 2965.8s
+step  22000 | train 3.275 | 3042.2s
+step  22500 | train 3.281 | 3106.2s
+step  23000 | train 3.273 | 3174.4s
+resume: step 22110, 3055.9s, 3 milestones
+step  22500 | train 3.279 | 3105.7s
+step  23000 | train 3.273 | 3169.5s
+step  23500 | train 3.279 | 3235.2s
+step  24000 | train 3.276 | 3298.5s
+step  24500 | train 3.280 | 3362.5s
+step  25000 | train 3.266 | 3430.3s
+step  25500 | train 3.272 | 3523.8s
+milestone 60 min | step 25995 | bpc 1.826217 | 3600.1s
+{
+  "run": "e18_budget_d48_s1",
+  "seed": 1,
+  "minutes": 60.0,
+  "step": 25995,
+  "elapsed_s": 3646.7,
+  "params": 605538,
+  "tokens_seen": 26618880,
+  "chars_seen": 76626973,
+  "stop_reason": "time",
+  "milestones": [
+    {
+      "minutes": 15,
+      "step": 7298,
+      "elapsed_s": 900.1,
+      "tokens_seen": 7473152,
+      "chars_seen": 21515842,
+      "val_bpc": 1.884654,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_15.pt"
+    },
+    {
+      "minutes": 30,
+      "step": 14047,
+      "elapsed_s": 1800.1,
+      "tokens_seen": 14384128,
+      "chars_seen": 41398422,
+      "val_bpc": 1.848577,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_30.pt"
+    },
+    {
+      "minutes": 45,
+      "step": 19914,
+      "elapsed_s": 2700.3,
+      "tokens_seen": 20391936,
+      "chars_seen": 58701615,
+      "val_bpc": 1.832993,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_45.pt"
+    },
+    {
+      "minutes": 60,
+      "step": 25995,
+      "elapsed_s": 3600.1,
+      "tokens_seen": 26618880,
+      "chars_seen": 76626973,
+      "val_bpc": 1.826217,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_60.pt"
+    }
+  ],
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "batch_size": 8,
+  "seq_len": 128,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "resumed_from": "results/e18_runs/e18_budget_d48_s1/checkpoint_latest.pt"
+}

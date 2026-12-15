@@ -1,0 +1,5 @@
+run,p16_best_p1,top1_p1,gain_points,teacher_exact,teacher_ge_1,gain_ge_3,p16_teacher_exact
+multi_s0,6.0,0.03,-3.0,0,0,0,0
+multi_s1,6.0,0.015,-4.5,0,0,0,0
+multi_s2,6.0,0.025,-3.5,0,0,0,0
+next_s0,6.0,0.04,-2.0,0,0,0,0

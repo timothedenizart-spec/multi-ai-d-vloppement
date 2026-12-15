@@ -1,0 +1,29 @@
+step   500 | train 4.712 | val_bpc 2.263138 |   75.2s
+step  1000 | train 4.020 | val_bpc 2.130200 |  144.2s
+step  1500 | train 3.809 | val_bpc 2.057936 |  209.6s
+step  2000 | train 3.688 | val_bpc 2.016667 |  270.7s
+step  2500 | train 3.607 | val_bpc 1.988571 |  332.9s
+{
+  "run": "e21_both",
+  "seed": 0,
+  "d_model": 48,
+  "params": 636114,
+  "param_mb": 2.427,
+  "max_rss_mb": 608.4,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 370.0,
+  "seconds_per_step": 0.132158,
+  "self_refine": true,
+  "improved_lstm": true,
+  "shared_cycle": true,
+  "passes": 2,
+  "tokens_seen": 2867200,
+  "chars_seen": 8252209,
+  "val_bpc": 1.928675,
+  "test_bpc": 2.169444,
+  "train_loss": 3.607108,
+  "last_eval_bpc": 1.988571,
+  "checkpoint": "results/e21_runs/e21_both/checkpoint.pt"
+}

@@ -1,0 +1,50 @@
+--- 01 | T=0.7 | seed=0 | mots_valides=1.000 | trigrammes=0.192 | premiere_faute=7.0 ---
+il dit ? a des une heure de comme lui ? l'? ? de lui un ? que se nom de pas le ? le ? cela me ? la ? la nuit. mon ? de m
+
+--- 02 | T=0.7 | seed=1 | mots_valides=1.000 | trigrammes=0.292 | premiere_faute=3.0 ---
+il ?, de paris sous vous vous la duchesse l'
+au briser d'en est ?? le plus pour la permission du jour ne son ?, je me fa
+
+--- 03 | T=0.7 | seed=2 | mots_valides=1.000 | trigrammes=0.304 | premiere_faute=31.0 ---
+il est l'heure de le comte des ? ? chaque ?, a la ? se ? a la poitrine ? de ? des mort, le vent vous la seconde bras ? s
+
+--- 04 | T=0.7 | seed=3 | mots_valides=1.000 | trigrammes=0.304 | premiere_faute=8.0 ---
+il vous ? de l'grande fois avec ? la ?, ? dans la rive de ? le ? en une ? le monde le capitaine ? qu'il plus a dix ? que
+
+--- 05 | T=0.7 | seed=4 | mots_valides=1.000 | trigrammes=0.333 | premiere_faute=5.0 ---
+il s'? et tout je l' de la mere la vie ?. le gens je l'? de son bras de ?, meme a dire et et a ? la ? du roi et s'un ? d
+
+--- 06 | T=0.7 | seed=5 | mots_valides=1.000 | trigrammes=0.346 | premiere_faute=60.0 ---
+il n'se a la petite tante le doigt sur du moyen pas et a la ? de ? que la main plus une chapelle ? et a la derniere ? co
+
+--- 07 | T=0.7 | seed=6 | mots_valides=1.000 | trigrammes=0.250 | premiere_faute=5.0 ---
+il m'? ? ? trois ? de ? de ?, que la ? sur les ? de son ? et dans moi, prendre de temps et l'? et s'? sa mort qui le cap
+
+--- 08 | T=0.7 | seed=7 | mots_valides=0.923 | trigrammes=0.708 | premiere_faute=13.0 ---
+il n'est sur ? ? a s'ecria mais ?, pas une . ? de la fenetre, qu'elle ?, de ?. est que la jeune fille et ? qui se la fem
+
+--- 09 | T=0.7 | seed=8 | mots_valides=0.957 | trigrammes=0.095 | premiere_faute=12.0 ---
+il parce du ? sa premiere trouvais moi de ? ? des ? les ? et dit au nautilus de vous eut l'? ? qu'elle arrive de ? cherc
+
+--- 10 | T=0.7 | seed=9 | mots_valides=1.000 | trigrammes=0.320 | premiere_faute=12.0 ---
+il suis que ? d'? ? les bas de son manie a nous qu'il fut de ? le roi. il a contre a ? remarque de s'aurais de sommes ? 
+
+--- 11 | T=0.7 | seed=10 | mots_valides=1.000 | trigrammes=0.269 | premiere_faute=6.0 ---
+il ne ? ? qui est d'une ? de ?, un ? de que se ? ? a la ? a la cousine d'? que l' de fleurs plus ? l' de ? et et le bois
+
+--- 12 | T=0.7 | seed=11 | mots_valides=1.000 | trigrammes=0.167 | premiere_faute=3.0 ---
+il ? en criant, avait ? a que sans mains, plus les ? a la , qu'ils ? et et le pied le sa . on ?, je leurs ? des ? plus p
+
+--- 13 | T=0.7 | seed=12 | mots_valides=1.000 | trigrammes=0.391 | premiere_faute=6.0 ---
+il la ? et de la mort d'? que avant de l'horizon un deux ? ces ?, la ? a l'elle vous ? me ? sans genie faire conseil, ? 
+
+--- 14 | T=0.7 | seed=13 | mots_valides=1.000 | trigrammes=0.500 | premiere_faute=29.0 ---
+il n'y trouvais en y pas les ? la chambre, et le ? le ? a la ?, et que la ? a la fois qu'il entendait la ? de ?, et les 
+
+--- 15 | T=0.7 | seed=14 | mots_valides=1.000 | trigrammes=0.208 | premiere_faute=17.0 ---
+il s'etait votre ? a la ? de les hommes les ? n'etait quoi, qui s'? la lumiere qui ? de de ?, dont il y le petit ? de ? 
+
+--- 16 | T=0.7 | seed=15 | mots_valides=1.000 | trigrammes=0.333 | premiere_faute=20.0 ---
+il le conduire a la ?, enfin, le l'accorder de l'
+un ? une vieille ? pour bien le courrier ? du roi, de l'? et pas de l'
+

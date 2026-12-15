@@ -1,0 +1,5 @@
+run,objective,seed,b_correct,b_total,note
+next_d48_s0,next,0,1,30,"sample 19: il ne fut pas le comte; sample 22: il ne fut pas impossible"
+next_d48_s1,next,1,0,30,"no complete four-word segment under the written criterion"
+seg_d48_s0,segment,0,0,30,"no complete four-word segment under the written criterion"
+seg_d48_s1,segment,1,1,30,"sample 06: il avait vu la meme; sample 13: il n'avait pas pretendu; sample 24: je ne veux pas; sample 28: elle courut le monde"

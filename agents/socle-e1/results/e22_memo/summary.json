@@ -1,0 +1,22 @@
+{
+  "seed": 16,
+  "phrases": 20,
+  "tokens_all": 900,
+  "predictions": 880,
+  "predictions_correct": 876,
+  "prediction_accuracy": 0.995455,
+  "all_token_accuracy_with_given_starts": 0.973333,
+  "accuracy_from_third_token": 1.0,
+  "errors": 4,
+  "errors_at_second_prediction": 4,
+  "prompt_exact4": 20,
+  "free_exact4": 20,
+  "sliding_exact4": 816,
+  "sliding_total": 820,
+  "params": 605538,
+  "step": 3000,
+  "seconds": 686.0,
+  "max_rss_mb": 752.4,
+  "selection": "seed 16; 10-60 words; 20-100 BPE; prompt is exact prefix",
+  "checkpoint": "results/e22_memo/checkpoint.pt"
+}

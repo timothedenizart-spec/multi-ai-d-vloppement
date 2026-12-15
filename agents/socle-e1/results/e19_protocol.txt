@@ -1,0 +1,31 @@
+Pièce 13 — protocole écrit avant l'évaluation
+
+Checkpoints, aucun entraînement :
+  * E17 baseline d48 BPE 1024, 2 800 pas, graines 0 et 1 ;
+  * E18 budget d48 BPE 1024, 60 min, graines 0 et 1.
+
+Segments : 200 phrases de validation. Après l'audit de sélection, le filtre retenu est : 10 à 40 mots, au moins une virgule, au moins deux mots fonctionnels et un verbe conjugué parmi les 8 premiers mots. Le préfixe est les 4 premiers mots ; la cible est la suite exacte de 4 tokens BPE après ce préfixe. Les 30 premiers segments servent aussi au comptage 0/30 comparable aux pièces précédentes.
+
+Mesures par position 1 à 4, avec le vrai préfixe (teacher forcing) :
+  * top-1, top-5, top-50 ;
+  * entropie moyenne de la distribution du modèle, en bits ;
+  * rang moyen du vrai token ;
+  * part du vrai token dans le top-5 et le top-50.
+
+Références :
+  * hasard : top-1 1/1024, top-5 5/1024, top-50 50/1024, entropie 10 bits, rang moyen 512 ;
+  * n-grammes de tokens d'ordre 1 à 4, comptés sur les tokens d'entraînement BPE 1024, avec repli au contexte plus court et lissage alpha=0,1. Ils sont évalués sur les mêmes 200 préfixes et les mêmes positions.
+
+Teacher forcing : on donne les vrais tokens 1 à k-1 et on prédit le token k par argmax. La suite est exacte si les 4 positions sont justes.
+Génération libre : on part du même préfixe et on prend 4 argmax successifs ; la suite est exacte si les 4 tokens égalent la cible. Le comptage principal reste 0/30.
+
+Corrélation : phi entre les événements « position i correcte » et « position j correcte », sur les 800 prédictions (200 x 4).
+Probabilité attendue : produit des top-1 par position, et bootstrap de 5 000 rééchantillonnages de segments entiers, ce qui conserve les corrélations entre positions. Intervalle à 95 % des succès attendus sur 30 segments = 30 x les quantiles 2,5 % et 97,5 % du taux observé.
+
+Critères, appliqués dans cet ordre :
+  1. si le top-5 moyen des positions 2, 3 et 4 dépasse 90 %, la piste est décodage/recherche ;
+  2. sinon, si le top-1 de la position 2 tombe sous 10 % alors que celui de la position 1 est autour de 25 %, la piste est capacité ou données ;
+  3. sinon, 0/30 est déclaré NORMAL si l'intervalle à 95 % des succès attendus sur 30 segments contient 0,1 succès attendu ;
+  4. si aucun critère ne passe, le résultat est déclaré non tranché, avec les chiffres.
+
+Amendement statistique après l'audit : le bootstrap de zéro événement dégénère à [0,0]. La borne supérieure exacte de Wilson pour 0/200 est donc rapportée à côté du bootstrap, sans modifier les trois critères. Le critère 3 est lu avec cette borne exacte ; le résultat bootstrap littéral reste dans le CSV.

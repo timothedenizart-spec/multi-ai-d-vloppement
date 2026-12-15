@@ -1,0 +1,5 @@
+run,params,head_params,boundary_params,elapsed_s,seconds_per_step,max_rss_mb,val_bpc_within,test_bpc,top1_p1,teacher_exact,teacher_exact_30,free_exact_30
+multi_s0,605778,192,48,752.0,0.268584,867.9,2.065963,2.280815,0.03,0,0,0
+multi_s1,605778,192,48,815.5,0.291255,865.5,2.03855,2.294082,0.015,0,0,0
+multi_s2,605778,192,48,913.3,0.326175,832.6,2.030059,2.245577,0.025,0,0,0
+next_s0,605778,192,48,812.9,0.290327,855.1,1.958976,2.168103,0.04,0,0,0

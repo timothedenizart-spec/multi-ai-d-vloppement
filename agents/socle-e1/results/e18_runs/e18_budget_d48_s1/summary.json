@@ -1,0 +1,60 @@
+{
+  "run": "e18_budget_d48_s1",
+  "seed": 1,
+  "minutes": 60.0,
+  "step": 25995,
+  "elapsed_s": 3646.7,
+  "params": 605538,
+  "tokens_seen": 26618880,
+  "chars_seen": 76626973,
+  "stop_reason": "time",
+  "milestones": [
+    {
+      "minutes": 15,
+      "step": 7298,
+      "elapsed_s": 900.1,
+      "tokens_seen": 7473152,
+      "chars_seen": 21515842,
+      "val_bpc": 1.884654,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_15.pt"
+    },
+    {
+      "minutes": 30,
+      "step": 14047,
+      "elapsed_s": 1800.1,
+      "tokens_seen": 14384128,
+      "chars_seen": 41398422,
+      "val_bpc": 1.848577,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_30.pt"
+    },
+    {
+      "minutes": 45,
+      "step": 19914,
+      "elapsed_s": 2700.3,
+      "tokens_seen": 20391936,
+      "chars_seen": 58701615,
+      "val_bpc": 1.832993,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_45.pt"
+    },
+    {
+      "minutes": 60,
+      "step": 25995,
+      "elapsed_s": 3600.1,
+      "tokens_seen": 26618880,
+      "chars_seen": 76626973,
+      "val_bpc": 1.826217,
+      "params": 605538,
+      "checkpoint": "results/e18_runs/e18_budget_d48_s1/checkpoint_60.pt"
+    }
+  ],
+  "tokenizer": "bpe1024",
+  "optimizer": "adamw",
+  "batch_size": 8,
+  "seq_len": 128,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "resumed_from": "results/e18_runs/e18_budget_d48_s1/checkpoint_latest.pt"
+}

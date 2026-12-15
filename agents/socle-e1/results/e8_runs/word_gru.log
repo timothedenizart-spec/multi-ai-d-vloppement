@@ -1,0 +1,81 @@
+step     0 | train    nan | val  8.935 | bpc 5.049 |    0.6s
+step   100 | train  7.185 | val  5.373 | bpc 3.036 |    8.0s
+step   200 | train  4.488 | val  4.138 | bpc 2.339 |   14.3s
+step   300 | train  4.063 | val  4.095 | bpc 2.314 |   20.7s
+step   400 | train  4.056 | val  4.088 | bpc 2.310 |   28.2s
+step   500 | train  4.039 | val  4.083 | bpc 2.307 |   35.6s
+step   600 | train  4.049 | val  4.081 | bpc 2.307 |   45.0s
+step   700 | train  4.044 | val  4.079 | bpc 2.305 |   53.9s
+step   800 | train  4.033 | val  4.079 | bpc 2.305 |   61.8s
+step   900 | train  4.005 | val  3.844 | bpc 2.172 |   69.1s
+step  1000 | train  3.660 | val  3.624 | bpc 2.048 |   77.3s
+step  1100 | train  3.532 | val  3.539 | bpc 2.000 |   89.6s
+step  1200 | train  3.477 | val  3.501 | bpc 1.979 |  100.6s
+step  1300 | train  3.445 | val  3.479 | bpc 1.966 |  110.2s
+step  1400 | train  3.432 | val  3.461 | bpc 1.956 |  119.9s
+step  1500 | train  3.420 | val  3.452 | bpc 1.951 |  128.9s
+step  1600 | train  3.407 | val  3.443 | bpc 1.946 |  138.0s
+step  1700 | train  3.404 | val  3.437 | bpc 1.942 |  147.9s
+step  1800 | train  3.393 | val  3.433 | bpc 1.940 |  157.1s
+step  1900 | train  3.385 | val  3.427 | bpc 1.937 |  165.7s
+step  2000 | train  3.380 | val  3.403 | bpc 1.923 |  174.9s
+step  2100 | train  3.337 | val  3.356 | bpc 1.896 |  184.0s
+step  2200 | train  3.299 | val  3.332 | bpc 1.883 |  193.5s
+step  2300 | train  3.280 | val  3.308 | bpc 1.870 |  203.1s
+step  2400 | train  3.255 | val  3.292 | bpc 1.860 |  212.6s
+step  2500 | train  3.245 | val  3.273 | bpc 1.850 |  222.3s
+step  2600 | train  3.226 | val  3.256 | bpc 1.840 |  234.6s
+step  2700 | train  3.210 | val  3.240 | bpc 1.831 |  246.9s
+step  2800 | train  3.180 | val  3.232 | bpc 1.826 |  260.9s
+step  2900 | train  3.182 | val  3.219 | bpc 1.819 |  272.6s
+step  3000 | train  3.177 | val  3.212 | bpc 1.815 |  282.7s
+step  3100 | train  3.163 | val  3.210 | bpc 1.814 |  292.6s
+step  3200 | train  3.159 | val  3.204 | bpc 1.810 |  305.9s
+step  3300 | train  3.161 | val  3.199 | bpc 1.808 |  317.7s
+step  3400 | train  3.165 | val  3.194 | bpc 1.805 |  334.3s
+step  3500 | train  3.159 | val  3.192 | bpc 1.804 |  345.5s
+step  3600 | train  3.162 | val  3.189 | bpc 1.802 |  355.9s
+step  3700 | train  3.153 | val  3.184 | bpc 1.800 |  367.4s
+step  3800 | train  3.148 | val  3.182 | bpc 1.798 |  377.8s
+step  3900 | train  3.146 | val  3.181 | bpc 1.798 |  387.6s
+step  4000 | train  3.145 | val  3.178 | bpc 1.796 |  397.9s
+step  4100 | train  3.149 | val  3.178 | bpc 1.796 |  408.1s
+step  4200 | train  3.148 | val  3.176 | bpc 1.795 |  419.1s
+step  4300 | train  3.143 | val  3.176 | bpc 1.795 |  431.0s
+step  4400 | train  3.139 | val  3.172 | bpc 1.793 |  442.4s
+step  4500 | train  3.152 | val  3.173 | bpc 1.793 |  452.3s
+step  4600 | train  3.136 | val  3.172 | bpc 1.793 |  461.5s
+step  4700 | train  3.121 | val  3.172 | bpc 1.793 |  470.2s
+step  4800 | train  3.136 | val  3.170 | bpc 1.791 |  480.1s
+step  4900 | train  3.141 | val  3.169 | bpc 1.791 |  489.6s
+step  5000 | train  3.136 | val  3.168 | bpc 1.790 |  499.3s
+step  5100 | train  3.131 | val  3.169 | bpc 1.791 |  511.4s
+step  5200 | train  3.127 | val  3.168 | bpc 1.790 |  521.2s
+step  5300 | train  3.125 | val  3.166 | bpc 1.789 |  529.8s
+step  5400 | train  3.130 | val  3.167 | bpc 1.790 |  538.5s
+step  5500 | train  3.121 | val  3.166 | bpc 1.789 |  548.7s
+step  5600 | train  3.127 | val  3.164 | bpc 1.788 |  561.4s
+step  5700 | train  3.129 | val  3.163 | bpc 1.787 |  575.9s
+step  5800 | train  3.113 | val  3.162 | bpc 1.787 |  593.5s
+step  5844 | train  3.117 | val  3.162 | bpc 1.787 |  601.1s
+{
+  "run": "word_gru",
+  "variant": "word",
+  "seed": 0,
+  "data": "data/corpus2/tok_word.pt",
+  "params": 136432,
+  "minutes": 10.02,
+  "steps": 5844,
+  "elapsed_s": 601.1,
+  "tokens_seen": 5984256,
+  "chars_seen": 15240484,
+  "tokens_per_s": 9955.56,
+  "chars_per_s": 25354.45,
+  "val_bpc_32": 1.786702,
+  "val_bpc_full": 1.77044,
+  "stop_reason": "time",
+  "best_step": 5800,
+  "checkpoint": "results/e8_runs/word_gru/checkpoint.pt",
+  "notes": "gru"
+}
+GRU_EXIT 0

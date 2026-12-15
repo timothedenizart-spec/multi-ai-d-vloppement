@@ -1,0 +1,12 @@
+Pièce 12 — protocole écrit avant les runs de budget
+
+Modèle : d48, 605 538 paramètres, BPE 1024, adaptateur 4 842, corpus2 et split E10 inchangés.
+Objectif : jeton suivant, AdamW, lr 3e-3, weight decay 0,01, batch 8, seq_len 128, clip 1,0. Aucun changement de taille, d'objectif, de données ou d'optimiseur.
+Budget : 60 minutes par graine, un seul run lourd à la fois, graines 0 et 1.
+Jalons : 15, 30, 45 et 60 minutes. À chaque jalon, un checkpoint est sauvé, puis mesuré hors entraînement : bpc validation et test, top-1, top-5, suites de 4 jetons exactes, 4 mots exacts, jetons proposés au dictionnaire.
+B : recompté à la main sur 30 échantillons aux jalons 15 et 60, pour les deux graines. Règle : un segment d'au moins 4 mots consécutifs, syntaxiquement complet, sans mot malformé ni fragment de nom propre ; B=1 si au moins un segment passe.
+Critère de décision, fixé avant les runs, sur la moyenne des deux graines à 60 minutes :
+  * le budget est retenu si le top-1 moyen dépasse 30,0 % OU si au moins une suite de 4 jetons exacts apparaît sur les 60 préfixes (2 graines x 30) ;
+  * le budget est rejeté si les 4 jetons exacts restent à 0 et si le top-1 moyen est sous 28,0 % ; on passe alors à un corpus long de phrases entières ;
+  * entre 28,0 % et 30,0 % avec 0 suite exacte : incertain, pas de promesse, le chiffre est publié.
+Projection : seulement si le temps le permet après les deux graines. La projection du temps pour atteindre 20/30 de B est faite depuis la pente mesurée ; si elle dépasse 10 h de CPU, elle est annoncée comme hors budget, pas comme promesse. Sans aucun événement B, aucune projection de B n'est possible.

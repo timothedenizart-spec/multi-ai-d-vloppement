@@ -1,0 +1,9 @@
+seed,minutes,b_correct,b_total,note
+0,15,0,30,manual read; invented words/fragments only
+1,15,0,30,manual read; invented words/fragments only
+0,30,0,30,manual read; invented words/fragments only
+1,30,0,30,manual read; invented words/fragments only
+0,60,0,30,manual read; invented words/fragments only
+1,60,0,30,manual read; invented words/fragments only
+0,120,0,30,manual read; invented words/fragments only
+1,120,0,30,manual read; invented words/fragments only

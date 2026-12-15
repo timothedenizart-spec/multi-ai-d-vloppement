@@ -1,0 +1,34 @@
+sample,text,word_validity,trigram_hit_rate,sentence_rate,first_fault,no_fault
+1,il  paroc seulementenc jeune coupavoir at com christophe cert bout suiv vingtoles sou renoc env pere avez bout refonne b,0.55,0.0,0.0,4.0,0
+2,"il initerrer vingtenupt sursezunanger descque, vois ausais at douavoirterble prriereux qu milieu eux voisgre sou rel tro",0.411765,0.0,0.0,3.0,0
+3,il ct paletais teraiand quand saint chambre ter dixusa devantpr maruesass presque on vous pas fras plonoraus aurer trave,0.526316,0.0,0.0,6.0,0
+4,il emree der ex trois nom pauvre avin seulementd interendaitent garourro mari as pr tousanpr cauct ont toujoursoint cell,0.631579,0.0,0.0,3.0,0
+5,"il etreur cauartagnan pauvre liv,dreri senties al pays ferobass sort vers nuitavais faites, femresse hab reg en eteanche",0.578947,0.0,0.0,3.0,0
+6,"il ideiner entreord vie mainosilles cinq s freoil fois vingt repure dix debonde he aur inf epettre pauvre fille.
+ suiv m",0.52381,0.0,0.0,3.0,0
+7,"il  ind facier gar sentille meme choseements nuit murcheations, voulies rou vieuxog laissgeques point onart coup gar quo",0.444444,0.0,0.0,4.0,0
+8,il  freass pensercommes desc euxoleschaff euxomb premiere serait coup votre celle ausctendait garques force comme cert d,0.529412,0.0,0.0,4.0,0
+9,il endommeiqueappperperagnb assez sou meme rentoe compionstementgne ind deja lraiaise desceurard sortable peretementudur,0.384615,0.0,0.0,3.0,0
+10,"il eu mar livroit seu elles cote mari chambreete pereavais alors ceomm bellerit plon pos les proter futoire,pres on aizi",0.52381,0.0,0.0,10.0,0
+11,il  voul consaiseux comte camutoporm conventse ceux ch peutonneendait rouaires seraitonsieurord avezud vingtee descros q,0.333333,0.0,0.0,4.0,0
+12,"il  demandauleameiv voix montort christophe dejaires mongl regsee ausheur terux traversin rou sainue,ecriahmaprespreseta",0.214286,0.0,0.0,4.0,0
+13,"il orteorm encore promct imposeseteendait,os refphe vingtavais intve cau ad vou quelquesqui faire descass tableairiste, ",0.375,0.0,0.0,3.0,0
+14,il idere madamegreob perartagnan partautre ser lorsins aus ceux nuit pointuxarassiesasschant fabour gar garettre terre c,0.4375,0.0,0.0,3.0,0
+15,il  coeur vingt compr son? voul cons mat prisa vingt bois voul rou peure plaies toutes vous desc sur quel n comteontuiv ,0.636364,0.0,0.0,16.0,0
+16,il  cente moicheruisavoiresapp jeune coup dec plai chaquees seraitos rouentscesart christophe desc madameoles vingt det ,0.466667,0.0,0.0,4.0,0
+17,il ill aur tous avez on descointavoir franc yert intature vingt descecurentire def pl semblaitattouiionante pas desc pu ,0.555556,0.0,0.0,3.0,0
+18,il etait coupausausair h versux feu dieuineos vieassophe promange servunurentffableausee nuitit seraitise avez letes cha,0.4,0.0,0.0,9.0,0
+19,"il ex cre com effautux cinq desc sansatreall lerit
+queic pltinille voix chemoilctque on contolesux soir serait desc re n",0.5,0.0,0.0,6.0,0
+20,"il  sais premierfroelle deux chemisqu eux desc entaud.
+erentasse, maison descglct plieresetais comprtant, force entre so",0.5,0.0,0.0,9.0,0
+21,il  coeur prom pl quoi yagn reform boisau autreseteacair jeunechesiedents pens moment sansue! par men plai ta re cour ca,0.55,0.0,0.0,10.0,0
+22,il ' rec missee desc posques descameenaitleur cor ad niches ilsours vingt etettais foisier desccioieautavoir peuchesuiv ,0.266667,0.0,0.0,5.0,0
+23,"il air vois staus mes es vois,? serait dej cet cal petitear, desc jours etaient air!ave descets seulement garah ton meni",0.727273,0.0,0.0,12.0,0
+24,il  moment fem jetesu matroit fabccim reseur lek ad enfinus onine avecat garand regeu cetement vingt bl voixord des fl f,0.285714,0.0,0.0,11.0,0
+25,"il ideoint,ines vingt fem solaisse mon que douteus, souaiss pe inf memise mon perd christopheends interues descgl revomm",0.421053,0.0,0.0,3.0,0
+26,il is demand infinperu conne vie christopheavoir obquel sour arriseeus christophe ep ependantavoir t boisouver de belle ,0.529412,0.0,0.0,6.0,0
+27,il artagnanpres forceoid comprpr vaorose commence descciint ausileole!avoirpluues def lors marelle donc dejillegne comme,0.466667,0.0,0.0,3.0,0
+28,il  iciasse infuletrents def ind yeux descaires celle renoy fait va quoi voisirent descsion promeoyair ent ne prinuerux ,0.5,0.0,0.0,4.0,0
+29,"il os feuur christophe dec beaucoupition vieus, brmonusavoirb liv tous eff plon,ontreaiseuxidee desc vouions on travers ",0.470588,0.0,0.0,6.0,0
+30,il ionsond aur ad gardehommev fois mis dec fompange anouverquesapp rentpt sontementstement! desc vouagnlezau tempspendan,0.333333,0.0,0.0,3.0,0

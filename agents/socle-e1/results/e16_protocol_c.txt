@@ -1,0 +1,9 @@
+Protocole C — test de données retenu (décidé après l'échec de A et B, avant le lancement de C)
+
+Point de départ : results/e13_runs/s0/current_120.pt (d_model=10, 125 104 paramètres, bpc validation 2.170150).
+Corpus : data/corpus2/e14_filtered_train.txt, 9 402 phrases courtes.
+Optimiseur : SGD, schedule cosinus, 900 secondes, lr max 0.0005, lr min 0.00005.
+Bande de validation : [2.12, 2.22] ; arrêt immédiat à la première évaluation hors bande.
+Graines : 0 puis 1, un run à la fois.
+Mesures : bpc validation/test, top-1, top-5, 4 jetons exacts, B avec invite corrigée.
+Critère de comparabilité : les deux graines doivent finir dans la bande ; sinon le run n'est pas retenu.

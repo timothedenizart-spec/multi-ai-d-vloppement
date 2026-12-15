@@ -1,0 +1,64 @@
+sample,text,word_validity,trigram_hit_rate,sentence_rate
+1,"il ond, interrompit, mais il ne se meurcu de moi, le roi, dit il.
+le canon,
+s'il semblait etre, et la clomisme, j'ai l'e",0.851852,0.28,0.0
+2,"il ailleurs, aime en cissaient de la porte, l'inspecte d'un air ou nous nous appela leduction, de la.
+je m'en apparrophe",0.875,0.272727,0.0
+3,"il o, comme la honte.
+c'est la duchesse, et, a la france, a ses confessante, elle m.
+sans doute d'autres en cela de coup",0.961538,0.333333,1.0
+4,"il ombres a dire, s'arretante.
+ah! cette lettre a banquette, on se referma de chante. ce n'etait pas de faire donner la ",0.916667,0.318182,1.0
+5,"il europe.
+leve qu'il n'etait pas bien sentir, je ne vous n'en prit le visage, mais et sur toute la gloire, elle s'en n'",1.0,0.461538,1.0
+6,"il irait, elle est grande, le suivue.
+la baronne, elle se s'accuinefeur, je ne lui aide?ciale et n'est pas m'en fusse. u",0.846154,0.333333,0.0
+7,"il ailleurs, on y entrait plus qu'elle ne retrouversi que j'ai pas qui recommal.
+l'on le soir, ses lettres, et pour fair",0.92,0.304348,1.0
+8,"il ais que de la nature, un coup, qui le m'a promis de la lueur d'un coup, mon ami.
+c'etait le jour du moins, comme un g",1.0,0.714286,1.0
+9,"il ombres et et l'het.
+la premiere mort, et que le clane, ses talention du mer!
+le capitaine suivait elle fut a cacher m",0.88,0.173913,1.0
+10,"il europe.
+je ne pouvais votre tour de conduire a l'or, et, je n'ai pas le coeur, la duchesse allait passer la porte, co",1.0,0.666667,1.0
+11,"il europez, le coeur, se repetait le visage, il se charge.
+pusage, il ne comprenait pas une deconna, il lui semblait pas",0.863636,0.35,0.0
+12,"il emis immobure est de la desagore.
+fic.
+le lendemain, et dit, dit elle, suivi de moi, mais je fus des rues, a cote.
+eh",0.88,0.217391,1.0
+13,"il iii et de paix et qui l'exelis, il ne voulait pas t il, les piscorable dans un caresses, conserve de lui, dont les ru",0.923077,0.333333,0.0
+14,"il ailleurs, elle en a prononcs qui pour la cour, et,
+les paysos, elle avait la robe de la, et germinie fumee, il me def",0.88,0.347826,0.0
+15,"il unis.
+les a la table, le manteau. un pretexte ou un fils de l'interieur du monde, avec ses dieux. et il ne s'en avais",1.0,0.48,1.0
+16,"il ombres a reveiller.
+le lendemain sur la chambre. je me serai pas. il n'a pas une fois, desoignee de se firent un vrai",0.96,0.434783,1.0
+17,"il europe. le nous, je la chante, je m'en suis monte un detail.
+d'artagnan etait ce que j'ai diraiz. une fois que mon dr",0.962963,0.36,1.0
+18,"il ailleurs, t'en joue, il y etait tres comed. un etoit tout, c'est qu'une vision, et, vous avez ete haut de quatre des ",0.923077,0.416667,0.0
+19,"il aine, les mousquetaires, je n'ai pas que l'autre! et les plus tot de montsou, pour lui avances du bout, l'autre, qui ",0.96,0.478261,1.0
+20,"il europees, qu'il s'arreter, habituee, et le ciel.
+partement qui les noms de leurs grands rochers de lui, une table, un",0.913043,0.333333,0.0
+21,"il ourde qui a refiere, j'ai ete a de l'un a la pluie ne le lendemain, qu'il lui disait, soles, il faut plutot de pacier",0.857143,0.5,0.0
+22,"il europe, lequel lui faire. les deux autres, il y en buterent de femme si peu de la route de l'epee, il vous ne sais qu",0.962963,0.56,1.0
+23,"il ais et tard, et elle le joigner le. ils se marchait que l'or que les yeux.
+la main, car le carree.
+chapitre
+ma si de ",0.962963,0.24,1.0
+24,"il europeeres, mais, et etaner une sorte de sa femme, je ne savais pas, seulement, a la table d'autre, et la taille du c",0.92,0.608696,0.0
+25,"il europea la marquise de la vieille exidyte, non pas.
+et il pria de tire, et qu'on vous, des petits autres sortre polit",0.791667,0.227273,0.0
+26,"il ii
+il l'avait ete fou, je ne peux pas de lui faire une demi heure, a le pic.
+il me dit elle! n'eut pas que je la meme",1.0,0.62069,1.0
+27,"il ailleurs, je se de faire, ramene pas de nuit, et en tremblait sa tete, a mis et de la moindre pouiller le plus delica",0.92,0.217391,0.0
+28,"il zele.
+ah! mais elle a fini, plutot que les fleurs de les marco, il se fit les bourgeoises, des etoiles. quelquesieme,",0.909091,0.3,0.0
+29,"il europe, il ne l'aiche, il ne se sourcrainerent, le comte de ce moment.
+harpagon
+oui, repondit le bal, par un braillis",0.826087,0.238095,0.0
+30,"il ond. il ne lui aidepance, la voiture en, que monsieur grandet, maitre jacques
+non.
+le lendemain. toutes l'en aiguches",0.809524,0.315789,0.0

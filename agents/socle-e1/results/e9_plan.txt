@@ -1,0 +1,14 @@
+E9 plan, written before the first completed run (2026-12-13T21:30Z).
+
+Tokenization: BPE 4 000; a word absent from the 55 739-word training vocabulary
+is encoded one character at a time.  No <unk>.
+Training cap: 60 minutes per seed, in four 15-minute resumed sessions.
+Patience: 7.5 minutes without a new best validation bpc inside a session.
+Seeds: 0 and 1, same cap. Seed 1 stopped early at 53.5 min; a 7-minute
+complement with patience disabled brought it to the 60.6-minute cap.
+Test set: 24 short sentences from the held-out validation books. The initial set
+was fixed before the first E9 evaluation; two fragments were removed after audit
+and the final set was re-evaluated. Never used for training or early stopping
+(the first run had already started when the initial set was frozen).
+Projection: only if the bpc curve is flat over the last 10 minutes and the
+tokenization has no unknown-token bias; otherwise "aucune projection credible".

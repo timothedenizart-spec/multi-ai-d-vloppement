@@ -1,0 +1,20 @@
+{
+  "run": "e23_next_control_s0",
+  "seed": 0,
+  "objective": "next",
+  "params": 605778,
+  "head_params": 192,
+  "boundary_params": 48,
+  "step": 2800,
+  "planned_steps": 2800,
+  "stop_reason": "steps",
+  "elapsed_s": 812.9,
+  "seconds_per_step": 0.290327,
+  "max_rss_mb": 855.1,
+  "val_bpc_within": 1.953261,
+  "test_bpc": 2.168103,
+  "train_loss": 3.598702,
+  "last_eval_bpc": 1.953261,
+  "boundary_train": 136272,
+  "boundary_val": 16457
+}

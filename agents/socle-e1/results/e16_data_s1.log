@@ -1,0 +1,44 @@
+step 200 val_bpc 2.189767 lr 0.002998 60.4s
+step 400 val_bpc 2.210242 lr 0.002954 116.1s
+step 600 val_bpc 2.220313 lr 0.002857 176.1s
+{
+  "run": "data_lr003_s1",
+  "seed": 1,
+  "init": "results/e13_runs/s0/current_120.pt",
+  "minutes": 15.0,
+  "step": 600,
+  "elapsed_s": 176.1,
+  "lr_max": 0.003,
+  "lr_min": 0.0003,
+  "band": [
+    2.12,
+    2.22
+  ],
+  "stop_reason": "outside_band",
+  "val_bpc": 2.220313,
+  "test_bpc": 2.359041,
+  "tokens_seen": 614400,
+  "chars_seen": 1853589,
+  "params": 125104,
+  "samples_txt": "results/e16_runs/data_lr003_s1/samples.txt",
+  "history": [
+    {
+      "step": 200,
+      "val_bpc": 2.189767,
+      "lr": 0.0029979,
+      "elapsed_s": 60.4
+    },
+    {
+      "step": 400,
+      "val_bpc": 2.210242,
+      "lr": 0.0029541,
+      "elapsed_s": 116.1
+    },
+    {
+      "step": 600,
+      "val_bpc": 2.220313,
+      "lr": 0.0028567,
+      "elapsed_s": 176.1
+    }
+  ]
+}

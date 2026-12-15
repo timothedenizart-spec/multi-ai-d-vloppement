@@ -1,0 +1,18 @@
+{
+  "run": "e14_data_filtered_s0",
+  "init": "results/e13_runs/s0/current_120.pt",
+  "seed": 0,
+  "minutes": 15.0,
+  "step": 1500,
+  "elapsed_s": 906.2,
+  "params": 125104,
+  "val_bpc": 2.460082,
+  "test_bpc": 2.427238,
+  "test_ppl_char": 5.3786,
+  "sentences_total": 129735,
+  "sentences_kept": 9402,
+  "train_chars": 378322,
+  "train_tokens": 125430,
+  "samples_txt": "results/e14_runs/data_filtered_s0/samples.txt",
+  "samples_csv": "results/e14_runs/data_filtered_s0/samples.csv"
+}

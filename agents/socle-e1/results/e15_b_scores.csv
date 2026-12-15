@@ -1,0 +1,7 @@
+run,seed,old_b,b_corrected,b_total,note
+d16_s0,0,1,1,30,"prompt corrected; same segment sample 01"
+d16_s1,1,0,0,30,"prompt corrected"
+d24_s0,0,1,1,30,"prompt corrected; sample 20 ""il ne savait pas bien"""
+d24_s1,1,0,1,30,"prompt corrected; sample 12 ""je sais qu'il est de l'autre"""
+e13_current_120,0,0,0,30,"prompt corrected; old B0 also"
+data_filtered_s0,0,1,0,30,"prompt corrected; old sample 18 disappeared"
