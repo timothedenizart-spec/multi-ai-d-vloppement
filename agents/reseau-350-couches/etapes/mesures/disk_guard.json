@@ -1,0 +1,28 @@
+{
+ "brick": "garde_fou_disque",
+ "default_disk_guard_bytes": 2000000000,
+ "test": {
+  "free_disk_bytes": 27648921600,
+  "disk_guard_bytes": 27648921601
+ },
+ "result": {
+  "failed_stage": "prepare",
+  "stages_ok": 0,
+  "first_row": {
+   "stage_id": "prepare",
+   "index": 0,
+   "label": "sonde d'entree commune",
+   "status": "disk_guard",
+   "timestamp": 1797369414.34718,
+   "free_disk_bytes": 27648913408,
+   "disk_guard_bytes": 27648921601,
+   "exitcode": -1,
+   "killed_by_guard": false,
+   "outputs_exist": false,
+   "error": "disk_guard: 27648913408 < 27648921601"
+  }
+ },
+ "verdict": {
+  "refused_before_launch": true
+ }
+}

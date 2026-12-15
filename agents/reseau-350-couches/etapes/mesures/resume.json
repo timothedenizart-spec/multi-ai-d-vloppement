@@ -1,0 +1,36 @@
+{
+ "brick": "reprise",
+ "protocol": {
+  "packet_layers": 25,
+  "stages": 15
+ },
+ "kill": {
+  "killed": true,
+  "ok_stages_before_kill": 2,
+  "completed_ids": [
+   "prepare",
+   "net_00_0_24"
+  ]
+ },
+ "resume": {
+  "returncode": 0,
+  "resumed_stage_ids": [
+   "prepare",
+   "net_00_0_24"
+  ],
+  "failed_stages_after_resume": [],
+  "trace_rows": 17
+ },
+ "comparison": {
+  "identical_bitwise": true,
+  "max_abs_diff": 0.0,
+  "sha_a": "478ef009cfcb5794fc1fd7eed0a13795a1f2ff774248325105ac0ff5cfc5d7fc",
+  "sha_b": "478ef009cfcb5794fc1fd7eed0a13795a1f2ff774248325105ac0ff5cfc5d7fc",
+  "sha_equal": true
+ },
+ "verdict": {
+  "resume_ok": true,
+  "invariance_after_resume": true,
+  "stages_skipped": 2
+ }
+}
