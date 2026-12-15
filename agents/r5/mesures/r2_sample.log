@@ -1,0 +1,12 @@
+lambda retenu sur TUNE : 0.6
+Traceback (most recent call last):
+  File "/workspace/chats/1cd0ae596367eb129bc1a4aa/results/recherche/sans-gradient/r2_sample.py", line 108, in <module>
+    main()
+  File "/workspace/chats/1cd0ae596367eb129bc1a4aa/results/recherche/sans-gradient/r2_sample.py", line 91, in main
+    t = sample(model, cache, l, 400, rng)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/1cd0ae596367eb129bc1a4aa/results/recherche/sans-gradient/r2_sample.py", line 65, in sample
+    b = int(rng.choice(256, p=p))
+            ^^^^^^^^^^^^^^^^^^^^
+  File "numpy/random/_generator.pyx", line 899, in numpy.random._generator.Generator.choice
+ValueError: Probabilities do not sum to 1. See Notes section of docstring for more information.

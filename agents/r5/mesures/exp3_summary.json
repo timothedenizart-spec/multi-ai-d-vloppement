@@ -1,0 +1,14 @@
+{
+  "gradient_1pas|A": 0.0,
+  "gradient_1pas|B": 0.0,
+  "gradient_10pas|A": 0.333,
+  "gradient_10pas|B": 0.0,
+  "gradient_50pas|A": 1.0,
+  "gradient_50pas|B": 0.98,
+  "store1|A": 1.0,
+  "store1|B": 1.0,
+  "store2|A": 1.0,
+  "store2|B": 0.0,
+  "store3|A": 1.0,
+  "store3|B": 0.0
+}

@@ -1,0 +1,146 @@
+{
+  "o1|frais": {
+    "lam_star": 0.7,
+    "val": {
+      "bits_modele": 28.5513,
+      "bits_melange": 25.3382,
+      "lam": 0.7,
+      "coverage": 0.869,
+      "top1": 0.096,
+      "bits_modele_conf": 29.5524,
+      "bits_melange_conf": 25.6249,
+      "n_conf": 14065,
+      "chars_per_word": 4.409
+    },
+    "shift": {
+      "bits_modele": 28.7146,
+      "bits_melange": 26.4972,
+      "lam": 0.7,
+      "coverage": 0.79,
+      "top1": 0.077,
+      "bits_modele_conf": 30.0849,
+      "bits_melange_conf": 27.0588,
+      "n_conf": 11638,
+      "chars_per_word": 4.726
+    },
+    "unseen": {
+      "bits_modele": 30.5555,
+      "bits_melange": 28.0417,
+      "lam": 0.7,
+      "coverage": 0.816,
+      "top1": 0.078,
+      "bits_modele_conf": 31.7234,
+      "bits_melange_conf": 28.4431,
+      "n_conf": 11626,
+      "chars_per_word": 4.984
+    }
+  },
+  "o1|10min": {
+    "lam_star": 0.99,
+    "val": {
+      "bits_modele": 10.2746,
+      "bits_melange": 10.2658,
+      "lam": 0.99,
+      "coverage": 0.869,
+      "top1": 0.096,
+      "bits_modele_conf": 10.657,
+      "bits_melange_conf": 10.6485,
+      "n_conf": 14065,
+      "chars_per_word": 4.409
+    },
+    "shift": {
+      "bits_modele": 12.0946,
+      "bits_melange": 12.0835,
+      "lam": 0.99,
+      "coverage": 0.79,
+      "top1": 0.077,
+      "bits_modele_conf": 12.6706,
+      "bits_melange_conf": 12.6582,
+      "n_conf": 11638,
+      "chars_per_word": 4.726
+    },
+    "unseen": {
+      "bits_modele": 11.5621,
+      "bits_melange": 11.552,
+      "lam": 0.99,
+      "coverage": 0.816,
+      "top1": 0.078,
+      "bits_modele_conf": 12.1218,
+      "bits_melange_conf": 12.1137,
+      "n_conf": 11626,
+      "chars_per_word": 4.984
+    }
+  },
+  "o2|frais": {
+    "lam_star": 0.9,
+    "val": {
+      "bits_modele": 28.552,
+      "bits_melange": 27.1214,
+      "lam": 0.9,
+      "coverage": 0.378,
+      "top1": 0.106,
+      "bits_modele_conf": 31.4699,
+      "bits_melange_conf": 27.1724,
+      "n_conf": 4368,
+      "chars_per_word": 4.409
+    },
+    "shift": {
+      "bits_modele": 28.7149,
+      "bits_melange": 27.8591,
+      "lam": 0.9,
+      "coverage": 0.281,
+      "top1": 0.085,
+      "bits_modele_conf": 31.8197,
+      "bits_melange_conf": 28.4171,
+      "n_conf": 3066,
+      "chars_per_word": 4.727
+    },
+    "unseen": {
+      "bits_modele": 30.5549,
+      "bits_melange": 29.6912,
+      "lam": 0.9,
+      "coverage": 0.29,
+      "top1": 0.073,
+      "bits_modele_conf": 33.3756,
+      "bits_melange_conf": 29.9895,
+      "n_conf": 2849,
+      "chars_per_word": 4.984
+    }
+  },
+  "o2|10min": {
+    "lam_star": 0.99,
+    "val": {
+      "bits_modele": 10.2751,
+      "bits_melange": 10.2517,
+      "lam": 0.99,
+      "coverage": 0.378,
+      "top1": 0.106,
+      "bits_modele_conf": 11.7422,
+      "bits_melange_conf": 11.6926,
+      "n_conf": 4368,
+      "chars_per_word": 4.409
+    },
+    "shift": {
+      "bits_modele": 12.0951,
+      "bits_melange": 12.0856,
+      "lam": 0.99,
+      "coverage": 0.281,
+      "top1": 0.085,
+      "bits_modele_conf": 13.4887,
+      "bits_melange_conf": 13.4389,
+      "n_conf": 3066,
+      "chars_per_word": 4.727
+    },
+    "unseen": {
+      "bits_modele": 11.5621,
+      "bits_melange": 11.5433,
+      "lam": 0.99,
+      "coverage": 0.29,
+      "top1": 0.073,
+      "bits_modele_conf": 12.9171,
+      "bits_melange_conf": 12.8319,
+      "n_conf": 2849,
+      "chars_per_word": 4.984
+    }
+  }
+}

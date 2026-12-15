@@ -1,0 +1,22 @@
+magasin ordre 1 : 5267 motifs, top-5, compte >= 3
+  [LES] -> TROIS 0.22 (n=2), MOUSQUETAIRES 0.22 (n=2), GARDES 0.22 (n=2)   total=9
+  [I] -> Monsieur 0.12 (n=2), Le 0.12 (n=2), L 0.12 (n=2)   total=17
+  [DES] -> MOUSQUETAIRES 0.43 (n=3), MATIÈRES 0.14 (n=1), SCEAUX 0.14 (n=1)   total=7
+  [Livre] -> premier 0.12 (n=2), deuxième 0.12 (n=2), troisième 0.12 (n=2)   total=16
+  [premier] -> venu 0.09 (n=6), coup 0.07 (n=5), moment 0.06 (n=4)   total=70
+  [Un] -> jour 0.14 (n=20), homme 0.05 (n=8), moment 0.05 (n=7)   total=146
+  [juste] -> assez 0.07 (n=3), et 0.07 (n=3), à 0.07 (n=3)   total=46
+  [Chapitre] -> I 0.11 (n=16), II 0.11 (n=16), III 0.10 (n=14)   total=142
+  1 frais val: modele 28.551 -> 25.338 bits/mot (lam=0.7), couverture 0.87, top1 0.10 | motifs surs: 29.55 -> 25.62
+  1 frais shift: modele 28.715 -> 26.497 bits/mot (lam=0.7), couverture 0.79, top1 0.08 | motifs surs: 30.08 -> 27.06
+  1 frais unseen: modele 30.555 -> 28.042 bits/mot (lam=0.7), couverture 0.82, top1 0.08 | motifs surs: 31.72 -> 28.44
+  1 10min val: modele 10.275 -> 10.266 bits/mot (lam=0.99), couverture 0.87, top1 0.10 | motifs surs: 10.66 -> 10.65
+  1 10min shift: modele 12.095 -> 12.083 bits/mot (lam=0.99), couverture 0.79, top1 0.08 | motifs surs: 12.67 -> 12.66
+  1 10min unseen: modele 11.562 -> 11.552 bits/mot (lam=0.99), couverture 0.82, top1 0.08 | motifs surs: 12.12 -> 12.11
+magasin ordre 2 : 9364 motifs, top-5, compte >= 3
+  2 frais val: modele 28.552 -> 27.121 bits/mot (lam=0.9), couverture 0.38, top1 0.11 | motifs surs: 31.47 -> 27.17
+  2 frais shift: modele 28.715 -> 27.859 bits/mot (lam=0.9), couverture 0.28, top1 0.08 | motifs surs: 31.82 -> 28.42
+  2 frais unseen: modele 30.555 -> 29.691 bits/mot (lam=0.9), couverture 0.29, top1 0.07 | motifs surs: 33.38 -> 29.99
+  2 10min val: modele 10.275 -> 10.252 bits/mot (lam=0.99), couverture 0.38, top1 0.11 | motifs surs: 11.74 -> 11.69
+  2 10min shift: modele 12.095 -> 12.086 bits/mot (lam=0.99), couverture 0.28, top1 0.08 | motifs surs: 13.49 -> 13.44
+  2 10min unseen: modele 11.562 -> 11.543 bits/mot (lam=0.99), couverture 0.29, top1 0.07 | motifs surs: 12.92 -> 12.83

@@ -1,0 +1,36 @@
+{"regime": "domaine", "seed": 0, "k": 0, "acc_B_gru": 0.208, "acc_B_mem": 0.063, "acc_A_gru": 0.318, "acc_A_mem": 0.582, "cpu_gru": 0.5, "cpu_mem": 60.4}
+{"regime": "domaine", "seed": 0, "k": 5, "acc_B_gru": 0.209, "acc_B_mem": 0.078, "acc_A_gru": 0.319, "acc_A_mem": 0.475, "cpu_gru": 0.5, "cpu_mem": 60.5}
+{"regime": "domaine", "seed": 0, "k": 20, "acc_B_gru": 0.209, "acc_B_mem": 0.132, "acc_A_gru": 0.332, "acc_A_mem": 0.453, "cpu_gru": 0.5, "cpu_mem": 60.8}
+{"regime": "domaine", "seed": 0, "k": 50, "acc_B_gru": 0.207, "acc_B_mem": 0.203, "acc_A_gru": 0.336, "acc_A_mem": 0.493, "cpu_gru": 0.6, "cpu_mem": 61.3}
+{"regime": "domaine", "seed": 0, "k": 200, "acc_B_gru": 0.127, "acc_B_mem": 0.425, "acc_A_gru": 0.316, "acc_A_mem": 0.317, "cpu_gru": 0.7, "cpu_mem": 63.8}
+{"regime": "domaine", "seed": 0, "k": "cpu_egal", "acc_B_gru": 0.912, "acc_B_mem": 0.425, "acc_A_gru": 0.205, "acc_A_mem": 0.317, "cpu_gru": 63.9, "cpu_mem": 63.8}
+{"regime": "contexte_long", "seed": 0, "k": 50, "acc_gru": 0.0, "acc_mem": 0.135, "cpu_gru": 0.0, "cpu_mem": 0.1}
+{"regime": "contexte_long", "seed": 0, "k": 200, "acc_gru": 0.0, "acc_mem": 0.3, "cpu_gru": 0.2, "cpu_mem": 0.2}
+{"regime": "contexte_long", "seed": 0, "k": 800, "acc_gru": 0.0, "acc_mem": 0.49, "cpu_gru": 0.5, "cpu_mem": 1.0}
+{"regime": "contexte_long", "seed": 0, "k": 1600, "acc_gru": 0.0, "acc_mem": 0.61, "cpu_gru": 0.8, "cpu_mem": 1.9}
+{"regime": "contexte_long", "seed": 0, "k": 6400, "acc_gru": 0.035, "acc_mem": "", "cpu_gru": 2.6, "cpu_mem": 1.9}
+{"regime": "contexte_long", "seed": 0, "k": 12000, "acc_gru": 0.3, "acc_mem": "", "cpu_gru": 4.7, "cpu_mem": 1.9}
+{"regime": "domaine", "seed": 1, "k": 0, "acc_B_gru": 0.208, "acc_B_mem": 0.032, "acc_A_gru": 0.333, "acc_A_mem": 0.557, "cpu_gru": 0.4, "cpu_mem": 55.9}
+{"regime": "domaine", "seed": 1, "k": 5, "acc_B_gru": 0.206, "acc_B_mem": 0.07, "acc_A_gru": 0.333, "acc_A_mem": 0.638, "cpu_gru": 0.4, "cpu_mem": 55.9}
+{"regime": "domaine", "seed": 1, "k": 20, "acc_B_gru": 0.201, "acc_B_mem": 0.151, "acc_A_gru": 0.336, "acc_A_mem": 0.496, "cpu_gru": 0.4, "cpu_mem": 56.2}
+{"regime": "domaine", "seed": 1, "k": 50, "acc_B_gru": 0.193, "acc_B_mem": 0.197, "acc_A_gru": 0.331, "acc_A_mem": 0.504, "cpu_gru": 0.4, "cpu_mem": 56.7}
+{"regime": "domaine", "seed": 1, "k": 200, "acc_B_gru": 0.069, "acc_B_mem": 0.432, "acc_A_gru": 0.267, "acc_A_mem": 0.281, "cpu_gru": 0.5, "cpu_mem": 59.1}
+{"regime": "domaine", "seed": 1, "k": "cpu_egal", "acc_B_gru": 0.913, "acc_B_mem": 0.432, "acc_A_gru": 0.204, "acc_A_mem": 0.281, "cpu_gru": 59.2, "cpu_mem": 59.1}
+{"regime": "contexte_long", "seed": 1, "k": 50, "acc_gru": 0.0, "acc_mem": 0.165, "cpu_gru": 0.0, "cpu_mem": 0.1}
+{"regime": "contexte_long", "seed": 1, "k": 200, "acc_gru": 0.0, "acc_mem": 0.335, "cpu_gru": 0.1, "cpu_mem": 0.3}
+{"regime": "contexte_long", "seed": 1, "k": 800, "acc_gru": 0.0, "acc_mem": 0.475, "cpu_gru": 0.5, "cpu_mem": 1.0}
+{"regime": "contexte_long", "seed": 1, "k": 1600, "acc_gru": 0.0, "acc_mem": 0.58, "cpu_gru": 0.9, "cpu_mem": 2.1}
+{"regime": "contexte_long", "seed": 1, "k": 6400, "acc_gru": 0.04, "acc_mem": "", "cpu_gru": 3.1, "cpu_mem": 2.1}
+{"regime": "contexte_long", "seed": 1, "k": 12000, "acc_gru": 0.26, "acc_mem": "", "cpu_gru": 5.4, "cpu_mem": 2.1}
+{"regime": "domaine", "seed": 2, "k": 0, "acc_B_gru": 0.216, "acc_B_mem": 0.042, "acc_A_gru": 0.334, "acc_A_mem": 0.606, "cpu_gru": 0.6, "cpu_mem": 65.8}
+{"regime": "domaine", "seed": 2, "k": 5, "acc_B_gru": 0.216, "acc_B_mem": 0.062, "acc_A_gru": 0.342, "acc_A_mem": 0.677, "cpu_gru": 0.6, "cpu_mem": 65.9}
+{"regime": "domaine", "seed": 2, "k": 20, "acc_B_gru": 0.214, "acc_B_mem": 0.121, "acc_A_gru": 0.362, "acc_A_mem": 0.581, "cpu_gru": 0.6, "cpu_mem": 66.3}
+{"regime": "domaine", "seed": 2, "k": 50, "acc_B_gru": 0.213, "acc_B_mem": 0.188, "acc_A_gru": 0.375, "acc_A_mem": 0.558, "cpu_gru": 0.6, "cpu_mem": 66.8}
+{"regime": "domaine", "seed": 2, "k": 200, "acc_B_gru": 0.165, "acc_B_mem": 0.374, "acc_A_gru": 0.343, "acc_A_mem": 0.303, "cpu_gru": 0.7, "cpu_mem": 69.7}
+{"regime": "domaine", "seed": 2, "k": "cpu_egal", "acc_B_gru": 0.914, "acc_B_mem": 0.374, "acc_A_gru": 0.213, "acc_A_mem": 0.303, "cpu_gru": 69.7, "cpu_mem": 69.7}
+{"regime": "contexte_long", "seed": 2, "k": 50, "acc_gru": 0.0, "acc_mem": 0.2, "cpu_gru": 0.0, "cpu_mem": 0.1}
+{"regime": "contexte_long", "seed": 2, "k": 200, "acc_gru": 0.0, "acc_mem": 0.39, "cpu_gru": 0.2, "cpu_mem": 0.3}
+{"regime": "contexte_long", "seed": 2, "k": 800, "acc_gru": 0.0, "acc_mem": 0.56, "cpu_gru": 0.5, "cpu_mem": 1.3}
+{"regime": "contexte_long", "seed": 2, "k": 1600, "acc_gru": 0.0, "acc_mem": 0.6, "cpu_gru": 1.1, "cpu_mem": 2.5}
+{"regime": "contexte_long", "seed": 2, "k": 6400, "acc_gru": 0.09, "acc_mem": "", "cpu_gru": 3.7, "cpu_mem": 2.5}
+{"regime": "contexte_long", "seed": 2, "k": 12000, "acc_gru": 0.155, "acc_mem": "", "cpu_gru": 6.6, "cpu_mem": 2.5}

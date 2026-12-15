@@ -1,0 +1,33 @@
+graine 0 : GRU 213204 parametres, memoire 2004x512 = 1026048 flottants
+{"seed": 0, "examples": 50, "acc_delta": 0.3033, "acc_gradient": 0.0016, "cpu_delta_s": 0.27, "cpu_gradient_s": 0.08, "mem_writes": 245, "gru_steps": 1}
+{"seed": 0, "examples": 100, "acc_delta": 0.4067, "acc_gradient": 0.0463, "cpu_delta_s": 0.61, "cpu_gradient_s": 0.1, "mem_writes": 493, "gru_steps": 3}
+{"seed": 0, "examples": 200, "acc_delta": 0.5353, "acc_gradient": 0.1762, "cpu_delta_s": 1.31, "cpu_gradient_s": 0.16, "mem_writes": 974, "gru_steps": 6}
+{"seed": 0, "examples": 400, "acc_delta": 0.5607, "acc_gradient": 0.2104, "cpu_delta_s": 2.42, "cpu_gradient_s": 0.23, "mem_writes": 1926, "gru_steps": 12}
+{"seed": 0, "examples": 800, "acc_delta": 0.62, "acc_gradient": 0.2104, "cpu_delta_s": 4.45, "cpu_gradient_s": 0.36, "mem_writes": 3828, "gru_steps": 25}
+{"seed": 0, "examples": 1600, "acc_delta": 0.6633, "acc_gradient": 0.2262, "cpu_delta_s": 8.46, "cpu_gradient_s": 0.54, "mem_writes": 7648, "gru_steps": 50}
+{"seed": 0, "examples": 3200, "acc_delta": 0.6553, "acc_gradient": 0.3272, "cpu_delta_s": 16.97, "cpu_gradient_s": 0.87, "mem_writes": 15261, "gru_steps": 100}
+{"seed": 0, "examples": 4800, "acc_delta": "", "acc_gradient": 0.5203, "cpu_delta_s": "", "cpu_gradient_s": 1.19, "mem_writes": "", "gru_steps": 150}
+{"seed": 0, "examples": 9600, "acc_delta": "", "acc_gradient": 0.808, "cpu_delta_s": "", "cpu_gradient_s": 1.87, "mem_writes": "", "gru_steps": 300}
+{"seed": 0, "examples": 19200, "acc_delta": "", "acc_gradient": 0.8311, "cpu_delta_s": "", "cpu_gradient_s": 3.28, "mem_writes": "", "gru_steps": 600}
+graine 1 : GRU 213204 parametres, memoire 2004x512 = 1026048 flottants
+{"seed": 1, "examples": 50, "acc_delta": 0.3167, "acc_gradient": 0.0021, "cpu_delta_s": 0.22, "cpu_gradient_s": 0.01, "mem_writes": 235, "gru_steps": 1}
+{"seed": 1, "examples": 100, "acc_delta": 0.4, "acc_gradient": 0.0526, "cpu_delta_s": 0.52, "cpu_gradient_s": 0.03, "mem_writes": 474, "gru_steps": 3}
+{"seed": 1, "examples": 200, "acc_delta": 0.4833, "acc_gradient": 0.1852, "cpu_delta_s": 1.2, "cpu_gradient_s": 0.07, "mem_writes": 966, "gru_steps": 6}
+{"seed": 1, "examples": 400, "acc_delta": 0.5573, "acc_gradient": 0.2299, "cpu_delta_s": 2.45, "cpu_gradient_s": 0.16, "mem_writes": 1935, "gru_steps": 12}
+{"seed": 1, "examples": 800, "acc_delta": 0.6147, "acc_gradient": 0.2104, "cpu_delta_s": 4.81, "cpu_gradient_s": 0.33, "mem_writes": 3857, "gru_steps": 25}
+{"seed": 1, "examples": 1600, "acc_delta": 0.6367, "acc_gradient": 0.2788, "cpu_delta_s": 9.59, "cpu_gradient_s": 0.54, "mem_writes": 7643, "gru_steps": 50}
+{"seed": 1, "examples": 3200, "acc_delta": 0.654, "acc_gradient": 0.3282, "cpu_delta_s": 18.59, "cpu_gradient_s": 0.83, "mem_writes": 15251, "gru_steps": 100}
+{"seed": 1, "examples": 4800, "acc_delta": "", "acc_gradient": 0.4955, "cpu_delta_s": "", "cpu_gradient_s": 1.09, "mem_writes": "", "gru_steps": 150}
+{"seed": 1, "examples": 9600, "acc_delta": "", "acc_gradient": 0.8059, "cpu_delta_s": "", "cpu_gradient_s": 1.79, "mem_writes": "", "gru_steps": 300}
+{"seed": 1, "examples": 19200, "acc_delta": "", "acc_gradient": 0.8406, "cpu_delta_s": "", "cpu_gradient_s": 3.14, "mem_writes": "", "gru_steps": 600}
+graine 2 : GRU 213204 parametres, memoire 2004x512 = 1026048 flottants
+{"seed": 2, "examples": 50, "acc_delta": 0.3087, "acc_gradient": 0.0042, "cpu_delta_s": 0.23, "cpu_gradient_s": 0.02, "mem_writes": 233, "gru_steps": 1}
+{"seed": 2, "examples": 100, "acc_delta": 0.4413, "acc_gradient": 0.0563, "cpu_delta_s": 0.55, "cpu_gradient_s": 0.03, "mem_writes": 470, "gru_steps": 3}
+{"seed": 2, "examples": 200, "acc_delta": 0.4813, "acc_gradient": 0.1647, "cpu_delta_s": 1.04, "cpu_gradient_s": 0.07, "mem_writes": 938, "gru_steps": 6}
+{"seed": 2, "examples": 400, "acc_delta": 0.6047, "acc_gradient": 0.212, "cpu_delta_s": 2.34, "cpu_gradient_s": 0.19, "mem_writes": 1907, "gru_steps": 12}
+{"seed": 2, "examples": 800, "acc_delta": 0.6347, "acc_gradient": 0.2104, "cpu_delta_s": 4.17, "cpu_gradient_s": 0.32, "mem_writes": 3821, "gru_steps": 25}
+{"seed": 2, "examples": 1600, "acc_delta": 0.6533, "acc_gradient": 0.2357, "cpu_delta_s": 9.06, "cpu_gradient_s": 0.5, "mem_writes": 7592, "gru_steps": 50}
+{"seed": 2, "examples": 3200, "acc_delta": 0.6687, "acc_gradient": 0.3503, "cpu_delta_s": 20.19, "cpu_gradient_s": 0.88, "mem_writes": 15240, "gru_steps": 100}
+{"seed": 2, "examples": 4800, "acc_delta": "", "acc_gradient": 0.5529, "cpu_delta_s": "", "cpu_gradient_s": 1.2, "mem_writes": "", "gru_steps": 150}
+{"seed": 2, "examples": 9600, "acc_delta": "", "acc_gradient": 0.8075, "cpu_delta_s": "", "cpu_gradient_s": 2.2, "mem_writes": "", "gru_steps": 300}
+{"seed": 2, "examples": 19200, "acc_delta": "", "acc_gradient": 0.8496, "cpu_delta_s": "", "cpu_gradient_s": 4.28, "mem_writes": "", "gru_steps": 600}

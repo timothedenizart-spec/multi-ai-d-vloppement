@@ -1,0 +1,12 @@
+graine 0 val: modele 2.159 cache 2.343 melange 2.046 | self 2.349 | couv 0.93
+graine 0 shift: modele 2.529 cache 2.870 melange 2.373 | self 2.424 | couv 0.88
+graine 0 leak: modele 1.989 cache 2.137 melange 1.895 | self 2.372 | couv 0.94
+graine 0 unseen: modele 2.179 cache 2.356 melange 2.069 | self 2.458 | couv 0.93
+graine 1 val: modele 2.174 cache 2.343 melange 2.074 | self 2.349 | couv 0.93
+graine 1 shift: modele 2.538 cache 2.870 melange 2.384 | self 2.424 | couv 0.88
+graine 1 leak: modele 2.007 cache 2.137 melange 1.904 | self 2.372 | couv 0.94
+graine 1 unseen: modele 2.187 cache 2.356 melange 2.074 | self 2.458 | couv 0.93
+graine 2 val: modele 2.188 cache 2.343 melange 2.079 | self 2.349 | couv 0.93
+graine 2 shift: modele 2.556 cache 2.870 melange 2.389 | self 2.424 | couv 0.88
+graine 2 leak: modele 2.024 cache 2.137 melange 1.914 | self 2.372 | couv 0.94
+graine 2 unseen: modele 2.202 cache 2.356 melange 2.084 | self 2.458 | couv 0.93

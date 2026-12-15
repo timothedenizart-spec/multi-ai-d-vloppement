@@ -1,0 +1,22 @@
+{
+  "ctx1": {
+    "plafond_oracle": 0.5781,
+    "contextes_distincts": 507,
+    "positions": 230064
+  },
+  "ctx2": {
+    "plafond_oracle": 0.794,
+    "contextes_distincts": 1145,
+    "positions": 190064
+  },
+  "ctx3": {
+    "plafond_oracle": 0.8028,
+    "contextes_distincts": 1470,
+    "positions": 150064
+  },
+  "ctx4": {
+    "plafond_oracle": 0.8241,
+    "contextes_distincts": 1635,
+    "positions": 110064
+  }
+}

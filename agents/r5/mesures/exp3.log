@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/workspace/chats/1cd0ae596367eb129bc1a4aa/results/recherche/sans-gradient/exp3_oneshot.py", line 166, in <module>
+    main()
+  File "/workspace/chats/1cd0ae596367eb129bc1a4aa/results/recherche/sans-gradient/exp3_oneshot.py", line 143, in main
+    st.write(example[:-1], example[1:])   # LA regle, une seule fois
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/chats/1cd0ae596367eb129bc1a4aa/results/recherche/sans-gradient/exp3_oneshot.py", line 44, in write
+    d[target] = d.get(target, 0.0) + weight
+                ^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'

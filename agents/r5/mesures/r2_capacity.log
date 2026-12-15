@@ -1,0 +1,108 @@
+{"exp": "dim", "seed": 0, "dim": 128, "orders": "2", "examples": 50, "acc": 0.2293, "cpu_s": 0.1, "cells": 256512}
+{"exp": "dim", "seed": 0, "dim": 128, "orders": "2", "examples": 200, "acc": 0.302, "cpu_s": 0.2, "cells": 256512}
+{"exp": "dim", "seed": 0, "dim": 128, "orders": "2", "examples": 800, "acc": 0.298, "cpu_s": 0.8, "cells": 256512}
+{"exp": "dim", "seed": 0, "dim": 128, "orders": "2", "examples": 3200, "acc": 0.2893, "cpu_s": 3.1, "cells": 256512}
+{"exp": "dim", "seed": 0, "dim": 256, "orders": "2", "examples": 50, "acc": 0.2653, "cpu_s": 0.1, "cells": 513024}
+{"exp": "dim", "seed": 0, "dim": 256, "orders": "2", "examples": 200, "acc": 0.43, "cpu_s": 0.4, "cells": 513024}
+{"exp": "dim", "seed": 0, "dim": 256, "orders": "2", "examples": 800, "acc": 0.4673, "cpu_s": 1.8, "cells": 513024}
+{"exp": "dim", "seed": 0, "dim": 256, "orders": "2", "examples": 3200, "acc": 0.4767, "cpu_s": 7.3, "cells": 513024}
+{"exp": "dim", "seed": 0, "dim": 512, "orders": "2", "examples": 50, "acc": 0.3033, "cpu_s": 0.4, "cells": 1026048}
+{"exp": "dim", "seed": 0, "dim": 512, "orders": "2", "examples": 200, "acc": 0.5353, "cpu_s": 1.1, "cells": 1026048}
+{"exp": "dim", "seed": 0, "dim": 512, "orders": "2", "examples": 800, "acc": 0.62, "cpu_s": 4.1, "cells": 1026048}
+{"exp": "dim", "seed": 0, "dim": 512, "orders": "2", "examples": 3200, "acc": 0.6553, "cpu_s": 17.0, "cells": 1026048}
+{"exp": "dim", "seed": 0, "dim": 1024, "orders": "2", "examples": 50, "acc": 0.3147, "cpu_s": 0.8, "cells": 2052096}
+{"exp": "dim", "seed": 0, "dim": 1024, "orders": "2", "examples": 200, "acc": 0.5473, "cpu_s": 2.7, "cells": 2052096}
+{"exp": "dim", "seed": 0, "dim": 1024, "orders": "2", "examples": 800, "acc": 0.6453, "cpu_s": 11.0, "cells": 2052096}
+{"exp": "dim", "seed": 0, "dim": 1024, "orders": "2", "examples": 3200, "acc": 0.6647, "cpu_s": 44.8, "cells": 2052096}
+{"exp": "dim", "seed": 0, "dim": 2048, "orders": "2", "examples": 50, "acc": 0.3187, "cpu_s": 1.5, "cells": 4104192}
+{"exp": "dim", "seed": 0, "dim": 2048, "orders": "2", "examples": 200, "acc": 0.5627, "cpu_s": 6.0, "cells": 4104192}
+{"exp": "dim", "seed": 0, "dim": 2048, "orders": "2", "examples": 800, "acc": 0.648, "cpu_s": 23.4, "cells": 4104192}
+{"exp": "dim", "seed": 0, "dim": 2048, "orders": "2", "examples": 3200, "acc": 0.6687, "cpu_s": 90.5, "cells": 4104192}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "2", "examples": 50, "acc": 0.2653, "cpu_s": 0.1, "cells": 513024}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "2", "examples": 200, "acc": 0.43, "cpu_s": 0.5, "cells": 513024}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "2", "examples": 800, "acc": 0.4673, "cpu_s": 2.4, "cells": 513024}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "2", "examples": 3200, "acc": 0.4767, "cpu_s": 9.0, "cells": 513024}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "12", "examples": 50, "acc": 0.298, "cpu_s": 0.4, "cells": 1026048}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "12", "examples": 200, "acc": 0.514, "cpu_s": 1.5, "cells": 1026048}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "12", "examples": 800, "acc": 0.546, "cpu_s": 4.8, "cells": 1026048}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "12", "examples": 3200, "acc": 0.562, "cpu_s": 18.5, "cells": 1026048}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "123", "examples": 50, "acc": 0.3033, "cpu_s": 0.5, "cells": 1539072}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "123", "examples": 200, "acc": 0.5153, "cpu_s": 1.9, "cells": 1539072}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "123", "examples": 800, "acc": 0.5507, "cpu_s": 7.4, "cells": 1539072}
+{"exp": "tiers", "seed": 0, "dim": 256, "orders": "123", "examples": 3200, "acc": 0.5907, "cpu_s": 29.1, "cells": 1539072}
+{"exp": "dim", "seed": 1, "dim": 128, "orders": "2", "examples": 50, "acc": 0.2453, "cpu_s": 0.1, "cells": 256512}
+{"exp": "dim", "seed": 1, "dim": 128, "orders": "2", "examples": 200, "acc": 0.29, "cpu_s": 0.2, "cells": 256512}
+{"exp": "dim", "seed": 1, "dim": 128, "orders": "2", "examples": 800, "acc": 0.2793, "cpu_s": 0.8, "cells": 256512}
+{"exp": "dim", "seed": 1, "dim": 128, "orders": "2", "examples": 3200, "acc": 0.2873, "cpu_s": 3.0, "cells": 256512}
+{"exp": "dim", "seed": 1, "dim": 256, "orders": "2", "examples": 50, "acc": 0.2967, "cpu_s": 0.1, "cells": 513024}
+{"exp": "dim", "seed": 1, "dim": 256, "orders": "2", "examples": 200, "acc": 0.4073, "cpu_s": 0.5, "cells": 513024}
+{"exp": "dim", "seed": 1, "dim": 256, "orders": "2", "examples": 800, "acc": 0.4813, "cpu_s": 2.0, "cells": 513024}
+{"exp": "dim", "seed": 1, "dim": 256, "orders": "2", "examples": 3200, "acc": 0.48, "cpu_s": 8.4, "cells": 513024}
+{"exp": "dim", "seed": 1, "dim": 512, "orders": "2", "examples": 50, "acc": 0.3167, "cpu_s": 0.3, "cells": 1026048}
+{"exp": "dim", "seed": 1, "dim": 512, "orders": "2", "examples": 200, "acc": 0.4833, "cpu_s": 1.3, "cells": 1026048}
+{"exp": "dim", "seed": 1, "dim": 512, "orders": "2", "examples": 800, "acc": 0.6147, "cpu_s": 5.4, "cells": 1026048}
+{"exp": "dim", "seed": 1, "dim": 512, "orders": "2", "examples": 3200, "acc": 0.654, "cpu_s": 20.1, "cells": 1026048}
+{"exp": "dim", "seed": 1, "dim": 1024, "orders": "2", "examples": 50, "acc": 0.3147, "cpu_s": 0.7, "cells": 2052096}
+{"exp": "dim", "seed": 1, "dim": 1024, "orders": "2", "examples": 200, "acc": 0.5127, "cpu_s": 2.6, "cells": 2052096}
+{"exp": "dim", "seed": 1, "dim": 1024, "orders": "2", "examples": 800, "acc": 0.6467, "cpu_s": 10.6, "cells": 2052096}
+{"exp": "dim", "seed": 1, "dim": 1024, "orders": "2", "examples": 3200, "acc": 0.6607, "cpu_s": 44.0, "cells": 2052096}
+{"exp": "dim", "seed": 1, "dim": 2048, "orders": "2", "examples": 50, "acc": 0.322, "cpu_s": 1.4, "cells": 4104192}
+{"exp": "dim", "seed": 1, "dim": 2048, "orders": "2", "examples": 200, "acc": 0.522, "cpu_s": 5.7, "cells": 4104192}
+{"exp": "dim", "seed": 1, "dim": 2048, "orders": "2", "examples": 800, "acc": 0.6513, "cpu_s": 21.7, "cells": 4104192}
+{"exp": "dim", "seed": 1, "dim": 2048, "orders": "2", "examples": 3200, "acc": 0.6653, "cpu_s": 88.4, "cells": 4104192}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "2", "examples": 50, "acc": 0.2967, "cpu_s": 0.1, "cells": 513024}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "2", "examples": 200, "acc": 0.4073, "cpu_s": 0.5, "cells": 513024}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "2", "examples": 800, "acc": 0.4813, "cpu_s": 2.2, "cells": 513024}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "2", "examples": 3200, "acc": 0.48, "cpu_s": 8.7, "cells": 513024}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "12", "examples": 50, "acc": 0.326, "cpu_s": 0.3, "cells": 1026048}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "12", "examples": 200, "acc": 0.4887, "cpu_s": 1.2, "cells": 1026048}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "12", "examples": 800, "acc": 0.5513, "cpu_s": 4.8, "cells": 1026048}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "12", "examples": 3200, "acc": 0.5633, "cpu_s": 19.7, "cells": 1026048}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "123", "examples": 50, "acc": 0.3213, "cpu_s": 0.4, "cells": 1539072}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "123", "examples": 200, "acc": 0.4967, "cpu_s": 1.8, "cells": 1539072}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "123", "examples": 800, "acc": 0.5673, "cpu_s": 7.3, "cells": 1539072}
+{"exp": "tiers", "seed": 1, "dim": 256, "orders": "123", "examples": 3200, "acc": 0.5867, "cpu_s": 27.9, "cells": 1539072}
+{"exp": "dim", "seed": 2, "dim": 128, "orders": "2", "examples": 50, "acc": 0.2393, "cpu_s": 0.1, "cells": 256512}
+{"exp": "dim", "seed": 2, "dim": 128, "orders": "2", "examples": 200, "acc": 0.2453, "cpu_s": 0.2, "cells": 256512}
+{"exp": "dim", "seed": 2, "dim": 128, "orders": "2", "examples": 800, "acc": 0.3347, "cpu_s": 0.8, "cells": 256512}
+{"exp": "dim", "seed": 2, "dim": 128, "orders": "2", "examples": 3200, "acc": 0.2947, "cpu_s": 3.1, "cells": 256512}
+{"exp": "dim", "seed": 2, "dim": 256, "orders": "2", "examples": 50, "acc": 0.2687, "cpu_s": 0.2, "cells": 513024}
+{"exp": "dim", "seed": 2, "dim": 256, "orders": "2", "examples": 200, "acc": 0.4047, "cpu_s": 0.6, "cells": 513024}
+{"exp": "dim", "seed": 2, "dim": 256, "orders": "2", "examples": 800, "acc": 0.5007, "cpu_s": 2.4, "cells": 513024}
+{"exp": "dim", "seed": 2, "dim": 256, "orders": "2", "examples": 3200, "acc": 0.4927, "cpu_s": 9.4, "cells": 513024}
+{"exp": "dim", "seed": 2, "dim": 512, "orders": "2", "examples": 50, "acc": 0.3087, "cpu_s": 0.4, "cells": 1026048}
+{"exp": "dim", "seed": 2, "dim": 512, "orders": "2", "examples": 200, "acc": 0.4813, "cpu_s": 1.3, "cells": 1026048}
+{"exp": "dim", "seed": 2, "dim": 512, "orders": "2", "examples": 800, "acc": 0.6347, "cpu_s": 5.0, "cells": 1026048}
+{"exp": "dim", "seed": 2, "dim": 512, "orders": "2", "examples": 3200, "acc": 0.6687, "cpu_s": 20.0, "cells": 1026048}
+{"exp": "dim", "seed": 2, "dim": 1024, "orders": "2", "examples": 50, "acc": 0.29, "cpu_s": 0.7, "cells": 2052096}
+{"exp": "dim", "seed": 2, "dim": 1024, "orders": "2", "examples": 200, "acc": 0.5247, "cpu_s": 2.8, "cells": 2052096}
+{"exp": "dim", "seed": 2, "dim": 1024, "orders": "2", "examples": 800, "acc": 0.6633, "cpu_s": 11.0, "cells": 2052096}
+{"exp": "dim", "seed": 2, "dim": 1024, "orders": "2", "examples": 3200, "acc": 0.67, "cpu_s": 44.4, "cells": 2052096}
+{"exp": "dim", "seed": 2, "dim": 2048, "orders": "2", "examples": 50, "acc": 0.3007, "cpu_s": 1.4, "cells": 4104192}
+{"exp": "dim", "seed": 2, "dim": 2048, "orders": "2", "examples": 200, "acc": 0.5273, "cpu_s": 5.9, "cells": 4104192}
+{"exp": "dim", "seed": 2, "dim": 2048, "orders": "2", "examples": 800, "acc": 0.6667, "cpu_s": 23.7, "cells": 4104192}
+{"exp": "dim", "seed": 2, "dim": 2048, "orders": "2", "examples": 3200, "acc": 0.6667, "cpu_s": 88.4, "cells": 4104192}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "2", "examples": 50, "acc": 0.2687, "cpu_s": 0.2, "cells": 513024}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "2", "examples": 200, "acc": 0.4047, "cpu_s": 0.6, "cells": 513024}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "2", "examples": 800, "acc": 0.5007, "cpu_s": 2.0, "cells": 513024}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "2", "examples": 3200, "acc": 0.4927, "cpu_s": 8.4, "cells": 513024}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "12", "examples": 50, "acc": 0.2947, "cpu_s": 0.3, "cells": 1026048}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "12", "examples": 200, "acc": 0.5093, "cpu_s": 1.3, "cells": 1026048}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "12", "examples": 800, "acc": 0.5607, "cpu_s": 4.4, "cells": 1026048}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "12", "examples": 3200, "acc": 0.5653, "cpu_s": 17.4, "cells": 1026048}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "123", "examples": 50, "acc": 0.3013, "cpu_s": 0.5, "cells": 1539072}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "123", "examples": 200, "acc": 0.5113, "cpu_s": 1.8, "cells": 1539072}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "123", "examples": 800, "acc": 0.56, "cpu_s": 6.9, "cells": 1539072}
+{"exp": "tiers", "seed": 2, "dim": 256, "orders": "123", "examples": 3200, "acc": 0.5887, "cpu_s": 27.7, "cells": 1539072}
+
+plafond (3200 exemples, 3 graines) :
+| config | cellules | justesse | cout CPU |
+|---|---|---|---|
+| dim 128 | 256512 | 0.290 | 3 s |
+| dim 256 | 513024 | 0.483 | 8 s |
+| dim 512 | 1026048 | 0.659 | 19 s |
+| dim 1024 | 2052096 | 0.665 | 44 s |
+| dim 2048 | 4104192 | 0.667 | 89 s |
+| etages 2 (dim 256) | 513024 | 0.483 | 9 s |
+| etages 12 (dim 256) | 1026048 | 0.564 | 19 s |
+| etages 123 (dim 256) | 1539072 | 0.589 | 28 s |

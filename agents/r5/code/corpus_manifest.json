@@ -1,0 +1,64 @@
+{
+  "note": "decoupage par livre ; train = Hugo + Dumas, tests = livres entiers jamais vus",
+  "raw_sha256": {
+    "pg17489.txt": "a5de514ba7b9f2e1790e7e259c4e8b7a35ae1d29e4bf9a5f8767039c58b80503",
+    "pg13951.txt": "46c01913219e6ff165256b8cbcaec7034b004f785a147341911b3caee70ccfcc",
+    "pg798.txt": "b6f04cb3eddb53d7e35889b8910e7f83d8ab6f4c0d83e47c18d827f6b83e53f8",
+    "pg5097.txt": "53507b025cd3580f4fbfa546baabb36f25adfb48b581c5b5016d91ad69d36c68",
+    "pg14155.txt": "93f0a2259dbaf5fde6e7b96adc22346d52f80eb1e9319336c8381a045efe40cd"
+  },
+  "books": {
+    "mis": {
+      "file": "corpus/pg17489.txt",
+      "desc": "Les Miserables T1 (Fantine), Hugo, 1862"
+    },
+    "dumas": {
+      "file": "corpus/pg13951.txt",
+      "desc": "Les trois mousquetaires, Dumas, 1844"
+    },
+    "stendhal": {
+      "file": "corpus/pg798.txt",
+      "desc": "Le rouge et le noir, Stendhal, 1830"
+    },
+    "verne": {
+      "file": "corpus/pg5097.txt",
+      "desc": "Vingt mille lieues sous les mers, Verne, 1870"
+    },
+    "flaubert": {
+      "file": "corpus/pg14155.txt",
+      "desc": "Madame Bovary, Flaubert, 1857"
+    }
+  },
+  "splits": {
+    "train": {
+      "file": "splits/train.txt",
+      "chars": 1000000,
+      "sha256": "0456023219f3084010a8860e98181f2354ecc736e096a6ae4e5a7e905fc14847"
+    },
+    "tune": {
+      "file": "splits/tune.txt",
+      "chars": 20000,
+      "sha256": "a256838b31c461a3774cc21c7295ed86868592413d78e1705e823011e2326b64"
+    },
+    "leak": {
+      "file": "splits/leak.txt",
+      "chars": 100000,
+      "sha256": "334d7708684ffd04f57ba5dd5b0049cbd81b3d39b6d1e7c9bd4dde4e3c4ebb03"
+    },
+    "val": {
+      "file": "splits/val.txt",
+      "chars": 100000,
+      "sha256": "09714117d68141917a9a08c24b441771fbb5b82a7cb2c973375495ba65dd7a6f"
+    },
+    "shift": {
+      "file": "splits/shift.txt",
+      "chars": 100000,
+      "sha256": "2e2dc3554a8a16aab27b7cd7c427827e5544d643c60a2ae484607bb92ace5f2d"
+    },
+    "unseen": {
+      "file": "splits/unseen.txt",
+      "chars": 100000,
+      "sha256": "e48cf5c7afe2f4c71987c1f1eee3a61c8fc2e1d5e12096843199086bae8b2681"
+    }
+  }
+}

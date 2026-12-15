@@ -1,0 +1,34 @@
+{
+  "modele": {
+    "mots_attestes": 0.9082,
+    "par_echantillon": [
+      0.907,
+      0.914,
+      0.885,
+      0.926,
+      0.902,
+      0.92,
+      0.943,
+      0.885,
+      0.925,
+      0.87
+    ],
+    "mots_par_echantillon": 80.6
+  },
+  "modele+cache (lam=0.6)": {
+    "mots_attestes": 0.8697,
+    "par_echantillon": [
+      0.843,
+      0.859,
+      0.886,
+      0.88,
+      0.872,
+      0.768,
+      0.927,
+      0.878,
+      0.883,
+      0.886
+    ],
+    "mots_par_echantillon": 78.3
+  }
+}

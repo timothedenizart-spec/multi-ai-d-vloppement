@@ -1,0 +1,41 @@
+magasin k=2, 806 entrees, extrait lisible
+  [<BOS>] -> tonvan 0.03 (n=13), rinzou 0.03 (n=13), chanzon 0.02 (n=12)  |  total=501
+  [<BOS> nanblou] -> linsa 1.00 (n=1)  |  total=1
+  [nanblou linsa] -> ginlo 1.00 (n=3)  |  total=3
+  [linsa ginlo] -> <EOS> 0.67 (n=4), blansou 0.33 (n=2)  |  total=6
+  [ginlo blansou] -> vongu 1.00 (n=8)  |  total=8
+  [blansou vongu] -> <EOS> 0.50 (n=4), ganro 0.50 (n=4)  |  total=8
+  [<BOS> zu] -> tougo 1.00 (n=2)  |  total=2
+  [zu tougo] -> bloncha 1.00 (n=2)  |  total=2
+  [tougo bloncha] -> blansou 0.60 (n=3), vizin 0.20 (n=1), <EOS> 0.20 (n=1)  |  total=5
+  [bloncha blansou] -> feblan 1.00 (n=7)  |  total=7
+  [blansou feblan] -> <EOS> 0.71 (n=5), sonza 0.29 (n=2)  |  total=7
+  [feblan sonza] -> <EOS> 1.00 (n=2)  |  total=2
+  [<BOS> zon] -> vinru 1.00 (n=1)  |  total=1
+  [zon vinru] -> kangru 1.00 (n=2)  |  total=2
+  [vinru kangru] -> blansou 0.38 (n=3), <EOS> 0.38 (n=3), ragu 0.25 (n=2)  |  total=8
+  [kangru ragu] -> <EOS> 1.00 (n=5)  |  total=5
+  [<BOS> blisi] -> van 1.00 (n=4)  |  total=4
+  [blisi van] -> gena 1.00 (n=4)  |  total=4
+  [van gena] -> blansou 0.50 (n=5), toula 0.30 (n=3), <EOS> 0.20 (n=2)  |  total=10
+  [gena blansou] -> pruli 1.00 (n=15)  |  total=15
+  [blansou pruli] -> prigro 0.67 (n=10), <EOS> 0.33 (n=5)  |  total=15
+  [pruli prigro] -> <EOS> 1.00 (n=10)  |  total=10
+  [<BOS> tinbla] -> granbou 1.00 (n=2)  |  total=2
+  [tinbla granbou] -> lege 1.00 (n=4)  |  total=4
+  [granbou lege] -> blansou 0.50 (n=4), ragu 0.25 (n=2), <EOS> 0.25 (n=2)  |  total=8
+  [lege ragu] -> <EOS> 1.00 (n=4)  |  total=4
+  [<BOS> tra] -> batro 1.00 (n=4)  |  total=4
+  [tra batro] -> pinche 1.00 (n=6)  |  total=6
+  [batro pinche] -> blansou 0.67 (n=6), <EOS> 0.22 (n=2), lerin 0.11 (n=1)  |  total=9
+  [pinche blansou] -> trofin 1.00 (n=11)  |  total=11
+  [blansou trofin] -> bingin 0.52 (n=11), <EOS> 0.29 (n=6), gopre 0.19 (n=4)  |  total=21
+  [trofin bingin] -> <EOS> 1.00 (n=11)  |  total=11
+  [<BOS> fudan] -> blanvan 1.00 (n=3)  |  total=3
+  [fudan blanvan] -> fatri 1.00 (n=3)  |  total=3
+  [blanvan fatri] -> blansou 0.50 (n=4), gruzon 0.38 (n=3), <EOS> 0.12 (n=1)  |  total=8
+  [fatri blansou] -> bimu 1.00 (n=11)  |  total=11
+  [blansou bimu] -> tutru 0.64 (n=7), <EOS> 0.36 (n=4)  |  total=11
+  [<BOS> nu] -> blinrou 1.00 (n=1)  |  total=1
+  [nu blinrou] -> lulou 1.00 (n=1)  |  total=1
+  [blinrou lulou] -> blansou 0.67 (n=2), <EOS> 0.33 (n=1)  |  total=3
