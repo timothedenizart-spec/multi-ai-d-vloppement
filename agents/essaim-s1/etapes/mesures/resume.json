@@ -1,0 +1,111 @@
+{
+ "config": {
+  "vocab": 1024,
+  "d": 160,
+  "batch": 64,
+  "seq": 128,
+  "lr": 0.003,
+  "steps": 20,
+  "seed": 1234,
+  "threads": 4
+ },
+ "reference_failed_stage": null,
+ "reference_stages_ok": 6,
+ "reference_wall_s": 26.99028992652893,
+ "arret_brutal": {
+  "killed_after": "train_00",
+  "returncode": -9
+ },
+ "lignes_avant_reprise": [
+  "init_model",
+  "train_00"
+ ],
+ "reprise_returncode": 0,
+ "reprise_wall_s": 23.473876953125,
+ "lignes_nouvelles": [
+  {
+   "stage_id": "init_model",
+   "status": "ok",
+   "resumed": false
+  },
+  {
+   "stage_id": "train_00",
+   "status": "ok",
+   "resumed": true
+  },
+  {
+   "stage_id": "train_01",
+   "status": "ok",
+   "resumed": false
+  },
+  {
+   "stage_id": "train_02",
+   "status": "ok",
+   "resumed": false
+  },
+  {
+   "stage_id": "train_03",
+   "status": "ok",
+   "resumed": false
+  },
+  {
+   "stage_id": "export_model",
+   "status": "ok",
+   "resumed": false
+  }
+ ],
+ "trace_finale": [
+  [
+   "init_model",
+   "ok",
+   false
+  ],
+  [
+   "train_00",
+   "ok",
+   false
+  ],
+  [
+   "init_model",
+   "ok",
+   false
+  ],
+  [
+   "train_00",
+   "ok",
+   true
+  ],
+  [
+   "train_01",
+   "ok",
+   false
+  ],
+  [
+   "train_02",
+   "ok",
+   false
+  ],
+  [
+   "train_03",
+   "ok",
+   false
+  ],
+  [
+   "export_model",
+   "ok",
+   false
+  ]
+ ],
+ "etapes_sautees_reprises": [
+  "train_00"
+ ],
+ "comparaison_reference_reprise": {
+  "model_equal": true,
+  "opt_equal": true,
+  "sched_equal": true,
+  "rng_equal": true,
+  "step_equal": true,
+  "max_abs_diff": 0.0
+ },
+ "invariance_reprise": true
+}

@@ -1,0 +1,1584 @@
+{
+ "invariance": {
+  "corpus": {
+   "identique": true,
+   "fichiers": {
+    "s1_long/train.txt": {
+     "baseline_sha256": "bb2e7423c409a9d4fb23344d64e6ad3338aa4c259b67e2cf8acd8fc70cf20326",
+     "etapes_sha256": "bb2e7423c409a9d4fb23344d64e6ad3338aa4c259b67e2cf8acd8fc70cf20326",
+     "identique": true
+    },
+    "s1_long/val.txt": {
+     "baseline_sha256": "4777f92b6ac10e287999eb61f2fa1f841d8db3d6391c0a2f6c4eca7a64ce9d7a",
+     "etapes_sha256": "4777f92b6ac10e287999eb61f2fa1f841d8db3d6391c0a2f6c4eca7a64ce9d7a",
+     "identique": true
+    },
+    "s1_long/test.txt": {
+     "baseline_sha256": "193cb130879c0517f82f744a176f0a30c9e59409f0ed01b352c4626881000ae3",
+     "etapes_sha256": "193cb130879c0517f82f744a176f0a30c9e59409f0ed01b352c4626881000ae3",
+     "identique": true
+    },
+    "s1_short/train.txt": {
+     "baseline_sha256": "ef7c9777c5fb231026f5af60eaa6001262f83fda772aa76f620879068008efc2",
+     "etapes_sha256": "ef7c9777c5fb231026f5af60eaa6001262f83fda772aa76f620879068008efc2",
+     "identique": true
+    },
+    "s1_short/val.txt": {
+     "baseline_sha256": "3fc84f958ba0e219d3147936f79915d255323bae032d24a565277f76e12db213",
+     "etapes_sha256": "3fc84f958ba0e219d3147936f79915d255323bae032d24a565277f76e12db213",
+     "identique": true
+    },
+    "s1_short/test.txt": {
+     "baseline_sha256": "e6764b9b1e9fba4d4787a64818746cb9a1797d311d05ef7c61985c0d305ec682",
+     "etapes_sha256": "e6764b9b1e9fba4d4787a64818746cb9a1797d311d05ef7c61985c0d305ec682",
+     "identique": true
+    },
+    "s1_corpus_stats.csv": {
+     "baseline_sha256": "82a3f5585a376edcd196256d3b110c5aefcb2714075041ba58fdf5d3e361b510",
+     "etapes_sha256": "82a3f5585a376edcd196256d3b110c5aefcb2714075041ba58fdf5d3e361b510",
+     "identique": true
+    },
+    "s1_corpus_stats.json": {
+     "baseline_sha256": "6941b59ab19ba35d5dabc8ea0a07e97e242f3539b96153fe166338efa8b75c70",
+     "etapes_sha256": "6941b59ab19ba35d5dabc8ea0a07e97e242f3539b96153fe166338efa8b75c70",
+     "identique": true
+    }
+   }
+  },
+  "tokenisation": {
+   "identique": true,
+   "splits": {
+    "train": {
+     "baseline_tokens": 4671905,
+     "etapes_tokens": 4671905,
+     "baseline_sha256": "fb81bd464e7b657dbb83be04f76b38c23397b45a587484ead87f1a04d46954c3",
+     "etapes_sha256": "fb81bd464e7b657dbb83be04f76b38c23397b45a587484ead87f1a04d46954c3",
+     "identique": true
+    },
+    "val": {
+     "baseline_tokens": 67901,
+     "etapes_tokens": 67901,
+     "baseline_sha256": "ea2aff5c1bd916a5fcb50c0f2a019afa8bd5e4c82ab35e66a95392acc8f891c4",
+     "etapes_sha256": "ea2aff5c1bd916a5fcb50c0f2a019afa8bd5e4c82ab35e66a95392acc8f891c4",
+     "identique": true
+    },
+    "test": {
+     "baseline_tokens": 97042,
+     "etapes_tokens": 97042,
+     "baseline_sha256": "781c80e2ac6c7b4cf43abe113a7c441afd94a1448495c06f00f2dc866491f21c",
+     "etapes_sha256": "781c80e2ac6c7b4cf43abe113a7c441afd94a1448495c06f00f2dc866491f21c",
+     "identique": true
+    }
+   }
+  },
+  "evaluations": {
+   "identique": true,
+   "splits": {
+    "val": {
+     "champs": {
+      "bpc": {
+       "baseline": 5.01208,
+       "etapes": 5.01208,
+       "identique": true
+      },
+      "top1": {
+       "baseline": 0.27407,
+       "etapes": 0.27407,
+       "identique": true
+      },
+      "top5": {
+       "baseline": 0.50954,
+       "etapes": 0.50954,
+       "identique": true
+      },
+      "exact4_rate": {
+       "baseline": 0.0064,
+       "etapes": 0.0064,
+       "identique": true
+      },
+      "tokens": {
+       "baseline": 67840,
+       "etapes": 67840,
+       "identique": true
+      },
+      "loss_sum": {
+       "baseline": 235683.48876953125,
+       "etapes": 235683.48876953125,
+       "identique": true
+      },
+      "loss_sum_hex": {
+       "baseline": "000000e91bc50c41",
+       "etapes": "000000e91bc50c41",
+       "identique": true
+      }
+     },
+     "identique": true
+    },
+    "test": {
+     "champs": {
+      "bpc": {
+       "baseline": 4.60932,
+       "etapes": 4.60932,
+       "identique": true
+      },
+      "top1": {
+       "baseline": 0.32977,
+       "etapes": 0.32977,
+       "identique": true
+      },
+      "top5": {
+       "baseline": 0.54505,
+       "etapes": 0.54505,
+       "identique": true
+      },
+      "exact4_rate": {
+       "baseline": 0.009562,
+       "etapes": 0.009562,
+       "identique": true
+      },
+      "tokens": {
+       "baseline": 97024,
+       "etapes": 97024,
+       "identique": true
+      },
+      "loss_sum": {
+       "baseline": 309985.736328125,
+       "etapes": 309985.736328125,
+       "identique": true
+      },
+      "loss_sum_hex": {
+       "baseline": "000000f286eb1241",
+       "etapes": "000000f286eb1241",
+       "identique": true
+      }
+     },
+     "identique": true
+    }
+   }
+  },
+  "etat_final_modele": {
+   "model_tensors": 5,
+   "model_equal": true,
+   "max_abs_diff": 0.0,
+   "opt_equal": true,
+   "sched_equal": true,
+   "rng_equal": true,
+   "step_equal": true,
+   "step": [
+    2800,
+    2800
+   ]
+  },
+  "modele_exporte": {
+   "tensors": 5,
+   "equal": true,
+   "max_abs_diff": 0.0,
+   "step": [
+    2800,
+    2800
+   ]
+  },
+  "grille_b": {
+   "identique": true
+  },
+  "fourgram": {
+   "identique": true,
+   "resume_identique": true
+  },
+  "loss_last100": {
+   "baseline": 3.0602,
+   "etapes": 3.0602,
+   "identique": true
+  },
+  "mots_generes": {
+   "identique": true
+  },
+  "hash_poids": {
+   "baseline": "b413df16dad8903d590ce947648a2cc40bc44782a4bb754b975e999fd85c3bb7",
+   "etapes": "b413df16dad8903d590ce947648a2cc40bc44782a4bb754b975e999fd85c3bb7",
+   "identique": true
+  },
+  "exacte_au_bit": true,
+  "max_abs_diff_modele": 0.0
+ },
+ "avant_apres": {
+  "avant_direct": {
+   "processus": 2,
+   "pic_memoire_octets": 954478592,
+   "pic_memoire_mo": 954.48,
+   "pic_corpus_octets": 492478464,
+   "pic_train_octets": 954478592,
+   "temps_total_s": 870.8154184818268,
+   "temps_corpus_s": 13.311694145202637,
+   "temps_train_s": 857.5037243366241,
+   "temps_chauffe_train_s": 845.794358253479,
+   "temps_par_pas_moyen_s": 0.30207,
+   "phases_train": [
+    {
+     "phase": "chargement_textes",
+     "wall_s": 0.06217598915100098,
+     "rss_peak_sampled": 322506752,
+     "rss_end": 322510848
+    },
+    {
+     "phase": "tokenizer",
+     "wall_s": 0.00893545150756836,
+     "rss_peak_sampled": 329125888,
+     "rss_end": 329129984
+    },
+    {
+     "phase": "tokenisation_directe",
+     "wall_s": 6.105600357055664,
+     "rss_peak_sampled": 523542528,
+     "rss_end": 487624704
+    },
+    {
+     "phase": "init_modele",
+     "wall_s": 1.3273422718048096,
+     "rss_peak_sampled": 529473536,
+     "rss_end": 529473536
+    },
+    {
+     "phase": "entrainement",
+     "wall_s": 845.794358253479,
+     "rss_peak_sampled": 827342848,
+     "rss_end": 677109760
+    },
+    {
+     "phase": "eval_val",
+     "wall_s": 0.45000720024108887,
+     "rss_peak_sampled": 744030208,
+     "rss_end": 678211584
+    },
+    {
+     "phase": "eval_test",
+     "wall_s": 0.5338077545166016,
+     "rss_peak_sampled": 739401728,
+     "rss_end": 678211584
+    },
+    {
+     "phase": "grille_b",
+     "wall_s": 3.1238951683044434,
+     "rss_peak_sampled": 954757120,
+     "rss_end": 887668736
+    },
+    {
+     "phase": "fourgram",
+     "wall_s": 0.07184362411499023,
+     "rss_peak_sampled": 887668736,
+     "rss_end": 887668736
+    },
+    {
+     "phase": "export",
+     "wall_s": 0.014441490173339844,
+     "rss_peak_sampled": 887672832,
+     "rss_end": 887672832
+    }
+   ],
+   "phase_corpus": [
+    {
+     "phase": "corpus_build",
+     "wall_s": 13.311694145202637,
+     "rss_peak_sampled": 489308160,
+     "rss_end": 405946368
+    }
+   ]
+  },
+  "apres_etapes_paquets": {
+   "processus": 50,
+   "etapes_corpus": 27,
+   "etapes_train": 23,
+   "pic_memoire_octets": 721915904,
+   "pic_memoire_mo": 721.92,
+   "pic_corpus_octets": 232624128,
+   "pic_train_octets": 721915904,
+   "temps_total_s": 709.0690379142761,
+   "temps_corpus_s": 24.15819764137268,
+   "temps_train_s": 684.9108402729034,
+   "temps_calcul_train_s": 600.7502632141113,
+   "temps_par_pas_moyen_s": 0.21455,
+   "temps_par_bloc_wall_moyen_s": 46.9562,
+   "blocs_train": 14,
+   "pas_par_bloc": 200,
+   "surcout_wall_s": -161.75
+  },
+  "gain_pic_memoire_octets": 232562688,
+  "gain_pic_memoire_pourcent": 24.37,
+  "paquets": {
+   "encode_train": {
+    "lines": 103809,
+    "tokens": 4671905,
+    "packets": 1,
+    "max_packet_units": 103809,
+    "min_packet_units": 103809,
+    "part_files_written": 1,
+    "disk_output_bytes": 37375240,
+    "disk_bytes_per_unit": 3480,
+    "bytes_per_unit_declared": 4096,
+    "vmhwm": 158134272,
+    "oom_retries": 0,
+    "pending_final": 0
+   },
+   "encode_val": {
+    "lines": 1306,
+    "tokens": 67901,
+    "packets": 1,
+    "max_packet_units": 1306,
+    "part_files_written": 1,
+    "disk_output_bytes": 543208,
+    "disk_bytes_per_unit": 3328,
+    "vmhwm": 51675136
+   },
+   "encode_test": {
+    "lines": 2549,
+    "tokens": 97042,
+    "packets": 1,
+    "max_packet_units": 2549,
+    "part_files_written": 1,
+    "disk_output_bytes": 776336,
+    "disk_bytes_per_unit": 3160,
+    "vmhwm": 53702656
+   },
+   "eval_val": {
+    "n_blocks": 530,
+    "batch": 64,
+    "n_batches": 9,
+    "packets": 1,
+    "max_packet_units": 9,
+    "part_files_written": 1,
+    "disk_output_bytes": 432,
+    "disk_bytes_per_unit": 48,
+    "bytes_per_unit_declared": 67108864,
+    "bytes_per_unit_effective": 67108864,
+    "rss_peak_sampled": 484503552,
+    "vmhwm": 484282368,
+    "oom_retries": 0,
+    "pending_final": 0,
+    "packet_wall_s": 0.7595217227935791,
+    "packet_compute_s": 0.7133303379996505
+   },
+   "eval_test": {
+    "n_blocks": 758,
+    "batch": 64,
+    "n_batches": 12,
+    "packets": 1,
+    "max_packet_units": 12,
+    "part_files_written": 1,
+    "disk_output_bytes": 576,
+    "disk_bytes_per_unit": 48,
+    "bytes_per_unit_declared": 67108864,
+    "bytes_per_unit_effective": 67108864,
+    "rss_peak_sampled": 485007360,
+    "vmhwm": 484921344,
+    "oom_retries": 0,
+    "pending_final": 0,
+    "packet_wall_s": 1.1051957607269287,
+    "packet_compute_s": 1.066864815000372
+   }
+  },
+  "table_etapes": [
+   {
+    "plan": "corpus",
+    "stage_id": "book_00",
+    "label": "livre 17489 Les Miserables I - Fantine",
+    "status": "ok",
+    "wall_s": 0.6039917469024658,
+    "worker_compute_s": 0.2768886089324951,
+    "loop_compute_s": 0.26284003257751465,
+    "child_peak_rss_bytes": 46514176,
+    "worker_vmhwm_bytes": 46383104,
+    "alloc_bytes": 1598040,
+    "input_bytes": 0,
+    "output_bytes": 532680,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_01",
+    "label": "livre 17493 Les Miserables II - Cosette",
+    "status": "ok",
+    "wall_s": 0.6410083770751953,
+    "worker_compute_s": 0.3010365962982178,
+    "loop_compute_s": 0.2841496467590332,
+    "child_peak_rss_bytes": 45752320,
+    "worker_vmhwm_bytes": 45617152,
+    "alloc_bytes": 1459557,
+    "input_bytes": 0,
+    "output_bytes": 486519,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_02",
+    "label": "livre 17494 Les Miserables III - Marius",
+    "status": "ok",
+    "wall_s": 0.5581510066986084,
+    "worker_compute_s": 0.23241734504699707,
+    "loop_compute_s": 0.22069239616394043,
+    "child_peak_rss_bytes": 45309952,
+    "worker_vmhwm_bytes": 45137920,
+    "alloc_bytes": 1230126,
+    "input_bytes": 0,
+    "output_bytes": 410042,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_03",
+    "label": "livre 17518 Les Miserables IV - L'idylle rue Plu",
+    "status": "ok",
+    "wall_s": 0.6506669521331787,
+    "worker_compute_s": 0.30138611793518066,
+    "loop_compute_s": 0.2896435260772705,
+    "child_peak_rss_bytes": 47370240,
+    "worker_vmhwm_bytes": 47226880,
+    "alloc_bytes": 1721736,
+    "input_bytes": 0,
+    "output_bytes": 573912,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_04",
+    "label": "livre 17519 Les Miserables V - Jean Valjean",
+    "status": "ok",
+    "wall_s": 0.6119265556335449,
+    "worker_compute_s": 0.26591062545776367,
+    "loop_compute_s": 0.25421762466430664,
+    "child_peak_rss_bytes": 46002176,
+    "worker_vmhwm_bytes": 45862912,
+    "alloc_bytes": 1558926,
+    "input_bytes": 0,
+    "output_bytes": 519642,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_05",
+    "label": "livre 19657 Notre-Dame de Paris",
+    "status": "ok",
+    "wall_s": 0.7548296451568604,
+    "worker_compute_s": 0.3957393169403076,
+    "loop_compute_s": 0.3839104175567627,
+    "child_peak_rss_bytes": 49672192,
+    "worker_vmhwm_bytes": 49491968,
+    "alloc_bytes": 2486526,
+    "input_bytes": 0,
+    "output_bytes": 828842,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_06",
+    "label": "livre 5097 Vingt mille lieues sous les mers",
+    "status": "ok",
+    "wall_s": 0.7065935134887695,
+    "worker_compute_s": 0.3651704788208008,
+    "loop_compute_s": 0.350902795791626,
+    "child_peak_rss_bytes": 48521216,
+    "worker_vmhwm_bytes": 48443392,
+    "alloc_bytes": 2251623,
+    "input_bytes": 0,
+    "output_bytes": 750541,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_07",
+    "label": "livre 17989 Le comte de Monte-Cristo I",
+    "status": "ok",
+    "wall_s": 0.6813623905181885,
+    "worker_compute_s": 0.3005058765411377,
+    "loop_compute_s": 0.28875088691711426,
+    "child_peak_rss_bytes": 47378432,
+    "worker_vmhwm_bytes": 47280128,
+    "alloc_bytes": 1302543,
+    "input_bytes": 0,
+    "output_bytes": 434181,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_08",
+    "label": "livre 13951 Les trois mousquetaires",
+    "status": "ok",
+    "wall_s": 0.912203311920166,
+    "worker_compute_s": 0.5778210163116455,
+    "loop_compute_s": 0.5656883716583252,
+    "child_peak_rss_bytes": 55017472,
+    "worker_vmhwm_bytes": 54890496,
+    "alloc_bytes": 2476869,
+    "input_bytes": 0,
+    "output_bytes": 825623,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_09",
+    "label": "livre 798 Le rouge et le noir",
+    "status": "ok",
+    "wall_s": 0.7710111141204834,
+    "worker_compute_s": 0.42970752716064453,
+    "loop_compute_s": 0.41733407974243164,
+    "child_peak_rss_bytes": 49975296,
+    "worker_vmhwm_bytes": 49913856,
+    "alloc_bytes": 2711004,
+    "input_bytes": 0,
+    "output_bytes": 903668,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_10",
+    "label": "livre 14155 Madame Bovary",
+    "status": "ok",
+    "wall_s": 0.6535122394561768,
+    "worker_compute_s": 0.3224003314971924,
+    "loop_compute_s": 0.3095533847808838,
+    "child_peak_rss_bytes": 47452160,
+    "worker_vmhwm_bytes": 47415296,
+    "alloc_bytes": 1711872,
+    "input_bytes": 0,
+    "output_bytes": 570624,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_11",
+    "label": "livre 800 Le tour du monde en quatre-vingts jo",
+    "status": "ok",
+    "wall_s": 0.5333652496337891,
+    "worker_compute_s": 0.19650769233703613,
+    "loop_compute_s": 0.18480944633483887,
+    "child_peak_rss_bytes": 44744704,
+    "worker_vmhwm_bytes": 44716032,
+    "alloc_bytes": 1093542,
+    "input_bytes": 0,
+    "output_bytes": 364514,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_12",
+    "label": "livre 2650 Du cote de chez Swann",
+    "status": "ok",
+    "wall_s": 0.755718469619751,
+    "worker_compute_s": 0.39231038093566895,
+    "loop_compute_s": 0.3802793025970459,
+    "child_peak_rss_bytes": 49836032,
+    "worker_vmhwm_bytes": 49778688,
+    "alloc_bytes": 1446183,
+    "input_bytes": 0,
+    "output_bytes": 482061,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_13",
+    "label": "livre 4791 Voyage au centre de la Terre",
+    "status": "ok",
+    "wall_s": 0.5423803329467773,
+    "worker_compute_s": 0.19989275932312012,
+    "loop_compute_s": 0.18792200088500977,
+    "child_peak_rss_bytes": 45281280,
+    "worker_vmhwm_bytes": 45158400,
+    "alloc_bytes": 1087005,
+    "input_bytes": 0,
+    "output_bytes": 362335,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_14",
+    "label": "livre 5711 Germinal",
+    "status": "ok",
+    "wall_s": 0.7592451572418213,
+    "worker_compute_s": 0.42403125762939453,
+    "loop_compute_s": 0.41149139404296875,
+    "child_peak_rss_bytes": 49078272,
+    "worker_vmhwm_bytes": 48947200,
+    "alloc_bytes": 2773029,
+    "input_bytes": 0,
+    "output_bytes": 924343,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_15",
+    "label": "livre 8558 L'Assommoir",
+    "status": "ok",
+    "wall_s": 0.5682790279388428,
+    "worker_compute_s": 0.22036528587341309,
+    "loop_compute_s": 0.2078721523284912,
+    "child_peak_rss_bytes": 45637632,
+    "worker_vmhwm_bytes": 45539328,
+    "alloc_bytes": 1472814,
+    "input_bytes": 0,
+    "output_bytes": 490938,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_16",
+    "label": "livre 18801 Nana",
+    "status": "ok",
+    "wall_s": 0.5823228359222412,
+    "worker_compute_s": 0.22238397598266602,
+    "loop_compute_s": 0.20928192138671875,
+    "child_peak_rss_bytes": 45105152,
+    "worker_vmhwm_bytes": 44957696,
+    "alloc_bytes": 1348497,
+    "input_bytes": 0,
+    "output_bytes": 449499,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_17",
+    "label": "livre 16852 Au bonheur des dames",
+    "status": "ok",
+    "wall_s": 0.7622857093811035,
+    "worker_compute_s": 0.40827035903930664,
+    "loop_compute_s": 0.39672040939331055,
+    "child_peak_rss_bytes": 48492544,
+    "worker_vmhwm_bytes": 48316416,
+    "alloc_bytes": 2345199,
+    "input_bytes": 0,
+    "output_bytes": 781733,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_18",
+    "label": "livre 45119 Oeuvres completes vol. 01",
+    "status": "ok",
+    "wall_s": 0.5147550106048584,
+    "worker_compute_s": 0.16967535018920898,
+    "loop_compute_s": 0.158064603805542,
+    "child_peak_rss_bytes": 44134400,
+    "worker_vmhwm_bytes": 43991040,
+    "alloc_bytes": 917328,
+    "input_bytes": 0,
+    "output_bytes": 305776,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_19",
+    "label": "livre 45312 Oeuvres completes vol. 02",
+    "status": "ok",
+    "wall_s": 0.4431030750274658,
+    "worker_compute_s": 0.12173748016357422,
+    "loop_compute_s": 0.10991930961608887,
+    "child_peak_rss_bytes": 42196992,
+    "worker_vmhwm_bytes": 41992192,
+    "alloc_bytes": 359295,
+    "input_bytes": 0,
+    "output_bytes": 119765,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_20",
+    "label": "livre 7442 Michel Strogoff",
+    "status": "ok",
+    "wall_s": 0.6404249668121338,
+    "worker_compute_s": 0.3013112545013428,
+    "loop_compute_s": 0.28891968727111816,
+    "child_peak_rss_bytes": 47185920,
+    "worker_vmhwm_bytes": 47058944,
+    "alloc_bytes": 1706664,
+    "input_bytes": 0,
+    "output_bytes": 568888,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_21",
+    "label": "livre 799 De la terre a la lune",
+    "status": "ok",
+    "wall_s": 0.5001001358032227,
+    "worker_compute_s": 0.16689777374267578,
+    "loop_compute_s": 0.15553498268127441,
+    "child_peak_rss_bytes": 44199936,
+    "worker_vmhwm_bytes": 44105728,
+    "alloc_bytes": 773811,
+    "input_bytes": 0,
+    "output_bytes": 257937,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_22",
+    "label": "livre 10746 Boule de Suif",
+    "status": "ok",
+    "wall_s": 0.5255630016326904,
+    "worker_compute_s": 0.1773226261138916,
+    "loop_compute_s": 0.1536426544189453,
+    "child_peak_rss_bytes": 42885120,
+    "worker_vmhwm_bytes": 42807296,
+    "alloc_bytes": 563691,
+    "input_bytes": 0,
+    "output_bytes": 187897,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_23",
+    "label": "livre 10775 Le Horla",
+    "status": "ok",
+    "wall_s": 0.47977542877197266,
+    "worker_compute_s": 0.14071321487426758,
+    "loop_compute_s": 0.12854409217834473,
+    "child_peak_rss_bytes": 42864640,
+    "worker_vmhwm_bytes": 42651648,
+    "alloc_bytes": 629367,
+    "input_bytes": 0,
+    "output_bytes": 209789,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_24",
+    "label": "livre 4650 Candide",
+    "status": "ok",
+    "wall_s": 0.4800248146057129,
+    "worker_compute_s": 0.11992955207824707,
+    "loop_compute_s": 0.10765290260314941,
+    "child_peak_rss_bytes": 43102208,
+    "worker_vmhwm_bytes": 42995712,
+    "alloc_bytes": 542073,
+    "input_bytes": 0,
+    "output_bytes": 180691,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "book_25",
+    "label": "livre 32854 Arsene Lupin, gentleman-cambrioleur",
+    "status": "ok",
+    "wall_s": 0.5256860256195068,
+    "worker_compute_s": 0.19068408012390137,
+    "loop_compute_s": 0.17935657501220703,
+    "child_peak_rss_bytes": 44003328,
+    "worker_vmhwm_bytes": 43773952,
+    "alloc_bytes": 758745,
+    "input_bytes": 0,
+    "output_bytes": 252915,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "corpus",
+    "stage_id": "merge_corpus",
+    "label": "dedoublonnage + corpus long/court + statistiques",
+    "status": "ok",
+    "wall_s": 7.5274741649627686,
+    "worker_compute_s": 7.166377067565918,
+    "loop_compute_s": 7.134645223617554,
+    "child_peak_rss_bytes": 232624128,
+    "worker_vmhwm_bytes": 232624128,
+    "alloc_bytes": 48700800,
+    "input_bytes": 0,
+    "output_bytes": 24350400,
+    "freed_bytes": 12775355,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "encode_train",
+    "label": "encodage BPE par paquets : train",
+    "status": "ok",
+    "wall_s": 5.930811166763306,
+    "worker_compute_s": 5.576078414916992,
+    "loop_compute_s": 5.54246711730957,
+    "child_peak_rss_bytes": 158134272,
+    "worker_vmhwm_bytes": 158134272,
+    "alloc_bytes": 121028608,
+    "input_bytes": 11754172,
+    "output_bytes": 37375240,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "encode_val",
+    "label": "encodage BPE par paquets : val",
+    "status": "ok",
+    "wall_s": 0.5775463581085205,
+    "worker_compute_s": 0.2166907787322998,
+    "loop_compute_s": 0.19474220275878906,
+    "child_peak_rss_bytes": 51675136,
+    "worker_vmhwm_bytes": 51675136,
+    "alloc_bytes": 51216384,
+    "input_bytes": 173922,
+    "output_bytes": 543208,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "encode_test",
+    "label": "encodage BPE par paquets : test",
+    "status": "ok",
+    "wall_s": 0.5545358657836914,
+    "worker_compute_s": 0.2335374355316162,
+    "loop_compute_s": 0.2130582332611084,
+    "child_peak_rss_bytes": 53702656,
+    "worker_vmhwm_bytes": 53702656,
+    "alloc_bytes": 53071872,
+    "input_bytes": 239679,
+    "output_bytes": 776336,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "init_model",
+    "label": "initialisation du modele (318 400 parametres)",
+    "status": "ok",
+    "wall_s": 3.744340419769287,
+    "worker_compute_s": 2.7073705196380615,
+    "loop_compute_s": 1.2050766944885254,
+    "child_peak_rss_bytes": 390754304,
+    "worker_vmhwm_bytes": 390418432,
+    "alloc_bytes": 5094400,
+    "input_bytes": 0,
+    "output_bytes": 1282529,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_00",
+    "label": "entrainement pas 0..200",
+    "status": "ok",
+    "wall_s": 37.99545645713806,
+    "worker_compute_s": 36.82942342758179,
+    "loop_compute_s": 34.22989201545715,
+    "child_peak_rss_bytes": 712835072,
+    "worker_vmhwm_bytes": 712835072,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 1282529,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_01",
+    "label": "entrainement pas 200..400",
+    "status": "ok",
+    "wall_s": 89.30051779747009,
+    "worker_compute_s": 88.26115345954895,
+    "loop_compute_s": 85.4647843837738,
+    "child_peak_rss_bytes": 710684672,
+    "worker_vmhwm_bytes": 710684672,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_02",
+    "label": "entrainement pas 400..600",
+    "status": "ok",
+    "wall_s": 39.80611276626587,
+    "worker_compute_s": 38.68671774864197,
+    "loop_compute_s": 36.06818103790283,
+    "child_peak_rss_bytes": 713375744,
+    "worker_vmhwm_bytes": 713375744,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_03",
+    "label": "entrainement pas 600..800",
+    "status": "ok",
+    "wall_s": 40.1471848487854,
+    "worker_compute_s": 38.99394512176514,
+    "loop_compute_s": 36.46743202209473,
+    "child_peak_rss_bytes": 720584704,
+    "worker_vmhwm_bytes": 720584704,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_04",
+    "label": "entrainement pas 800..1000",
+    "status": "ok",
+    "wall_s": 40.16801476478577,
+    "worker_compute_s": 39.07252359390259,
+    "loop_compute_s": 36.085081577301025,
+    "child_peak_rss_bytes": 712364032,
+    "worker_vmhwm_bytes": 712364032,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_05",
+    "label": "entrainement pas 1000..1200",
+    "status": "ok",
+    "wall_s": 40.262733697891235,
+    "worker_compute_s": 39.078957080841064,
+    "loop_compute_s": 36.4416286945343,
+    "child_peak_rss_bytes": 712880128,
+    "worker_vmhwm_bytes": 712880128,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_06",
+    "label": "entrainement pas 1200..1400",
+    "status": "ok",
+    "wall_s": 41.90888690948486,
+    "worker_compute_s": 40.78243112564087,
+    "loop_compute_s": 37.74706697463989,
+    "child_peak_rss_bytes": 715931648,
+    "worker_vmhwm_bytes": 715862016,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_07",
+    "label": "entrainement pas 1400..1600",
+    "status": "ok",
+    "wall_s": 53.674527168273926,
+    "worker_compute_s": 52.433961629867554,
+    "loop_compute_s": 49.497880935668945,
+    "child_peak_rss_bytes": 719552512,
+    "worker_vmhwm_bytes": 719532032,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_08",
+    "label": "entrainement pas 1600..1800",
+    "status": "ok",
+    "wall_s": 39.36997199058533,
+    "worker_compute_s": 37.91514325141907,
+    "loop_compute_s": 35.16444182395935,
+    "child_peak_rss_bytes": 714620928,
+    "worker_vmhwm_bytes": 714620928,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_09",
+    "label": "entrainement pas 1800..2000",
+    "status": "ok",
+    "wall_s": 41.66589164733887,
+    "worker_compute_s": 40.268858194351196,
+    "loop_compute_s": 36.77381110191345,
+    "child_peak_rss_bytes": 717934592,
+    "worker_vmhwm_bytes": 717934592,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_10",
+    "label": "entrainement pas 2000..2200",
+    "status": "ok",
+    "wall_s": 39.88397216796875,
+    "worker_compute_s": 38.648438453674316,
+    "loop_compute_s": 35.589409828186035,
+    "child_peak_rss_bytes": 720760832,
+    "worker_vmhwm_bytes": 720760832,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_11",
+    "label": "entrainement pas 2200..2400",
+    "status": "ok",
+    "wall_s": 39.693549394607544,
+    "worker_compute_s": 38.54191732406616,
+    "loop_compute_s": 35.506203413009644,
+    "child_peak_rss_bytes": 715620352,
+    "worker_vmhwm_bytes": 715620352,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_12",
+    "label": "entrainement pas 2400..2600",
+    "status": "ok",
+    "wall_s": 39.204718589782715,
+    "worker_compute_s": 38.06649041175842,
+    "loop_compute_s": 35.33278799057007,
+    "child_peak_rss_bytes": 720416768,
+    "worker_vmhwm_bytes": 720207872,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "train_13",
+    "label": "entrainement pas 2600..2800",
+    "status": "ok",
+    "wall_s": 74.30467796325684,
+    "worker_compute_s": 73.17345452308655,
+    "loop_compute_s": 70.3816614151001,
+    "child_peak_rss_bytes": 721915904,
+    "worker_vmhwm_bytes": 721915904,
+    "alloc_bytes": 37375252,
+    "input_bytes": 0,
+    "output_bytes": 3833471,
+    "freed_bytes": 3833471,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "eval_val",
+    "label": "evaluation val par paquets (somme ordonnee exacte)",
+    "status": "ok",
+    "wall_s": 3.0126278400421143,
+    "worker_compute_s": 2.2924270629882812,
+    "loop_compute_s": 0.8428900241851807,
+    "child_peak_rss_bytes": 484503552,
+    "worker_vmhwm_bytes": 484282368,
+    "alloc_bytes": 484503552,
+    "input_bytes": 3833471,
+    "output_bytes": 816,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "eval_test",
+    "label": "evaluation test par paquets (somme ordonnee exacte)",
+    "status": "ok",
+    "wall_s": 3.418757915496826,
+    "worker_compute_s": 2.6637747287750244,
+    "loop_compute_s": 1.1886730194091797,
+    "child_peak_rss_bytes": 485007360,
+    "worker_vmhwm_bytes": 484921344,
+    "alloc_bytes": 485007360,
+    "input_bytes": 3833471,
+    "output_bytes": 816,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "grid_b",
+    "label": "30 echantillons + grille B",
+    "status": "ok",
+    "wall_s": 5.462351322174072,
+    "worker_compute_s": 4.768978834152222,
+    "loop_compute_s": 3.356107234954834,
+    "child_peak_rss_bytes": 680726528,
+    "worker_vmhwm_bytes": 680521728,
+    "alloc_bytes": 4194304,
+    "input_bytes": 15587643,
+    "output_bytes": 5767,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "fourgram",
+    "label": "test 4 jetons exacts sur 30 phrases",
+    "status": "ok",
+    "wall_s": 2.2460663318634033,
+    "worker_compute_s": 1.552915334701538,
+    "loop_compute_s": 0.1609499454498291,
+    "child_peak_rss_bytes": 348946432,
+    "worker_vmhwm_bytes": 346681344,
+    "alloc_bytes": 4194304,
+    "input_bytes": 4073150,
+    "output_bytes": 4975,
+    "freed_bytes": 0,
+    "resumed": false
+   },
+   {
+    "plan": "train",
+    "stage_id": "export_model",
+    "label": "export du modele final (poids seuls)",
+    "status": "ok",
+    "wall_s": 2.150620222091675,
+    "worker_compute_s": 1.4641599655151367,
+    "loop_compute_s": null,
+    "child_peak_rss_bytes": 316489728,
+    "worker_vmhwm_bytes": 314195968,
+    "alloc_bytes": 2547200,
+    "input_bytes": 3833471,
+    "output_bytes": 1276516,
+    "freed_bytes": 0,
+    "resumed": false
+   }
+  ]
+ },
+ "reference_execution": {
+  "params": 318400,
+  "steps": 2800,
+  "val": {
+   "bpc": 5.01208,
+   "top1": 0.27407,
+   "top5": 0.50954,
+   "exact4_rate": 0.0064,
+   "tokens": 67840,
+   "loss_sum": 235683.48876953125,
+   "loss_sum_hex": "000000e91bc50c41"
+  },
+  "test": {
+   "bpc": 4.60932,
+   "top1": 0.32977,
+   "top5": 0.54505,
+   "exact4_rate": 0.009562,
+   "tokens": 97024,
+   "loss_sum": 309985.736328125,
+   "loss_sum_hex": "000000f286eb1241"
+  },
+  "final_train_loss": 3.0602,
+  "grid_b_corrects": 5,
+  "grid_b_echantillons": 30,
+  "generated_word_in_vocab": 0.9052
+ },
+ "corrections": {
+  "ordre_des_additions": {
+   "termes": 1025,
+   "paquets_forces": 257,
+   "part_files": 1,
+   "direct_hex": "000000000000f03f",
+   "ordonne_hex": "000000000000f03f",
+   "naif_groupe_hex": "fe0100000000f03f",
+   "direct_egal_ordonne": true,
+   "direct_egal_naif_groupe": false,
+   "naif_groupe_different": true
+  },
+  "garde_fou_disque_s1": {
+   "refus": {
+    "raised": true,
+    "message": "Garde-fou disque: 4346368 octets de résultats requis, 2173184 disponibles (3328 octets/unité, max 653 unités).",
+    "required_bytes": 4346368,
+    "available_bytes": 2173184,
+    "max_units": 653,
+    "units_requested": 1306,
+    "pending_units": 1306,
+    "pending_after": 1306,
+    "parts_after": 0,
+    "part_files_after": 0,
+    "quota_bytes": 2173184,
+    "disk_bytes_per_unit": 3328,
+    "units": 1306
+   },
+   "accepte": {
+    "quota_bytes": 4346368,
+    "disk_bytes_per_unit": 3328,
+    "packets": 1,
+    "max_packet_units": 1306,
+    "part_files": 1,
+    "disk_output_bytes": 543208,
+    "pending_final": 0,
+    "oom_retries": 0,
+    "sha256": "ea2aff5c1bd916a5fcb50c0f2a019afa8bd5e4c82ab35e66a95392acc8f891c4",
+    "direct_sha256": "ea2aff5c1bd916a5fcb50c0f2a019afa8bd5e4c82ab35e66a95392acc8f891c4",
+    "identique_au_direct": true,
+    "vmhwm": 52428800
+   }
+  }
+ },
+ "resume": {
+  "config": {
+   "vocab": 1024,
+   "d": 160,
+   "batch": 64,
+   "seq": 128,
+   "lr": 0.003,
+   "steps": 20,
+   "seed": 1234,
+   "threads": 4
+  },
+  "reference_failed_stage": null,
+  "reference_stages_ok": 6,
+  "reference_wall_s": 26.99028992652893,
+  "arret_brutal": {
+   "killed_after": "train_00",
+   "returncode": -9
+  },
+  "lignes_avant_reprise": [
+   "init_model",
+   "train_00"
+  ],
+  "reprise_returncode": 0,
+  "reprise_wall_s": 23.473876953125,
+  "lignes_nouvelles": [
+   {
+    "stage_id": "init_model",
+    "status": "ok",
+    "resumed": false
+   },
+   {
+    "stage_id": "train_00",
+    "status": "ok",
+    "resumed": true
+   },
+   {
+    "stage_id": "train_01",
+    "status": "ok",
+    "resumed": false
+   },
+   {
+    "stage_id": "train_02",
+    "status": "ok",
+    "resumed": false
+   },
+   {
+    "stage_id": "train_03",
+    "status": "ok",
+    "resumed": false
+   },
+   {
+    "stage_id": "export_model",
+    "status": "ok",
+    "resumed": false
+   }
+  ],
+  "trace_finale": [
+   [
+    "init_model",
+    "ok",
+    false
+   ],
+   [
+    "train_00",
+    "ok",
+    false
+   ],
+   [
+    "init_model",
+    "ok",
+    false
+   ],
+   [
+    "train_00",
+    "ok",
+    true
+   ],
+   [
+    "train_01",
+    "ok",
+    false
+   ],
+   [
+    "train_02",
+    "ok",
+    false
+   ],
+   [
+    "train_03",
+    "ok",
+    false
+   ],
+   [
+    "export_model",
+    "ok",
+    false
+   ]
+  ],
+  "etapes_sautees_reprises": [
+   "train_00"
+  ],
+  "comparaison_reference_reprise": {
+   "model_equal": true,
+   "opt_equal": true,
+   "sched_equal": true,
+   "rng_equal": true,
+   "step_equal": true,
+   "max_abs_diff": 0.0
+  },
+  "invariance_reprise": true
+ },
+ "seq_probe": {
+  "batch": 64,
+  "guard_bytes": 5800000000,
+  "tolerance_seq": 128,
+  "essais": [
+   {
+    "seq": 128,
+    "batch": 64,
+    "tokens_per_step": 8192,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 626843648,
+    "vmhwm": 626843648,
+    "live_peak_rss": 623538176,
+    "wall_s": 4.729423761367798,
+    "compute_s": 0.1920018196105957,
+    "s_per_step": 0.1920018196105957,
+    "loss_first": 6.936485290527344,
+    "exitcode": 0,
+    "plan_wall_s": 8.569136619567871
+   },
+   {
+    "seq": 256,
+    "batch": 64,
+    "tokens_per_step": 16384,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 810549248,
+    "vmhwm": 810549248,
+    "live_peak_rss": 802525184,
+    "wall_s": 4.052190542221069,
+    "compute_s": 0.3712491989135742,
+    "s_per_step": 0.3712491989135742,
+    "loss_first": 6.936169624328613,
+    "exitcode": 0,
+    "plan_wall_s": 7.778746604919434
+   },
+   {
+    "seq": 512,
+    "batch": 64,
+    "tokens_per_step": 32768,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 1178038272,
+    "vmhwm": 1178038272,
+    "live_peak_rss": 1177976832,
+    "wall_s": 4.624692916870117,
+    "compute_s": 1.048335313796997,
+    "s_per_step": 1.048335313796997,
+    "loss_first": 6.936615943908691,
+    "exitcode": 0,
+    "plan_wall_s": 8.20456051826477
+   },
+   {
+    "seq": 1024,
+    "batch": 64,
+    "tokens_per_step": 65536,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 1912848384,
+    "vmhwm": 1912848384,
+    "live_peak_rss": 1912213504,
+    "wall_s": 7.053843975067139,
+    "compute_s": 2.9906668663024902,
+    "s_per_step": 2.9906668663024902,
+    "loss_first": 6.936612129211426,
+    "exitcode": 0,
+    "plan_wall_s": 10.878411769866943
+   },
+   {
+    "seq": 2048,
+    "batch": 64,
+    "tokens_per_step": 131072,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 3379392512,
+    "vmhwm": 3379363840,
+    "live_peak_rss": 3379392512,
+    "wall_s": 25.021753072738647,
+    "compute_s": 20.947587966918945,
+    "s_per_step": 20.947587966918945,
+    "loss_first": 6.9366021156311035,
+    "exitcode": 0,
+    "plan_wall_s": 28.89115309715271
+   },
+   {
+    "seq": 3072,
+    "batch": 64,
+    "tokens_per_step": 196608,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 4745555968,
+    "vmhwm": 4745555968,
+    "live_peak_rss": 4745359360,
+    "wall_s": 13.558732986450195,
+    "compute_s": 9.9093177318573,
+    "s_per_step": 9.9093177318573,
+    "loss_first": 6.936462879180908,
+    "exitcode": 0,
+    "plan_wall_s": 20.324971437454224
+   },
+   {
+    "seq": 3584,
+    "batch": 64,
+    "tokens_per_step": 229376,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 5481148416,
+    "vmhwm": 5480927232,
+    "live_peak_rss": 5481148416,
+    "wall_s": 17.477404832839966,
+    "compute_s": 13.324843406677246,
+    "s_per_step": 13.324843406677246,
+    "loss_first": 6.936556816101074,
+    "exitcode": 0,
+    "plan_wall_s": 21.56503129005432
+   },
+   {
+    "seq": 3712,
+    "batch": 64,
+    "tokens_per_step": 237568,
+    "status": "ok",
+    "ok": true,
+    "guard_killed": false,
+    "child_peak_rss": 5662797824,
+    "vmhwm": 5662715904,
+    "live_peak_rss": 5662797824,
+    "wall_s": 18.26450276374817,
+    "compute_s": 14.00452733039856,
+    "s_per_step": 14.00452733039856,
+    "loss_first": 6.936542510986328,
+    "exitcode": 0,
+    "plan_wall_s": 24.843881607055664
+   },
+   {
+    "seq": 3840,
+    "batch": 64,
+    "tokens_per_step": 245760,
+    "status": "guard_killed",
+    "ok": false,
+    "guard_killed": true,
+    "child_peak_rss": 5801000960,
+    "vmhwm": null,
+    "live_peak_rss": 5800796160,
+    "wall_s": 15.115705728530884,
+    "compute_s": null,
+    "s_per_step": null,
+    "loss_first": null,
+    "exitcode": -9,
+    "plan_wall_s": 19.852107048034668
+   },
+   {
+    "seq": 4096,
+    "batch": 64,
+    "tokens_per_step": 262144,
+    "status": "guard_killed",
+    "ok": false,
+    "guard_killed": true,
+    "child_peak_rss": 5808611328,
+    "vmhwm": null,
+    "live_peak_rss": 5808611328,
+    "wall_s": 42.231935024261475,
+    "compute_s": null,
+    "s_per_step": null,
+    "loss_first": null,
+    "exitcode": -9,
+    "plan_wall_s": 48.29640054702759
+   }
+  ],
+  "max_seq_ok": {
+   "seq": 3712,
+   "batch": 64,
+   "tokens_per_step": 237568,
+   "status": "ok",
+   "ok": true,
+   "guard_killed": false,
+   "child_peak_rss": 5662797824,
+   "vmhwm": 5662715904,
+   "live_peak_rss": 5662797824,
+   "wall_s": 18.26450276374817,
+   "compute_s": 14.00452733039856,
+   "s_per_step": 14.00452733039856,
+   "loss_first": 6.936542510986328,
+   "exitcode": 0,
+   "plan_wall_s": 24.843881607055664
+  },
+  "premier_echec": {
+   "seq": 3840,
+   "batch": 64,
+   "tokens_per_step": 245760,
+   "status": "guard_killed",
+   "ok": false,
+   "guard_killed": true,
+   "child_peak_rss": 5801000960,
+   "vmhwm": null,
+   "live_peak_rss": 5800796160,
+   "wall_s": 15.115705728530884,
+   "compute_s": null,
+   "s_per_step": null,
+   "loss_first": null,
+   "exitcode": -9,
+   "plan_wall_s": 19.852107048034668
+  },
+  "max_tokens_par_pas": 237568
+ },
+ "reference_originale_s1": {
+  "chemin": "results/s1_run_s1_long_s1234.json",
+  "bpc_val": 5.01235,
+  "bpc_test": 4.60966,
+  "top1_test": 0.32982,
+  "top5_test": 0.54494,
+  "grid_b_corrects": 5,
+  "reproduit_exactement": false
+ }
+}

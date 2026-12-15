@@ -1,0 +1,355 @@
+{
+ "tag": "s1_long_baseline_direct",
+ "seed": 1234,
+ "d": 160,
+ "params": 318400,
+ "vocab": 1024,
+ "batch": 64,
+ "seq": 128,
+ "lr": 0.003,
+ "steps_requested": 2800,
+ "steps_done": 2800,
+ "final_train_loss": 3.0602,
+ "train_resume": {
+  "loss_first": 6.936485290527344,
+  "loss_last": 3.0441579818725586,
+  "loss_mean": 3.4511674950804028,
+  "loss_last100_mean": 3.060163538455963,
+  "steps": 2800
+ },
+ "chars_train": 11321022,
+ "chars_val": 165107,
+ "chars_test": 230715,
+ "lines_train": 103809,
+ "lines_val": 1306,
+ "lines_test": 2549,
+ "train_tokens": 4671905,
+ "token_hashes": {
+  "train": {
+   "tokens": 4671905,
+   "sha256_bytes": "fb81bd464e7b657dbb83be04f76b38c23397b45a587484ead87f1a04d46954c3"
+  },
+  "val": {
+   "tokens": 67901,
+   "sha256_bytes": "ea2aff5c1bd916a5fcb50c0f2a019afa8bd5e4c82ab35e66a95392acc8f891c4"
+  },
+  "test": {
+   "tokens": 97042,
+   "sha256_bytes": "781c80e2ac6c7b4cf43abe113a7c441afd94a1448495c06f00f2dc866491f21c"
+  }
+ },
+ "val": {
+  "bpc": 5.01208,
+  "top1": 0.27407,
+  "top5": 0.50954,
+  "exact4_rate": 0.0064,
+  "tokens": 67840,
+  "loss_sum": 235683.48876953125,
+  "loss_sum_hex": "000000e91bc50c41"
+ },
+ "test": {
+  "bpc": 4.60932,
+  "top1": 0.32977,
+  "top5": 0.54505,
+  "exact4_rate": 0.009562,
+  "tokens": 97024,
+  "loss_sum": 309985.736328125,
+  "loss_sum_hex": "000000f286eb1241"
+ },
+ "grid_b": {
+  "echantillons": 30,
+  "corrects": 5,
+  "details": [
+   {
+    "texte": "Des galopins de ses vieux monsieur l'est cervelle d'une fa",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)"
+    ]
+   },
+   {
+    "texte": "Il avait déjà été ici une âme qui est d'autres bossiers; les",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: bossiers)"
+    ]
+   },
+   {
+    "texte": "L'honnête homme s'était faite, sans répondre: «Mais, le plus f",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)"
+    ]
+   },
+   {
+    "texte": "Dajet à monueur, mouvement de vingt cents francs et des l",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: Dajet, monueur)"
+    ]
+   },
+   {
+    "texte": "Qu'importe, parfois, ne se redita à cette affaires, les ê",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: redita, ê)"
+    ]
+   },
+   {
+    "texte": "Il la façait dans la cuisine, et se prendre a le visage.",
+    "ok": false,
+    "raisons": [
+     "B3 (mot hors vocabulaire: façait)"
+    ]
+   },
+   {
+    "texte": "Un mot de se dévouement la porte du couloir, et c’est un bonheur de",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B5 (5 mots copies du train: 'la porte du couloir et')"
+    ]
+   },
+   {
+    "texte": "Marius était l'échilité, et tre la façon plus tard, à",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: échilité, tre)"
+    ]
+   },
+   {
+    "texte": "Foggoff, dans la vie, la foule d'un tel prieure de Fran",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: Foggoff, Fran)"
+    ]
+   },
+   {
+    "texte": "J'ai prévenir, au milieu d'une maison.",
+    "ok": false,
+    "raisons": [
+     "B6 (aucun verbe conjugue connu)"
+    ]
+   },
+   {
+    "texte": "Il lui semblait l'interroge.",
+    "ok": true,
+    "raisons": []
+   },
+   {
+    "texte": "Le sommençon de ses boutons orimes et inclumés et les",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: sommençon, orimes, inclumés)"
+    ]
+   },
+   {
+    "texte": "Aussi, c'est que cela, parce que l’effetait de teinture.",
+    "ok": false,
+    "raisons": [
+     "B3 (mot hors vocabulaire: effetait)"
+    ]
+   },
+   {
+    "texte": "Mais, à la chauration, car elle est-ce qui va maintenant presque des",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: chauration)"
+    ]
+   },
+   {
+    "texte": "Vous voyez que tuons-elle m'avouer, et vous ne vous servrez pas",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: tuons-elle, servrez)"
+    ]
+   },
+   {
+    "texte": "Il vausement, le jour où s'arrêtait sur le tour.",
+    "ok": false,
+    "raisons": [
+     "B3 (mot hors vocabulaire: vausement)"
+    ]
+   },
+   {
+    "texte": "Arrivé, elle avait fait d'aller.",
+    "ok": true,
+    "raisons": []
+   },
+   {
+    "texte": "Les femmes d'un fatigueuse pénible, qui était certainement ch",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: fatigueuse)"
+    ]
+   },
+   {
+    "texte": "Le saviage, qu'on l'avait fait.",
+    "ok": false,
+    "raisons": [
+     "B3 (mot hors vocabulaire: saviage)"
+    ]
+   },
+   {
+    "texte": "Il y a de méprises de ses mains, il y avait plus redoutable à l",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)"
+    ]
+   },
+   {
+    "texte": "J'en te faire autour de sa pièce.",
+    "ok": true,
+    "raisons": []
+   },
+   {
+    "texte": "Sherem, only would dilight uting walked all thely",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: Sherem, dilight, uting)",
+     "B6 (aucun verbe conjugue connu)"
+    ]
+   },
+   {
+    "texte": "Belques-neuviège, et d'être champs, des ponts de",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: Belques-neuviège)"
+    ]
+   },
+   {
+    "texte": "Il avait été trembler.",
+    "ok": true,
+    "raisons": []
+   },
+   {
+    "texte": "Quoi le coin de l'observation fut patricement.",
+    "ok": false,
+    "raisons": [
+     "B3 (mot hors vocabulaire: patricement)"
+    ]
+   },
+   {
+    "texte": "Il ne s'était perdu d’être et qui passait.",
+    "ok": true,
+    "raisons": []
+   },
+   {
+    "texte": "Reenfer en se rencontrant les paysans, s'était mauvaise",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: Reenfer)"
+    ]
+   },
+   {
+    "texte": "Il avait l'amitié dans le bord de laquelle l'homme, ne voulait",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)"
+    ]
+   },
+   {
+    "texte": "L'abondamment qui va les trahires, il était un instant d'un",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: trahires)"
+    ]
+   },
+   {
+    "texte": "Il s'agitent une patrite, mais, d'un signe du besoin,",
+    "ok": false,
+    "raisons": [
+     "B1 (majuscule initiale / ponctuation finale)",
+     "B3 (mot hors vocabulaire: patrite)"
+    ]
+   }
+  ]
+ },
+ "generated_word_in_vocab": 0.9052,
+ "generated_words": 306,
+ "fourgram_30": {
+  "echantillons": 30,
+  "avec_au_moins_une_suite4": 6,
+  "avec_4_exacts_au_debut": 0
+ },
+ "phases": [
+  {
+   "phase": "chargement_textes",
+   "wall_s": 0.06217598915100098,
+   "rss_peak_sampled": 322506752,
+   "rss_end": 322510848
+  },
+  {
+   "phase": "tokenizer",
+   "wall_s": 0.00893545150756836,
+   "rss_peak_sampled": 329125888,
+   "rss_end": 329129984
+  },
+  {
+   "phase": "tokenisation_directe",
+   "wall_s": 6.105600357055664,
+   "rss_peak_sampled": 523542528,
+   "rss_end": 487624704
+  },
+  {
+   "phase": "init_modele",
+   "wall_s": 1.3273422718048096,
+   "rss_peak_sampled": 529473536,
+   "rss_end": 529473536
+  },
+  {
+   "phase": "entrainement",
+   "wall_s": 845.794358253479,
+   "rss_peak_sampled": 827342848,
+   "rss_end": 677109760
+  },
+  {
+   "phase": "eval_val",
+   "wall_s": 0.45000720024108887,
+   "rss_peak_sampled": 744030208,
+   "rss_end": 678211584
+  },
+  {
+   "phase": "eval_test",
+   "wall_s": 0.5338077545166016,
+   "rss_peak_sampled": 739401728,
+   "rss_end": 678211584
+  },
+  {
+   "phase": "grille_b",
+   "wall_s": 3.1238951683044434,
+   "rss_peak_sampled": 954757120,
+   "rss_end": 887668736
+  },
+  {
+   "phase": "fourgram",
+   "wall_s": 0.07184362411499023,
+   "rss_peak_sampled": 887668736,
+   "rss_end": 887668736
+  },
+  {
+   "phase": "export",
+   "wall_s": 0.014441490173339844,
+   "rss_peak_sampled": 887672832,
+   "rss_end": 887672832
+  }
+ ],
+ "process_peak": {
+  "ru_maxrss_bytes": 954478592,
+  "vmhwm_bytes": 954478592
+ },
+ "wall_total_s": 857.5037243366241
+}

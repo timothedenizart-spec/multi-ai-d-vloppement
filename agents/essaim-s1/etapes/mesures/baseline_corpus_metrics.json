@@ -1,0 +1,34 @@
+{
+ "mode": "direct_corpus",
+ "result": {
+  "livres": 26,
+  "phrases": {
+   "train": 103809,
+   "val": 1306,
+   "test": 2549
+  },
+  "caracteres": {
+   "train": 11321022,
+   "val": 165107,
+   "test": 230715
+  },
+  "short_phrases": {
+   "train": 225862,
+   "val": 3348,
+   "test": 4558
+  }
+ },
+ "phases": [
+  {
+   "phase": "corpus_build",
+   "wall_s": 13.311694145202637,
+   "rss_peak_sampled": 489308160,
+   "rss_end": 405946368
+  }
+ ],
+ "process_peak": {
+  "ru_maxrss_bytes": 492478464,
+  "vmhwm_bytes": 492478464
+ },
+ "wall_total_s": 13.311694145202637
+}

@@ -1,0 +1,44 @@
+{
+ "ordre_des_additions": {
+  "termes": 1025,
+  "paquets_forces": 257,
+  "part_files": 1,
+  "direct_hex": "000000000000f03f",
+  "ordonne_hex": "000000000000f03f",
+  "naif_groupe_hex": "fe0100000000f03f",
+  "direct_egal_ordonne": true,
+  "direct_egal_naif_groupe": false,
+  "naif_groupe_different": true
+ },
+ "garde_fou_disque_s1": {
+  "refus": {
+   "raised": true,
+   "message": "Garde-fou disque: 4346368 octets de résultats requis, 2173184 disponibles (3328 octets/unité, max 653 unités).",
+   "required_bytes": 4346368,
+   "available_bytes": 2173184,
+   "max_units": 653,
+   "units_requested": 1306,
+   "pending_units": 1306,
+   "pending_after": 1306,
+   "parts_after": 0,
+   "part_files_after": 0,
+   "quota_bytes": 2173184,
+   "disk_bytes_per_unit": 3328,
+   "units": 1306
+  },
+  "accepte": {
+   "quota_bytes": 4346368,
+   "disk_bytes_per_unit": 3328,
+   "packets": 1,
+   "max_packet_units": 1306,
+   "part_files": 1,
+   "disk_output_bytes": 543208,
+   "pending_final": 0,
+   "oom_retries": 0,
+   "sha256": "ea2aff5c1bd916a5fcb50c0f2a019afa8bd5e4c82ab35e66a95392acc8f891c4",
+   "direct_sha256": "ea2aff5c1bd916a5fcb50c0f2a019afa8bd5e4c82ab35e66a95392acc8f891c4",
+   "identique_au_direct": true,
+   "vmhwm": 52428800
+  }
+ }
+}

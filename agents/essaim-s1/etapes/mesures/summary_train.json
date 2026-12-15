@@ -1,0 +1,13 @@
+{
+ "plan": "s1_train_long",
+ "run_dir": "/workspace/chats/0eda2ece241833baba6393af/agents/essaim-s1/etapes/runs/train",
+ "trace": "/workspace/chats/0eda2ece241833baba6393af/agents/essaim-s1/etapes/runs/train/trace.jsonl",
+ "stages_total": 23,
+ "stages_ok": 23,
+ "failed_stage": null,
+ "wall_total_s": 684.9108402729034,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 23
+}
