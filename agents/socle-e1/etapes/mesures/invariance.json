@@ -1,0 +1,105 @@
+{
+  "invariance_ok": true,
+  "all_stages_ok": true,
+  "normalisation": {
+    "ok": true,
+    "files": {
+      "train.txt": {
+        "staged_sha256": "dc00c9b6cbd122a5a537f6209f3aaa9e56b2d09c06b263a7938981f1ffd57fde",
+        "tracked_sha256": "dc00c9b6cbd122a5a537f6209f3aaa9e56b2d09c06b263a7938981f1ffd57fde",
+        "equal": true
+      },
+      "val.txt": {
+        "staged_sha256": "50ea0a1d87b076b1eb4622e501a38b3f02c768e415b79fdf16ebf7135b704ea3",
+        "tracked_sha256": "50ea0a1d87b076b1eb4622e501a38b3f02c768e415b79fdf16ebf7135b704ea3",
+        "equal": true
+      },
+      "corpus.txt": {
+        "staged_sha256": "5cf760ea28e24f8ca527684bd54dd4aa40fa9400e80cb4480b1b5e54a126251a",
+        "tracked_sha256": "5cf760ea28e24f8ca527684bd54dd4aa40fa9400e80cb4480b1b5e54a126251a",
+        "equal": true
+      }
+    },
+    "meta_equal": true,
+    "shas_match_reference": true
+  },
+  "bpe": {
+    "ok": true,
+    "bytes_equal_to_tracked": {
+      "e10_bpe1024.json": true,
+      "e10_bpe1024_oov.json": true
+    },
+    "payload_equal_tracked_and_reference": true,
+    "tokenized_sha256_equal": true,
+    "tokenized_sha256": "8bc428ee9b4f908848f4243a9abdeb9fbdc82add2fe6e42ea126c08716d9c694",
+    "train_tokens": 4603786,
+    "val_tokens": 527089
+  },
+  "signaux": {
+    "ok": true,
+    "meta_equal": true
+  },
+  "modele": {
+    "ok": true,
+    "params_ok": true,
+    "params": 605538,
+    "expected_params": 605538,
+    "init_sha_equal": true,
+    "keys_equal": true,
+    "tensors_bitwise_equal": true,
+    "model_sha256": "a8421eca65430b754af42e260070b75b17ab8887a3fd3f83ba0cea23daf178c6",
+    "model_sha256_reference": "a8421eca65430b754af42e260070b75b17ab8887a3fd3f83ba0cea23daf178c6"
+  },
+  "evaluation": {
+    "ok": true,
+    "exact": true,
+    "max_abs_diff": 0.0,
+    "diffs": {
+      "val_loss": 0.0,
+      "val_bpc": 0.0,
+      "test_nll_nats": 0.0,
+      "test_bpc": 0.0,
+      "test_ppl_char": 0.0,
+      "test_ppl_token": 0.0
+    },
+    "int_fields_equal": true,
+    "staged": {
+      "val_loss": 5.087010063230991,
+      "val_bpc": 2.65552660486354,
+      "val_tokens": 8192,
+      "val_chars": 22640,
+      "val_nll_nats": 41672.78643798828,
+      "test_nll_nats": 3074.367546081543,
+      "test_chars": 1620,
+      "test_tokens": 550,
+      "test_bpc": 2.737885686791243,
+      "test_ppl_char": 6.670919753471986,
+      "test_ppl_token": 267.67114996431127,
+      "test_phrases": 40,
+      "step": 100
+    },
+    "reference": {
+      "val_loss": 5.087010063230991,
+      "val_bpc": 2.65552660486354,
+      "val_tokens": 8192,
+      "val_chars": 22640,
+      "test_nll_nats": 3074.367546081543,
+      "test_chars": 1620,
+      "test_tokens": 550,
+      "test_bpc": 2.737885686791243,
+      "test_ppl_char": 6.670919753471986,
+      "test_ppl_token": 267.67114996431127,
+      "test_phrases": 40,
+      "step": 100
+    }
+  },
+  "gardes": {
+    "ok": true,
+    "disk_guard_ok": true,
+    "guard_bytes": 5800000000,
+    "oom_observed_bytes": 6040000000,
+    "guard_margin_bytes": 240000000,
+    "ceiling_bytes": 6210000000,
+    "disk_reserve_bytes": 256000000
+  }
+}
