@@ -1,0 +1,46 @@
+{
+  "kill": {
+    "killed_at_s": 5.41,
+    "states_at_kill": {
+      "done": 1548,
+      "ready": 3812,
+      "running": 64,
+      "waiting": 176
+    },
+    "pid": 12098
+  },
+  "states_after_kill": {
+    "done": 1548,
+    "ready": 3812,
+    "running": 64,
+    "waiting": 176
+  },
+  "payloads_on_disk_after_kill": 260,
+  "resume_exit_code": 0,
+  "resume_run_seconds": 10.391,
+  "resume_info": {
+    "resumed": true,
+    "requeued_running": 64,
+    "restored_waiting": 64,
+    "restored_ready": 0
+  },
+  "result_equal_to_scale_1x": true,
+  "result": {
+    "layers": 350,
+    "scores_digest": "031cb6b81d9bf4d1bc70d2d6ba6d8c4f2cd9622270cf799569097cd4067fe771",
+    "summary_digest": "ef4376d57966c64bcd94124ec81a216a9a404fd4f7dba6011d20176fc1329916",
+    "total_sel_sum": 644638.4973722969
+  },
+  "elapsed_active_total_s": 14.626,
+  "elapsed_active_last_segment_s": 9.759,
+  "replayed_tasks_attempts_gt1": 64,
+  "peak_tree_rss_gib": 0.2013,
+  "spill_written_gib": 2.74,
+  "db_states": {
+    "done": {
+      "count": 5600,
+      "attempts_sum": 5664,
+      "attempts_gt1": 64
+    }
+  }
+}

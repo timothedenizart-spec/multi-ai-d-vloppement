@@ -1,0 +1,11 @@
+{"t": 5508.711741243, "field": "batch_tasks", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7825317888, "tree_rss": 44367872, "cpu_busy_pct": 25.0, "elapsed": 0.504}
+{"t": 5508.711741243, "field": "concurrency", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7825317888, "tree_rss": 44367872, "cpu_busy_pct": 25.0, "elapsed": 0.504}
+{"t": 5509.520757368, "field": "batch_tasks", "old": 2, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7769632768, "tree_rss": 132431872, "cpu_busy_pct": 32.1, "elapsed": 1.313}
+{"t": 5509.520757368, "field": "concurrency", "old": 2, "new": 3, "reason": "grow", "pressure": "low", "mem_available": 7769632768, "tree_rss": 132431872, "cpu_busy_pct": 32.1, "elapsed": 1.313}
+{"t": 5509.956625921, "field": "batch_tasks", "old": 4, "new": 8, "reason": "grow", "pressure": "low", "mem_available": 7742689280, "tree_rss": 174489600, "cpu_busy_pct": 30.0, "elapsed": 1.748}
+{"t": 5509.956625921, "field": "concurrency", "old": 3, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7742689280, "tree_rss": 174489600, "cpu_busy_pct": 30.0, "elapsed": 1.748}
+{"t": 5510.404033502, "field": "batch_tasks", "old": 8, "new": 16, "reason": "grow", "pressure": "low", "mem_available": 7723212800, "tree_rss": 217976832, "cpu_busy_pct": 35.0, "elapsed": 2.196}
+{"t": 5519.737192914, "field": "concurrency", "old": 4, "new": 3, "reason": "cpu_pressure", "pressure": "cpu", "mem_available": 7732105216, "tree_rss": 220352512, "cpu_busy_pct": 100.0, "elapsed": 11.529}
+{"t": 1797363725.1305902, "event": "retire_worker", "pid": 10592, "hwm": 44351488}
+{"t": 5519.825138803, "field": "throttle_ms", "old": 10, "new": 0, "reason": "recover", "pressure": "low", "mem_available": 7753609216, "tree_rss": 175976448, "cpu_busy_pct": 32.4, "elapsed": 11.617}
+{"t": 5519.825138803, "field": "concurrency", "old": 3, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7753609216, "tree_rss": 175976448, "cpu_busy_pct": 32.4, "elapsed": 11.617}

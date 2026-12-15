@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "result": {
+    "layers": 700,
+    "scores_digest": "f5e12348b44b573f700f753ae40c16921690dfef04912c327cb691d31e088e79",
+    "summary_digest": "ee9b113adc39d0e296b98238a8aa29da530c7936ba84bbab9cd01be2f16913ee",
+    "total_sel_sum": 1289035.6776303595
+  },
+  "layers": 700,
+  "width": 4096,
+  "dim": 512,
+  "key": "A7\u00a71\u00a712\u00a7",
+  "neurons": 2867200,
+  "weights_bytes": 5872025600,
+  "peak_rss_bytes": 5966266368,
+  "peak_rss_after_fill_bytes": 5947715584,
+  "fill_s": 56.059,
+  "elapsed_s": 66.345,
+  "as_limit_bytes": 7516192768
+}

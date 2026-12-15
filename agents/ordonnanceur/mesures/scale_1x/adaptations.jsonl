@@ -1,0 +1,7 @@
+{"t": 5457.282503759, "field": "batch_tasks", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7864905728, "tree_rss": 41459712, "cpu_busy_pct": 24.6, "elapsed": 0.573}
+{"t": 5457.282503759, "field": "concurrency", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7864905728, "tree_rss": 41459712, "cpu_busy_pct": 24.6, "elapsed": 0.573}
+{"t": 5458.230698528, "field": "batch_tasks", "old": 2, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7809617920, "tree_rss": 128811008, "cpu_busy_pct": 31.8, "elapsed": 1.522}
+{"t": 5458.230698528, "field": "concurrency", "old": 2, "new": 3, "reason": "grow", "pressure": "low", "mem_available": 7809617920, "tree_rss": 128811008, "cpu_busy_pct": 31.8, "elapsed": 1.522}
+{"t": 5458.699086188, "field": "batch_tasks", "old": 4, "new": 8, "reason": "grow", "pressure": "low", "mem_available": 7784378368, "tree_rss": 170979328, "cpu_busy_pct": 27.1, "elapsed": 1.99}
+{"t": 5458.699086188, "field": "concurrency", "old": 3, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7784378368, "tree_rss": 170979328, "cpu_busy_pct": 27.1, "elapsed": 1.99}
+{"t": 5459.103997368, "field": "batch_tasks", "old": 8, "new": 16, "reason": "grow", "pressure": "low", "mem_available": 7762010112, "tree_rss": 213733376, "cpu_busy_pct": 30.2, "elapsed": 2.395}

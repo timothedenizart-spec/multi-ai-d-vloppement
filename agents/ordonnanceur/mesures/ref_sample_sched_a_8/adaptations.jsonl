@@ -1,0 +1,5 @@
+{"t": 5689.734453874, "field": "batch_tasks", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7827349504, "tree_rss": 42000384, "cpu_busy_pct": 29.4, "elapsed": 0.642}
+{"t": 5689.734453874, "field": "concurrency", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7827349504, "tree_rss": 42000384, "cpu_busy_pct": 29.4, "elapsed": 0.642}
+{"t": 5690.498425393, "field": "batch_tasks", "old": 2, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7781425152, "tree_rss": 128299008, "cpu_busy_pct": 30.4, "elapsed": 1.406}
+{"t": 5690.498425393, "field": "concurrency", "old": 2, "new": 3, "reason": "grow", "pressure": "low", "mem_available": 7781425152, "tree_rss": 128299008, "cpu_busy_pct": 30.4, "elapsed": 1.406}
+{"t": 5690.931853206, "field": "batch_tasks", "old": 4, "new": 8, "reason": "grow", "pressure": "low", "mem_available": 7759343616, "tree_rss": 170844160, "cpu_busy_pct": 25.6, "elapsed": 1.84}

@@ -1,0 +1,8 @@
+{"t": 1797363896.373209, "mono_elapsed": 1.89, "layer": 0, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 171470848, "mem_available": 7757504512}
+{"t": 1797363896.4222777, "mono_elapsed": 1.94, "layer": 1, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 171470848, "mem_available": 7757651968}
+{"t": 1797363896.4233792, "mono_elapsed": 1.94, "layer": 2, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 171470848, "mem_available": 7757651968}
+{"t": 1797363896.6861653, "mono_elapsed": 2.203, "layer": 3, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 172097536, "mem_available": 7757787136}
+{"t": 1797363896.7359812, "mono_elapsed": 2.254, "layer": 4, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 172097536, "mem_available": 7755923456}
+{"t": 1797363896.737083, "mono_elapsed": 2.254, "layer": 5, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 172097536, "mem_available": 7755923456}
+{"t": 1797363896.7868412, "mono_elapsed": 2.304, "layer": 6, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 172097536, "mem_available": 7755763712}
+{"t": 1797363896.8362446, "mono_elapsed": 2.354, "layer": 7, "tree_rss_at_finish": 171470848, "layer_peak_tree_rss": 171470848, "tree_peak_so_far": 172097536, "mem_available": 7755755520}

@@ -1,0 +1,48 @@
+{
+  "sample_layers": 8,
+  "neurons": 32768,
+  "naive": {
+    "result": {
+      "layers": 8,
+      "scores_digest": "c1139fb354672257713bd23d295e2988aaa44637f5a181a07244952fe7597806",
+      "summary_digest": "0e06a693ce468d561a7f0299a9a87ec371ed71bfb5237b24695f807be4231f49",
+      "total_sel_sum": 14691.896168609637
+    },
+    "peak_rss_bytes": 149041152,
+    "peak_rss_gib": 0.1388,
+    "elapsed_s": 0.709
+  },
+  "sched_a": {
+    "config": {
+      "max_workers": 3,
+      "max_batch_tasks": 8,
+      "spill_cap_tasks": 64
+    },
+    "result": {
+      "layers": 8,
+      "scores_digest": "c1139fb354672257713bd23d295e2988aaa44637f5a181a07244952fe7597806",
+      "summary_digest": "0e06a693ce468d561a7f0299a9a87ec371ed71bfb5237b24695f807be4231f49",
+      "total_sel_sum": 14691.896168609637
+    },
+    "peak_rss_gib": 0.1603,
+    "elapsed_s": 2.469
+  },
+  "sched_b": {
+    "config": {
+      "max_workers": 1,
+      "max_batch_tasks": 1,
+      "spill_cap_tasks": 8
+    },
+    "result": {
+      "layers": 8,
+      "scores_digest": "c1139fb354672257713bd23d295e2988aaa44637f5a181a07244952fe7597806",
+      "summary_digest": "0e06a693ce468d561a7f0299a9a87ec371ed71bfb5237b24695f807be4231f49",
+      "total_sel_sum": 14691.896168609637
+    },
+    "peak_rss_gib": 0.0802,
+    "elapsed_s": 6.923
+  },
+  "bit_exact_naive_vs_a": true,
+  "bit_exact_naive_vs_b": true,
+  "bit_exact_a_vs_b": true
+}

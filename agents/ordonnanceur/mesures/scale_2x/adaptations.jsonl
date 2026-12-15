@@ -1,0 +1,11 @@
+{"t": 5478.85907047, "field": "batch_tasks", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7858143232, "tree_rss": 42221568, "cpu_busy_pct": 25.5, "elapsed": 0.508}
+{"t": 5478.85907047, "field": "concurrency", "old": 1, "new": 2, "reason": "grow", "pressure": "low", "mem_available": 7858143232, "tree_rss": 42221568, "cpu_busy_pct": 25.5, "elapsed": 0.508}
+{"t": 5479.698416912, "field": "batch_tasks", "old": 2, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7798726656, "tree_rss": 129236992, "cpu_busy_pct": 32.9, "elapsed": 1.347}
+{"t": 5479.698416912, "field": "concurrency", "old": 2, "new": 3, "reason": "grow", "pressure": "low", "mem_available": 7798726656, "tree_rss": 129236992, "cpu_busy_pct": 32.9, "elapsed": 1.347}
+{"t": 5480.115824527, "field": "batch_tasks", "old": 4, "new": 8, "reason": "grow", "pressure": "low", "mem_available": 7773683712, "tree_rss": 172158976, "cpu_busy_pct": 23.8, "elapsed": 1.765}
+{"t": 5480.115824527, "field": "concurrency", "old": 3, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7773683712, "tree_rss": 172158976, "cpu_busy_pct": 23.8, "elapsed": 1.765}
+{"t": 5480.548973107, "field": "batch_tasks", "old": 8, "new": 16, "reason": "grow", "pressure": "low", "mem_available": 7752089600, "tree_rss": 214642688, "cpu_busy_pct": 33.3, "elapsed": 2.198}
+{"t": 5499.18857795, "field": "concurrency", "old": 4, "new": 3, "reason": "cpu_pressure", "pressure": "cpu", "mem_available": 7744978944, "tree_rss": 215674880, "cpu_busy_pct": 92.6, "elapsed": 20.837}
+{"t": 1797363704.581446, "event": "retire_worker", "pid": 10538, "hwm": 44310528}
+{"t": 5499.298462415, "field": "throttle_ms", "old": 10, "new": 0, "reason": "recover", "pressure": "low", "mem_available": 7762370560, "tree_rss": 172294144, "cpu_busy_pct": 41.3, "elapsed": 20.947}
+{"t": 5499.298462415, "field": "concurrency", "old": 3, "new": 4, "reason": "grow", "pressure": "low", "mem_available": 7762370560, "tree_rss": 172294144, "cpu_busy_pct": 41.3, "elapsed": 20.947}

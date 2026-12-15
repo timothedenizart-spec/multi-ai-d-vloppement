@@ -1,0 +1,45 @@
+{
+  "exit_code": 0,
+  "stress_gib": 4.8,
+  "stress_hold_s": 7.0,
+  "stress_start_after_s": 3.5,
+  "scheduler_finished_after_s": 46.36,
+  "stress_proc_exit": 0,
+  "stress_proc": {
+    "t_alloc_done": 30.74,
+    "pid": 11448,
+    "allocated_gib": 4.8,
+    "rss_bytes": 5238317056,
+    "rss_gib": 4.879,
+    "released_at_s": 38.06
+  },
+  "stress_proc_elapsed_s": 42.863,
+  "result_equal_to_scale_1x": true,
+  "result": {
+    "layers": 350,
+    "scores_digest": "031cb6b81d9bf4d1bc70d2d6ba6d8c4f2cd9622270cf799569097cd4067fe771",
+    "summary_digest": "ef4376d57966c64bcd94124ec81a216a9a404fd4f7dba6011d20176fc1329916",
+    "total_sel_sum": 644638.4973722969
+  },
+  "elapsed_active_s": 45.546,
+  "peak_tree_rss_sampled_gib": 0.2049,
+  "peak_tree_rss_upper_bound_gib": 0.4543,
+  "paused_seconds": 15.232,
+  "paused_events": 1,
+  "throttled_seconds": 19.359,
+  "min_mem_available_gib": 2.285,
+  "max_waiting_tasks_on_disk": 256,
+  "max_waiting_mib_on_disk": 128.25,
+  "adaptations": 31,
+  "adaptation_breakdown": {
+    "adapt:batch_tasks:grow": 8,
+    "adapt:concurrency:grow": 9,
+    "adapt:concurrency:cpu_pressure": 3,
+    "retire_worker::": 6,
+    "adapt:throttle_ms:recover": 4,
+    "adapt:batch_tasks:external_mem_pressure": 4,
+    "adapt:concurrency:external_mem_pressure": 3
+  },
+  "min_concurrency_seen": 1,
+  "max_batch_seen": 16
+}

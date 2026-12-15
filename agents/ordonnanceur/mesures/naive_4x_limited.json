@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "error": "MemoryError (allocation refus\u00e9e)",
+  "detail": "Unable to allocate 10.9 GiB for an array with shape (1400, 4096, 512) and data type float32",
+  "layers": 1400,
+  "neurons": 5734400,
+  "weights_needed_bytes": 11744051200,
+  "as_limit_bytes": 6667936727,
+  "elapsed_s": 0.0
+}
