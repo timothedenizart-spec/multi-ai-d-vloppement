@@ -1,0 +1,27 @@
+graine 1337 base            bpcA 2.6859 -> 7.8479 -> 6.9145 | B acc 0.156->0.000 bits 4.821->10.700 | C acc 0.484 | 25/4 ms/step 17s
+graine 1337 rejeu10         bpcA 2.6859 -> 2.7968 -> 2.8051 | B acc 0.141->0.082 bits 4.862->6.374 | C acc 0.453 | 37/27 ms/step 24s
+graine 1337 titans_rejeu10  bpcA 2.5852 -> 2.7963 -> 2.8620 | B acc 0.211->0.109 bits 3.969->6.439 | C acc 0.453 | 114/95 ms/step 79s
+graine 2025 base            bpcA 2.6704 -> 7.7612 -> 5.8666 | B acc 0.164->0.000 bits 4.490->8.802 | C acc 0.469 | 20/4 ms/step 13s
+graine 2025 rejeu10         bpcA 2.6704 -> 2.7786 -> 2.8086 | B acc 0.145->0.074 bits 4.748->6.278 | C acc 0.453 | 38/27 ms/step 25s
+graine 2025 titans_rejeu10  bpcA 2.6130 -> 2.8219 -> 2.9173 | B acc 0.215->0.141 bits 3.743->5.884 | C acc 0.484 | 111/89 ms/step 72s
+graine 4242 base            bpcA 2.6896 -> 7.8795 -> 4.8996 | B acc 0.152->0.000 bits 4.618->7.662 | C acc 0.469 | 20/4 ms/step 13s
+graine 4242 rejeu10         bpcA 2.6896 -> 2.7931 -> 2.8152 | B acc 0.137->0.039 bits 4.665->6.261 | C acc 0.438 | 37/28 ms/step 24s
+graine 4242 titans_rejeu10  bpcA 2.6090 -> 2.8237 -> 2.9095 | B acc 0.258->0.086 bits 3.842->6.135 | C acc 0.453 | 110/90 ms/step 72s
+écrit results/retention3.csv (9 lignes)
+
+--- synthèse (moyenne ± écart entre graines) ---
+chute A après B        base=5.1476±0.0511  rejeu10=0.1075±0.0037  titans_rejeu10=0.2116±0.0029
+bits/token B           base=4.6428±0.1672  rejeu10=4.7584±0.0989  titans_rejeu10=3.8512±0.1132
+chute A après C        base=3.2115±1.0094  rejeu10=0.1276±0.0097  titans_rejeu10=0.2939±0.0150
+bits/token B après C   base=9.0545±1.5349  rejeu10=6.3045±0.0609  titans_rejeu10=6.1527±0.2780
+exactitude C           base=0.4740±0.0090  rejeu10=0.4479±0.0090  titans_rejeu10=0.4635±0.0180
+gain rejeu10         sur chute_B  = -5.0400 ± 0.0528
+gain titans_rejeu10  sur chute_B  = -4.9360 ± 0.0484
+gain rejeu10         sur bitsB1   = +0.1156 ± 0.1241
+gain titans_rejeu10  sur bitsB1   = -0.7916 ± 0.0546
+gain rejeu10         sur chute_C  = -3.0839 ± 1.0128
+gain titans_rejeu10  sur chute_C  = -2.9177 ± 1.0214
+gain rejeu10         sur bitsB2   = -2.7500 ± 1.4757
+gain titans_rejeu10  sur bitsB2   = -2.9018 ± 1.3669
+gain rejeu10         sur accC     = -0.0260 ± 0.0090
+gain titans_rejeu10  sur accC     = -0.0104 ± 0.0239

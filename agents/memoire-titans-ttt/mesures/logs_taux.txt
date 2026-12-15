@@ -1,0 +1,5 @@
+tampon : 48 fenêtres de 129 tokens, 24.2 ko
+rejeu  5%  chute=+0.3025 accB=0.270 bitsB=3.7938 107.0 ms/pas
+rejeu 10%  chute=+0.2111 accB=0.211 bitsB=3.9688 112.0 ms/pas
+rejeu 25%  chute=+0.2699 accB=0.184 bitsB=4.2866 123.7 ms/pas
+écrit results/replay_taux.csv (3 lignes)

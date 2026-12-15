@@ -1,0 +1,5 @@
+base     bpcA_avant=2.6859 bpcA_apres=7.8479 chute=+5.1620 accB=0.156 (12s)
+titans   bpcA_avant=2.5852 bpcA_apres=8.0274 chute=+5.4422 accB=0.262 (34s)
+ttt      bpcA_avant=2.8325 bpcA_apres=6.7017 chute=+3.8692 accB=0.145 (15s)
+both     bpcA_avant=2.7057 bpcA_apres=7.1516 chute=+4.4459 accB=0.258 (37s)
+écrit results/retention.csv (4 lignes)

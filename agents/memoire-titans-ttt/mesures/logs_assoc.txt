@@ -1,0 +1,7 @@
+base             params=  94761 d10=0.309 d100=0.324 d1000=0.320 train_acc=0.355 (22s)
+titans-none      params= 111146 d10=1.000 d100=0.998 d1000=0.910 train_acc=0.992 (62s)
+titans-momentum  params= 111146 d10=1.000 d100=0.998 d1000=0.996 train_acc=0.996 (63s)
+titans-gate      params= 115274 d10=0.461 d100=0.496 d1000=0.465 train_acc=0.473 (75s)
+ttt              params=  98857 d10=0.373 d100=0.340 d1000=0.010 train_acc=0.367 (29s)
+both             params= 115242 d10=1.000 d100=0.988 d1000=0.340 train_acc=1.000 (72s)
+écrit results/assoc.csv (6 lignes)

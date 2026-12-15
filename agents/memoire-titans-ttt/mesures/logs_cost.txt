@@ -1,0 +1,5 @@
+base     params= 147450 25.2 ms/pas (éval 4.7 ms) pix_rss=350.3 Mo
+titans   params= 163835 84.6 ms/pas (éval 18.8 ms) pix_rss=385.6 Mo
+ttt      params= 151546 42.4 ms/pas (éval 8.8 ms) pix_rss=355.5 Mo
+both     params= 167931 100.2 ms/pas (éval 22.0 ms) pix_rss=391.8 Mo
+écrit results/cout.csv (4 lignes)

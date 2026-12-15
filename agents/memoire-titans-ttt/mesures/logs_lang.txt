@@ -1,0 +1,8 @@
+/workspace/chats/cb504519e9aab06684c89d45/bench/common.py:51: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  hist.append((step, float(loss)))
+base     params= 147450 bpc_val=2.2952 bpc_test=2.2507 rappel=[0.6836, 0.6691, 0.6482, 0.7778] n=[1024, 2230, 1461, 9] (15s)
+titans   params= 163835 bpc_val=2.2368 bpc_test=2.1985 rappel=[0.6895, 0.6789, 0.6598, 1.0] n=[1024, 2230, 1461, 9] (48s)
+ttt      params= 151546 bpc_val=2.3333 bpc_test=2.2898 rappel=[0.6777, 0.6601, 0.6427, 0.7778] n=[1024, 2230, 1461, 9] (26s)
+both     params= 167931 bpc_val=2.2837 bpc_test=2.2407 rappel=[0.6855, 0.6704, 0.6448, 0.7778] n=[1024, 2230, 1461, 9] (65s)
+écrit results/langue.csv (4 lignes)

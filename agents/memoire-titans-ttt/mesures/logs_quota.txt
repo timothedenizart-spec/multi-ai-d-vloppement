@@ -1,0 +1,23 @@
+graine 1337 rejeu10       A 2.6859->2.7968->2.8051 | B 0.141->0.082 (4.86->6.37 bit) | C 0.453 | tampon 24.2->326.5 ko | 37/28 ms/pas | 24s
+graine 1337 quota         A 2.6859->2.7968->2.8267 | B 0.141->0.078 (4.86->6.08 bit) | C 0.516 | tampon 24.2->326.5 ko | 37/29 ms/pas | 24s
+graine 1337 quota_titans  A 2.5852->2.7963->2.9101 | B 0.211->0.117 (3.97->6.11 bit) | C 0.422 | tampon 24.2->326.5 ko | 111/94 ms/pas | 73s
+graine 2025 rejeu10       A 2.6704->2.7786->2.8086 | B 0.145->0.074 (4.75->6.28 bit) | C 0.453 | tampon 24.2->328.1 ko | 37/28 ms/pas | 23s
+graine 2025 quota         A 2.6704->2.7786->2.8199 | B 0.145->0.098 (4.75->6.10 bit) | C 0.438 | tampon 24.2->328.1 ko | 37/29 ms/pas | 24s
+graine 2025 quota_titans  A 2.6130->2.8219->2.9636 | B 0.215->0.141 (3.74->5.74 bit) | C 0.453 | tampon 24.2->328.1 ko | 113/96 ms/pas | 75s
+graine 4242 rejeu10       A 2.6896->2.7931->2.8152 | B 0.137->0.039 (4.66->6.26 bit) | C 0.438 | tampon 24.2->329.7 ko | 37/28 ms/pas | 23s
+graine 4242 quota         A 2.6896->2.7931->2.8220 | B 0.137->0.062 (4.66->6.22 bit) | C 0.438 | tampon 24.2->329.7 ko | 37/29 ms/pas | 24s
+graine 4242 quota_titans  A 2.6090->2.8237->2.9506 | B 0.258->0.090 (3.84->6.77 bit) | C 0.469 | tampon 24.2->329.7 ko | 113/99 ms/pas | 76s
+écrit results/quota.csv (9 lignes)
+
+--- synthèse (moyenne ± écart entre graines) ---
+bpc A final                  rejeu10=2.8096±0.0052  quota=2.8228±0.0035  quota_titans=2.9414±0.0279
+exactitude B finale          rejeu10=0.0651±0.0229  quota=0.0794±0.0176  quota_titans=0.1159±0.0254
+bits B finaux                rejeu10=6.3045±0.0609  quota=6.1328±0.0793  quota_titans=6.2073±0.5253
+exactitude C                 rejeu10=0.4479±0.0090  quota=0.4635±0.0451  quota_titans=0.4479±0.0239
+exactitude B après B         rejeu10=0.1406±0.0039  quota=0.1406±0.0039  quota_titans=0.2279±0.0260
+chute A après C              rejeu10=0.1276±0.0097  quota=0.1409±0.0086  quota_titans=0.3390±0.0131
+chute B (après B -> final)   rejeu10=-0.0755±0.0200  quota=-0.0612±0.0137  quota_titans=-0.1120±0.0495
+gain quota         sur b2      = +0.0143 ± 0.0158
+gain quota_titans  sur b2      = +0.0508 ± 0.0156
+gain quota         sur chuteB  = +0.0143 ± 0.0158
+gain quota_titans  sur chuteB  = -0.0365 ± 0.0332

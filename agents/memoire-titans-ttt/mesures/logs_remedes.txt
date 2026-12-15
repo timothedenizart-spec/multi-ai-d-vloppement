@@ -1,0 +1,15 @@
+base             bpcA 2.6859->7.8479 chute=+5.1620 accB=0.156 bitsB=4.8211
+rejeu10          bpcA 2.6859->2.7968 chute=+0.1108 accB=0.141 bitsB=4.8619
+EWC λ=1000 sur 40 pas : chute=+3.1707 accB=0.043 bitsB=5.6350 (1s)
+EWC λ=10000 sur 40 pas : chute=+2.2904 accB=0.043 bitsB=5.6553 (1s)
+EWC λ=100000 sur 40 pas : chute=+1.1812 accB=0.035 bitsB=5.7665 (1s)
+écrit results/ewc_lambda.csv (3 lignes)
+λ retenu = 100000
+ewc λ=100000    bpcA 2.6859->4.2126 chute=+1.5267 accB=0.082 bitsB=5.4866
+titans+rejeu     bpcA 2.5852->2.7963 chute=+0.2111 accB=0.211 bitsB=3.9688
+écrit results/remedes.csv (4 lignes)
+
+--- verdict selon le critère écrit ---
+rejeu10        réduction de l'oubli= 97.9% deltaB=+0.0408 bit/token  -> RETENU
+ewc            réduction de l'oubli= 70.4% deltaB=+0.6655 bit/token  -> rejeté
+titans_rejeu   réduction de l'oubli= 95.9% deltaB=-0.8523 bit/token  -> RETENU

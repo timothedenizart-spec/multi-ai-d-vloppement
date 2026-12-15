@@ -1,0 +1,13 @@
+/workspace/chats/cb504519e9aab06684c89d45/bench/common.py:51: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  hist.append((step, float(loss)))
+graine 1337 base    bpc_val=2.2952 d100=0.324 d1000=0.320
+graine 1337 titans  bpc_val=2.2368 d100=0.998 d1000=0.996
+graine 2025 base    bpc_val=2.2724 d100=0.348 d1000=0.330
+graine 2025 titans  bpc_val=2.2618 d100=0.992 d1000=0.934
+graine 4242 base    bpc_val=2.2919 d100=0.383 d1000=0.377
+graine 4242 titans  bpc_val=2.2483 d100=1.000 d1000=0.980
+écrit results/graines.csv (6 lignes)
+bpc_val: base=2.2865±0.0123 titans=2.2490±0.0125 gain=-0.0375±0.0245
+acc_d1000: base=0.3425±0.0303 titans=0.9701±0.0325 gain=+0.6276±0.0417
+acc_d100: base=0.3516±0.0295 titans=0.9967±0.0041 gain=+0.6452±0.0283
