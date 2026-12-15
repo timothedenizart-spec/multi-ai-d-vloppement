@@ -1,0 +1,121 @@
+run,echantillon,texte,regle_B_v1,raisons_v1,jugement_manuel,commentaire
+s1_long_s1234,1,Des galopins de ses vieux monsieur l'est cervelle d'une fa,incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s1234,2,Il avait déjà été ici une âme qui est d'autres bossiers; les,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: bossiers),incorrect,rejete par la regle B v1
+s1_long_s1234,3,"L'honnête homme s'était faite, sans répondre: «Mais, le plus f",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s1234,4,"Dajet à monueur, mouvement de vingt cents francs et des l",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Dajet, monueur)",incorrect,rejete par la regle B v1
+s1_long_s1234,5,"Qu'importe, parfois, ne se redita à cette affaires, les ê",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: redita, ê)",incorrect,rejete par la regle B v1
+s1_long_s1234,6,"Il la façait dans la cuisine, et se prendre a le visage.",incorrect,B3 (mot hors vocabulaire: façait),incorrect,rejete par la regle B v1
+s1_long_s1234,7,"Un mot de se dévouement la porte du couloir, et c’est un bonheur de",incorrect,B1 (majuscule initiale / ponctuation finale); B5 (5 mots copies du train: 'la porte du couloir et'),incorrect,rejete par la regle B v1
+s1_long_s1234,8,"Marius était l'échilité, et tre la façon plus tard, à",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: échilité, tre)",incorrect,rejete par la regle B v1
+s1_long_s1234,9,"Foggoff, dans la vie, la foule d'un tel prieure de Fran",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Foggoff, Fran)",incorrect,rejete par la regle B v1
+s1_long_s1234,10,"J'ai prévenir, au milieu d'une maison.",incorrect,B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_long_s1234,11,Il lui semblait l'interroge.,correct,,incorrect,«Il lui semblait l'interroge» : la forme verbale devrait etre « l'interroger »
+s1_long_s1234,12,Le sommençon de ses boutons orimes et inclumés et les,incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: sommençon, orimes, inclumés)",incorrect,rejete par la regle B v1
+s1_long_s1234,13,"Aussi, c'est que cela, par poignée et presque industrié",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: industrié),incorrect,rejete par la regle B v1
+s1_long_s1234,14,"Mais, à la chauration, car elle est-ce qui va maintenant presque des",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: chauration),incorrect,rejete par la regle B v1
+s1_long_s1234,15,"Vous voyez que tuons-elle m'avouer, et vous ne vous servrez pas",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: tuons-elle, servrez)",incorrect,rejete par la regle B v1
+s1_long_s1234,16,"Il vausement, le jour où s'arrêtait sur le tour.",incorrect,B3 (mot hors vocabulaire: vausement),incorrect,rejete par la regle B v1
+s1_long_s1234,17,"Arrivé, elle avait fait d'aller.",correct,,incorrect,"«Arrivé, elle avait fait d'aller» : « fait d'aller » n'est pas francais"
+s1_long_s1234,18,"Les êtres, s'effectaftant, comme on était de son cœur",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: effectaftant),incorrect,rejete par la regle B v1
+s1_long_s1234,19,"Le saviage, qu'on l'avait fait.",incorrect,B3 (mot hors vocabulaire: saviage),incorrect,rejete par la regle B v1
+s1_long_s1234,20,"Il y a de méprises de ses mains, il y avait plus redoutable à l",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s1234,21,J'en te faire autour de sa pièce.,correct,,incorrect,«J'en te faire autour de sa pièce» : ordre des pronoms et verbe non conjugué
+s1_long_s1234,22,"Sherem, only would dilight uting walked all thely",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Sherem, dilight, uting); B6 (aucun verbe conjugue connu)",incorrect,rejete par la regle B v1
+s1_long_s1234,23,"Belques-neuviège, et d'être champs, des ponts de",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Belques-neuviège),incorrect,rejete par la regle B v1
+s1_long_s1234,24,Il avait été trembler.,correct,,incorrect,«Il avait été trembler» : temps composé impossible
+s1_long_s1234,25,Quoi le coin de l'observation fut patricement.,incorrect,B3 (mot hors vocabulaire: patricement),incorrect,rejete par la regle B v1
+s1_long_s1234,26,Il ne s'était perdu d’être et qui passait.,correct,,incorrect,«Il ne s'était perdu d'être et qui passait» : relative sans antécédent
+s1_long_s1234,27,"Reenfer en se rencontrant les paysans, s'était mauvaise",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Reenfer),incorrect,rejete par la regle B v1
+s1_long_s1234,28,"Il avait l'amitié dans le bord de laquelle l'homme, ne voulait",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s1234,29,"L'abondamment qui va les trahabes, il était un instant d'un",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: trahabes),incorrect,rejete par la regle B v1
+s1_long_s1234,30,"Il s'agitent une patrite, mais, d'un signe du bohac",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: patrite, bohac)",incorrect,rejete par la regle B v1
+s1_long_s5678,1,C'est la bonnelerie.,incorrect,B3 (mot hors vocabulaire: bonnelerie),incorrect,rejete par la regle B v1
+s1_long_s5678,2,"On voyait, une paticité et les talons d'un cygne, dans le",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: paticité),incorrect,rejete par la regle B v1
+s1_long_s5678,3,"M. le vieux nombreux des ordres, s'arrêtait de son tour, une",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s5678,4,"Aurm! monsieur le reste, il n'aurait pas moins de la foule.",incorrect,B3 (mot hors vocabulaire: Aurm),incorrect,rejete par la regle B v1
+s1_long_s5678,5,"Mais, que Michel Strogoff n'en avait plus un mot, mais de merci",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s5678,6,Et C'est en temps à l'autre.,incorrect,B5 (5 mots copies du train: 'en temps à l autre'),incorrect,rejete par la regle B v1
+s1_long_s5678,7,"Elle se sentit la bâtie, le feu de l'argent du vieux cloche",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s5678,8,Nous allions bien savoires; le ventre qui lui semblait que les yeux misol,incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: savoires, misol)",incorrect,rejete par la regle B v1
+s1_long_s5678,9,"C'est ainsi; elle était venu, à ce point, qu'il ne savait pas de mouv",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: mouv); B5 (5 mots copies du train: 'à ce point qu il'),incorrect,rejete par la regle B v1
+s1_long_s5678,10,"De l'abbébreux s'acheviron, c'était un seul du",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: abbébreux, acheviron)",incorrect,rejete par la regle B v1
+s1_long_s5678,11,"Sud, le monde âme, n'oeur en moyen sous sa chambre",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: oeur),incorrect,rejete par la regle B v1
+s1_long_s5678,12,"Le jour, j’aurais eu tire qu'il ne resta pas sans doute, à l",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s5678,13,"Un homme, il faut que Michel Strogoff.",correct,,incorrect,"«Un homme, il faut que Michel Strogoff.» : proposition sans verbe"
+s1_long_s5678,14,"Les autres invitaient une panimité de la police que les bouliers, la",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: panimité, bouliers)",incorrect,rejete par la regle B v1
+s1_long_s5678,15,Quand je le regardaissez pourtant à la porte.,incorrect,B3 (mot hors vocabulaire: regardaissez),incorrect,rejete par la regle B v1
+s1_long_s5678,16,"Il y a des yeux du moins huit celle-ci, il aurait pu se passer.",correct,,incorrect,«Il y a des yeux du moins huit celle-ci» : groupe nominal incohérent
+s1_long_s5678,17,Je me faisais une grande quitte que le papier d'un homme était dans une ord,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: ord),incorrect,rejete par la regle B v1
+s1_long_s5678,18,"L'écartier, d'un coin de la nation, mymocable, sur la",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: écartier, mymocable); B5 (5 mots copies du train: 'd un coin de la'); B6 (aucun verbe conjugue connu)",incorrect,rejete par la regle B v1
+s1_long_s5678,19,Julien avait bien virgule.,correct,,incorrect,«Julien avait bien virgule.» : nom là où un participe est attendu
+s1_long_s5678,20,"Il s'en allait faire une vraise d'une pousse, le bras du jour où",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: vraise),incorrect,rejete par la regle B v1
+s1_long_s5678,21,"Maintenant, il n'avait point envoyé à deux cents ans; le vrai",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s5678,22,"M. de Rênal, monsieur Pascuet, j'ai été d'un",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Pascuet); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_long_s5678,23,"La taille, de ceux qui les curent sur la ville, elle prit une libert",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: curent, libert)",incorrect,rejete par la regle B v1
+s1_long_s5678,24,"Ce qui put à l'homme, qui s’ebligence du guide.",incorrect,B3 (mot hors vocabulaire: ebligence),incorrect,rejete par la regle B v1
+s1_long_s5678,25,C'est qu'il s'engageait une chose du patron.,correct,,incorrect,«C'est qu'il s'engageait une chose du patron» : « s'engager » pronominal mal employé
+s1_long_s5678,26,"Le bruit du nombre et le vent de Compagnie, et l’un murmure",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_long_s5678,27,"Et à sa maîtresse, muet, l'undipent d'éclair",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: undipent),incorrect,rejete par la regle B v1
+s1_long_s5678,28,"«Phevais, la joie qu'on appelait l'hôtel.",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Phevais),incorrect,rejete par la regle B v1
+s1_long_s5678,29,"Le science, c'est une ville, l'extrémité de Stolk",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Stolk),incorrect,rejete par la regle B v1
+s1_long_s5678,30,C'était un grande.,correct,,incorrect,«C'était un grande.» : accord du déterminant (une grande)
+s1_short_s1234,1,"respect, elle sait, elle n'y avait pas",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,2,"gonderies guèles situé au vingt, et ! le pressaill",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: gonderies, guèles, pressaill); B6 (aucun verbe conjugue connu)",incorrect,rejete par la regle B v1
+s1_short_s1234,3,"s'était battre? Je vous violez, pour s'écrier,",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: violez),incorrect,rejete par la regle B v1
+s1_short_s1234,4,s'en allumer derrière le plus; elle l'avait fait,incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,5,"vite, monsieur lui voudra. Il se trouva",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,6,"l'autre; elle n'était pas été prévenir du médecin,",incorrect,B1 (majuscule initiale / ponctuation finale); B5 (5 mots copies du train: 'l autre elle n était'),incorrect,rejete par la regle B v1
+s1_short_s1234,7,de la lumière des familles de,incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,8,"qu'il veut se voir, je le visage.",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,9,"si si balée, et les hommes, se",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: balée),incorrect,rejete par la regle B v1
+s1_short_s1234,10,se sentissant. Je ne vous me laissais pu faire. Julien,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: sentissant),incorrect,rejete par la regle B v1
+s1_short_s1234,11,"en ce bâne, et tremblait des milles. Alors nous,",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: bâne),incorrect,rejete par la regle B v1
+s1_short_s1234,12,"tendresse, pendant la foule d'un bâton de la",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,13,Athos se trouve vocif de leur papier souriant. Il,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: vocif),incorrect,rejete par la regle B v1
+s1_short_s1234,14,"me jeter dans mes escaux, et",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: escaux); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s1234,15,"qu'il avait donnée en sa tête, l'horizon, il",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,16,"un village de la sommeil, parce que l’autre presque",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,17,tenait de l'emplir de joli. Dans la,incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,18,de la Rougette. Dans sa,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Rougette); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s1234,19,"des flammes, je me suis qu'ils ne pouvait",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,20,bonditionnume par les planches comme de l'attention. Ce n'est,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: bonditionnume),incorrect,rejete par la regle B v1
+s1_short_s1234,21,"raisonnable. D'ailleurs, et, elle se montra",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,22,l'Auclin. Tout à l'angle pénible? Il était,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Auclin),incorrect,rejete par la regle B v1
+s1_short_s1234,23,d'un chapellement; il la payait l'époque dans le choqué,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: chapellement),incorrect,rejete par la regle B v1
+s1_short_s1234,24,"l'accéne; aucune booke environ, il l'avait",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: accéne, booke)",incorrect,rejete par la regle B v1
+s1_short_s1234,25,"le danger, et elles-mêmes pas drôlaient le",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: drôlaient),incorrect,rejete par la regle B v1
+s1_short_s1234,26,"d'eux. Un esprit, ce fut",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s1234,27,"d'un mois, en lecteur de",incorrect,B1 (majuscule initiale / ponctuation finale); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s1234,28,par une damination,incorrect,B1 (majuscule initiale / ponctuation finale); B2 (4 a 20 mots); B3 (mot hors vocabulaire: damination); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s1234,29,"que je m'enfonçait, et il n'a pas",incorrect,B1 (majuscule initiale / ponctuation finale); B5 (5 mots copies du train: 'et il n a pas'),incorrect,rejete par la regle B v1
+s1_short_s1234,30,"de le télégerie, et je sentais à",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: télégerie); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,1,"d'abords avec une lettre,",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,2,s'approchait de l'extrémité de ses,incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,3,furent arrêté dans le cavalier: «C'est,incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,4,"muet. Aussi le bord de lui-même, qui ne",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,5,précipiter sur les jours. «Mon Dieu.,incorrect,B1 (majuscule initiale / ponctuation finale); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,6,"sur la main. Pendant, j'aime qu'elle n'en avait plus",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,7,"ensuite métal. C'est un homme, je veux",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,8,"en veille ou de bâton, le faillit l'argent",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,9,qui était furieuse. Il est bien satises; le,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: satises),incorrect,rejete par la regle B v1
+s1_short_s5678,10,"tremps, la veine. Il semblait",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: tremps),incorrect,rejete par la regle B v1
+s1_short_s5678,11,"l'étéinal, les tristes, qu'il ne savait pas",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: étéinal); B5 (5 mots copies du train: 'qu il ne savait pas'),incorrect,rejete par la regle B v1
+s1_short_s5678,12,"par les mouillées, et la façut lui répondre qu'elle",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: façut),incorrect,rejete par la regle B v1
+s1_short_s5678,13,"faudiment forgiste, la",incorrect,"B1 (majuscule initiale / ponctuation finale); B2 (4 a 20 mots); B3 (mot hors vocabulaire: faudiment, forgiste); B6 (aucun verbe conjugue connu)",incorrect,rejete par la regle B v1
+s1_short_s5678,14,"21, je ne pas fait dire. Michel Strogoff,",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,15,spitiot. Les hauts de,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: spitiot); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,16,de Sainte-bousie du coin de,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: Sainte-bousie); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,17,"simple, je n'étais pas mort autant de",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,18,"par les haulimals, les",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: haulimals); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,19,un mot de l'extesticaire. Moi,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: extesticaire); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,20,"si bien. Cependant, la porte, sans peine, je",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,21,"du canon, et, à Maupassant des traces. Je",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,22,"des dirigues, elle triomphos, d'un homme était",incorrect,"B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: dirigues, triomphos)",incorrect,rejete par la regle B v1
+s1_short_s5678,23,", il entendait",incorrect,B1 (majuscule initiale / ponctuation finale); B2 (4 a 20 mots),incorrect,rejete par la regle B v1
+s1_short_s5678,24,du moyen d'enfant au-dessus de la,incorrect,B1 (majuscule initiale / ponctuation finale); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,25,"outrage à l'archir, car il",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: archir),incorrect,rejete par la regle B v1
+s1_short_s5678,26,"des pierres. D'ailleurs, monsieur le signe à la veille, et l",incorrect,B1 (majuscule initiale / ponctuation finale),incorrect,rejete par la regle B v1
+s1_short_s5678,27,"pour M. de Rênal, mais il ne",incorrect,B1 (majuscule initiale / ponctuation finale); B5 (5 mots copies du train: 'de rênal mais il ne'); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,28,par-dessus le pontrée. Dans les ici. La,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: pontrée); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,29,mener à l'incendue dans sa,incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: incendue); B6 (aucun verbe conjugue connu),incorrect,rejete par la regle B v1
+s1_short_s5678,30,"d'un bout de lente, et il envenait à son",incorrect,B1 (majuscule initiale / ponctuation finale); B3 (mot hors vocabulaire: envenait),incorrect,rejete par la regle B v1

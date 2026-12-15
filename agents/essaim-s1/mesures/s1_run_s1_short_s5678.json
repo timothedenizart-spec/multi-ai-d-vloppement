@@ -1,0 +1,291 @@
+{
+  "tag": "s1_short_s5678",
+  "corpus": "data/corpus/s1_short",
+  "seed": 5678,
+  "d": 160,
+  "params": 318400,
+  "vocab": 1024,
+  "batch": 64,
+  "seq": 128,
+  "lr": 0.003,
+  "steps_requested": 2800,
+  "steps_done": 2800,
+  "train_seconds": 363.4,
+  "total_seconds": 368.3,
+  "bpe_seconds": 0.0,
+  "train_tokens": 4916006,
+  "epochs_equivalent": 4.666,
+  "final_train_loss": 3.0659,
+  "chars_train": 11198954,
+  "chars_val": 163065,
+  "chars_test": 228706,
+  "lines_train": 225862,
+  "lines_val": 3348,
+  "lines_test": 4558,
+  "val": {
+    "bpc": 4.92749,
+    "top1": 0.28724,
+    "top5": 0.52802,
+    "exact4_rate": 0.006562,
+    "tokens": 71936
+  },
+  "test": {
+    "bpc": 4.6689,
+    "top1": 0.3231,
+    "top5": 0.54676,
+    "exact4_rate": 0.008963,
+    "tokens": 100992
+  },
+  "time_budget_s": 900.0,
+  "grid_b": {
+    "echantillons": 30,
+    "corrects": 0,
+    "details": [
+      {
+        "texte": "d'abords avec une lettre,",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "s'approchait de l'extrémité de ses",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "furent arrêté dans le cavalier: «C'est",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "muet. Aussi le bord de lui-même, qui ne",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "précipiter sur les jours. «Mon Dieu.",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "sur la main. Pendant, j'aime qu'elle n'en avait plus",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "ensuite métal. C'est un homme, je veux",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "en veille ou de bâton, le faillit l'argent",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "qui était furieuse. Il est bien satises; le",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: satises)"
+        ]
+      },
+      {
+        "texte": "tremps, la veine. Il semblait",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: tremps)"
+        ]
+      },
+      {
+        "texte": "l'étéinal, les tristes, qu'il ne savait pas",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: étéinal)",
+          "B5 (5 mots copies du train: 'qu il ne savait pas')"
+        ]
+      },
+      {
+        "texte": "par les mouillées, et la façut lui répondre qu'elle",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: façut)"
+        ]
+      },
+      {
+        "texte": "faudiment forgiste, la",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B2 (4 a 20 mots)",
+          "B3 (mot hors vocabulaire: faudiment, forgiste)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "21, je ne pas fait dire. Michel Strogoff,",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "spitiot. Les hauts de",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: spitiot)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "de Sainte-bousie du coin de",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Sainte-bousie)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "simple, je n'étais pas mort autant de",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "par les haulimals, les",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: haulimals)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "un mot de l'extesticaire. Moi",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: extesticaire)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "si bien. Cependant, la porte, sans peine, je",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "du canon, et, à Maupassant des traces. Je",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "des dirigues, elle triomphos, d'un homme était",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: dirigues, triomphos)"
+        ]
+      },
+      {
+        "texte": ", il entendait",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B2 (4 a 20 mots)"
+        ]
+      },
+      {
+        "texte": "du moyen d'enfant au-dessus de la",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "outrage à l'archir, car il",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: archir)"
+        ]
+      },
+      {
+        "texte": "des pierres. D'ailleurs, monsieur le signe à la veille, et l",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "pour M. de Rênal, mais il ne",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B5 (5 mots copies du train: 'de rênal mais il ne')",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "par-dessus le pontrée. Dans les ici. La",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: pontrée)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "mener à l'incendue dans sa",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: incendue)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "d'un bout de lente, et il envenait à son",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: envenait)"
+        ]
+      }
+    ]
+  },
+  "generated_word_in_vocab": 0.9245,
+  "generated_words": 212,
+  "four_gram_30": {
+    "echantillons": 30,
+    "avec_au_moins_une_suite4": 3,
+    "avec_4_exacts_au_debut": 0
+  }
+}

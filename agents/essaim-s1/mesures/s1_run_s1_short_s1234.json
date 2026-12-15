@@ -1,0 +1,287 @@
+{
+  "tag": "s1_short_s1234",
+  "corpus": "data/corpus/s1_short",
+  "seed": 1234,
+  "d": 160,
+  "params": 318400,
+  "vocab": 1024,
+  "batch": 64,
+  "seq": 128,
+  "lr": 0.003,
+  "steps_requested": 2800,
+  "steps_done": 2800,
+  "train_seconds": 377.4,
+  "total_seconds": 382.2,
+  "bpe_seconds": 0.0,
+  "train_tokens": 4916006,
+  "epochs_equivalent": 4.666,
+  "final_train_loss": 3.0704,
+  "chars_train": 11198954,
+  "chars_val": 163065,
+  "chars_test": 228706,
+  "lines_train": 225862,
+  "lines_val": 3348,
+  "lines_test": 4558,
+  "val": {
+    "bpc": 4.91536,
+    "top1": 0.28976,
+    "top5": 0.52594,
+    "exact4_rate": 0.00753,
+    "tokens": 71936
+  },
+  "test": {
+    "bpc": 4.64918,
+    "top1": 0.32425,
+    "top5": 0.54808,
+    "exact4_rate": 0.008821,
+    "tokens": 100992
+  },
+  "time_budget_s": 900.0,
+  "grid_b": {
+    "echantillons": 30,
+    "corrects": 0,
+    "details": [
+      {
+        "texte": "respect, elle sait, elle n'y avait pas",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "gonderies guèles situé au vingt, et ! le pressaill",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: gonderies, guèles, pressaill)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "s'était battre? Je vous violez, pour s'écrier,",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: violez)"
+        ]
+      },
+      {
+        "texte": "s'en allumer derrière le plus; elle l'avait fait",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "vite, monsieur lui voudra. Il se trouva",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "l'autre; elle n'était pas été prévenir du médecin,",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B5 (5 mots copies du train: 'l autre elle n était')"
+        ]
+      },
+      {
+        "texte": "de la lumière des familles de",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "qu'il veut se voir, je le visage.",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "si si balée, et les hommes, se",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: balée)"
+        ]
+      },
+      {
+        "texte": "se sentissant. Je ne vous me laissais pu faire. Julien",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: sentissant)"
+        ]
+      },
+      {
+        "texte": "en ce bâne, et tremblait des milles. Alors nous,",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: bâne)"
+        ]
+      },
+      {
+        "texte": "tendresse, pendant la foule d'un bâton de la",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Athos se trouve vocif de leur papier souriant. Il",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: vocif)"
+        ]
+      },
+      {
+        "texte": "me jeter dans mes escaux, et",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: escaux)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "qu'il avait donnée en sa tête, l'horizon, il",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "un village de la sommeil, parce que l’autre presque",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "tenait de l'emplir de joli. Dans la",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "de la Rougette. Dans sa",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Rougette)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "des flammes, je me suis qu'ils ne pouvait",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "bonditionnume par les planches comme de l'attention. Ce n'est",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: bonditionnume)"
+        ]
+      },
+      {
+        "texte": "raisonnable. D'ailleurs, et, elle se montra",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "l'Auclin. Tout à l'angle pénible? Il était",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Auclin)"
+        ]
+      },
+      {
+        "texte": "d'un chapellement; il la payait l'époque dans le choqué",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: chapellement)"
+        ]
+      },
+      {
+        "texte": "l'accéne; aucune booke environ, il l'avait",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: accéne, booke)"
+        ]
+      },
+      {
+        "texte": "le danger, et elles-mêmes pas drôlaient le",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: drôlaient)"
+        ]
+      },
+      {
+        "texte": "d'eux. Un esprit, ce fut",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "d'un mois, en lecteur de",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "par une damination",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B2 (4 a 20 mots)",
+          "B3 (mot hors vocabulaire: damination)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "que je m'enfonçait, et il n'a pas",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B5 (5 mots copies du train: 'et il n a pas')"
+        ]
+      },
+      {
+        "texte": "de le télégerie, et je sentais à",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: télégerie)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      }
+    ]
+  },
+  "generated_word_in_vocab": 0.9256,
+  "generated_words": 242,
+  "four_gram_30": {
+    "echantillons": 30,
+    "avec_au_moins_une_suite4": 0,
+    "avec_4_exacts_au_debut": 0
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "echantillons": 30,
+  "avec_au_moins_une_suite4": 6,
+  "avec_4_exacts_au_debut": 0,
+  "details": [
+    {
+      "phrase": "Un homme était étendu, la tête enveloppée dans une écharpe grise très épaisse, les poignet",
+      "jetons": 54,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "La base de ses tourelles sombres se confond avec le granit qui le supporte, bloc énorme dé",
+      "jetons": 67,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Sa mauvaise humeur s'était dissipée.",
+      "jetons": 17,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "On y pratique la cure de Santé dans toute sa rigueur.",
+      "jetons": 21,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Quand je suis entré, il m'a semblé qu'il le repoussait.",
+      "jetons": 24,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "La porte de fer s'entrebâilla.",
+      "jetons": 14,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Comment! on a la précaution de me ramener seul dans la voiture, on prépare un bon petit en",
+      "jetons": 68,
+      "suites4_exactes": 1,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Cependant elle se tut, craignant sans doute d'être indiscrète.",
+      "jetons": 26,
+      "suites4_exactes": 1,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Des rêves inconsistants et légers bientôt l'agrémentèrent, un être qui jouait le rôle et p",
+      "jetons": 60,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Il était fier de sa femme, et tout autant peut-être du bijou qui illustrait sa maison depu",
+      "jetons": 38,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Ce ne peut être que vous.",
+      "jetons": 8,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Je fus sur le point de rire, même je voulus rire à haute voix.",
+      "jetons": 24,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Et mon coeur battait! et de la sueur ruisselait de mon front et de tout mon corps!",
+      "jetons": 31,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "C'était une grande pièce en disproportion avec l'exiguïté de l'hôtel, et dont l'ornementat",
+      "jetons": 65,
+      "suites4_exactes": 1,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Elle ne répondit pas, et je songeai qu'elle avait dû faire le tour par l'escalier de servi",
+      "jetons": 35,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Par conséquent nous en resterons là.",
+      "jetons": 13,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Le banquier tira son stylographe et signa.",
+      "jetons": 22,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "On le supposait sorti.",
+      "jetons": 10,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Une voiture stationnait dans la rue.",
+      "jetons": 14,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Que signifiait cette réticence?",
+      "jetons": 14,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "D'après les indications de son plan, il n'avait qu'à suivre le contour d'une chaise-longue",
+      "jetons": 38,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Personne n'a vu le couteau.",
+      "jetons": 14,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Qui peut affirmer qu'ils m'appartenaient?",
+      "jetons": 18,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Deviner en une seconde les deux termes du problème--une arrestation et un acquittement--me",
+      "jetons": 128,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Devanne allait répondre quand sa mère lui fit un signe.",
+      "jetons": 20,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Arsène Lupin se trouvait réellement dans la contrée?",
+      "jetons": 21,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Il souriait, heureux de l'intérêt provoqué.",
+      "jetons": 21,
+      "suites4_exactes": 2,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "À peine, de temps à autre, des craquements de meubles le troublaient-ils, ou bien le bruis",
+      "jetons": 62,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Miss Nelly! la passagère du Transatlantique, celle qui avait mêlé ses rêves aux rêves du j",
+      "jetons": 125,
+      "suites4_exactes": 2,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Et j'ai idée, voyez-vous, qu'Arsène Lupin et Herlock Sholmès se rencontreront de nouveau u",
+      "jetons": 52,
+      "suites4_exactes": 1,
+      "4_exacts_au_debut": false
+    }
+  ]
+}

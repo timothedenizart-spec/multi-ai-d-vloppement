@@ -1,0 +1,187 @@
+{
+  "echantillons": 30,
+  "avec_au_moins_une_suite4": 3,
+  "avec_4_exacts_au_debut": 0,
+  "details": [
+    {
+      "phrase": "Voleur et cambrioleur, escroc et filou, tout ce que vous voudrez, mais si sympathique, ce ",
+      "jetons": 44,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Et la vogue qu'a si bien commencée le magazine, le livre va la continuer.",
+      "jetons": 33,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Un lien subsiste, qui ne se dénoue que peu à peu en plein Océan, et peu à peu, en plein Oc",
+      "jetons": 48,
+      "suites4_exactes": 1,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Il n'y eut qu'une opinion parmi tous les passagers, lorsque le vol fut connu: c'est Arsène",
+      "jetons": 44,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Il y vit seul, avec trois vieux domestiques.",
+      "jetons": 17,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Ils ouvraient des yeux étonnés, ils cherchaient à comprendre.",
+      "jetons": 21,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "On rappela l'existence des fameux souterrains.",
+      "jetons": 22,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Vous constaterez par vous-même que je ne me moque pas de vous.",
+      "jetons": 23,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "D'autant que j'ai là un chronomètre dont je n'ai pas à me plaindre, et qui satisfait plein",
+      "jetons": 45,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "L'un était l'inspecteur Dieuzy, l'autre l'inspecteur Folenfant.",
+      "jetons": 31,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Était-ce là signes conventionnels ou bien de ces marques qui montrent la ferveur que l'on ",
+      "jetons": 42,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "De fait, avisant un banc, il s'assit.",
+      "jetons": 17,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Et, malgré la gravité des circonstances, je n'étais pas sans apprécier tout ce que la situ",
+      "jetons": 53,
+      "suites4_exactes": 3,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "La partie est difficile à gagner, mais si amusante à jouer!",
+      "jetons": 24,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Il commençait à remuer.",
+      "jetons": 11,
+      "suites4_exactes": 1,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Les adresses qu'il donna étaient fausses.",
+      "jetons": 16,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Peut-être aussi, puisqu'il y avait un fourneau, trouverait-on le crochet à fourneau dont i",
+      "jetons": 53,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Je me couchai et, comme à l'ordinaire, pour m'endormir, je pris sur la table de nuit le li",
+      "jetons": 46,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Toutes les choses que je supposais enlevées, meubles, tableaux, vieux velours et vieilles ",
+      "jetons": 50,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Elle ne répondit pas, et je songeai qu'elle avait dû faire le tour par l'escalier de servi",
+      "jetons": 35,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Elle articula ces trois mots d'une voix sourde.",
+      "jetons": 20,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Les frères Varin ont dû surprendre et, par la suite, utiliser une de ces cachettes pour di",
+      "jetons": 59,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Une chose m'étonnait, et je ne doutais pas que mes deux compagnons n'éprouvassent la même ",
+      "jetons": 37,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Le banquier hésita un moment, comme s'il avait peur de toucher à ces pages maudites qu'il ",
+      "jetons": 49,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Varin se couvrit le visage de ses poings rageurs.",
+      "jetons": 20,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Ainsi, même après l'explication que je vous ai donnée, que d'obscurités encore!",
+      "jetons": 31,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Ils n'y sont plus parce qu'on les a volés»!",
+      "jetons": 19,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Suppose que tu es commissaire de police et que tu dois procéder à une enquête...",
+      "jetons": 31,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Devanne allait répondre quand sa mère lui fit un signe.",
+      "jetons": 20,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    },
+    {
+      "phrase": "Tous ces faits expliqueraient sans aucun doute la restitution qu'il a opérée.",
+      "jetons": 31,
+      "suites4_exactes": 0,
+      "4_exacts_au_debut": false
+    }
+  ]
+}

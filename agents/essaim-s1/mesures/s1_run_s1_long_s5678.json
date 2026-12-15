@@ -1,0 +1,271 @@
+{
+  "tag": "s1_long_s5678",
+  "corpus": "data/corpus/s1_long",
+  "seed": 5678,
+  "d": 160,
+  "params": 318400,
+  "vocab": 1024,
+  "batch": 64,
+  "seq": 128,
+  "lr": 0.003,
+  "steps_requested": 2800,
+  "steps_done": 2800,
+  "train_seconds": 389.2,
+  "total_seconds": 393.5,
+  "bpe_seconds": 0.0,
+  "train_tokens": 4671905,
+  "epochs_equivalent": 4.91,
+  "final_train_loss": 3.0633,
+  "chars_train": 11321022,
+  "chars_val": 165107,
+  "chars_test": 230715,
+  "lines_train": 103809,
+  "lines_val": 1306,
+  "lines_test": 2549,
+  "val": {
+    "bpc": 4.97215,
+    "top1": 0.27386,
+    "top5": 0.50752,
+    "exact4_rate": 0.007306,
+    "tokens": 67840
+  },
+  "test": {
+    "bpc": 4.62461,
+    "top1": 0.3286,
+    "top5": 0.54361,
+    "exact4_rate": 0.010216,
+    "tokens": 97024
+  },
+  "time_budget_s": 900.0,
+  "grid_b": {
+    "echantillons": 30,
+    "corrects": 5,
+    "details": [
+      {
+        "texte": "C'est la bonnelerie.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: bonnelerie)"
+        ]
+      },
+      {
+        "texte": "On voyait, une paticité et les talons d'un cygne, dans le",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: paticité)"
+        ]
+      },
+      {
+        "texte": "M. le vieux nombreux des ordres, s'arrêtait de son tour, une",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Aurm! monsieur le reste, il n'aurait pas moins de la foule.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: Aurm)"
+        ]
+      },
+      {
+        "texte": "Mais, que Michel Strogoff n'en avait plus un mot, mais de merci",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Et C'est en temps à l'autre.",
+        "ok": false,
+        "raisons": [
+          "B5 (5 mots copies du train: 'en temps à l autre')"
+        ]
+      },
+      {
+        "texte": "Elle se sentit la bâtie, le feu de l'argent du vieux cloche",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Nous allions bien savoires; le ventre qui lui semblait que les yeux misol",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: savoires, misol)"
+        ]
+      },
+      {
+        "texte": "C'est ainsi; elle était venu, à ce point, qu'il ne savait pas de mouv",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: mouv)",
+          "B5 (5 mots copies du train: 'à ce point qu il')"
+        ]
+      },
+      {
+        "texte": "De l'abbébreux s'acheviron, c'était un seul du",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: abbébreux, acheviron)"
+        ]
+      },
+      {
+        "texte": "Sud, le monde âme, n'oeur en moyen sous sa chambre",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: oeur)"
+        ]
+      },
+      {
+        "texte": "Le jour, j’aurais eu tire qu'il ne resta pas sans doute, à l",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Un homme, il faut que Michel Strogoff.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Les autres invitaient une panimité de la police que les bouliers, la",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: panimité, bouliers)"
+        ]
+      },
+      {
+        "texte": "Quand je le regardaissez pourtant à la porte.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: regardaissez)"
+        ]
+      },
+      {
+        "texte": "Il y a des yeux du moins huit celle-ci, il aurait pu se passer.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Je me faisais une grande quitte que le papier d'un homme était dans une ord",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: ord)"
+        ]
+      },
+      {
+        "texte": "L'écartier, d'un coin de la nation, mymocable, sur la",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: écartier, mymocable)",
+          "B5 (5 mots copies du train: 'd un coin de la')",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "Julien avait bien virgule.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Il s'en allait faire une vraise d'une pousse, le bras du jour où",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: vraise)"
+        ]
+      },
+      {
+        "texte": "Maintenant, il n'avait point envoyé à deux cents ans; le vrai",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "M. de Rênal, monsieur Pascuet, j'ai été d'un",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Pascuet)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "La taille, de ceux qui les curent sur la ville, elle prit une libert",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: curent, libert)"
+        ]
+      },
+      {
+        "texte": "Ce qui put à l'homme, qui s’ebligence du guide.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: ebligence)"
+        ]
+      },
+      {
+        "texte": "C'est qu'il s'engageait une chose du patron.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Le bruit du nombre et le vent de Compagnie, et l’un murmure",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Et à sa maîtresse, muet, l'undipent d'éclair",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: undipent)"
+        ]
+      },
+      {
+        "texte": "«Phevais, la joie qu'on appelait l'hôtel.",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Phevais)"
+        ]
+      },
+      {
+        "texte": "Le science, c'est une ville, l'extrémité de Stolk",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Stolk)"
+        ]
+      },
+      {
+        "texte": "C'était un grande.",
+        "ok": true,
+        "raisons": []
+      }
+    ]
+  },
+  "generated_word_in_vocab": 0.9297,
+  "generated_words": 327,
+  "four_gram_30": {
+    "echantillons": 30,
+    "avec_au_moins_une_suite4": 3,
+    "avec_4_exacts_au_debut": 0
+  }
+}

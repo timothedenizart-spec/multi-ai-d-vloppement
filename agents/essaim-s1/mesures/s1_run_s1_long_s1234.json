@@ -1,0 +1,270 @@
+{
+  "tag": "s1_long_s1234",
+  "corpus": "data/corpus/s1_long",
+  "seed": 1234,
+  "d": 160,
+  "params": 318400,
+  "vocab": 1024,
+  "batch": 64,
+  "seq": 128,
+  "lr": 0.003,
+  "steps_requested": 2800,
+  "steps_done": 2800,
+  "train_seconds": 367.7,
+  "total_seconds": 371.8,
+  "bpe_seconds": 0.0,
+  "train_tokens": 4671905,
+  "epochs_equivalent": 4.91,
+  "final_train_loss": 3.0601,
+  "chars_train": 11321022,
+  "chars_val": 165107,
+  "chars_test": 230715,
+  "lines_train": 103809,
+  "lines_val": 1306,
+  "lines_test": 2549,
+  "val": {
+    "bpc": 5.01235,
+    "top1": 0.27407,
+    "top5": 0.50954,
+    "exact4_rate": 0.006355,
+    "tokens": 67840
+  },
+  "test": {
+    "bpc": 4.60966,
+    "top1": 0.32982,
+    "top5": 0.54494,
+    "exact4_rate": 0.009678,
+    "tokens": 97024
+  },
+  "time_budget_s": 900.0,
+  "grid_b": {
+    "echantillons": 30,
+    "corrects": 5,
+    "details": [
+      {
+        "texte": "Des galopins de ses vieux monsieur l'est cervelle d'une fa",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Il avait déjà été ici une âme qui est d'autres bossiers; les",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: bossiers)"
+        ]
+      },
+      {
+        "texte": "L'honnête homme s'était faite, sans répondre: «Mais, le plus f",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "Dajet à monueur, mouvement de vingt cents francs et des l",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Dajet, monueur)"
+        ]
+      },
+      {
+        "texte": "Qu'importe, parfois, ne se redita à cette affaires, les ê",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: redita, ê)"
+        ]
+      },
+      {
+        "texte": "Il la façait dans la cuisine, et se prendre a le visage.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: façait)"
+        ]
+      },
+      {
+        "texte": "Un mot de se dévouement la porte du couloir, et c’est un bonheur de",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B5 (5 mots copies du train: 'la porte du couloir et')"
+        ]
+      },
+      {
+        "texte": "Marius était l'échilité, et tre la façon plus tard, à",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: échilité, tre)"
+        ]
+      },
+      {
+        "texte": "Foggoff, dans la vie, la foule d'un tel prieure de Fran",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Foggoff, Fran)"
+        ]
+      },
+      {
+        "texte": "J'ai prévenir, au milieu d'une maison.",
+        "ok": false,
+        "raisons": [
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "Il lui semblait l'interroge.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Le sommençon de ses boutons orimes et inclumés et les",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: sommençon, orimes, inclumés)"
+        ]
+      },
+      {
+        "texte": "Aussi, c'est que cela, par poignée et presque industrié",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: industrié)"
+        ]
+      },
+      {
+        "texte": "Mais, à la chauration, car elle est-ce qui va maintenant presque des",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: chauration)"
+        ]
+      },
+      {
+        "texte": "Vous voyez que tuons-elle m'avouer, et vous ne vous servrez pas",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: tuons-elle, servrez)"
+        ]
+      },
+      {
+        "texte": "Il vausement, le jour où s'arrêtait sur le tour.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: vausement)"
+        ]
+      },
+      {
+        "texte": "Arrivé, elle avait fait d'aller.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Les êtres, s'effectaftant, comme on était de son cœur",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: effectaftant)"
+        ]
+      },
+      {
+        "texte": "Le saviage, qu'on l'avait fait.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: saviage)"
+        ]
+      },
+      {
+        "texte": "Il y a de méprises de ses mains, il y avait plus redoutable à l",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "J'en te faire autour de sa pièce.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Sherem, only would dilight uting walked all thely",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Sherem, dilight, uting)",
+          "B6 (aucun verbe conjugue connu)"
+        ]
+      },
+      {
+        "texte": "Belques-neuviège, et d'être champs, des ponts de",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Belques-neuviège)"
+        ]
+      },
+      {
+        "texte": "Il avait été trembler.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Quoi le coin de l'observation fut patricement.",
+        "ok": false,
+        "raisons": [
+          "B3 (mot hors vocabulaire: patricement)"
+        ]
+      },
+      {
+        "texte": "Il ne s'était perdu d’être et qui passait.",
+        "ok": true,
+        "raisons": []
+      },
+      {
+        "texte": "Reenfer en se rencontrant les paysans, s'était mauvaise",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: Reenfer)"
+        ]
+      },
+      {
+        "texte": "Il avait l'amitié dans le bord de laquelle l'homme, ne voulait",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)"
+        ]
+      },
+      {
+        "texte": "L'abondamment qui va les trahabes, il était un instant d'un",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: trahabes)"
+        ]
+      },
+      {
+        "texte": "Il s'agitent une patrite, mais, d'un signe du bohac",
+        "ok": false,
+        "raisons": [
+          "B1 (majuscule initiale / ponctuation finale)",
+          "B3 (mot hors vocabulaire: patrite, bohac)"
+        ]
+      }
+    ]
+  },
+  "generated_word_in_vocab": 0.902,
+  "generated_words": 306,
+  "four_gram_30": {
+    "echantillons": 30,
+    "avec_au_moins_une_suite4": 6,
+    "avec_4_exacts_au_debut": 0
+  }
+}

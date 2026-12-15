@@ -1,0 +1,35 @@
+corpus,partie,lignes,caracteres,mots,types,type_token_ratio,longueur_moyenne_mots,longueur_ecart_type_mots,longueur_min_mots,longueur_max_mots,part_phrases_completes,part_caracteres_dans_phrases_completes,part_lignes_terminees_ponctuation,oeuvre,auteur,gutenberg_id
+s1_long,train,103809,11321022,2057564,60564,0.02943,19.821,12.438,2,78,1.0,1.0,1.0,,,
+s1_long,val,1306,165107,30215,4846,0.16038,23.136,13.505,4,68,1.0,1.0,1.0,,,
+s1_long,test,2549,230715,41901,7013,0.16737,16.438,11.168,4,67,1.0,1.0,1.0,,,
+s1_long,total,107664,11716844,2129680,61585,0.02892,19.781,12.439,2,78,1.0,1.0,1.0,,,
+s1_short,train,225862,11198954,2057561,60564,0.02943,9.11,2.598,3,22,0.0047,0.0049,0.0593,,,
+s1_short,val,3348,163065,30215,4846,0.16038,9.025,2.598,4,17,0.0036,0.0039,0.0591,,,
+s1_short,test,4558,228706,41901,7013,0.16737,9.193,2.643,4,17,0.0083,0.009,0.0733,,,
+s1_short,total,233768,11590725,2129677,61585,0.02892,9.11,2.599,3,22,0.0047,0.005,0.0595,,,
+livre,train,5236,486575,,,,,,,,,,,Les Miserables I - Fantine,Victor Hugo,17489
+livre,train,4545,446278,,,,,,,,,,,Les Miserables II - Cosette,Victor Hugo,17493
+livre,train,3864,376054,,,,,,,,,,,Les Miserables III - Marius,Victor Hugo,17494
+livre,train,5230,526890,,,,,,,,,,,Les Miserables IV - L'idylle rue Plumet,Victor Hugo,17518
+livre,train,5228,474349,,,,,,,,,,,Les Miserables V - Jean Valjean,Victor Hugo,17519
+livre,train,7128,763707,,,,,,,,,,,Notre-Dame de Paris,Victor Hugo,19657
+livre,train,6707,690357,,,,,,,,,,,Vingt mille lieues sous les mers,Jules Verne,5097
+livre,train,2961,403978,,,,,,,,,,,Le comte de Monte-Cristo I,Alexandre Dumas,17989
+livre,train,5734,752206,,,,,,,,,,,Les trois mousquetaires,Alexandre Dumas,13951
+livre,train,7675,833883,,,,,,,,,,,Le rouge et le noir,Stendhal,798
+livre,train,4198,520487,,,,,,,,,,,Madame Bovary,Gustave Flaubert,14155
+livre,train,3282,334911,,,,,,,,,,,Le tour du monde en quatre-vingts jours,Jules Verne,800
+livre,train,2761,440449,,,,,,,,,,,Du cote de chez Swann,Marcel Proust,2650
+livre,train,3171,333647,,,,,,,,,,,Voyage au centre de la Terre,Jules Verne,4791
+livre,train,7624,855943,,,,,,,,,,,Germinal,Emile Zola,5711
+livre,train,5052,458474,,,,,,,,,,,L'Assommoir,Emile Zola,8558
+livre,train,4359,422005,,,,,,,,,,,Nana,Emile Zola,18801
+livre,train,6501,724355,,,,,,,,,,,Au bonheur des dames,Emile Zola,16852
+livre,train,2363,283232,,,,,,,,,,,Oeuvres completes vol. 01,Guy de Maupassant,45119
+livre,train,915,111017,,,,,,,,,,,Oeuvres completes vol. 02,Guy de Maupassant,45312
+livre,train,4505,525733,,,,,,,,,,,Michel Strogoff,Jules Verne,7442
+livre,train,1841,239713,,,,,,,,,,,De la terre a la lune,Jules Verne,799
+livre,train,1089,123288,,,,,,,,,,,Boule de Suif,Guy de Maupassant,10746
+livre,train,1840,193491,,,,,,,,,,,Le Horla,Guy de Maupassant,10775
+livre,val,1306,165107,,,,,,,,,,,Candide,Voltaire,4650
+livre,test,2549,230715,,,,,,,,,,,"Arsene Lupin, gentleman-cambrioleur",Maurice Leblanc,32854
