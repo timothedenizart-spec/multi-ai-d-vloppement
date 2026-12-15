@@ -1,0 +1,8 @@
+[gru_bpe_sgd_s0_X10] params=99705 vocab=1024 flops/tok=64308 budget=10.0min
+    30s eval bpc=4.1498
+    60s eval bpc=4.0100
+   120s eval bpc=3.8352
+   180s eval bpc=3.6572
+   600s eval bpc=3.2239
+   600s eval bpc=3.2239
+{"run": "gru_bpe_sgd_s0_X10", "model": "gru", "data": "bpe", "opt": "sgd", "seed": 0, "params": 99705, "vocab": 1024, "flops_per_token": 64308.0, "budget_min": 10.0, "steps": 1741, "tokens": 28524544, "chars": 69880555, "cpu_s": 600.3, "chars_per_s": 116385.2, "cum_flops": 5503069126656.0, "val_bpc": 3.2239}

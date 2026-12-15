@@ -1,0 +1,4 @@
+{"run": "conv_bpe_sgd_s0_lr0.03", "model": "conv", "data": "bpe", "opt": "sgd", "seed": 0, "params": 99448, "vocab": 1024, "flops_per_token": 102796.0, "budget_min": 0.75, "steps": 92, "tokens": 15073
+{"run": "conv_bpe_sgd_s0_lr0.1", "model": "conv", "data": "bpe", "opt": "sgd", "seed": 0, "params": 99448, "vocab": 1024, "flops_per_token": 102796.0, "budget_min": 0.75, "steps": 123, "tokens": 20152
+{"run": "conv_bpe_sgd_s0_lr0.3", "model": "conv", "data": "bpe", "opt": "sgd", "seed": 0, "params": 99448, "vocab": 1024, "flops_per_token": 102796.0, "budget_min": 0.75, "steps": 115, "tokens": 18841
+{"run": "conv_bpe_sgd_s0_lr1.0", "model": "conv", "data": "bpe", "opt": "sgd", "seed": 0, "params": 99448, "vocab": 1024, "flops_per_token": 102796.0, "budget_min": 0.75, "steps": 113, "tokens": 18513

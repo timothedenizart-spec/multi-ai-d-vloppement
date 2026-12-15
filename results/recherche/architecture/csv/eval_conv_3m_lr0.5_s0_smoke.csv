@@ -1,0 +1,3 @@
+model,split,seed,tag,weights,params,eval_at_s,cpu_s,wall_s,val_bpc,chars_per_s,cum_flops,step
+conv,3m,0,smoke,raw,131480,42,42.4,42.4,3.1993,82702.0,620736675840.0,87
+conv,3m,0,smoke,ema,131480,42,42.4,42.4,4.6205,82702.0,620736675840.0,87

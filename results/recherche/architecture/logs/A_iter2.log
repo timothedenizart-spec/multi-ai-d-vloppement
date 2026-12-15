@@ -1,0 +1,5 @@
+[iter_K2_s0_A10] params=107448 flops/token=244992 budget=10.0min CPU
+    60s eval: bpc=3.9112 (eval took 0.8s)
+   180s eval: bpc=3.6964 (eval took 0.7s)
+   600s eval: bpc=3.7576 (eval took 0.7s)
+{"run": "iter_K2_s0_A10", "model": "iter_K2", "seed": 0, "tag": "A10", "params": 107448, "flops_per_token": 244992.0, "budget_min": 10.0, "steps": 1523, "chars_seen": 24952832, "cpu_s": 600.9, "wall_s": 604.6, "chars_per_s": 41268.8, "cum_flops": 286558322688.0, "val_bpc": 3.7576, "bpc_at": {"60": 3.9112, "180": 3.6964, "600": 3.7576, "600.9": 3.7576}}

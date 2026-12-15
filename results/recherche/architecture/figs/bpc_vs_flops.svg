@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="480" font-family="monospace" font-size="11">
+<rect width="760" height="480" fill="white"/>
+<line x1="70" y1="420" x2="700" y2="420" stroke="#333"/>
+<line x1="70" y1="70" x2="70" y2="420" stroke="#333"/>
+<text x="70" y="468">FLOPs cumules estimes</text>
+<text x="8" y="80" transform="rotate(-90 8,80)">bpc validation</text>
+<line x1="70" y1="420.0" x2="700" y2="420.0" stroke="#eee"/>
+<text x="30" y="424.0">3.13</text>
+<line x1="70" y1="352.0" x2="700" y2="352.0" stroke="#eee"/>
+<text x="30" y="356.0">3.36</text>
+<line x1="70" y1="284.0" x2="700" y2="284.0" stroke="#eee"/>
+<text x="30" y="288.0">3.59</text>
+<line x1="70" y1="216.0" x2="700" y2="216.0" stroke="#eee"/>
+<text x="30" y="220.0">3.82</text>
+<line x1="70" y1="148.0" x2="700" y2="148.0" stroke="#eee"/>
+<text x="30" y="152.0">4.06</text>
+<line x1="70" y1="80.0" x2="700" y2="80.0" stroke="#eee"/>
+<text x="30" y="84.0">4.29</text>
+<text x="60.0" y="436">436430400000</text>
+<line x1="70.0" y1="70" x2="70.0" y2="420" stroke="#eee"/>
+<text x="215.0" y="436">1187883547265</text>
+<line x1="225.0" y1="70" x2="225.0" y2="420" stroke="#eee"/>
+<text x="370.0" y="436">3233201266144</text>
+<line x1="380.0" y1="70" x2="380.0" y2="420" stroke="#eee"/>
+<text x="525.0" y="436">8800181172185</text>
+<line x1="535.0" y1="70" x2="535.0" y2="420" stroke="#eee"/>
+<text x="680.0" y="436">23952480000000</text>
+<line x1="690.0" y1="70" x2="690.0" y2="420" stroke="#eee"/>
+<polyline points="164.7,267.8 342.5,321.6 562.3,338.9 562.3,338.9" fill="none" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="164.7" cy="267.8" r="2.5" fill="#1f77b4"/>
+<circle cx="342.5" cy="321.6" r="2.5" fill="#1f77b4"/>
+<circle cx="562.3" cy="338.9" r="2.5" fill="#1f77b4"/>
+<circle cx="562.3" cy="338.9" r="2.5" fill="#1f77b4"/>
+<text x="710" y="84" fill="#1f77b4">ssm</text>
+<polyline points="70.0,230.9 178.8,310.9 305.6,361.5 374.7,342.6 593.3,330.6 593.3,330.6" fill="none" stroke="#d62728" stroke-width="2"/>
+<circle cx="70.0" cy="230.9" r="2.5" fill="#d62728"/>
+<circle cx="178.8" cy="310.9" r="2.5" fill="#d62728"/>
+<circle cx="305.6" cy="361.5" r="2.5" fill="#d62728"/>
+<circle cx="374.7" cy="342.6" r="2.5" fill="#d62728"/>
+<circle cx="593.3" cy="330.6" r="2.5" fill="#d62728"/>
+<circle cx="593.3" cy="330.6" r="2.5" fill="#d62728"/>
+<text x="710" y="100" fill="#d62728">mix_cd</text>
+<polyline points="332.9,390.7 504.7,331.9 677.9,326.1 677.9,326.1" fill="none" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="332.9" cy="390.7" r="2.5" fill="#2ca02c"/>
+<circle cx="504.7" cy="331.9" r="2.5" fill="#2ca02c"/>
+<circle cx="677.9" cy="326.1" r="2.5" fill="#2ca02c"/>
+<circle cx="677.9" cy="326.1" r="2.5" fill="#2ca02c"/>
+<text x="710" y="116" fill="#2ca02c">conv</text>
+<polyline points="174.6,212.6 350.9,287.4 563.9,303.8 563.9,303.8" fill="none" stroke="#9467bd" stroke-width="2"/>
+<circle cx="174.6" cy="212.6" r="2.5" fill="#9467bd"/>
+<circle cx="350.9" cy="287.4" r="2.5" fill="#9467bd"/>
+<circle cx="563.9" cy="303.8" r="2.5" fill="#9467bd"/>
+<circle cx="563.9" cy="303.8" r="2.5" fill="#9467bd"/>
+<text x="710" y="132" fill="#9467bd">delta</text>
+<polyline points="123.7,249.9 229.8,330.5 367.9,337.3 433.8,328.6 652.1,301.6 652.1,301.6" fill="none" stroke="#ff7f0e" stroke-width="2"/>
+<circle cx="123.7" cy="249.9" r="2.5" fill="#ff7f0e"/>
+<circle cx="229.8" cy="330.5" r="2.5" fill="#ff7f0e"/>
+<circle cx="367.9" cy="337.3" r="2.5" fill="#ff7f0e"/>
+<circle cx="433.8" cy="328.6" r="2.5" fill="#ff7f0e"/>
+<circle cx="652.1" cy="301.6" r="2.5" fill="#ff7f0e"/>
+<circle cx="652.1" cy="301.6" r="2.5" fill="#ff7f0e"/>
+<text x="710" y="148" fill="#ff7f0e">mix_ca</text>
+<polyline points="306.8,309.5 476.9,313.3 663.3,273.5" fill="none" stroke="#8c564b" stroke-width="2"/>
+<circle cx="306.8" cy="309.5" r="2.5" fill="#8c564b"/>
+<circle cx="476.9" cy="313.3" r="2.5" fill="#8c564b"/>
+<circle cx="663.3" cy="273.5" r="2.5" fill="#8c564b"/>
+<text x="710" y="164" fill="#8c564b">gru124</text>
+<polyline points="177.1,109.3 242.3,149.7 349.6,171.3 415.6,193.4 589.8,256.2 589.8,256.2" fill="none" stroke="#e377c2" stroke-width="2"/>
+<circle cx="177.1" cy="109.3" r="2.5" fill="#e377c2"/>
+<circle cx="242.3" cy="149.7" r="2.5" fill="#e377c2"/>
+<circle cx="349.6" cy="171.3" r="2.5" fill="#e377c2"/>
+<circle cx="415.6" cy="193.4" r="2.5" fill="#e377c2"/>
+<circle cx="589.8" cy="256.2" r="2.5" fill="#e377c2"/>
+<circle cx="589.8" cy="256.2" r="2.5" fill="#e377c2"/>
+<text x="710" y="180" fill="#e377c2">iter_K8</text>
+<polyline points="288.8,190.4 471.5,253.4 648.7,235.4 648.7,235.4" fill="none" stroke="#17becf" stroke-width="2"/>
+<circle cx="288.8" cy="190.4" r="2.5" fill="#17becf"/>
+<circle cx="471.5" cy="253.4" r="2.5" fill="#17becf"/>
+<circle cx="648.7" cy="235.4" r="2.5" fill="#17becf"/>
+<circle cx="648.7" cy="235.4" r="2.5" fill="#17becf"/>
+<text x="710" y="196" fill="#17becf">iter_K2</text>
+<polyline points="173.7,169.7 250.4,182.9 358.9,196.2 424.4,194.9 595.3,233.2 595.3,233.2" fill="none" stroke="#bcbd22" stroke-width="2"/>
+<circle cx="173.7" cy="169.7" r="2.5" fill="#bcbd22"/>
+<circle cx="250.4" cy="182.9" r="2.5" fill="#bcbd22"/>
+<circle cx="358.9" cy="196.2" r="2.5" fill="#bcbd22"/>
+<circle cx="424.4" cy="194.9" r="2.5" fill="#bcbd22"/>
+<circle cx="595.3" cy="233.2" r="2.5" fill="#bcbd22"/>
+<circle cx="595.3" cy="233.2" r="2.5" fill="#bcbd22"/>
+<text x="710" y="212" fill="#bcbd22">iter_K4</text>
+<polyline points="288.9,308.9 460.1,280.3 660.9,222.9 660.9,222.9" fill="none" stroke="#7f7f7f" stroke-width="2"/>
+<circle cx="288.9" cy="308.9" r="2.5" fill="#7f7f7f"/>
+<circle cx="460.1" cy="280.3" r="2.5" fill="#7f7f7f"/>
+<circle cx="660.9" cy="222.9" r="2.5" fill="#7f7f7f"/>
+<circle cx="660.9" cy="222.9" r="2.5" fill="#7f7f7f"/>
+<text x="710" y="228" fill="#7f7f7f">gru112</text>
+<polyline points="296.8,189.7 479.8,211.7 656.5,185.4 656.5,185.4" fill="none" stroke="#aec7e8" stroke-width="2"/>
+<circle cx="296.8" cy="189.7" r="2.5" fill="#aec7e8"/>
+<circle cx="479.8" cy="211.7" r="2.5" fill="#aec7e8"/>
+<circle cx="656.5" cy="185.4" r="2.5" fill="#aec7e8"/>
+<circle cx="656.5" cy="185.4" r="2.5" fill="#aec7e8"/>
+<text x="710" y="244" fill="#aec7e8">iter_K1</text>
+<polyline points="341.5,141.1 515.4,129.7 690.0,149.3 690.0,149.3" fill="none" stroke="#98df8a" stroke-width="2"/>
+<circle cx="341.5" cy="141.1" r="2.5" fill="#98df8a"/>
+<circle cx="515.4" cy="129.7" r="2.5" fill="#98df8a"/>
+<circle cx="690.0" cy="149.3" r="2.5" fill="#98df8a"/>
+<circle cx="690.0" cy="149.3" r="2.5" fill="#98df8a"/>
+<text x="710" y="260" fill="#98df8a">attn</text>
+</svg>

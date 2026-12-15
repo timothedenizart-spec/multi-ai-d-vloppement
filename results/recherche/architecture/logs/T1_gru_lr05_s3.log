@@ -1,0 +1,12 @@
+[gru_d85_3m_lr0.5_s3_T3] params=130985 chars/token=2.462 budget=10.0 min
+    60s raw bpc=2.8096
+    60s ema bpc=3.7369
+   120s raw bpc=2.5711
+   120s ema bpc=3.4072
+   240s raw bpc=2.4420
+   240s ema bpc=3.0010
+   600s raw bpc=2.3824
+   600s ema bpc=2.5165
+   601s raw bpc=2.3824
+   601s ema bpc=2.5165
+{"run": "gru_d85_3m_lr0.5_s3_T3", "model": "gru", "split": "3m", "lr": 0.5, "seed": 3, "params": 130985, "steps": 1301, "chars": 52471153, "cpu_s": 601.2, "wall_s": 601.3, "chars_per_s": 87258.8, "final_raw_bpc": 2.8096, "best_raw_bpc": 2.3824, "best_raw_at": 600}

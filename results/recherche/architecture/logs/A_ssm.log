@@ -1,0 +1,5 @@
+[ssm_s0_A10] params=101200 flops/token=251896 budget=10.0min CPU
+    60s eval: bpc=3.6472 (eval took 1.9s)
+   180s eval: bpc=3.4637 (eval took 0.8s)
+   600s eval: bpc=3.4048 (eval took 0.9s)
+{"run": "ssm_s0_A10", "model": "ssm", "seed": 0, "tag": "A10", "params": 101200, "flops_per_token": 251896.0, "budget_min": 10.0, "steps": 848, "chars_seen": 13893632, "cpu_s": 601.4, "wall_s": 606.0, "chars_per_s": 22928.5, "cum_flops": 164050796544.0, "val_bpc": 3.4048, "bpc_at": {"60": 3.6472, "180": 3.4637, "600": 3.4048, "601.4": 3.4048}}

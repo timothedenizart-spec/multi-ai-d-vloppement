@@ -1,0 +1,6 @@
+B_conv_s1::--model conv --seed 1 --minutes 3 --tag B3
+B_conv_s2::--model conv --seed 2 --minutes 3 --tag B3
+B_mix_cd_s1::--model mix_cd --seed 1 --minutes 3 --tag B3
+B_mix_cd_s2::--model mix_cd --seed 2 --minutes 3 --tag B3
+B_ssm_s1::--model ssm --seed 1 --minutes 3 --tag B3
+B_ssm_s2::--model ssm --seed 2 --minutes 3 --tag B3

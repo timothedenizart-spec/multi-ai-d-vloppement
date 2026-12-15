@@ -1,0 +1,8 @@
+C_conv_s1::--model conv --seed 1 --minutes 10 --tag C10
+C_conv_s2::--model conv --seed 2 --minutes 10 --tag C10
+C_gru124_s1::--model gru --seed 1 --minutes 10 --tag C10
+C_gru124_s2::--model gru --seed 2 --minutes 10 --tag C10
+C_ssm_s1::--model ssm --seed 1 --minutes 10 --tag C10
+C_ssm_s2::--model ssm --seed 2 --minutes 10 --tag C10
+C_mix_cd_s1::--model mix_cd --seed 1 --minutes 10 --tag C10
+C_mix_cd_s2::--model mix_cd --seed 2 --minutes 10 --tag C10

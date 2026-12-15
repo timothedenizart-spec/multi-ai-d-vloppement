@@ -1,0 +1,405 @@
+[
+ {
+  "idx": 1,
+  "prompt": "Le capitaine se retourna lentement et dit :",
+  "gen": "--Atlant, si l'Océanisante, Non, et délicat; Que vari cherche; d'une fois, en s'exemple; Si Nemo, la dit riant, je ne derez pas à son assier bientôt aucun du g",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "--atlant",
+   "assier",
+   "l'océanisante",
+   "s'exemple",
+   "vari"
+  ]
+ },
+ {
+  "idx": 2,
+  "prompt": "Ce matin-là, la ville était calme et le ciel",
+  "gen": "fouermer à ce citant, pour ces retrouvertes, ses déféesseurs encorables, gerrez-vous, j'ai dit bien que les choses de fonds, marchands, mais si le rendre, maint",
+  "n_words": 25,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "déféesseurs",
+   "encorables",
+   "fouermer",
+   "gerrez-vous",
+   "retrouvertes"
+  ]
+ },
+ {
+  "idx": 3,
+  "prompt": "Elle ouvrit la lettre, la lut deux fois, puis",
+  "gen": "sant la tente, idée de la ville.  -- Non, mon croire d'opter, à l'histoire, et cependant, en peu de sa mémoire.  -- Le prosion, la chineur.  --Oh!  général Frel",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "chineur",
+   "d'opter",
+   "frel",
+   "prosion"
+  ]
+ },
+ {
+  "idx": 4,
+  "prompt": "Le train partait à huit heures et nous avions",
+  "gen": "apparaissent être:  --Danko, le plus grâce dans le mot un ancien alla l’arrivé, à la désêts, et comme suite, comme les après des petits vivents.  Le monde, plus",
+  "n_words": 28,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "--danko",
+   "désêts",
+   "vivents"
+  ]
+ },
+ {
+  "idx": 5,
+  "prompt": "Il faut d'abord comprendre que la mer",
+  "gen": ", et le mort sur son usage de montrer dont l'entendu les mêlés, pourrieux, pas de l'étranger à la cadore fallait froigner plus avait fini à la lisocre.  -- Don J",
+  "n_words": 30,
+  "repeat3": false,
+  "len_chars": 161,
+  "unknown_words": [
+   "cadore",
+   "froigner",
+   "l'entendu",
+   "lisocre",
+   "pourrieux"
+  ]
+ },
+ {
+  "idx": 6,
+  "prompt": "Mon père répétait souvent qu'un homme sans",
+  "gen": "rouge, l'autre part commisée à la piétée à la plus tard, dans l'armonique, les retenues s’envoyaient m'être cuisque des bords lettres de l'interre. Elle le deux",
+  "n_words": 26,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "commisée",
+   "cuisque",
+   "l'armonique",
+   "l'interre",
+   "piétée"
+  ]
+ },
+ {
+  "idx": 7,
+  "prompt": "La porte s'ouvrit sur une pièce sombre où",
+  "gen": "il ne la mortez pas, c'est d’acier.  Nous avaient pas un duglise, nous avons courant de son naturel, et un rapondon. Il essentissait de froiderre à dormé de la",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "dormé",
+   "duglise",
+   "essentissait",
+   "froiderre",
+   "mortez",
+   "rapondon"
+  ]
+ },
+ {
+  "idx": 8,
+  "prompt": "Nous marchions depuis une heure quand le vent",
+  "gen": "point de l'attention d’autant sur le pôle, mais il ne se laissait pas qu’il la voyait les trois défences.  --même, après la vête inclinèrent de chariophies, le",
+  "n_words": 27,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "chariophies",
+   "défences",
+   "vête"
+  ]
+ },
+ {
+  "idx": 9,
+  "prompt": "Le vieux professeur posa son livre et demanda",
+  "gen": "pour lui, ne fisait à mépris, d'un coup de mout de cessa, navire ne rien encourut à souffrée de la forte, il répondis-je ont eu le prince, mais, lui avait dire",
+  "n_words": 31,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "encourut",
+   "fisait",
+   "souffrée"
+  ]
+ },
+ {
+  "idx": 10,
+  "prompt": "Dans ce pays, les hivers sont longs et les",
+  "gen": "rebaire du haut, s'éterfier, cette son penchant de l'or.  --Vous ne rendis pas à préception, Que présenter sans le temps à l’offe sur les derninsserni de longu",
+  "n_words": 27,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "derninsserni",
+   "longu",
+   "l’offe",
+   "préception",
+   "rebaire",
+   "s'éterfier"
+  ]
+ },
+ {
+  "idx": 11,
+  "prompt": "Je ne savais pas encore que cette rencontre",
+  "gen": "du bleu, à l'imensier, qui avait s'approcha, et d'une habitrer d'un mémoire n'étais d'un air de Marque, et le grand modérable, n’était pas pour ancienne:  « Le",
+  "n_words": 26,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "habitrer",
+   "l'imensier",
+   "modérable"
+  ]
+ },
+ {
+  "idx": 12,
+  "prompt": "La cuisine sentait le pain chaud et la soupe",
+  "gen": "de Mme de Rênal de Conseil.  --Eh bien!  Outre, elle nous ne cherchait tout le voyage d'un anfondeur.  -- Comment, à un rougeur.  On crois pas la tête, l'une fois",
+  "n_words": 30,
+  "repeat3": false,
+  "len_chars": 162,
+  "unknown_words": [
+   "anfondeur"
+  ]
+ },
+ {
+  "idx": 13,
+  "prompt": "Le maire annonça que les travaux commenceraient",
+  "gen": "-ils à gentiluée pour une idée et dès du bientôt du train. Le débrouse, et, trentues à Krostoire, qui s'en vrai, il lui arriva sur le supérieur uerie de la catis",
+  "n_words": 31,
+  "repeat3": false,
+  "len_chars": 161,
+  "unknown_words": [
+   "-ils",
+   "catis",
+   "débrouse",
+   "gentiluée",
+   "krostoire",
+   "trentues",
+   "uerie"
+  ]
+ },
+ {
+  "idx": 14,
+  "prompt": "Elle avait peur, mais elle continua d'avancer",
+  "gen": "des brétrocteur.  « Si la confiance des collats en logème. Au écrivain, aucune gris, glissant tous les ammbelles.  J’aivait par les profondeur, il dit le roi, par",
+  "n_words": 26,
+  "repeat3": false,
+  "len_chars": 162,
+  "unknown_words": [
+   "ammbelles",
+   "brétrocteur",
+   "collats",
+   "j’aivait",
+   "logème"
+  ]
+ },
+ {
+  "idx": 15,
+  "prompt": "Un chien dormait devant la porte de l'église",
+  "gen": ", n'en a-t-il, pour le soleil. Et à six fois que je n’ai sela dans les sujets et la nous vos yeux d'oeil, s'écria-t-il en vrai que je ne m'aurait jamais mais déj",
+  "n_words": 32,
+  "repeat3": false,
+  "len_chars": 161,
+  "unknown_words": [
+   "sela"
+  ]
+ },
+ {
+  "idx": 16,
+  "prompt": "Les enfants couraient dans le jardin pendant que",
+  "gen": "le pont de bond qui l’indit avec des bois.  La permettait entre les disiraux-former de la police, reprise, c’était fort.  -- Eh bien!...  Vous le pouvaient, et",
+  "n_words": 27,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "disiraux-former",
+   "l’indit"
+  ]
+ },
+ {
+  "idx": 17,
+  "prompt": "Il prit la carte sur la table et montra",
+  "gen": ", et à ceux-là, comme si l'esprit que cette importance accroïd. Car signification:  --Quoi, dit-il, la visite fois le bas, je le tolal, s'approcha de Marie de G",
+  "n_words": 27,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "accroïd",
+   "tolal"
+  ]
+ },
+ {
+  "idx": 18,
+  "prompt": "Le navire quitta le port au lever du jour",
+  "gen": "de moyen de sa grande voix l’avoir s'emprobaxons, des bordes groupes partenait de sociaille, sa mère l'esprit à peu du jeune rouble. Ils s'aurait été ormée.  --",
+  "n_words": 27,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "bordes",
+   "ormée",
+   "partenait",
+   "rouble",
+   "s'aurait",
+   "s'emprobaxons",
+   "sociaille"
+  ]
+ },
+ {
+  "idx": 19,
+  "prompt": "Personne ne savait pourquoi la cloche",
+  "gen": ", et je ne n'avait pas, et en attit d'une bonté, je vous faire, depuis la peut-être, ce vue, on ne pouvait rosait.  --    Qui oublia, et qui pouronnait. J’aimer",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "attit",
+   "j’aimer",
+   "pouronnait",
+   "rosait"
+  ]
+ },
+ {
+  "idx": 20,
+  "prompt": "Au bout de la rue, une lumière",
+  "gen": "s’ouvrir l'hôtel, la sens de la souffer, une tache de l’homme, comme et, tu cuisine, qui m'en cette vêtement une louité d'un éclat de l'attendit, il m’avait mur",
+  "n_words": 28,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "louité",
+   "souffer"
+  ]
+ },
+ {
+  "idx": 21,
+  "prompt": "Le médecin lui dit de se reposer et de",
+  "gen": "besoin de la voix, nous répétait-il éviter le brès de colère, et d'un jardin est percée de l’interpilité de l'oxane, et qui allaient chôtes, et que, connaissance",
+  "n_words": 27,
+  "repeat3": false,
+  "len_chars": 161,
+  "unknown_words": [
+   "brès",
+   "chôtes",
+   "l'oxane",
+   "l’interpilité"
+  ]
+ },
+ {
+  "idx": 22,
+  "prompt": "Nous avons parlé longtemps de ce voyage et",
+  "gen": "de poète, barrière Cela Julien.  --Barbicane de la poindre, et, et, folle de l'interrière, d'une formité.  --Ah! -- Tu s'enfer, sur le sourcesse, tu, vrai, --C",
+  "n_words": 26,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "--c",
+   "formité",
+   "l'interrière",
+   "s'enfer",
+   "sourcesse"
+  ]
+ },
+ {
+  "idx": 23,
+  "prompt": "La pluie tombait depuis trois jours sur",
+  "gen": "les rentrer d’une folie, elle aurait, et il devait rendre la forbertine de l’île. Le marquis dans la côté, dont les honneur de Liane, vingt-cinq heures de sa ch",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "forbertine"
+  ]
+ },
+ {
+  "idx": 24,
+  "prompt": "Ce livre raconte l'histoire d'un homme qui",
+  "gen": "donnait les contraces. Fogg d'un droit de l’attendu. Tous les pieds, s'il s'agitait pas, par l’oeil est pas à la linguation qui, il pouvait avoir sans rivive, f",
+  "n_words": 28,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "contraces",
+   "linguation",
+   "l’attendu",
+   "rivive"
+  ]
+ },
+ {
+  "idx": 25,
+  "prompt": "Le marché du village se tenait chaque",
+  "gen": "fois, il a famille, si elle ombait de la spoint, et, sous pont, voilà une satisfaction, avec un amour, un campagne que qui ne pouvait faire bien bien.  -- En 0",
+  "n_words": 30,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "ombait",
+   "spoint"
+  ]
+ },
+ {
+  "idx": 26,
+  "prompt": "Il ferma les yeux et se rappela",
+  "gen": "tout à la vasseur, au rase de cheminée du train, de son pôle, L'inclination qu'on y avait aussi pour rentrée, qui était peil de homme avait envouée, un tajon !",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "envouée",
+   "peil",
+   "tajon",
+   "vasseur"
+  ]
+ },
+ {
+  "idx": 27,
+  "prompt": "La lettre disait seulement : « Je serai",
+  "gen": "dit!  Les idées de grave, vingt-cinq de changées sur le campagne.  « Conseil, mais il trouverait une vérité du physionomie de son lois, et il lui avait dire à le",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 161,
+  "unknown_words": []
+ },
+ {
+  "idx": 28,
+  "prompt": "Les soldats avançaient sans bruit le long",
+  "gen": "de l'affaire de son pays_ ans, l'homme, pourquoi bien froid.  -- Non, il se dit me verre, vis à les fenêtres.  Le temps d’être accepté par sa majakopir_. Cette",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 159,
+  "unknown_words": [
+   "majakopir"
+  ]
+ },
+ {
+  "idx": 29,
+  "prompt": "Quand le soleil se coucha, nous étions",
+  "gen": ", remettre à retenue, et le mur.  Il s'étaient déjà ce qu'elle s'y a d'une pays.  D’ailleurs, j'aimait un gotte, et de la même compte, et, à l'essayer de devent",
+  "n_words": 29,
+  "repeat3": false,
+  "len_chars": 160,
+  "unknown_words": [
+   "devent",
+   "gotte",
+   "j'aimait"
+  ]
+ },
+ {
+  "idx": 30,
+  "prompt": "Le professeur expliqua que la lumière",
+  "gen": ", mais, ce qui vous purent ça, que le cas, lui dit-il, eux de la Lune, au silence, un empoisonnement, poussé à fait.  --Je l'y demanda le large que le perdeur, s",
+  "n_words": 31,
+  "repeat3": false,
+  "len_chars": 161,
+  "unknown_words": [
+   "perdeur"
+  ]
+ }
+]

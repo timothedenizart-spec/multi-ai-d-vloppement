@@ -1,0 +1,12 @@
+[start 01:59:21] T3_c400_10m_s0
+[start 01:59:21] T3_c400_10m_s1
+[done  02:09:27] T3_c400_10m_s1 rc=0
+[start 02:09:27] T1_conv_lr10_s0
+[done  02:09:27] T3_c400_10m_s0 rc=0
+[start 02:09:27] T1_gru_lr10_s0
+[done  02:19:34] T1_gru_lr10_s0 rc=0
+[start 02:19:34] T1_conv_lr10_s1
+[done  02:19:34] T1_conv_lr10_s0 rc=0
+[start 02:19:34] T1_gru_lr10_s1
+[done  02:29:39] T1_gru_lr10_s1 rc=0
+[done  02:29:39] T1_conv_lr10_s1 rc=0

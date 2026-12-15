@@ -1,0 +1,24 @@
+[start 20:49:58] A_gru112
+[start 20:49:58] A_gru
+[done  21:00:06] A_gru rc=0
+[start 21:00:06] A_conv
+[done  21:00:07] A_gru112 rc=0
+[start 21:00:07] A_attn
+[done  21:10:15] A_conv rc=0
+[start 21:10:15] A_delta
+[done  21:10:16] A_attn rc=0
+[start 21:10:16] A_ssm
+[done  21:20:26] A_delta rc=0
+[start 21:20:26] A_iter1
+[done  21:20:27] A_ssm rc=0
+[start 21:20:27] A_iter2
+[done  21:30:33] A_iter1 rc=0
+[start 21:30:33] A_iter4
+[done  21:30:35] A_iter2 rc=0
+[start 21:30:35] A_iter8
+[done  21:40:47] A_iter4 rc=0
+[start 21:40:47] A_mix_cd
+[done  21:40:52] A_iter8 rc=0
+[start 21:40:52] A_mix_ca
+[done  21:50:59] A_mix_cd rc=0
+[done  21:51:04] A_mix_ca rc=0

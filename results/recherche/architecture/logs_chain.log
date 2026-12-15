@@ -1,0 +1,24 @@
+[22:51:06] debut cross-test
+[start 22:51:06] X_conv_s0
+[start 22:51:06] X_conv_s1
+[done  23:01:11] X_conv_s1 rc=0
+[start 23:01:11] X_conv_s2
+[done  23:01:11] X_conv_s0 rc=0
+[start 23:01:11] X_gru_s0
+[done  23:11:16] X_conv_s2 rc=0
+[start 23:11:16] X_gru_s1
+[done  23:11:16] X_gru_s0 rc=0
+[start 23:11:16] X_gru_s2
+[done  23:21:20] X_gru_s1 rc=0
+[done  23:21:20] X_gru_s2 rc=0
+[23:21:20] fin cross-test, debut tailles
+[start 23:21:20] D_conv200_s1
+[start 23:21:20] D_conv200_s0
+[done  23:31:31] D_conv200_s1 rc=0
+[start 23:31:31] D_conv200_s2
+[done  23:31:32] D_conv200_s0 rc=0
+[start 23:31:32] D_gru200_s0
+[done  23:41:43] D_conv200_s2 rc=0
+[start 23:41:43] D_gru200_s1
+[done  23:41:44] D_gru200_s0 rc=0
+[start 23:41:44] D_gru200_s2

@@ -1,0 +1,2 @@
+[iter_K4_s0_smoke] params=107624 flops/token=444928 budget=0.75min CPU
+{"run": "iter_K4_s0_smoke", "model": "iter_K4", "seed": 0, "tag": "smoke", "params": 107624, "flops_per_token": 444928.0, "budget_min": 0.75, "steps": 52, "chars_seen": 851968, "cpu_s": 45.5, "wall_s": 45.8, "chars_per_s": 18596.4, "cum_flops": 17768644608.0, "val_bpc": 5.4384, "bpc_at": {"45.5": 5.4384}}

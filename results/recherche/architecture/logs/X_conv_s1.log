@@ -1,0 +1,8 @@
+[conv_bpe_sgd_s1_X10] params=99448 vocab=1024 flops/tok=102796 budget=10.0min
+    30s eval bpc=4.7701
+    60s eval bpc=4.3181
+   120s eval bpc=3.8177
+   180s eval bpc=3.5499
+   600s eval bpc=3.1576
+   600s eval bpc=3.1576
+{"run": "conv_bpe_sgd_s1_X10", "model": "conv", "data": "bpe", "opt": "sgd", "seed": 1, "params": 99448, "vocab": 1024, "flops_per_token": 102796.0, "budget_min": 10.0, "steps": 1305, "tokens": 21381120, "chars": 52380313, "cpu_s": 600.6, "chars_per_s": 87201.4, "cum_flops": 6593680834560.0, "val_bpc": 3.1576}

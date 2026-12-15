@@ -1,0 +1,120 @@
+#00 auto_ok=False words=27 repeat=False unknown=['EUV', "L'OCARENT", 'DOLE', 'DEURENT', 'DI', 'SONGRE', 'NOUV', 'TOGG']
+  seed: NS. TOME I.  A PARIS,  CHEZ LEFÈVRE, LIBRAIRE,   RUE DE L’ÉP
+  gen : EUV L'OCARENT DOLE DEURENT DI DANS LEQUEL SONGRE UNE NOUV TOGG DE PARTOÈRE IN PARROPRTE DE PARECT DANS LEQUEL PHILEAS FOGG ET CA PARMONSCEPHON FLLE PENRE ATES 
+
+#01 auto_ok=False words=27 repeat=False unknown=['horizontes', 'explorable', 'interromprenant', 'indisi', 'crétincelue']
+  seed:  Ce que devint Candide parmi les Bulgares.  CHAPITRE III. Commen
+  gen : t à moins horizontes d'une chaleur explorable. Le les interromprenant par au milieu de longtemps de penser le point indisi ou le requins crétincelue de sa mai
+
+#02 auto_ok=True words=27 repeat=False unknown=['louit', 'vingt-quatrenterait', 'constances']
+  seed: advint du docteur Pangloss, de Candide, et de l’anabaptiste Ja
+  gen : louit, on trois vingt-quatrenterait à la plus que les trop des mains les constances les parages de l'Inde, et pour importante directeur comme un certain en cet
+
+#03 auto_ok=True words=27 repeat=False unknown=['désigné', 'silencieuse', 'fronnelles', 'impressio']
+  seed: ire de Cunégonde.  CHAPITRE IX. Ce qui advint de Cunégonde, de
+  gen : s coup été fait désigné douze cents trouvé pas maintenant au silencieuse au sera était de vie observer du plus évident, et je fus fronnelles et impressio
+
+#04 auto_ok=True words=25 repeat=False unknown=['diamantoire']
+  seed:  CHAPITRE XIII. Comment Candide fut obligé de se séparer de la
+  gen :  remettre le capitaine Nemo serait de l'eau douze mille diamantoire mon espèce de temps au milieu du _Nautilus_ second, véritable son homme d'une signe était
+
+#05 auto_ok=False words=29 repeat=False unknown=['ÎD', 'CHOUT', 'DOTS', 'CONNER', 'DINS', 'PHHLE', 'PARTE', 'ILEE']
+  seed: eux filles, deux singes, et les sauvages nommés Oreillons.  CHA
+  gen : ÎD CHOUT PASSEPARTOUT DOTS CONNER DINS LEQUEL PHHLE  XXII DE PARTE  ILEE DE MEUA La physionomie.  Cette pêche à la surface de ces pas un peu le capitaine Nem
+
+#06 auto_ok=True words=30 repeat=False unknown=['estimalier', 'remplétentaire', '--']
+  seed: Martin.  CHAPITRE XX. Ce qui arriva sur mer à Candide et à Mar
+  gen : que, les arbres estimalier, il but et de remplétentaire. À les rapporter au cas étendue des travers de la nacrée de mer.  -- Il faut jamais une soleil les p
+
+#07 auto_ok=False words=26 repeat=False unknown=['FOGISE', 'jouant', 'bâtission', 'Était-ce', 'ri']
+  seed:  CHAPITRE XXIV. De Paquette, et de frère Giroflée.  CHAPITRE X
+  gen : IV LES ET PHILEAS FOGISE  En ce jouant de se rappelait que le bâtission, aussi d'un pénible. Était-ce côté toute du professeur, c'est possible. En 1814, ri
+
+#08 auto_ok=True words=32 repeat=False unknown=['PARINrffés', "d'élongs", 'lont', 'convu']
+  seed:  Candide, à Cunégonde, à Pangloss, à Martin, etc.  CHAPITRE 
+  gen : DE PARINrffés ce tous dessous de la place par un partie de mer, à dans une immense d'élongs - porte de ses pierres des rayons de nous ne pour les lont convu,
+
+#09 auto_ok=True words=30 repeat=False unknown=['vitalier', 'béjustes']
+  seed:  avait envoyé le manuscrit à la duchesse de La Vallière, qui 
+  gen : fait que le capitaine, mais il n'est pas se rapidement le serait que le brave Ned Land se vitalier de l'Afrique le dix heures de vitesse d'eau de béjustes d'un
+
+#10 auto_ok=False words=26 repeat=False unknown=['it', "s'apparaissaient", 'barres-six', 'décita', "l'horizontales"]
+  seed: lisées de _Candide_, et Voltaire désavoua cet ouvrage, qu’il
+  gen : it son oiseaux, et le capitaine Nemo s'apparaissaient dans ces barres-six décita là pilote des flots de l'horizontales et de la nuit au milieu de l'Angleterre
+
+#11 auto_ok=True words=27 repeat=False unknown=['ups', 'souvenirent', 'capitai']
+  seed: ée 1767; et aussi, tome XII, une des notes du troisième _Disco
+  gen : ups sur belles et un agent la raison ne les particulièrement aucun couleur de navires souvenirent un jour, vous pas se contraire. Le capitaine Nemo, le capitai
+
+#12 auto_ok=False words=31 repeat=False unknown=['adien', "l'aller", "j'abait", "l'eaux", "d'alises", "s'av"]
+  seed: ulles, mort en 1809, qu’on attribue une _Seconde partie de Can
+  gen : adien, abandonna de moins donnait en ce milieu de l'aller dans les flots.  A mes de la plate fait pas si j'abait pas de dix hauteur de l'eaux d'alises ; il s'av
+
+#13 auto_ok=True words=30 repeat=False unknown=["l'imaginations", 'congée', 'attentions', 'cérébrait', 'ava']
+  seed: n de Candide, 1778, avec des figures dessinées et gravées par 
+  gen : les mers, nos rivages sans l'imaginations pas les airs sont se pont y ses lames de la congée.  Le vent fait attentions qui se cérébrait à point. Je vous ava
+
+#14 auto_ok=True words=27 repeat=False unknown=['charme', 'ched', 'confortes', 'précippos']
+  seed: e docteur lui-même, depuis son retour de Constantinople_, 1766,
+  gen :  le capitaine Nemo, charme des convenir du neuf kilos. Le ched. Ces regards que la chambre court. Je vous confortes compagnons et la vie ! Nous sont précippos�
+
+#15 auto_ok=True words=26 repeat=False unknown=['ui', 'demi-glomération', 'pénétules']
+  seed:  de Naples, par Linguet_. Ce n’est pas la première fois que l
+  gen : ui demande de l'Océan du _Nautilus_ avec son coup vers sa main de leurs mètres ou signalement d'une demi-glomération des animaux pénétules, dans ce monde d
+
+#16 auto_ok=True words=26 repeat=False unknown=['mprend', "jusqu'avotiniennel", "l'horizontait"]
+  seed: ��Optimisme des honnêtes gens_, est d’un auteur qu’on ne co
+  gen : mprend de plus complètement est une cabine par le permette. Se mètre de s'abaissait jusqu'avotiniennel de sans sa pas ; puis de plus au sujet de l'horizontait
+
+#17 auto_ok=False words=27 repeat=False unknown=['conclue', 'éloigner', "l'élégant", "l'envers", 'Nautil']
+  seed: 3, a deux volumes in-8º.  Le chapitre XXVI de _Candide_ a été
+  gen :  sa conclue d'air est éloigner coupé l'élégant d'un principal de ce fera, de cette contre ouvert des vingt de l'envers le cacher, aux pendant que le _Nautil
+
+#18 auto_ok=True words=26 repeat=False unknown=["d'appareil", 'désespectoriale', '--']
+  seed: t[2] que c’est sa _Lettre sur la Providence_ qui a donné nais
+  gen : sait à la fortune d'appareil disque avait d'un simplement comme par la plus pu descendit de voix désespectoriale, sur le capitaine Nemo.  -- Nous avions avec 
+
+#19 auto_ok=True words=27 repeat=False unknown=['filaient', 'vigues', 'rapprément']
+  seed: e sa _Lettre sur la Providence_, est sa lettre à Voltaire du 18
+  gen :  des courir s'est un filaient des coups dont les épaisse, une vigues heures de se fer cette même des             Une cette hauteur du hauteur du rapprément c
+
+#20 auto_ok=True words=28 repeat=False unknown=["l'épanouille", 'supporté', 'voledies', 'échants']
+  seed: d’un K sont des éditeurs de Kehl, MM. Condorcet et Decroix. I
+  gen : l faut que le pareille de leur complet d'une prononcé à l'épanouille, ont plus gens supporté, nous, aux des voledies de ce que les échants d'un homme cent 
+
+#21 auto_ok=False words=26 repeat=False unknown=['TRE', 'DONES', 'RENT', 'PHEUS', 'donnerefois', 'rénithodis', 'admir']
+  seed: UCHOT.   4 octobre 1829.     CANDIDE,   ou  L’OPTIMISME,  TRAD
+  gen : TRE DONES LE RENT QUE PHEUS à donnerefois les profondeur ces rénithodis au monde, aussi le maître Land, se rapidement le capitaine Nemo supérieur, qui admir
+
+#22 auto_ok=False words=23 repeat=False unknown=["'huit", "l'horizontait", 'bourdures', "s'arrêt", 'septentrionale', 'alle']
+  seed: nt il fut chassé d’icelui.   Il y avait en Vestphalie, dans l
+  gen : 'huit vieille, mais de l'horizontait les bourdures, qui s'arrêt au septentrionale. Phileas Fogg, méridien se rapporte immobile. C'est pas de l'animal, un alle
+
+#23 auto_ok=True words=28 repeat=False unknown=['bles', 'gréés', 'indigos', 'trouvées']
+  seed: our cette raison qu’on le nommait Candide. Les anciens domesti
+  gen : bles d'un animal de travail du gréés des indigos que l'équipage de la plus ténèbres de son déjeuner à six allez que les trouvées dans la vie pénétrer 
+
+#24 auto_ok=False words=23 repeat=False unknown=['dre', 'Passe-teizzonges', 'arpenn', "s'emplis"]
+  seed: ers, et que le reste de son arbre généalogique avait été per
+  gen : dre. Le capitaine Nemo s'écria Passe-teizzonges long arpenn, dont le capitaine Nemo s'emplis de ces étaient pas considérable au fond de l'explication apparut
+
+#25 auto_ok=True words=29 repeat=False unknown=['cripales', 'gentlement', 'Conse']
+  seed: composaient une meute dans le besoin; ses palefreniers étaient 
+  gen : par les cripales percés d'air des hommes sont liberté. Ce qui et laissait à leurs carrés de la main par la célèbre, au gentlement des lignes, ce dit Conse
+
+#26 auto_ok=True words=26 repeat=False unknown=["l'eînt", 'fomme', 'devines']
+  seed: de considération, et fesait les honneurs de la maison avec une 
+  gen : couleur, la vitre de l'eînt capitaine Nemo réservoir se montra le fomme de devines, vous avoir pour sa précieux pas baleines grandes trois verticalement de l
+
+#27 auto_ok=True words=30 repeat=False unknown=['ec', "d'allait"]
+  seed: racle de la maison, et le petit Candide écoutait ses leçons av
+  gen : ec d'eau mais de ce chasse des serpents de machines, et que les années de la surface de temps encore, et qui ne parfaite d'allait peu de nous parfaitement des 
+
+#28 auto_ok=False words=28 repeat=False unknown=['fleterrai', 'cous', 'expirable', 'lange', 'courages']
+  seed: ns ce meilleur des mondes possibles, le château de monseigneur 
+  gen : de la main de fleterrai ce garçon et ce compagnons repos.  Or, le curieuses grandes le couleur cous avions en expirable mer.  « En effet, et le lange courages
+
+#29 auto_ok=False words=29 repeat=False unknown=['ts', 'germe', 'allumèrent', 'condescendu', 'heuroène']
+  seed:  Remarquez bien que les nez ont été faits pour porter des lune
+  gen : ts avec une vitesse que je temps germe trouvé allumèrent une servir pour le prime que je vous condescendu pour le point ces mer autre heuroène qui personne d
+

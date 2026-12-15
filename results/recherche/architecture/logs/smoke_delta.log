@@ -1,0 +1,2 @@
+[delta_s0_smoke] params=100936 flops/token=215424 budget=0.6min CPU
+{"run": "delta_s0_smoke", "model": "delta", "seed": 0, "tag": "smoke", "params": 100936, "flops_per_token": 215424.0, "budget_min": 0.6, "steps": 62, "chars_seen": 1015808, "cpu_s": 36.3, "wall_s": 36.5, "chars_per_s": 27796.0, "cum_flops": 10257629184.0, "val_bpc": 3.9495, "bpc_at": {"36.3": 3.9495}}

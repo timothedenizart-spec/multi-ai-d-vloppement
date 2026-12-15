@@ -1,0 +1,6 @@
+[mix_cd_s2_B3] params=108152 flops/token=177584 budget=3.0min CPU
+    30s eval: bpc=3.4843 (eval took 0.6s)
+    60s eval: bpc=3.3305 (eval took 0.6s)
+   120s eval: bpc=3.2729 (eval took 0.9s)
+   180s eval: bpc=3.3428 (eval took 0.8s)
+{"run": "mix_cd_s2_B3", "model": "mix_cd", "seed": 2, "tag": "B3", "params": 108152, "flops_per_token": 177584.0, "budget_min": 3.0, "steps": 433, "chars_seen": 7094272, "cpu_s": 181.0, "wall_s": 182.8, "chars_per_s": 38812.4, "cum_flops": 3779487596544.0, "val_bpc": 3.3428, "bpc_at": {"30": 3.4843, "60": 3.3305, "120": 3.2729, "180": 3.3428, "181.0": 3.3428}}

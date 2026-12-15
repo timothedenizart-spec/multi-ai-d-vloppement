@@ -1,0 +1,4 @@
+T1_conv_lr10_s0::--model conv --width 76 --split 3m --lr 1.0 --seed 0 --minutes 10 --tag T3
+T1_conv_lr10_s1::--model conv --width 76 --split 3m --lr 1.0 --seed 1 --minutes 10 --tag T3
+T1_gru_lr10_s0::--model gru --width 85 --split 3m --lr 1.0 --seed 0 --minutes 10 --tag T3
+T1_gru_lr10_s1::--model gru --width 85 --split 3m --lr 1.0 --seed 1 --minutes 10 --tag T3

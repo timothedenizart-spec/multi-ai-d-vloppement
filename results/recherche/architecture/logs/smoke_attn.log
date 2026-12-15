@@ -1,0 +1,2 @@
+[attn_s0_smoke] params=107272 flops/token=259072 budget=0.75min CPU
+{"run": "attn_s0_smoke", "model": "attn", "seed": 0, "tag": "smoke", "params": 107272, "flops_per_token": 259072.0, "budget_min": 0.75, "steps": 76, "chars_seen": 1245184, "cpu_s": 45.1, "wall_s": 45.4, "chars_per_s": 27418.1, "cum_flops": 15121514496.0, "val_bpc": 5.1756, "bpc_at": {"45.1": 5.1756}}

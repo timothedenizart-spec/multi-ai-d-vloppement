@@ -1,0 +1,16 @@
+[start 22:06:45] C_conv_s2
+[start 22:06:45] C_conv_s1
+[done  22:17:40] C_conv_s2 rc=0
+[start 22:17:40] C_gru124_s1
+[done  22:17:41] C_conv_s1 rc=0
+[start 22:17:41] C_gru124_s2
+[done  22:27:46] C_gru124_s1 rc=0
+[start 22:27:46] C_ssm_s1
+[done  22:27:46] C_gru124_s2 rc=0
+[start 22:27:46] C_ssm_s2
+[done  22:37:52] C_ssm_s1 rc=0
+[start 22:37:52] C_mix_cd_s1
+[done  22:37:53] C_ssm_s2 rc=0
+[start 22:37:53] C_mix_cd_s2
+[done  22:47:58] C_mix_cd_s1 rc=0
+[done  22:47:59] C_mix_cd_s2 rc=0

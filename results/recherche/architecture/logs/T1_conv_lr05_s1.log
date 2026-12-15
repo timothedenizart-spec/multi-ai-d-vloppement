@@ -1,0 +1,12 @@
+[conv_d76_3m_lr0.5_s1_T3] params=131480 chars/token=2.462 budget=10.0 min
+    60s raw bpc=2.7288
+    60s ema bpc=4.4241
+   120s raw bpc=2.5335
+   120s ema bpc=3.9779
+   240s raw bpc=2.3872
+   240s ema bpc=3.1487
+   600s raw bpc=2.3130
+   600s ema bpc=2.4160
+   601s raw bpc=2.3130
+   601s ema bpc=2.4160
+{"run": "conv_d76_3m_lr0.5_s1_T3", "model": "conv", "split": "3m", "lr": 0.5, "seed": 1, "params": 131480, "steps": 998, "chars": 40250738, "cpu_s": 601.5, "wall_s": 601.7, "chars_per_s": 66894.2, "final_raw_bpc": 2.7288, "best_raw_bpc": 2.313, "best_raw_at": 600}

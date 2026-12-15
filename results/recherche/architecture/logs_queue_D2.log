@@ -1,0 +1,16 @@
+[start 23:48:42] D_gru200_s1
+[start 23:48:42] D_gru200_s2
+[done  23:58:48] D_gru200_s1 rc=0
+[start 23:58:48] D_conv400_s0
+[done  23:58:49] D_gru200_s2 rc=0
+[start 23:58:49] D_conv400_s1
+[done  00:09:01] D_conv400_s0 rc=0
+[start 00:09:01] D_conv400_s2
+[done  00:09:02] D_conv400_s1 rc=0
+[start 00:09:02] D_attn200_s0
+[done  00:19:09] D_conv400_s2 rc=0
+[start 00:19:09] D_attn200_s1
+[done  00:19:09] D_attn200_s0 rc=0
+[start 00:19:09] D_attn200_s2
+[done  00:29:16] D_attn200_s1 rc=0
+[done  00:29:16] D_attn200_s2 rc=0

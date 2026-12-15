@@ -1,0 +1,2 @@
+[mix_cd_s0_smoke] params=108152 flops/token=177584 budget=0.75min CPU
+{"run": "mix_cd_s0_smoke", "model": "mix_cd", "seed": 0, "tag": "smoke", "params": 108152, "flops_per_token": 177584.0, "budget_min": 0.75, "steps": 68, "chars_seen": 1114112, "cpu_s": 45.0, "wall_s": 45.4, "chars_per_s": 24564.7, "cum_flops": 9274146816.0, "val_bpc": NaN, "bpc_at": {"45.0": NaN}}

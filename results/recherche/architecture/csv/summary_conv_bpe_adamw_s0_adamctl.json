@@ -1,0 +1,18 @@
+{
+ "run": "conv_bpe_adamw_s0_adamctl",
+ "model": "conv",
+ "data": "bpe",
+ "opt": "adamw",
+ "seed": 0,
+ "params": 99448,
+ "vocab": 1024,
+ "flops_per_token": 102796.0,
+ "budget_min": 1.2,
+ "steps": 155,
+ "tokens": 2539520,
+ "chars": 6221416,
+ "cpu_s": 72.1,
+ "chars_per_s": 86058.4,
+ "cum_flops": 783157493760.0,
+ "val_bpc": 16.8382
+}

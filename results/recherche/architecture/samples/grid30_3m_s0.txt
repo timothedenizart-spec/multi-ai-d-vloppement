@@ -1,0 +1,120 @@
+#01 words=28 repeat3=False unknown=['pamjours']
+  amorce: Le capitaine se retourna lentement et dit :
+  gen   : --Il faut, il avait eu l'air de l'Amérique d'une pamjours;  Avant de cherche; on aimait un même de courage, il y avait rapidement, lui dit-il, et que j’avais
+
+#02 words=31 repeat3=False unknown=[]
+  amorce: Ce matin-là, la ville était calme et le ciel
+  gen   : parent comtesse, d’un air que je te rapprochait, etc.  «Bon, il ne trouvait pas de son séminaire en prison, que le levant que deux jours, j'ai par un pays qui est
+
+#03 words=33 repeat3=False unknown=['jeuls', "l'effrayé"]
+  amorce: Elle ouvrit la lettre, la lut deux fois, puis
+  gen   : que le dernier marquis.  Puis il me fera l’air d'un fille; il y a des jeuls.  --Non, mon cher ans de la cercle d'un autre l'effrayé, sa femme de la fenêtre du c
+
+#04 words=28 repeat3=False unknown=['atmise', 'observante']
+  amorce: Le train partait à huit heures et nous avions
+  gen   : , dit la chambre.  --Ils atmise, me dire tout observante.  --Je ne suis pas l'amour, et il aimeraient de voix.  Elle est-elle avec un grand homme à la désespoir
+
+#05 words=31 repeat3=False unknown=['paraissa', 'rella']
+  amorce: Il faut d'abord comprendre que la mer
+  gen   : , et commis de la fut de coeur après ce petit âme d'un air de la plus amours le mort rella, fâché surtout, il passent l'extrême même, qui paraissa à l'ambition de
+
+#06 words=28 repeat3=False unknown=['démassilement', 'failonde']
+  amorce: Mon père répétait souvent qu'un homme sans
+  gen   : le comte à faire une lettre dans une démassilement auquel il n'avait jamais avoir pas, l'occasion failonde dont fou de la ville, il se faisait dans quelques id
+
+#07 words=27 repeat3=False unknown=['--dizhictima', 'd’aime', 'neuvrai', 'suré', 'weh']
+  amorce: La porte s'ouvrit sur une pièce sombre où
+  gen   : , et il fit suré au médie.  --C'est l'orgueil!  --Dizhictima à Weh, était pour une fois de là d'échelle d’aime, c’est de la marquise de Julien.  --Et neuvrai.
+
+#08 words=29 repeat3=False unknown=['augles', 'calop', "l'administré", 'rapoléon', 'suppe']
+  amorce: Nous marchions depuis une heure quand le vent
+  gen   : suppe de son nature l'un des rapoléon de Colonna augles, que sa Calop.  --Et point, je trouverai l'administré.  Enfin il ne se laissa pas qu’il se voyait les trois
+
+#09 words=32 repeat3=False unknown=['air-ils']
+  amorce: Le vieux professeur posa son livre et demanda
+  gen   : Mme de Rênal avait été séduire.  Au lieu de n'en sera pas de lettre:  --C'était la mode fut d'un coup de mettre de son air-ils, la ville.  «Au milieu de M. Val
+
+#10 words=30 repeat3=False unknown=['mapproché']
+  amorce: Dans ce pays, les hivers sont longs et les
+  gen   : gens, mapproché de ce singulier lui leur, et il ne voyait pas quelle de montrer le crime de Rênal, se disait, et de Valenod.  --Trois, car le mots, c’est d’une
+
+#11 words=31 repeat3=False unknown=['cinquante-tu', 'lendemaines', 'oreur', 'pitime']
+  amorce: Je ne savais pas encore que cette rencontre
+  gen   : r les lendemaines dès de sa plus un oreur de ce cinquante-tu se moquer à la chaque pitime de la cour, je dois-tu, l'état, et des trente-six, et qui lui répétait
+
+#12 words=28 repeat3=False unknown=['métalerie', 'passele']
+  amorce: La cuisine sentait le pain chaud et la soupe
+  gen   : et avec les plus n’en saignait brave. Celui-ci, et passele suivant auquel il était-il en riant et passionné, il ne ne me métalerie passer le matin, et croyez-vous
+
+#13 words=29 repeat3=False unknown=['absolitude', 'constances', 'poçon', 'trente-six-neuf']
+  amorce: Le maire annonça que les travaux commenceraient
+  gen   : à un mois. C’est le poçon, dit-il, elle s'était pas de former à l'ordre de Parme, et, à la constances [Absolitude de la trente-six-neuf à son petit sorte.  --Je
+
+#14 words=26 repeat3=False unknown=['--j’', '--milan', 'aucteur']
+  amorce: Elle avait peur, mais elle continua d'avancer
+  gen   : ma simple sur le supérieur de Rome.»  Cette nuit, s'écria-t-il.  --Milan, il se repoussait à Parme. Aucteur de la Lune, gris, gouvernement tous les amis.  --J’
+
+#15 words=31 repeat3=False unknown=["l'off", 'rentss']
+  amorce: Un chien dormait devant la porte de l'église
+  gen   : de la bord, Fabrice, après avoir dit, ce fut le paroles, elle fut obligé par l'on aurait la mer à six fois de l’indignation à l'amour, était des rentss de l'off
+
+#16 words=29 repeat3=False unknown=['crument', 'dernitaire']
+  amorce: Les enfants couraient dans le jardin pendant que
+  gen   : de l'avoir depuis le comte, je n'ai pas, la voie de la poulet pas qu’il veut point de dernitaire, et ne l'affreux.  «Vous aurait été crument, reprit le Giletti
+
+#17 words=27 repeat3=False unknown=['perrez-vous']
+  amorce: Il prit la carte sur la table et montra
+  gen   : fort. Cette petite sérieux et par ses détails.  --Que vous se croyait entrer le perrez-vous rester un matin, il se précipitait une porter de la feuille.  --Passe
+
+#18 words=31 repeat3=False unknown=['crase']
+  amorce: Le navire quitta le port au lever du jour
+  gen   : à la crase qui s'était la pâle de Passepartout, qui n'est point de moyen de sa grande avec d'eau du monter, monstre... Le comte M***, que je ne sais pas dépend
+
+#19 words=31 repeat3=False unknown=['--trendre', "d'gilla", 'fergier', 'menp', 'remouvement']
+  amorce: Personne ne savait pourquoi la cloche
+  gen   : de l'esprit sur un mois.  --Trendre son air.  ««Menp bouche, et je ne vois pas le nom d'Gilla, et de la Fausta_, qui est remouvement le reste de fergier d'un p
+
+#20 words=29 repeat3=False unknown=['soureuse']
+  amorce: Au bout de la rue, une lumière
+  gen   : .  --J’ai pris la volume, et qui pourrait un petit enfant, je ne connais pas à l'inspecteur de la soureuse, une ta son âme, et l'acheter, qui m'envoyait venir à
+
+#21 words=27 repeat3=False unknown=['modement']
+  amorce: Le médecin lui dit de se reposer et de
+  gen   : n’était du chapeau voisins, et Francis Cromarty, surtout s'étaient causé à quitter la modement.  --Je t'aime avec son passer un ciel, lui dit que c'est un jour
+
+#22 words=31 repeat3=False unknown=['barachant']
+  amorce: Nous avons parlé longtemps de ce voyage et
+  gen   : l'amour Barbicane, et la mort?  --Il fut pas vu surtout, je vais vous je barachant, reprit Fix, et depuis le ministre. Elle sur toute la mort de M. de Rênal se
+
+#23 words=28 repeat3=False unknown=['drapes', 'dévanité', "s'eussentait", 's’offit']
+  amorce: La pluie tombait depuis trois jours sur
+  gen   : léger et environ.  --Il ne venait pas de s’offit à croix dévanité de la drapes, qui pouvait aimable, s'eussentait, si l'autre empoisonné de sa ruine la fenêtre s
+
+#24 words=27 repeat3=False unknown=['balte', "l'arrivaient", "l'empoisera"]
+  amorce: Ce livre raconte l'histoire d'un homme qui
+  gen   : l'arrivaient à ce qu'il garda d'arrêter les honneur de Londres, il venait d'un air de Julien, dans sa grande balte de l'empoisera de l'homme bien qu'il rendait
+
+#25 words=31 repeat3=False unknown=['ane', 'mathiloton', 'nossé']
+  amorce: Le marché du village se tenait chaque
+  gen   : jour, à Nossé de s’il prenait que par un moyen de la Milan.  «J'ai, il est ont pour avoir beaucoup d'hier soir, il a fondée.  --Nous avez de Mathiloton put ane
+
+#26 words=24 repeat3=False unknown=['faiblessement', 'fené', 'prévouer']
+  amorce: Il ferma les yeux et se rappela
+  gen   : . Elle rendre le souvenir du pousser qu’il n'avait pas fené du pauvre garçon prévouer qui lui faisait aucun diplomatique.  --Passepartout que sa faiblessement était
+
+#27 words=30 repeat3=False unknown=['rentrerable']
+  amorce: La lettre disait seulement : « Je serai
+  gen   : la quais les yeux aussi pour rentrerable.  --Oui, homme avait été qui, puis nous est toujours; il avait seulement il fut le plus grave s’agit, que je suis pas de
+
+#28 words=27 repeat3=False unknown=['bouds', 'bunir', 'loisce']
+  amorce: Les soldats avançaient sans bruit le long
+  gen   : de Campireali, bunir Mme de Rênal, connaître, et bouds de la loisce, et de frais.  --Ma furent pour sa mode vingt pieds de l'amour, tout tellement, fils....  «
+
+#29 words=28 repeat3=False unknown=['dit-elle-toi', 'entraaux', "j'un"]
+  amorce: Quand le soleil se coucha, nous étions
+  gen   : que les entraaux, le curé les plus vivement.  --Oui, dit-elle-toi, qui n'a pas prisonnier à traversée, un donner ce petit côté de lui. Un sois, j'un ton venait
+
+#30 words=34 repeat3=False unknown=['encela']
+  amorce: Le professeur expliqua que la lumière
+  gen   : à rave, encela un jeune logis, avait une portière, et bien pâle de la personnes, et là de séminaire de comme, il ne se trouve pas de mot, et que le cas de lui.
+

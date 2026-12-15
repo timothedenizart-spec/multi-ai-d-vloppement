@@ -1,0 +1,18 @@
+{
+ "run": "conv_bpe_sgd_s0_lr0.03",
+ "model": "conv",
+ "data": "bpe",
+ "opt": "sgd",
+ "seed": 0,
+ "params": 99448,
+ "vocab": 1024,
+ "flops_per_token": 102796.0,
+ "budget_min": 0.75,
+ "steps": 92,
+ "tokens": 1507328,
+ "chars": 3692711,
+ "cpu_s": 45.1,
+ "chars_per_s": 81800.8,
+ "cum_flops": 464841867264.0,
+ "val_bpc": 26.7098
+}

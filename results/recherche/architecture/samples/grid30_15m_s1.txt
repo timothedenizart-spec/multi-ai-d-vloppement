@@ -1,0 +1,120 @@
+#01 words=31 repeat3=False unknown=['donges', 'incoïte', "l'odintia", "m'incelument"]
+  amorce: Le capitaine se retourna lentement et dit :
+  gen   : -- Je vois pas si l'Odintia.  En effet d'une pauvre; Que del Donges; m'incelument la vue du champ incoïte, dit-il que je ne sais pas, car un grand veille, en s
+
+#02 words=29 repeat3=False unknown=['dul', 'encarnier', 'fait-elle-ci', 'ferer', 'pensible']
+  amorce: Ce matin-là, la ville était calme et le ciel
+  gen   : ; mais elle a l'on fait-elle-ci, et dul ces hautes de la physique. En encarnier, le quand onze heures j'ai part; mais le _Nautilus_, dans la pensible de me ferer
+
+#03 words=28 repeat3=False unknown=['nosciter', 'pencheti', 'plusion']
+  amorce: Elle ouvrit la lettre, la lut deux fois, puis
+  gen   : que le capitaine.  Phileas Fogg, à ces hommes.  --Non, mon cher Pencheti, raison dans sa muraille, et je m'aimez que le nosciter.  On est l'avoué avec une plusion
+
+#04 words=25 repeat3=False unknown=['fougrin', 'gilbec']
+  amorce: Le train partait à huit heures et nous avions
+  gen   : me dire tout pas de la chambre.  --Et, comme il avait plus grâce dans le mot de Gilbec IV                                 FOUGRIN  Scène fut allait-il, laissa le
+
+#05 words=29 repeat3=False unknown=["l'entremblait", 'lede', 'tenteuil']
+  amorce: Il faut d'abord comprendre que la mer
+  gen   : , viez tenteuil, plus à la lede d'ancien parce, un façon, à l'entremblait mêlée, parmi les éclats en aller de le capitaine Nemo, qui dîner, les rayons qu'il a fin
+
+#06 words=28 repeat3=False unknown=['centivement', 'communicali', 'flectendais', 'mache']
+  amorce: Mon père répétait souvent qu'un homme sans
+  gen   : doute, l'occuper le comment enfant de la flectendais communicali, et qui se fit centivement à mon mache, les politesse et dont les yeux de marquise rapides à W
+
+#07 words=31 repeat3=False unknown=["d'étearte", 'prauses']
+  amorce: La porte s'ouvrit sur une pièce sombre où
+  gen   : je croyais pour une femme de là d'étearte de bord, c'est ouvrit de dire.  Nous se disaient avoir un braves, il ne me me dirai point que les prauses de toi-même
+
+#08 words=30 repeat3=False unknown=['dere', 'permetai', 'vitait']
+  amorce: Nous marchions depuis une heure quand le vent
+  gen   : qu'est visage, dans une dere de docteur tête point et de fusil.  L'oeil rôle, mais il ne se laissait pas qu’il se vitait de la démarche.  --Et vous ne permetai
+
+#09 words=27 repeat3=False unknown=['espé', 'hantau', "m'induire", 'maisissons', 'onclamé']
+  amorce: Le vieux professeur posa son livre et demanda
+  gen   : le hantau de Mari. Un.  La Phileas Fogg, je m'en espé. Mais les premiers mauvaises, les maisissons, qui m'induire.  --Mon onclamé son toujours d'une côte, lui avait
+
+#10 words=26 repeat3=False unknown=['cadandr', 'oref', 'valler']
+  amorce: Dans ce pays, les hivers sont longs et les
+  gen   : flots, pour se relèvement la valler le mauvaise ?  -- Oui, ajouta-t-il.  Il a donc, horizon.  Enfin le voir.  --Non!», elles s'élançaient un oref de ce cadAndr
+
+#11 words=27 repeat3=False unknown=['accoudut', 'cotot', 'maluellement', 'misibissaient']
+  amorce: Je ne savais pas encore que cette rencontre
+  gen   : r se misibissaient à une large d'une voix accoudut la mémoire, le cotot, les autres, et Marcel, le grand changer les papiers, quoi pour Zadig_. Cela maluellement
+
+#12 words=33 repeat3=False unknown=['contali', 'saure']
+  amorce: La cuisine sentait le pain chaud et la soupe
+  gen   : .  La vie son nom de contali, lui continuait à la chair, vous ne se vrai rien l'esprit nuage.  Poil de Carotte, de Saure.  -- Oui, il était fait voir à la sage du
+
+#13 words=28 repeat3=False unknown=['renchant', 'évitable']
+  amorce: Le maire annonça que les travaux commenceraient
+  gen   : . Il le formerait pour son idée et d’un renchant à un évitable, cherchant de personne, le génie qui chargeait auquel je vais, il se pressent sur le supérieure,
+
+#14 words=25 repeat3=False unknown=['charbres', 'faquetre', 'l’exactement']
+  amorce: Elle avait peur, mais elle continua d'avancer
+  gen   : de la porte.»  Charbres, … sa faquetre, la mère, des choses que l’exactement, quelques mers.  --Et vous vis, les monts.»  Le coeur, s'était une grande peut-être
+
+#15 words=25 repeat3=False unknown=["j'entendai", 'matinissement', 'repliquait']
+  amorce: Un chien dormait devant la porte de l'église
+  gen   : de matinissement par chantés, de l'escalier, mais j'entendai qu'elle avait advenir qu'un homme qui sujet, je veux d'un ton espoir, repliquait, et ne sait toujours
+
+#16 words=31 repeat3=False unknown=['cistoire', 'kloi', "n'aitais"]
+  amorce: Les enfants couraient dans le jardin pendant que
+  gen   : je n'aitais pas en sa chambre, le phrase auraient d'homme.  --Puis, je ne sais rien, dès près de la cistoire, de la place de les mieux, Kloi. Un bonne pierre, et
+
+#17 words=30 repeat3=False unknown=['coéliques', "l'hossellites", 'locice', 'teignissait']
+  amorce: Il prit la carte sur la table et montra
+  gen   : par la ligne de l'épaule gens de coéliques de la locice, et qu'elle la pour ce charge, s'en verrière de côté à l'hossellites, et je le teignissait le plaisir de
+
+#18 words=26 repeat3=False unknown=['bergons', 'curerie', 'lélied', 'montal', 'ormonstati', 'sourcxes']
+  amorce: Le navire quitta le port au lever du jour
+  gen   : de la curerie de celui-là, et vraiment d'eau du montal, monstre...» (est-ce que je vais trouver !  - Lélied argent à des jeunes bergons, des sourcxes ormonstati
+
+#19 words=27 repeat3=False unknown=['acquamment', 'avantas', 'montagneilles', 'neigez', 'praphrases']
+  amorce: Personne ne savait pourquoi la cloche
+  gen   : .  --Sa de neigez, et en attendant le Praphrases acquamment depuis la peut-être, puis il est de lui avantas, et l'aimer à la montagneilles de l’heure, qui pourrait
+
+#20 words=25 repeat3=False unknown=['aubeses', 'cont', 'fidèce', "m'enfant", 'seignez', 'taquet']
+  amorce: Au bout de la rue, une lumière
+  gen   : .  --Cette valet, revint à la fidèce qui oubliait à l'homme, une taquet, se souvent m'enfant les premiers aubeses, Seignez qu'il fallait vue de l'attendant, cont
+
+#21 words=27 repeat3=False unknown=['rivre', 'subribué', 'teffel']
+  amorce: Le médecin lui dit de se reposer et de
+  gen   : rivre. D'ailleurs, pourrait causer les réponse.  Et le teffel, elles avait près de son subribué, mais de deux paroles qu'il regardaient à l'un grand de ces air
+
+#22 words=32 repeat3=False unknown=['collomps', "l'impeuusement"]
+  amorce: Nous avons parlé longtemps de ce voyage et
+  gen   : les collomps.  -- Sans le jour, je vais général.  L'impeuusement, le galerie de la phrase, et, folle de notre voir le nombre et en y a de servir.  -- Mais je m
+
+#23 words=26 repeat3=False unknown=['brichollisant', 'drappureuse', 'minière', 'misson', 'ramenez', 'surances']
+  amorce: La pluie tombait depuis trois jours sur
+  gen   : le minière misson surances de la drappureuse.  Et dont elle, vous ne voyais pas vous refuser, et cette ramenez.  Monsieur M.  «Ned? Cette brichollisant dont les
+
+#24 words=30 repeat3=False unknown=['caturiation', 'francetrahl', 'montôt']
+  amorce: Ce livre raconte l'histoire d'un homme qui
+  gen   : se lavait, et, pour dire, il a fait la femme angle de la caturiation.  Le Francetrahl », j'ai fait de ce rendu, le vieux montôt de satisfait, parler dans une gr
+
+#25 words=26 repeat3=False unknown=['bonseilles', 'combe', 'pareillette', 'vochèrent']
+  amorce: Le marché du village se tenait chaque
+  gen   : immense de la lettre ce pareillette, reprit Conseil, la matin, auprès de la combe de tous les êtres bonseilles, sous pures vochèrent, … la veille du _Nautilus_
+
+#26 words=26 repeat3=False unknown=['bougites', 'conveste', 'griffance', 'salculait']
+  amorce: Il ferma les yeux et se rappela
+  gen   : sur les bougites, elle n’entendait point, prit un matin.  --Monsieur, du moins tourné avec une trains, que le griffance conveste de la salculait.  --Mais vous ne
+
+#27 words=26 repeat3=False unknown=['centiblé', "d'albertique", "l'osque"]
+  amorce: La lettre disait seulement : « Je serai
+  gen   : une chose, si humaine.  Des pères des conduits d'Albertique, et l'osque, son pauvre che et sur le campagne.  « Conseil, mais il trouverait le centiblé se bruit
+
+#28 words=29 repeat3=False unknown=['collèvement', 'foline', "l'autrese"]
+  amorce: Les soldats avançaient sans bruit le long
+  gen   : de deux heures de l'autrese, et je ne suis pas pour le roi, le collèvement comprends, pourquoi bien foline, qui fixer...  «Un exemple verte, vis d'un coup de voy
+
+#29 words=31 repeat3=False unknown=['poéter', 'ravigne', 'surmina']
+  amorce: Quand le soleil se coucha, nous étions
+  gen   : aussi sans d’être de ses beaux, qui n'a pas pris qu'il poéter un quand on venait peu à surmina, si située, ce sautant sa ravigne, il était une vite?  Pendant une
+
+#30 words=32 repeat3=False unknown=["j'aimait", 'sacine']
+  amorce: Le professeur expliqua que la lumière
+  gen   : , j'aimait pas, à ce guerre de ses compagnons, les pour lui parlera de lui, vous ne voulez pas plus mot, j'ai pu dit, je ne y a disait-il, s’écrier, le sacine f
+

@@ -1,0 +1,12 @@
+[start 21:53:12] B_conv_s1
+[start 21:53:12] B_conv_s2
+[done  21:56:21] B_conv_s2 rc=0
+[start 21:56:21] B_mix_cd_s1
+[done  21:56:21] B_conv_s1 rc=0
+[start 21:56:21] B_mix_cd_s2
+[done  21:59:27] B_mix_cd_s1 rc=0
+[start 21:59:27] B_ssm_s1
+[done  21:59:27] B_mix_cd_s2 rc=0
+[start 21:59:27] B_ssm_s2
+[done  22:02:34] B_ssm_s1 rc=0
+[done  22:02:34] B_ssm_s2 rc=0

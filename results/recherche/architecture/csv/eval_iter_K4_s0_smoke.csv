@@ -1,0 +1,2 @@
+model,seed,tag,params,budget_min,eval_at_s,cpu_s,val_bpc,chars_per_s,cum_flops,step
+iter_K4,0,smoke,107624,0.75,45.5,45.5,5.4384,18596.4,17768644608.0,52

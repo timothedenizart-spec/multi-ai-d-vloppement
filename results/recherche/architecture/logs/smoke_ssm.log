@@ -1,0 +1,2 @@
+[ssm_s0_smoke] params=101200 flops/token=251896 budget=0.75min CPU
+{"run": "ssm_s0_smoke", "model": "ssm", "seed": 0, "tag": "smoke", "params": 101200, "flops_per_token": 251896.0, "budget_min": 0.75, "steps": 72, "chars_seen": 1179648, "cpu_s": 45.3, "wall_s": 45.5, "chars_per_s": 25910.8, "cum_flops": 13928841216.0, "val_bpc": 4.62, "bpc_at": {"45.3": 4.62}}

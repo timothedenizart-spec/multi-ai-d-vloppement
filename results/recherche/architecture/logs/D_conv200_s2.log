@@ -1,0 +1,7 @@
+[conv_s2_D10] params=204272 flops/token=406640 budget=10.0min CPU
+    30s eval: bpc=3.8211 (eval took 1.6s)
+    60s eval: bpc=3.4627 (eval took 1.8s)
+   120s eval: bpc=3.2213 (eval took 1.5s)
+   180s eval: bpc=3.1819 (eval took 1.8s)
+   600s eval: bpc=3.2565 (eval took 1.3s)
+{"run": "conv_s2_D10", "model": "conv", "seed": 2, "tag": "D10", "params": 204272, "flops_per_token": 406640.0, "budget_min": 10.0, "steps": 668, "chars_seen": 10944512, "cpu_s": 601.7, "wall_s": 602.5, "chars_per_s": 18166.5, "cum_flops": 13351429079040.0, "val_bpc": 3.2565, "bpc_at": {"30": 3.8211, "60": 3.4627, "120": 3.2213, "180": 3.1819, "600": 3.2565, "601.7": 3.2565}}

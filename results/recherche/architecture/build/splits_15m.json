@@ -1,0 +1,26 @@
+{
+ "stream15m": {
+  "tokens": 6231298,
+  "chars": 15000000,
+  "chars_per_token": 2.407203122046161,
+  "sha256": "af42ff9237fb64c1e1c7d633f15ba854763750a040a186e87945b346a98cec46"
+ },
+ "stream10m": {
+  "tokens": 4148853,
+  "chars": 10000000,
+  "chars_per_token": 2.4103047275957956,
+  "sha256": "2705dd5b624046a751ea3abee9596982a06b52dd51494051a3244da596e2df55"
+ },
+ "stream3m": {
+  "tokens": 1218703,
+  "chars": 3000000,
+  "chars_per_token": 2.4616333922210742,
+  "sha256": "f33e786367eab290c0d51b0ca106cad74b2e33347693e66fb14fdcc4b3af2413"
+ },
+ "val": {
+  "tokens": 41499,
+  "chars": 100000,
+  "chars_per_token": 2.4096966191956435,
+  "sha256": "9cab98ec2da6270904586935c4ddf39deb22e9b2c366a5706779aae767b414ee"
+ }
+}

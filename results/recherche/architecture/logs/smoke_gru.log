@@ -1,0 +1,2 @@
+[gru_s0_smoke] params=124868 flops/token=156488 budget=0.6min CPU
+{"run": "gru_s0_smoke", "model": "gru", "seed": 0, "tag": "smoke", "params": 124868, "flops_per_token": 156488.0, "budget_min": 0.6, "steps": 131, "chars_seen": 2146304, "cpu_s": 36.1, "wall_s": 36.3, "chars_per_s": 59109.4, "cum_flops": 15743944704.0, "val_bpc": 3.55, "bpc_at": {"36.1": 3.55}}

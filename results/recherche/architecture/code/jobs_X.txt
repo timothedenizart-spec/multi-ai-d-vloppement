@@ -1,0 +1,6 @@
+X_conv_s0::--model conv --data bpe --width 62 --opt sgd --lr 1.0 --cosine --ema 0.998 --minutes 10 --seed 0 --tag X10
+X_conv_s1::--model conv --data bpe --width 62 --opt sgd --lr 1.0 --cosine --ema 0.998 --minutes 10 --seed 1 --tag X10
+X_conv_s2::--model conv --data bpe --width 62 --opt sgd --lr 1.0 --cosine --ema 0.998 --minutes 10 --seed 2 --tag X10
+X_gru_s0::--model gru --data bpe --width 69 --opt sgd --lr 1.0 --cosine --ema 0.998 --minutes 10 --seed 0 --tag X10
+X_gru_s1::--model gru --data bpe --width 69 --opt sgd --lr 1.0 --cosine --ema 0.998 --minutes 10 --seed 1 --tag X10
+X_gru_s2::--model gru --data bpe --width 69 --opt sgd --lr 1.0 --cosine --ema 0.998 --minutes 10 --seed 2 --tag X10

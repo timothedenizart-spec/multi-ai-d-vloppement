@@ -1,0 +1,18 @@
+{
+ "run": "gru_bpe_sgd_s0_X10",
+ "model": "gru",
+ "data": "bpe",
+ "opt": "sgd",
+ "seed": 0,
+ "params": 99705,
+ "vocab": 1024,
+ "flops_per_token": 64308.0,
+ "budget_min": 10.0,
+ "steps": 1741,
+ "tokens": 28524544,
+ "chars": 69880555,
+ "cpu_s": 600.3,
+ "chars_per_s": 116385.2,
+ "cum_flops": 5503069126656.0,
+ "val_bpc": 3.2239
+}

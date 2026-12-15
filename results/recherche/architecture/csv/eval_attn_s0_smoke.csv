@@ -1,0 +1,2 @@
+model,seed,tag,params,budget_min,eval_at_s,cpu_s,val_bpc,chars_per_s,cum_flops,step
+attn,0,smoke,107272,0.75,45.1,45.1,5.1756,27418.1,15121514496.0,76

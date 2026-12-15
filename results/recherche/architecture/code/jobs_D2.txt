@@ -1,0 +1,8 @@
+D_gru200_s1::--model gru --width 163 --minutes 10 --seed 1 --tag D10
+D_gru200_s2::--model gru --width 163 --minutes 10 --seed 2 --tag D10
+D_conv400_s0::--model conv --width 196 --minutes 10 --seed 0 --tag D10
+D_conv400_s1::--model conv --width 196 --minutes 10 --seed 1 --tag D10
+D_conv400_s2::--model conv --width 196 --minutes 10 --seed 2 --tag D10
+D_attn200_s0::--model attn --width 128 --minutes 10 --seed 0 --tag D10
+D_attn200_s1::--model attn --width 128 --minutes 10 --seed 1 --tag D10
+D_attn200_s2::--model attn --width 128 --minutes 10 --seed 2 --tag D10

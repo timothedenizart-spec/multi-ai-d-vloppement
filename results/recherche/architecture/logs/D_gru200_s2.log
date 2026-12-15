@@ -1,0 +1,7 @@
+[gru_s2_D10] params=202283 flops/token=243848 budget=10.0min CPU
+    30s eval: bpc=3.6570 (eval took 0.8s)
+    60s eval: bpc=3.5719 (eval took 0.8s)
+   120s eval: bpc=3.4774 (eval took 0.8s)
+   180s eval: bpc=3.4680 (eval took 0.7s)
+   600s eval: bpc=3.5751 (eval took 1.3s)
+{"run": "gru_s2_D10", "model": "gru", "seed": 2, "tag": "D10", "params": 202283, "flops_per_token": 243848.0, "budget_min": 10.0, "steps": 1333, "chars_seen": 21839872, "cpu_s": 601.7, "wall_s": 601.7, "chars_per_s": 36294.5, "cum_flops": 15976827322368.0, "val_bpc": 3.5751, "bpc_at": {"30": 3.657, "60": 3.5719, "120": 3.4774, "180": 3.468, "600": 3.5751, "601.7": 3.5751}}

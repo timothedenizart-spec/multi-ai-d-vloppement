@@ -1,0 +1,4 @@
+model,data,opt,seed,tag,params,vocab,eval_at_s,cpu_s,val_bpc,tok_per_s,chars_per_s,cum_flops,step
+conv,bpe,adamw,0,adamctl,99448,1024,30,30.3,18.5006,35027.6,85812.0,328420884480.0,65
+conv,bpe,adamw,0,adamctl,99448,1024,60,60.3,17.1979,35242.3,86337.9,656841768960.0,130
+conv,bpe,adamw,0,adamctl,99448,1024,72,72.1,16.8382,35128.2,86058.4,783157493760.0,155

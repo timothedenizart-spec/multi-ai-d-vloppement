@@ -1,0 +1,5 @@
+[attn_s0_A10] params=107272 flops/token=259072 budget=10.0min CPU
+    60s eval: bpc=4.0793 (eval took 0.5s)
+   180s eval: bpc=4.1182 (eval took 0.7s)
+   600s eval: bpc=4.0514 (eval took 0.8s)
+{"run": "attn_s0_A10", "model": "attn", "seed": 0, "tag": "A10", "params": 107272, "flops_per_token": 259072.0, "budget_min": 10.0, "steps": 1881, "chars_seen": 30818304, "cpu_s": 601.2, "wall_s": 605.3, "chars_per_s": 50916.2, "cum_flops": 374257483776.0, "val_bpc": 4.0514, "bpc_at": {"60": 4.0793, "180": 4.1182, "600": 4.0514, "601.2": 4.0514}}

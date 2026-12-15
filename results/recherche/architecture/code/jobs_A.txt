@@ -1,0 +1,12 @@
+A_gru::--model gru --seed 0 --minutes 10 --tag A10
+A_gru112::--model gru --width 112 --seed 0 --minutes 10 --tag A10
+A_conv::--model conv --seed 0 --minutes 10 --tag A10
+A_attn::--model attn --seed 0 --minutes 10 --tag A10
+A_delta::--model delta --seed 0 --minutes 10 --tag A10
+A_ssm::--model ssm --seed 0 --minutes 10 --tag A10
+A_iter1::--model iter --K 1 --seed 0 --minutes 10 --tag A10
+A_iter2::--model iter --K 2 --seed 0 --minutes 10 --tag A10
+A_iter4::--model iter --K 4 --seed 0 --minutes 10 --tag A10
+A_iter8::--model iter --K 8 --seed 0 --minutes 10 --tag A10
+A_mix_cd::--model mix_cd --seed 0 --minutes 10 --tag A10
+A_mix_ca::--model mix_ca --seed 0 --minutes 10 --tag A10
