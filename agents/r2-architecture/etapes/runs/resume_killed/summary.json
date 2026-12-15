@@ -1,0 +1,13 @@
+{
+ "plan": "resume_killed",
+ "run_dir": "runs/resume_killed",
+ "trace": "runs/resume_killed/trace.jsonl",
+ "stages_total": 6,
+ "stages_ok": 7,
+ "failed_stage": null,
+ "wall_total_s": 18.435784101486206,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 6
+}

@@ -1,0 +1,13 @@
+{
+ "plan": "naive_bs256",
+ "run_dir": "/workspace/chats/0840bdc58516e413cb6c3b07/_work/r2etapes/runs/naive_bs256",
+ "trace": "/workspace/chats/0840bdc58516e413cb6c3b07/_work/r2etapes/runs/naive_bs256/trace.jsonl",
+ "stages_total": 1,
+ "stages_ok": 1,
+ "failed_stage": null,
+ "wall_total_s": 9.382359504699707,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 1
+}

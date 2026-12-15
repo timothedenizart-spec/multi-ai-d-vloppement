@@ -1,0 +1,1 @@
+{"stage_id": "init_model", "index": 0, "label": "initialisation conv/GRU + SGD(Nesterov) + EMA", "status": "disk_guard", "timestamp": 1797367796.5878427, "disk_free_before": 27677130752, "disk_guard_bytes": 28677138944, "error": "DiskGuardError: disque libre 27677130752 < reserve 28677138944", "outputs_exist": false}

@@ -1,0 +1,19 @@
+{
+ "step": 1,
+ "losses": [
+  {
+   "step": 1,
+   "loss": 8.862109571695328,
+   "lr": 0.5,
+   "grad_norm": 0.9859302639961243
+  }
+ ],
+ "model_name": "conv",
+ "width": 76,
+ "dtype": "float32",
+ "seed": 0,
+ "lr": 0.5,
+ "ema_decay": 0.998,
+ "model_sha256": "0d1d891c6fbde832e67908666dd3f64f906bceba76eef33b7f81dc67dbdf2862",
+ "ema_sha256": "0a20d3f77809f56c1eb40cc23838e100a3e5ded4b4c78a4f79eeec182f5d35d8"
+}

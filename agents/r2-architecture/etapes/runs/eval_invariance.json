@@ -1,0 +1,10 @@
+{
+ "monolithic_bpc": 4.4909428281934884,
+ "staged_bpc": 4.4909428281934884,
+ "abs_diff": 0.0,
+ "nll_sum_mono": 307302.45703125,
+ "nll_sum_staged": 307302.45703125,
+ "nll_sum_diff": 0.0,
+ "tokens": 40960,
+ "within_1e-12": true
+}

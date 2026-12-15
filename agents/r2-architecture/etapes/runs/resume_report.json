@@ -1,0 +1,35 @@
+{
+ "killed": true,
+ "ok_before_kill": [
+  "init_model",
+  "train_s000_p00"
+ ],
+ "resumed_skipped": [
+  "train_s000_p00"
+ ],
+ "failed_after": null,
+ "ok_after": 7,
+ "model_sha_equal": true,
+ "ema_sha_equal": true,
+ "losses_max_abs_diff": 0.0,
+ "losses": [
+  {
+   "step": 1,
+   "loss": 8.869363784790039,
+   "lr": 0.5,
+   "grad_norm": 1.002287745475769
+  },
+  {
+   "step": 2,
+   "loss": 8.086551666259766,
+   "lr": 0.375,
+   "grad_norm": 0.7260710597038269
+  },
+  {
+   "step": 3,
+   "loss": 7.582087993621826,
+   "lr": 0.12500000000000006,
+   "grad_norm": 0.5464845895767212
+  }
+ ]
+}

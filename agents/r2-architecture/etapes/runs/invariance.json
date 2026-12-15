@@ -1,0 +1,90 @@
+{
+ "fp32": {
+  "staged_full_vs_ref_full": {
+   "losses_max_abs_diff": 0.0,
+   "probe_max_abs_diff": 0.0,
+   "model_sha_equal": true,
+   "ema_sha_equal": true,
+   "identical_bit": true,
+   "within_1e-12": true
+  },
+  "staged_accum_vs_ref_accum": {
+   "losses_max_abs_diff": 0.0,
+   "probe_max_abs_diff": 0.0,
+   "model_sha_equal": true,
+   "ema_sha_equal": true,
+   "identical_bit": true,
+   "within_1e-12": true
+  },
+  "staged_accum_vs_ref_full": {
+   "losses_max_abs_diff": 0.0,
+   "probe_max_abs_diff": 1.9073486328125e-06,
+   "model_sha_equal": false,
+   "within_1e-12": false
+  },
+  "ref_accum_vs_ref_full": {
+   "losses": [
+    8.869363784790039,
+    8.086551666259766
+   ],
+   "full_losses": [
+    8.869363784790039,
+    8.086551666259766
+   ],
+   "probe_max_abs_diff": 1.9073486328125e-06,
+   "model_sha_equal": false
+  },
+  "losses_staged_accum": [
+   8.869363784790039,
+   8.086551666259766
+  ],
+  "losses_ref_full": [
+   8.869363784790039,
+   8.086551666259766
+  ]
+ },
+ "fp64": {
+  "staged_full_vs_ref_full": {
+   "losses_max_abs_diff": 0.0,
+   "probe_max_abs_diff": 0.0,
+   "model_sha_equal": true,
+   "ema_sha_equal": true,
+   "identical_bit": true,
+   "within_1e-12": true
+  },
+  "staged_accum_vs_ref_accum": {
+   "losses_max_abs_diff": 0.0,
+   "probe_max_abs_diff": 0.0,
+   "model_sha_equal": true,
+   "ema_sha_equal": true,
+   "identical_bit": true,
+   "within_1e-12": true
+  },
+  "staged_accum_vs_ref_full": {
+   "losses_max_abs_diff": 1.7763568394002505e-15,
+   "probe_max_abs_diff": 3.552713678800501e-15,
+   "model_sha_equal": false,
+   "within_1e-12": true
+  },
+  "ref_accum_vs_ref_full": {
+   "losses": [
+    8.869364244279232,
+    8.086552382479159
+   ],
+   "full_losses": [
+    8.86936424427923,
+    8.086552382479157
+   ],
+   "probe_max_abs_diff": 3.552713678800501e-15,
+   "model_sha_equal": false
+  },
+  "losses_staged_accum": [
+   8.869364244279232,
+   8.086552382479159
+  ],
+  "losses_ref_full": [
+   8.86936424427923,
+   8.086552382479157
+  ]
+ }
+}

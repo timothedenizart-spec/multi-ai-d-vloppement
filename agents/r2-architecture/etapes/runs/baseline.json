@@ -1,0 +1,18 @@
+{
+ "ref_full_bs64": {
+  "rc": 0,
+  "wall_s": 5.556816101074219,
+  "peak_rss_bytes": 849158144,
+  "batch": 64,
+  "micro": 64,
+  "steps": 3
+ },
+ "ref_accum_bs64_micro16": {
+  "rc": 0,
+  "wall_s": 4.389001131057739,
+  "peak_rss_bytes": 491950080,
+  "batch": 64,
+  "micro": 16,
+  "steps": 3
+ }
+}

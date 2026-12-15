@@ -1,0 +1,13 @@
+{
+ "plan": "guard_disk",
+ "run_dir": "/workspace/chats/0840bdc58516e413cb6c3b07/_work/r2etapes/runs/guard_disk",
+ "trace": "/workspace/chats/0840bdc58516e413cb6c3b07/_work/r2etapes/runs/guard_disk/trace.jsonl",
+ "stages_total": 4,
+ "stages_ok": 0,
+ "failed_stage": "init_model",
+ "wall_total_s": 0.015420675277709961,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 1
+}

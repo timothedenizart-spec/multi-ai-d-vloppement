@@ -1,0 +1,13 @@
+{
+ "plan": "resume_clean",
+ "run_dir": "runs/resume_clean",
+ "trace": "runs/resume_clean/trace.jsonl",
+ "stages_total": 6,
+ "stages_ok": 6,
+ "failed_stage": null,
+ "wall_total_s": 23.106547594070435,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 6
+}

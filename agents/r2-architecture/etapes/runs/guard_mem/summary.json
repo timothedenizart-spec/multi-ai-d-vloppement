@@ -1,0 +1,13 @@
+{
+ "plan": "guard_mem",
+ "run_dir": "/workspace/chats/0840bdc58516e413cb6c3b07/_work/r2etapes/runs/guard_mem",
+ "trace": "/workspace/chats/0840bdc58516e413cb6c3b07/_work/r2etapes/runs/guard_mem/trace.jsonl",
+ "stages_total": 1,
+ "stages_ok": 0,
+ "failed_stage": "alloc_until_guard",
+ "wall_total_s": 35.083045959472656,
+ "guard_bytes": 5800000000,
+ "ceiling_bytes": 6210000000,
+ "system_total_bytes": 8321654784,
+ "new_rows": 1
+}
