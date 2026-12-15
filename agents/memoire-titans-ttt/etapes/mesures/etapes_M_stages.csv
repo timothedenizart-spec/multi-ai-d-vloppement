@@ -1,0 +1,6 @@
+etape,libelle,statut,wall_s,calcul_s,pic_rss_Mo,vmhwm_Mo,alloc_Mo,entree_Mo,sortie_Mo,libere_Mo,resume
+init_M,"mémoire M,S initiale sur disque",ok,3.5633,2.566,318.39,318.38,0.008,0.0,0.01,0.0,False
+mem_00,contextes 0..127,ok,4.6783,3.6408,341.3,340.95,8.978,0.0,0.601,0.01,False
+mem_01,contextes 128..255,ok,4.8139,3.8108,341.32,341.0,8.978,0.0,0.601,0.01,False
+mem_02,contextes 256..383,ok,5.0288,3.9366,341.11,340.73,8.978,0.0,0.601,0.01,False
+mem_03,contextes 384..511,ok,5.0774,3.9929,341.0,340.83,8.978,0.0,0.601,0.01,False

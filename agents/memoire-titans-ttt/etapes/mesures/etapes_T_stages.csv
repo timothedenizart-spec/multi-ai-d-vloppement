@@ -1,0 +1,6 @@
+etape,libelle,statut,wall_s,calcul_s,pic_rss_Mo,vmhwm_Mo,alloc_Mo,entree_Mo,sortie_Mo,libere_Mo,resume
+init_T,état TTT initial (V=0) sur disque,ok,3.5211,2.5496,318.16,318.14,1.819,0.0,0.001,0.0,False
+ttt_00,blocs TTT 0..7,ok,3.6766,2.6678,328.67,328.67,0.594,0.0,0.023,0.001,False
+ttt_01,blocs TTT 8..15,ok,3.7555,2.7008,328.81,328.81,0.594,0.0,0.023,0.011,False
+ttt_02,blocs TTT 16..23,ok,3.5809,2.5625,328.89,328.89,0.594,0.0,0.023,0.011,False
+ttt_03,blocs TTT 24..31,ok,3.9484,2.7349,328.86,328.86,0.594,0.0,0.023,0.011,False

@@ -1,0 +1,19 @@
+{
+ "axe": "T",
+ "mode": "etapes",
+ "stages": 5,
+ "stages_ok": 5,
+ "failed_stage": null,
+ "wall_s": 18.568766832351685,
+ "peak_rss_Mo": 328.88832,
+ "guard_bytes": 5800000000,
+ "guard_margin_Mo": 5471.11168,
+ "guard_killed": false,
+ "guard_tripped": false,
+ "n_blocks": 32,
+ "records_bytes": 48640,
+ "records_sha256": "6797f9ca1d2985b8e70d0e629322bd6e3528717f9fbb823241046d4da84d96ac",
+ "loss_sum_bits": "000000814dc96740",
+ "loss_first": 5.93300724029541,
+ "loss_last": 5.961999893188477
+}

@@ -1,0 +1,17 @@
+etape,libelle,statut,wall_s,calcul_s,pic_rss_Mo,vmhwm_Mo,alloc_Mo,entree_Mo,sortie_Mo,libere_Mo,resume
+init_R,modèle + tampons de rejeu A et B sur disque,ok,3.4117,2.4672,320.28,319.74,1.966,0.0,0.66,0.0,False
+A_00,"phase A, 63 pas (rejeu 10 %)",ok,10.6489,9.6465,399.47,399.2,8.126,0.0,1.982,0.66,False
+A_01,"phase A, 63 pas (rejeu 10 %)",ok,10.5503,9.5296,400.03,399.67,8.126,0.0,1.982,1.98,False
+A_02,"phase A, 62 pas (rejeu 10 %)",ok,10.5564,9.4914,399.61,399.47,8.126,0.0,1.982,1.98,False
+A_03,"phase A, 62 pas (rejeu 10 %)",ok,10.5223,9.4498,401.27,401.08,8.126,0.0,1.982,1.98,False
+eval_A,évaluation après A,ok,2.6612,2.0072,271.78,271.53,1.311,1.98,0.0,0.0,False
+B_00,"phase B, 63 pas (rejeu 10 %)",ok,14.3551,13.3631,404.64,404.45,8.126,0.0,1.982,1.98,False
+B_01,"phase B, 63 pas (rejeu 10 %)",ok,12.6995,11.6947,403.59,403.29,8.126,0.0,1.982,1.98,False
+B_02,"phase B, 62 pas (rejeu 10 %)",ok,13.5388,12.5181,402.6,402.21,8.126,0.0,1.982,1.98,False
+B_03,"phase B, 62 pas (rejeu 10 %)",ok,13.3611,12.3475,403.98,403.71,8.126,0.0,1.982,1.98,False
+eval_B,évaluation après B,ok,2.6705,1.9784,271.86,271.52,1.311,1.98,0.0,0.0,False
+C_00,"phase C, 63 pas (rejeu 10 %)",ok,11.3361,10.2958,366.1,365.83,8.126,0.0,1.982,1.98,False
+C_01,"phase C, 63 pas (rejeu 10 %)",ok,10.4512,9.4036,364.98,364.81,8.126,0.0,1.982,1.98,False
+C_02,"phase C, 62 pas (rejeu 10 %)",ok,11.7023,10.7383,365.02,364.58,8.126,0.0,1.982,1.98,False
+C_03,"phase C, 62 pas (rejeu 10 %)",ok,11.7462,10.463,365.24,364.95,8.126,0.0,1.982,1.98,False
+eval_C,évaluation après C,ok,2.8289,2.1016,272.05,271.88,1.311,1.98,0.0,0.0,False

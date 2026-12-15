@@ -1,0 +1,55 @@
+{
+ "ordre_reduction": {
+  "paquets": 257,
+  "unites": 1025,
+  "valeurs_additionnees": 1025,
+  "direct_bits": "000000000000f03f",
+  "ordonne_bits": "000000000000f03f",
+  "groupe_bits": "fe0100000000f03f",
+  "ordonne_egal_direct": true,
+  "groupe_egal_direct": false
+ },
+ "garde_disque": {
+  "refuse": true,
+  "compute_appele": false,
+  "unites_en_attente": 200,
+  "parties_ecrites": 0,
+  "requis_octets": 1600,
+  "disponible_octets": 1000,
+  "max_unites": 125,
+  "demande": 200
+ },
+ "gros_paquet": {
+  "unites": 5000,
+  "paquets": 1,
+  "max_paquet_unites": 5000,
+  "min_paquet_unites": 5000,
+  "fichiers_de_parties": 1,
+  "pic_rss_Mo": 238.342144,
+  "capacite_contextes_par_paquet": 64114,
+  "capacite_info": {
+   "cap_ceiling": 4640000000,
+   "mem_limit": 5699862528,
+   "limit_add": 4401657856,
+   "usable": 4267440128,
+   "fit": 64114
+  },
+  "decl_mem_bpu": 66560
+ },
+ "fonctions_etape_vs_origine": {
+  "A": {
+   "identique": true,
+   "max_abs_diff": 0.0
+  },
+  "B": {
+   "identique": true,
+   "max_abs_diff": 0.0
+  },
+  "C": {
+   "identique": true,
+   "max_abs_diff": 0.0
+  },
+  "steps": 8
+ },
+ "garde_octets": 5800000000
+}

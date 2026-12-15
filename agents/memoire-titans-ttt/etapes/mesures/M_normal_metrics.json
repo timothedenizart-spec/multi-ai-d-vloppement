@@ -1,0 +1,12 @@
+{
+ "axe": "M",
+ "mode": "normal",
+ "n_ctx": 512,
+ "records_bytes": 2363392,
+ "wall_s": 4.876082420349121,
+ "energy_sum_bits": "b288c9b868043240",
+ "records_sha256": "545e03b86f2087edb5fb0560b4eabbe8c357ada470d9376f1193ed83d701c562",
+ "vmhwm_bytes": 378327040,
+ "ru_maxrss_bytes": 378327040,
+ "rss_end_bytes": 364060672
+}

@@ -1,0 +1,37 @@
+{
+ "garde_octets": 5800000000,
+ "budget_gouverneur_octets": 4640000000,
+ "bpu_declare_octets": 66560,
+ "record_disque_octets": 4616,
+ "gros_paquet_info": {
+  "unites": 5000,
+  "paquets": 1,
+  "max_paquet_unites": 5000,
+  "min_paquet_unites": 5000,
+  "fichiers_de_parties": 1,
+  "pic_rss_Mo": 238.342144,
+  "capacite_contextes_par_paquet": 64114,
+  "capacite_info": {
+   "cap_ceiling": 4640000000,
+   "mem_limit": 5699862528,
+   "limit_add": 4401657856,
+   "usable": 4267440128,
+   "fit": 64114
+  },
+  "decl_mem_bpu": 66560
+ },
+ "essai_4096": {
+  "contextes": 4096,
+  "paquets": 1,
+  "pic_RSS_Mo": 730.959872,
+  "temps_s": 58.251637391998884,
+  "sortie_disque_Mo": 18.907136,
+  "bpu_effectif_octets": 109345,
+  "octets_par_contexte_mesures": 99411.0
+ },
+ "budget_utile_octets": 4182009856.0,
+ "capacite_contextes_par_paquet_declare": 62830,
+ "capacite_contextes_par_paquet_effectif": 38246,
+ "disque_disponible_mesure_octets": 9836814336,
+ "capacite_contextes_sur_disque": 2131025
+}
