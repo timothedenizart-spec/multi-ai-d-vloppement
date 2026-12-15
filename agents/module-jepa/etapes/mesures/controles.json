@@ -1,0 +1,83 @@
+{
+ "ordre_reduction": {
+  "termes": 1025,
+  "paquets": 257,
+  "fichiers_de_parties": 1,
+  "direct_bits": "3ff0000000000000",
+  "ordonne_bits": "3ff0000000000000",
+  "naif_groupe_bits": "3ff00000000001fe",
+  "ordonne_identique_au_direct": true,
+  "naif_groupe_different": true,
+  "fichier_unique": true
+ },
+ "garde_disque": {
+  "accepte_2000": {
+   "accepte": true,
+   "unites": 2000,
+   "paquets": 1,
+   "paquet_max_unites": 2000,
+   "fichiers_de_parties": 1,
+   "octets_sortie": 544000,
+   "sha_sortie": "8edbb4bf411b6a3c67206b4dc4d57501cdf7bf4373e3223a6cd2dd6289956250",
+   "sha_attendu": "8edbb4bf411b6a3c67206b4dc4d57501cdf7bf4373e3223a6cd2dd6289956250",
+   "gros_paquet_unique": true,
+   "sha_identique": true
+  },
+  "refuse_2001": {
+   "accepte": false,
+   "erreur": "DiskLimitExceeded",
+   "message": "Garde-fou disque: 544272 octets de résultats requis, 544000 disponibles (272 octets/unité, max 2000 unités).",
+   "required_bytes": 544272,
+   "available_bytes": 544000,
+   "max_units": 2000,
+   "units_requested": 2001,
+   "pending_units": 2001,
+   "file_intacte": 2001,
+   "parties_ecrites": 0,
+   "fichiers_parti_ecrits": 0,
+   "refuse_avant_calcul": true
+  }
+ },
+ "garde_memoire_seuil_reduit": {
+  "seuil_garde_bytes": 120000000,
+  "statut": "guard_killed",
+  "failed_stage": "alloc",
+  "pic_enfant_bytes": 301764608,
+  "tue_par_garde": true,
+  "exitcode": -9,
+  "garde_interne_declenchee": false,
+  "sortie_absente": true,
+  "garde_ok": true
+ },
+ "reprise_generique": {
+  "premiere_passe_ok": true,
+  "resumed": [
+   "emit_a",
+   "emit_b"
+  ],
+  "etapes_sautees": [
+   "emit_a",
+   "emit_b"
+  ],
+  "derniere_etape_ok": true,
+  "valeur_finale": 6,
+  "reprise_ok": true
+ },
+ "invariance_paquets_forces": {
+  "encodage_cible": {
+   "paquets_forces": 4,
+   "paquet_max_unites": 2,
+   "paquets_naturels": 1,
+   "paquet_naturel_max_unites": 8,
+   "identique_bits_direct": true,
+   "max_abs_diff": 0.0
+  },
+  "prediction_latente": {
+   "paquets_forces": 3,
+   "paquet_max_unites": 3,
+   "z_hats_identique_bits": true,
+   "z_pool_identique_bits": true,
+   "max_abs_diff": 0.0
+  }
+ }
+}

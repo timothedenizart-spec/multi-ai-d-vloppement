@@ -1,0 +1,10 @@
+{
+ "run_dir": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique",
+ "targets": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique/ckpt/encode_targets/targets.npy",
+ "z_hats": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique/ckpt/predict_latents/z_hats.npy",
+ "z_pool": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique/ckpt/predict_latents/z_pool.npy",
+ "latent_loss": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique/ckpt/predict_latents/latent_loss.json",
+ "whitening": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique/ckpt/whiten_init/whitening.npy",
+ "eval": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique/ckpt/coop_eval/eval.json",
+ "final_state": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique/ckpt/coop_whiten_06/state.pt"
+}

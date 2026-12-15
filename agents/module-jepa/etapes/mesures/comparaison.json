@@ -1,0 +1,249 @@
+{
+ "date": "2026-12-15T21:39:47Z",
+ "direct_dir": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/direct",
+ "staged_run_dir": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique",
+ "elements": {
+  "targets": {
+   "identique_bits": true,
+   "max_abs_diff": 0.0,
+   "shape": [
+    256,
+    3,
+    16,
+    48
+   ],
+   "dtype": "float32",
+   "sha256_direct": "aec56510f8f38f85692b7e27677f58904982569e01403f58d927475f997250e4",
+   "sha256_etapes": "aec56510f8f38f85692b7e27677f58904982569e01403f58d927475f997250e4"
+  },
+  "z_hats": {
+   "identique_bits": true,
+   "max_abs_diff": 0.0,
+   "shape": [
+    256,
+    3,
+    16,
+    48
+   ],
+   "dtype": "float32",
+   "sha256_direct": "d1dc30d79a6c2f0f9920b449531f28f70c0c5228d1acbaf1b55c21a6bf3a1d67",
+   "sha256_etapes": "d1dc30d79a6c2f0f9920b449531f28f70c0c5228d1acbaf1b55c21a6bf3a1d67"
+  },
+  "z_pool": {
+   "identique_bits": true,
+   "max_abs_diff": 0.0,
+   "shape": [
+    256,
+    16,
+    48
+   ],
+   "dtype": "float32",
+   "sha256_direct": "246e9a2079e5d4d42a88664a392d3dbfe644043f55e006b992dda5c373dc18d9",
+   "sha256_etapes": "246e9a2079e5d4d42a88664a392d3dbfe644043f55e006b992dda5c373dc18d9"
+  },
+  "whitening": {
+   "identique_bits": true,
+   "max_abs_diff": 0.0,
+   "shape": [
+    2352
+   ],
+   "dtype": "float32",
+   "sha256_direct": "0f53dd4c85b3d1cff859f93dee1d361a98eb7314635b9420ccf2b5ee67459112",
+   "sha256_etapes": "0f53dd4c85b3d1cff859f93dee1d361a98eb7314635b9420ccf2b5ee67459112"
+  }
+ },
+ "scalaires": {
+  "latent_loss": {
+   "champs": {
+    "cos": {
+     "direct": 0.9802212715148926,
+     "etapes": 0.9802212715148926,
+     "ecart": 0.0,
+     "identique": true
+    },
+    "cov": {
+     "direct": 0.00661623477935791,
+     "etapes": 0.00661623477935791,
+     "ecart": 0.0,
+     "identique": true
+    },
+    "total": {
+     "direct": 17.500621795654297,
+     "etapes": 17.500621795654297,
+     "ecart": 0.0,
+     "identique": true
+    },
+    "var": {
+     "direct": 1.6517753601074219,
+     "etapes": 1.6517753601074219,
+     "ecart": 0.0,
+     "identique": true
+    }
+   },
+   "identique": true
+  },
+  "eval": {
+   "champs": {
+    "bpc": {
+     "direct": 5.532069192026166,
+     "etapes": 5.532069192026166,
+     "ecart": 0.0,
+     "identique": true
+    },
+    "loss_nats_per_token": {
+     "direct": 6.053880371153355,
+     "etapes": 6.053880371153355,
+     "ecart": 0.0,
+     "identique": true
+    },
+    "n_tokens": {
+     "direct": 524288,
+     "etapes": 524288,
+     "ecart": 0.0,
+     "identique": true
+    },
+    "nats_sum": {
+     "direct": 3173976.83203125,
+     "etapes": 3173976.83203125,
+     "ecart": 0.0,
+     "identique": true
+    },
+    "step": {
+     "direct": 6,
+     "etapes": 6,
+     "ecart": 0.0,
+     "identique": true
+    }
+   },
+   "identique": true
+  },
+  "pas_entrainement": {
+   "champs": {
+    "pas_1": {
+     "direct": {
+      "loss_lm": 6.234139442443848,
+      "loss_aux": 17.769811630249023,
+      "grad_scale": 0.5394114770481429,
+      "gnorm_lm": 3.646387877813926,
+      "gnorm_aux": 3.3799687557338376
+     },
+     "etapes": {
+      "loss_lm": 6.234139442443848,
+      "loss_aux": 17.769811630249023,
+      "grad_scale": 0.5394114770481429,
+      "gnorm_lm": 3.646387877813926,
+      "gnorm_aux": 3.3799687557338376
+     },
+     "ecart": 0.0,
+     "identique": true
+    },
+    "pas_2": {
+     "direct": {
+      "loss_lm": 6.216749668121338,
+      "loss_aux": 17.38253402709961,
+      "grad_scale": 0.5078445487383887,
+      "gnorm_lm": 3.634851190919361,
+      "gnorm_aux": 3.578704546449528
+     },
+     "etapes": {
+      "loss_lm": 6.216749668121338,
+      "loss_aux": 17.38253402709961,
+      "grad_scale": 0.5078445487383887,
+      "gnorm_lm": 3.634851190919361,
+      "gnorm_aux": 3.578704546449528
+     },
+     "ecart": 0.0,
+     "identique": true
+    },
+    "pas_3": {
+     "direct": {
+      "loss_lm": 6.2034173011779785,
+      "loss_aux": 17.41863250732422,
+      "grad_scale": 0.5119552889026289,
+      "gnorm_lm": 3.7967431780758774,
+      "gnorm_aux": 3.7080808230481996
+     },
+     "etapes": {
+      "loss_lm": 6.2034173011779785,
+      "loss_aux": 17.41863250732422,
+      "grad_scale": 0.5119552889026289,
+      "gnorm_lm": 3.7967431780758774,
+      "gnorm_aux": 3.7080808230481996
+     },
+     "ecart": 0.0,
+     "identique": true
+    },
+    "pas_4": {
+     "direct": {
+      "loss_lm": 6.161693096160889,
+      "loss_aux": 17.56711196899414,
+      "grad_scale": 0.45506207413620214,
+      "gnorm_lm": 3.567658629301392,
+      "gnorm_aux": 3.9199691998871957
+     },
+     "etapes": {
+      "loss_lm": 6.161693096160889,
+      "loss_aux": 17.56711196899414,
+      "grad_scale": 0.45506207413620214,
+      "gnorm_lm": 3.567658629301392,
+      "gnorm_aux": 3.9199691998871957
+     },
+     "ecart": 0.0,
+     "identique": true
+    },
+    "pas_5": {
+     "direct": {
+      "loss_lm": 6.124731540679932,
+      "loss_aux": 16.913684844970703,
+      "grad_scale": 0.3599873212501639,
+      "gnorm_lm": 3.446576899728955,
+      "gnorm_aux": 4.78708095573989
+     },
+     "etapes": {
+      "loss_lm": 6.124731540679932,
+      "loss_aux": 16.913684844970703,
+      "grad_scale": 0.3599873212501639,
+      "gnorm_lm": 3.446576899728955,
+      "gnorm_aux": 4.78708095573989
+     },
+     "ecart": 0.0,
+     "identique": true
+    },
+    "pas_6": {
+     "direct": {
+      "loss_lm": 6.08496618270874,
+      "loss_aux": 16.904224395751953,
+      "grad_scale": 0.29309219079029497,
+      "gnorm_lm": 3.209513432620712,
+      "gnorm_aux": 5.475262619530338
+     },
+     "etapes": {
+      "loss_lm": 6.08496618270874,
+      "loss_aux": 16.904224395751953,
+      "grad_scale": 0.29309219079029497,
+      "gnorm_lm": 3.209513432620712,
+      "gnorm_aux": 5.475262619530338
+     },
+     "ecart": 0.0,
+     "identique": true
+    }
+   },
+   "identique": true
+  }
+ },
+ "poids": {
+  "step_direct": 6,
+  "step_etapes": 6,
+  "step_identique": true,
+  "nb_tenseurs": 74,
+  "nb_valeurs": 344656,
+  "tous_identiques_bits": true,
+  "ecart_max": 0.0,
+  "tenseurs_differents": {},
+  "parties_comparees": [
+   "lm",
+   "jepa"
+  ]
+ },
+ "tout_identique": true
+}

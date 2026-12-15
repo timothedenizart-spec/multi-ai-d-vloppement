@@ -1,0 +1,15 @@
+stage_id,index,label,status,resumed,wall_s,compute_s,child_peak_rss,vmhwm,rss_start,rss_end,input_bytes,output_bytes,freed_bytes,alloc_bytes,packets,units_total,max_packet_units,min_packet_units,part_files,disk_output_bytes,disk_peak_bytes,disk_guard_enabled,oom_retries,exitcode,guard_tripped
+prepare_data,0,"lots fixes d'evaluation, d'entrainement et de blanchiment",ok,False,3.9201,3.0487,315285504,315285504,41979904,306900992,0,4591491,0,67108864,0,0,0,0,0,0,0,False,0,0,False
+init,1,initialisation LM + JEPA + AdamW,ok,False,6.7312,4.1792,392642560,392310784,42098688,392310784,771,1223703,0,7133952,0,0,0,0,0,0,0,False,0,0,False
+whiten_init,2,blanchiment initial par paquets (256 fenetres),ok,False,7.2523,5.3315,451395584,451387392,42012672,451387392,1488794,1233239,0,67108864,1,16,16,16,1,147456,225552,True,0,0,False
+encode_targets,3,encodage cible des lots d'evaluation par paquets,ok,False,8.2606,6.7285,445284352,445034496,41799680,434315264,5451674,2359424,0,67108864,2,256,244,12,1,2359296,2437392,True,0,0,False
+predict_latents,4,prediction latente + perte latente par paquets,ok,False,8.3447,6.6212,464908288,464613376,42106880,458309632,7811098,3146101,0,67108864,2,256,244,12,1,3145728,3223824,True,0,0,False
+coop_step_00,5,"cooperation avec le LM : pas 0 (aux_sh, gradients equilibres)",ok,False,6.2564,4.6393,483516416,483205120,42127360,470888448,99971,3408282,1223703,67108864,1,4,4,4,1,9216,87312,True,0,0,False
+coop_step_01,6,"cooperation avec le LM : pas 1 (aux_sh, gradients equilibres)",ok,False,5.3065,3.8402,484995072,484659200,41984000,472313856,99971,3408282,3408282,67108864,1,4,4,4,1,9216,87312,True,0,0,False
+coop_step_02,7,"cooperation avec le LM : pas 2 (aux_sh, gradients equilibres)",ok,False,4.9537,3.4229,485068800,484704256,41975808,472391680,99971,3408282,3408282,67108864,1,4,4,4,1,9216,87312,True,0,0,False
+coop_whiten_03,8,blanchiment periodique apres le pas 3,ok,False,5.5613,3.8561,451817472,451813376,41955328,451813376,265091,3417818,3408282,67108864,1,16,16,16,1,147456,225552,True,0,0,False
+coop_step_03,9,"cooperation avec le LM : pas 3 (aux_sh, gradients equilibres)",ok,False,7.2922,5.9932,486039552,485855232,42029056,473358336,99971,3408282,3408282,67108864,1,4,4,4,1,9216,87312,True,0,0,False
+coop_step_04,10,"cooperation avec le LM : pas 4 (aux_sh, gradients equilibres)",ok,False,9.0891,7.3505,485429248,485081088,42074112,472748032,99971,3408282,3408282,67108864,1,4,4,4,1,9216,87312,True,0,0,False
+coop_step_05,11,"cooperation avec le LM : pas 5 (aux_sh, gradients equilibres)",ok,False,10.4804,8.6425,486199296,485806080,42041344,473526272,99971,3408282,3408282,67108864,1,4,4,4,1,9216,87312,True,0,0,False
+coop_whiten_06,12,blanchiment periodique apres le pas 6,ok,False,7.3062,4.9484,451538944,451534848,42061824,451534848,265091,3417818,3408282,67108864,1,16,16,16,1,147456,225552,True,0,0,False
+coop_eval,13,evaluation conjointe par paquets (somme float64 ordonnee),ok,False,10.6721,8.968,452550656,452550656,42065920,435527680,7636253,136,0,67108864,1,256,256,256,1,4096,82192,True,0,0,False

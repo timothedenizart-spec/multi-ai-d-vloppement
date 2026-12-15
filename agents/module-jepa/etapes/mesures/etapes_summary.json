@@ -1,0 +1,117 @@
+{
+ "run_dir": "/workspace/chats/458285147d04105abf3be3c6/agents/module-jepa/etapes/runs/etapes_brique",
+ "guard_bytes": 5800000000,
+ "plafond_paquets_bytes": 4640000000,
+ "n_stages": 14,
+ "n_stages_ok": 14,
+ "failed_stage": null,
+ "wall_total_s": 101.78,
+ "somme_wall_stages_s": 101.427,
+ "somme_compute_s": 77.57,
+ "pic_enfant_max_bytes": 486199296,
+ "pic_enfant_max_stage": "coop_step_05",
+ "pic_parent_bytes": 43028480,
+ "pic_global_bytes": 486199296,
+ "marge_sous_garde_bytes": 5313800704,
+ "marge_sous_ooms_604go_bytes": 5553800704,
+ "stages": [
+  {
+   "stage_id": "prepare_data",
+   "status": "ok",
+   "wall_s": 3.9201,
+   "compute_s": 3.0487,
+   "child_peak_rss": 315285504
+  },
+  {
+   "stage_id": "init",
+   "status": "ok",
+   "wall_s": 6.7312,
+   "compute_s": 4.1792,
+   "child_peak_rss": 392642560
+  },
+  {
+   "stage_id": "whiten_init",
+   "status": "ok",
+   "wall_s": 7.2523,
+   "compute_s": 5.3315,
+   "child_peak_rss": 451395584
+  },
+  {
+   "stage_id": "encode_targets",
+   "status": "ok",
+   "wall_s": 8.2606,
+   "compute_s": 6.7285,
+   "child_peak_rss": 445284352
+  },
+  {
+   "stage_id": "predict_latents",
+   "status": "ok",
+   "wall_s": 8.3447,
+   "compute_s": 6.6212,
+   "child_peak_rss": 464908288
+  },
+  {
+   "stage_id": "coop_step_00",
+   "status": "ok",
+   "wall_s": 6.2564,
+   "compute_s": 4.6393,
+   "child_peak_rss": 483516416
+  },
+  {
+   "stage_id": "coop_step_01",
+   "status": "ok",
+   "wall_s": 5.3065,
+   "compute_s": 3.8402,
+   "child_peak_rss": 484995072
+  },
+  {
+   "stage_id": "coop_step_02",
+   "status": "ok",
+   "wall_s": 4.9537,
+   "compute_s": 3.4229,
+   "child_peak_rss": 485068800
+  },
+  {
+   "stage_id": "coop_whiten_03",
+   "status": "ok",
+   "wall_s": 5.5613,
+   "compute_s": 3.8561,
+   "child_peak_rss": 451817472
+  },
+  {
+   "stage_id": "coop_step_03",
+   "status": "ok",
+   "wall_s": 7.2922,
+   "compute_s": 5.9932,
+   "child_peak_rss": 486039552
+  },
+  {
+   "stage_id": "coop_step_04",
+   "status": "ok",
+   "wall_s": 9.0891,
+   "compute_s": 7.3505,
+   "child_peak_rss": 485429248
+  },
+  {
+   "stage_id": "coop_step_05",
+   "status": "ok",
+   "wall_s": 10.4804,
+   "compute_s": 8.6425,
+   "child_peak_rss": 486199296
+  },
+  {
+   "stage_id": "coop_whiten_06",
+   "status": "ok",
+   "wall_s": 7.3062,
+   "compute_s": 4.9484,
+   "child_peak_rss": 451538944
+  },
+  {
+   "stage_id": "coop_eval",
+   "status": "ok",
+   "wall_s": 10.6721,
+   "compute_s": 8.968,
+   "child_peak_rss": 452550656
+  }
+ ]
+}

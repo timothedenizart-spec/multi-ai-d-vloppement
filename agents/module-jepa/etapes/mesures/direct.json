@@ -1,0 +1,118 @@
+{
+ "mode": "direct",
+ "config": {
+  "arm": "aux_sh",
+  "seed": 0,
+  "batch": 16,
+  "ctx": 128,
+  "split": 64,
+  "seg": 8,
+  "horizons": [
+   1,
+   4,
+   8
+  ],
+  "d_model": 88,
+  "n_layer": 2,
+  "n_head": 4,
+  "d_latent": 48,
+  "lr": 0.003,
+  "wd": 0.01,
+  "warmup": 100,
+  "steps": 6,
+  "whiten_every": 3,
+  "lam": 0.1,
+  "ema": 0.996,
+  "var_coef": 10.0,
+  "cov_coef": 0.4,
+  "reg_pool": true,
+  "grad_balance": true,
+  "aux_grad_ratio": 0.5,
+  "eval_batches": 256,
+  "eval_batch": 16,
+  "eval_seed": 12345,
+  "whiten_batch": 16
+ },
+ "prepared": "/workspace/chats/458285147d04105abf3be3c6/data/prepared",
+ "wall_s": 21.8786,
+ "compute_s": 19.6485,
+ "peak_rss_bytes": 649674752,
+ "vmhwm_bytes": 649674752,
+ "lam_min_initial": 0.05000000074505806,
+ "lam_max_initial": 1.07386314868927,
+ "lam_apres_pas": [
+  [
+   0.05000000074505806,
+   0.9898480772972107
+  ],
+  [
+   0.05000000074505806,
+   0.6478967070579529
+  ]
+ ],
+ "latent_loss": {
+  "total": 17.500621795654297,
+  "cos": 0.9802212715148926,
+  "var": 1.6517753601074219,
+  "cov": 0.00661623477935791
+ },
+ "eval": {
+  "loss_nats_per_token": 6.053880371153355,
+  "nats_sum": 3173976.83203125,
+  "n_tokens": 524288,
+  "bpc": 5.532069192026166,
+  "step": 6
+ },
+ "eval_loss_normal": 6.053880371153355,
+ "eval_identique_a_la_boucle": true,
+ "steps": [
+  {
+   "step": 1,
+   "loss_lm": 6.234139442443848,
+   "loss_aux": 17.769811630249023,
+   "grad_scale": 0.5394114770481429,
+   "gnorm_lm": 3.646387877813926,
+   "gnorm_aux": 3.3799687557338376
+  },
+  {
+   "step": 2,
+   "loss_lm": 6.216749668121338,
+   "loss_aux": 17.38253402709961,
+   "grad_scale": 0.5078445487383887,
+   "gnorm_lm": 3.634851190919361,
+   "gnorm_aux": 3.578704546449528
+  },
+  {
+   "step": 3,
+   "loss_lm": 6.2034173011779785,
+   "loss_aux": 17.41863250732422,
+   "grad_scale": 0.5119552889026289,
+   "gnorm_lm": 3.7967431780758774,
+   "gnorm_aux": 3.7080808230481996
+  },
+  {
+   "step": 4,
+   "loss_lm": 6.161693096160889,
+   "loss_aux": 17.56711196899414,
+   "grad_scale": 0.45506207413620214,
+   "gnorm_lm": 3.567658629301392,
+   "gnorm_aux": 3.9199691998871957
+  },
+  {
+   "step": 5,
+   "loss_lm": 6.124731540679932,
+   "loss_aux": 16.913684844970703,
+   "grad_scale": 0.3599873212501639,
+   "gnorm_lm": 3.446576899728955,
+   "gnorm_aux": 4.78708095573989
+  },
+  {
+   "step": 6,
+   "loss_lm": 6.08496618270874,
+   "loss_aux": 16.904224395751953,
+   "grad_scale": 0.29309219079029497,
+   "gnorm_lm": 3.209513432620712,
+   "gnorm_aux": 5.475262619530338
+  }
+ ]
+}
