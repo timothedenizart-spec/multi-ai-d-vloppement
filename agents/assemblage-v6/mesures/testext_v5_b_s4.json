@@ -1,0 +1,12 @@
+{
+  "arm": "b",
+  "seed": 4,
+  "source": "v5_b_s4.pt",
+  "test_bpc_ext": 1.8998961382975035,
+  "test_ext_tokens": 40620,
+  "test_ext_phrases": 462,
+  "test_ext_chars": 115610,
+  "seconds": 3.9841084480285645,
+  "peak_rss_gib": 1.0895347595214844,
+  "peak_rss_gib_proc": 1.1631317138671875
+}
