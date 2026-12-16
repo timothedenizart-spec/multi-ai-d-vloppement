@@ -1,0 +1,19 @@
+palier,partie,groupe,recette,graines,pas,lr,lot,ram_mesuree,source,seuil_test_elargi_bpc,cout_estime
+1,socle,1,"BPE 1024 dim 48 seq 128, 12 couches, 605538 p",3,2800,2e-3,64,1051 Mo direct / 622 Mo par etapes,socle-e1,ref 1.941773,~35 min
+1,tokenisation (r1),1,"BPE sur 3M caracteres, paquets 2M",3,0,0,0,1404 -> 1031 Mo,r1-tokenisation,n/a,~5 min
+1,coeur (r2),1,"lot effectif 1024 par accumulation",3,0,0,1024,487 Mo (direct 3580 Mo pour 512),r2-architecture,n/a,~10 min
+1,reseau 350,1,"350x4096 = 1433600 neurones, specialistes 99 o / 8 liens",3,0,0,0,2.82 Go -> 451 Mo ; selection 3.19 Go -> 279 Mo,reseau-350-couches,n/a,~5 s par passe
+1,regles (r5),1,"5267 regles n-grammes sans gradient",3,0,0,0,292 Mo,r5,n/a,~1 min
+1,memoire (Titans+TTT),1,"rejeu A->B->C, titans_rejeu10",3,0,0,0,341-405 Mo ; ~38000 contextes/paquet,memoire-titans-ttt,n/a,~10 min
+1,sequences longues (s1),1,"14 blocs x 200 pas",3,0,0,0,955 -> 722 Mo ; max 3712 jetons,essaim-s1,n/a,~10 min
+1,JEPA,1,"cible latente aux_sh, 14 etapes",3,0,0,0,650 -> 486 Mo,module-jepa,n/a,~10 min
+1,pont MLP dense 384,1,"etat cache, portes a 0, sans cle ni memoire",3,0,0,0,~1.24 Gio pic,assemblage-v6,delta >= 2 SE apparies,~15 min
+2,socle+r1,pair,"rejeu 20% + distillation 1-par-1 + lr diff 10x",3,"400 geles + 600 conjoints",3e-3,64,~1.5 Gio,assemblage-v5,delta >= 2 SE apparies,~10-15 min
+2,socle+r2,pair,"rejeu 20% + distillation 1-par-1 + lr diff 10x",3,"400 geles + 600 conjoints",3e-3,64,~1.5 Gio,assemblage-v5,delta >= 2 SE apparies,~10-15 min
+2,socle+reseau,pair,"rejeu 20% + distillation 1-par-1 + lr diff 10x",3,"400 geles + 600 conjoints",3e-3,64,~2 Gio,assemblage-v5,delta >= 2 SE apparies,~15 min
+2,socle+memoire,pair,"rejeu 20% + distillation 1-par-1 + lr diff 10x",3,"400 geles + 600 conjoints",3e-3,64,~1.5 Gio,assemblage-v5,delta >= 2 SE apparies,~10-15 min
+2,socle+regles,pair,"rejeu 20% + distillation 1-par-1 + lr diff 10x",3,"400 geles + 600 conjoints",3e-3,64,~1.5 Gio,assemblage-v5,delta >= 2 SE apparies,~10-15 min
+4,groupe 4 par 4,4,"liaison par paire + liaison de groupe",3,"400 geles + 600 conjoints",3e-3,64,"borne 5.80 Go",assemblage-v3,delta >= 2 SE apparies,x2 du palier 2
+8,groupe 8 par 8,8,"meme schema",3,"400 geles + 600 conjoints",3e-3,64,"reseau 8x par paquets : 18.07 Go de poids -> ~490 Mo",paquets-calcul,delta >= 2 SE apparies,x2 du palier 4
+16,groupe 16 par 16,16,"meme schema",3,"400 geles + 600 conjoints",3e-3,64,"disque 36.15 Go refuse",paquets-calcul,delta >= 2 SE apparies,borne disque
+conjoint,final,tous,"tout degelé, supervise par le palier precedent",5,1000,1.5e-3,64,"pic 1.235 Gio observe",assemblage-v6,delta >= 2 SE apparies,~60 min
