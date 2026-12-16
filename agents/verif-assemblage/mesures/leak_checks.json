@@ -1,0 +1,54 @@
+{
+  "rebuilt_test_ext_sha_matches_published": true,
+  "rebuilt_test_ext_sha256": "1ee1481996335e327ba8a84088218603fc75c02f763a1427f05c20d96c6fe4c8",
+  "datasets": {
+    "test_large_v3": {
+      "phrases": 275,
+      "tokens": 24827,
+      "chars": 69981,
+      "unique_lines": 275,
+      "lines_in_val_txt": 275,
+      "lines_in_train_txt_substring": 12,
+      "tokens_in_train_txt_substring": 140,
+      "pct_tokens_leaked_from_train": 0.564,
+      "lines_in_test_large": 275,
+      "lines_in_test_ext": 0,
+      "lines_overlapping_val_sub256_windows": 27
+    },
+    "test_ext_v6": {
+      "phrases": 462,
+      "tokens": 40620,
+      "chars": 115610,
+      "unique_lines": 462,
+      "lines_in_val_txt": 462,
+      "lines_in_train_txt_substring": 0,
+      "tokens_in_train_txt_substring": 0,
+      "pct_tokens_leaked_from_train": 0.0,
+      "lines_in_test_large": 0,
+      "lines_in_test_ext": 462,
+      "lines_overlapping_val_sub256_windows": 0
+    },
+    "e10_test": {
+      "phrases": 40,
+      "tokens": 550,
+      "chars": 1620,
+      "unique_lines": 40,
+      "lines_in_val_txt": 0,
+      "lines_in_train_txt_substring": 0,
+      "tokens_in_train_txt_substring": 0,
+      "pct_tokens_leaked_from_train": 0.0,
+      "lines_in_test_large": 0,
+      "lines_in_test_ext": 0,
+      "lines_overlapping_val_sub256_windows": 0
+    }
+  },
+  "test_large_matches_prepare_v3_selection": true,
+  "val_lines_len20": 5505,
+  "val_lines_unique_len20": 5479,
+  "val_lines_len20_present_in_train_txt": 225,
+  "train_tokens": 4603786,
+  "val_tokens": 527089,
+  "token_batch_uses_only_train_ids": true,
+  "test_ext_included_in_val_full": true,
+  "test_large_included_in_val_full": true
+}

@@ -1,0 +1,55 @@
+{
+  "b": {
+    "joint_base_params_with_ce_key_grad": 14,
+    "grad_norms_ce_key": {
+      "emb": 0.0019422388868406415,
+      "memory": 0.0036863544955849648,
+      "head": null
+    },
+    "frozen_max_base_grad_abs": 0.0,
+    "frozen_max_base_param_change": 0.0,
+    "frozen_max_bridge_param_change": 0.0030416250228881836,
+    "base_requires_grad": [
+      false,
+      false,
+      false
+    ]
+  },
+  "d": {
+    "joint_base_params_with_ce_key_grad": 14,
+    "grad_norms_ce_key": {
+      "emb": 0.0019422388868406415,
+      "memory": 0.0036863544955849648,
+      "head": null
+    },
+    "frozen_max_base_grad_abs": 0.0,
+    "frozen_max_base_param_change": 0.0,
+    "frozen_max_bridge_param_change": 0.0030416250228881836,
+    "base_requires_grad": [
+      false,
+      false,
+      false
+    ]
+  },
+  "d_mlp": {
+    "joint_base_params_with_ce_key_grad": 0,
+    "grad_norms_ce_key": null,
+    "frozen_max_base_grad_abs": 0.0,
+    "frozen_max_base_param_change": 0.0,
+    "frozen_max_bridge_param_change": 0.0030292868614196777,
+    "base_requires_grad": [
+      false,
+      false,
+      false
+    ]
+  },
+  "batch_schedule": {
+    "base_train": "steps 1..2800 (seed=seed)",
+    "joint": "start_batch=3600 -> steps 3601..4200, lr socle 1.5e-3, ponts 3e-3",
+    "frozen": "start_batch=2800 -> steps 2801..3600, lr ponts 3e-3, socle frozen",
+    "extend_frozen": "START_BATCH=8000 -> 8001..9200, lr ponts 3e-3, socle frozen",
+    "ctrl_steps": 600,
+    "b_d_base_joint_steps": 600,
+    "b_d_bridge_total_steps": 1400
+  }
+}

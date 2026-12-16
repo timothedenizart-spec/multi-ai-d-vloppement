@@ -1,0 +1,179 @@
+{
+  "ctrl": {
+    "params": {
+      "base": 605538,
+      "key": 0,
+      "memory": 0,
+      "mlp": 0,
+      "spec": 0,
+      "total": 605538
+    },
+    "initial_gates": {},
+    "bridge_params_total": 0,
+    "init_logit_max_abs_diff_vs_base": 0.0,
+    "init_logit_mean_abs_diff_vs_base": 0.0
+  },
+  "b": {
+    "params": {
+      "base": 605538,
+      "key": 17186,
+      "memory": 3074,
+      "mlp": 9457,
+      "spec": 0,
+      "total": 635255
+    },
+    "initial_gates": {
+      "key_gate": 0.0,
+      "memory_gate": 0.0,
+      "mlp_gate_abs_mean": 0.0,
+      "mlp_gate_norm": 0.0,
+      "mlp_gate_numel": 1
+    },
+    "bridge_params_total": 29717,
+    "init_logit_max_abs_diff_vs_base": 0.0,
+    "init_logit_mean_abs_diff_vs_base": 0.0
+  },
+  "d": {
+    "params": {
+      "base": 605538,
+      "key": 17186,
+      "memory": 3074,
+      "mlp": 18816,
+      "spec": 0,
+      "total": 644614
+    },
+    "initial_gates": {
+      "key_gate": 0.0,
+      "memory_gate": 0.0,
+      "mlp_gate_abs_mean": 0.09999999403953552,
+      "mlp_gate_norm": 0.6928203701972961,
+      "mlp_gate_numel": 48
+    },
+    "bridge_params_total": 39076,
+    "init_logit_max_abs_diff_vs_base": 0.020459294319152832,
+    "init_logit_mean_abs_diff_vs_base": 0.0032225623726844788
+  },
+  "d_nokey": {
+    "params": {
+      "base": 605538,
+      "key": 0,
+      "memory": 3074,
+      "mlp": 18816,
+      "spec": 0,
+      "total": 627428
+    },
+    "initial_gates": {
+      "memory_gate": 0.0,
+      "mlp_gate_abs_mean": 0.09999999403953552,
+      "mlp_gate_norm": 0.6928203701972961,
+      "mlp_gate_numel": 48
+    },
+    "bridge_params_total": 21890,
+    "init_logit_max_abs_diff_vs_base": 0.020459294319152832,
+    "init_logit_mean_abs_diff_vs_base": 0.0032225623726844788
+  },
+  "d_nomem": {
+    "params": {
+      "base": 605538,
+      "key": 17186,
+      "memory": 0,
+      "mlp": 18816,
+      "spec": 0,
+      "total": 641540
+    },
+    "initial_gates": {
+      "key_gate": 0.0,
+      "mlp_gate_abs_mean": 0.09999999403953552,
+      "mlp_gate_norm": 0.6928203701972961,
+      "mlp_gate_numel": 48
+    },
+    "bridge_params_total": 36002,
+    "init_logit_max_abs_diff_vs_base": 0.01692962646484375,
+    "init_logit_mean_abs_diff_vs_base": 0.003134711878374219
+  },
+  "d_mlp": {
+    "params": {
+      "base": 605538,
+      "key": 0,
+      "memory": 0,
+      "mlp": 18816,
+      "spec": 0,
+      "total": 624354
+    },
+    "initial_gates": {
+      "mlp_gate_abs_mean": 0.09999999403953552,
+      "mlp_gate_norm": 0.6928203701972961,
+      "mlp_gate_numel": 48
+    },
+    "bridge_params_total": 18816,
+    "init_logit_max_abs_diff_vs_base": 0.022852659225463867,
+    "init_logit_mean_abs_diff_vs_base": 0.0030264193192124367
+  },
+  "w8": {
+    "params": {
+      "base": 605538,
+      "key": 17186,
+      "memory": 3074,
+      "mlp": 968,
+      "spec": 0,
+      "total": 626766
+    },
+    "initial_gates": {
+      "key_gate": 0.0,
+      "memory_gate": 0.0,
+      "mlp_gate_abs_mean": 0.09999999403953552,
+      "mlp_gate_norm": 0.6928203701972961,
+      "mlp_gate_numel": 48
+    },
+    "bridge_params_total": 21228,
+    "init_logit_max_abs_diff_vs_base": 0.026015400886535645,
+    "init_logit_mean_abs_diff_vs_base": 0.0027358881197869778
+  },
+  "w96": {
+    "params": {
+      "base": 605538,
+      "key": 17186,
+      "memory": 3074,
+      "mlp": 9504,
+      "spec": 0,
+      "total": 635302
+    },
+    "initial_gates": {
+      "key_gate": 0.0,
+      "memory_gate": 0.0,
+      "mlp_gate_abs_mean": 0.09999999403953552,
+      "mlp_gate_norm": 0.6928203701972961,
+      "mlp_gate_numel": 48
+    },
+    "bridge_params_total": 29764,
+    "init_logit_max_abs_diff_vs_base": 0.021422982215881348,
+    "init_logit_mean_abs_diff_vs_base": 0.0033753872849047184
+  },
+  "w384": {
+    "params": {
+      "base": 605538,
+      "key": 17186,
+      "memory": 3074,
+      "mlp": 37440,
+      "spec": 0,
+      "total": 663238
+    },
+    "initial_gates": {
+      "key_gate": 0.0,
+      "memory_gate": 0.0,
+      "mlp_gate_abs_mean": 0.09999999403953552,
+      "mlp_gate_norm": 0.6928203701972961,
+      "mlp_gate_numel": 48
+    },
+    "bridge_params_total": 57700,
+    "init_logit_max_abs_diff_vs_base": 0.025676771998405457,
+    "init_logit_mean_abs_diff_vs_base": 0.00312238372862339
+  },
+  "ctrl_equals_base": true,
+  "b_equals_base_at_init": true,
+  "init_mlp_max_abs_diff_vs_d": {
+    "d_nokey": 0.0,
+    "d_nomem": 0.2875624895095825,
+    "d_mlp": 0.28540530800819397
+  }
+}
