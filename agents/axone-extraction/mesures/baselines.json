@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-12-16T20:33:25.448Z",
+  "vocabSize": 1723,
+  "split": {
+    "rule": "par expert : leçon 2 (Que sais-tu sur ...) + leçons supplémentaires tenues à l'écart ; leçons 0,1,3 en entraînement",
+    "trainPositions": 17612,
+    "heldoutPositions": 4735,
+    "heldoutBase2Positions": 3852,
+    "heldoutExtrasPositions": 883,
+    "heldoutContextsSeenInTrain": 0.7894,
+    "heldoutBase2ContextsSeenInTrain": 0.9655,
+    "heldoutExtrasContextsSeenInTrain": 0.0215
+  },
+  "axoneSplit": {
+    "trainingMs": 29646.9,
+    "params": 859459,
+    "expertActiveMicro": 149804,
+    "expertSynapses": 245887,
+    "mainActiveMicro": 82986,
+    "mainSynapses": 147992,
+    "expertUpdates": 5599057,
+    "expertSteps": 70448,
+    "meanExpertSynapseUpdatesPerStep": 79.48,
+    "mainUpdates": 2489035,
+    "mainSteps": 35224,
+    "meanMainSynapseUpdatesPerStep": 70.66,
+    "eval": {
+      "train": {
+        "défaut": {
+          "name": "défaut",
+          "positions": 17612,
+          "lossNats": 0.4122,
+          "bitsPerToken": 0.5947,
+          "accuracy": 0.9988,
+          "top5": 1
+        },
+        "principal seul": {
+          "name": "principal seul",
+          "positions": 17612,
+          "lossNats": 2.1019,
+          "bitsPerToken": 3.0323,
+          "accuracy": 0.9705,
+          "top5": 0.9981
+        },
+        "expert seul": {
+          "name": "expert seul",
+          "positions": 17612,
+          "lossNats": 2.4558,
+          "bitsPerToken": 3.543,
+          "accuracy": 0.9919,
+          "top5": 1
+        }
+      },
+      "heldout": {
+        "défaut": {
+          "name": "défaut",
+          "positions": 4735,
+          "lossNats": 1.963,
+          "bitsPerToken": 2.8321,
+          "accuracy": 0.8215,
+          "top5": 0.8665
+        },
+        "principal seul": {
+          "name": "principal seul",
+          "positions": 4735,
+          "lossNats": 4.0979,
+          "bitsPerToken": 5.912,
+          "accuracy": 0.8129,
+          "top5": 0.8503
+        },
+        "expert seul": {
+          "name": "expert seul",
+          "positions": 4735,
+          "lossNats": 3.4765,
+          "bitsPerToken": 5.0156,
+          "accuracy": 0.8148,
+          "top5": 0.86
+        }
+      },
+      "heldoutBase2": {
+        "défaut": {
+          "name": "défaut",
+          "positions": 3852,
+          "lossNats": 0.7996,
+          "bitsPerToken": 1.1535,
+          "accuracy": 0.9816,
+          "top5": 0.9997
+        },
+        "principal seul": {
+          "name": "principal seul",
+          "positions": 3852,
+          "lossNats": 3.4225,
+          "bitsPerToken": 4.9377,
+          "accuracy": 0.9743,
+          "top5": 0.9834
+        },
+        "expert seul": {
+          "name": "expert seul",
+          "positions": 3852,
+          "lossNats": 2.6131,
+          "bitsPerToken": 3.7699,
+          "accuracy": 0.981,
+          "top5": 1
+        }
+      },
+      "heldoutExtras": {
+        "défaut": {
+          "name": "défaut",
+          "positions": 883,
+          "lossNats": 7.0386,
+          "bitsPerToken": 10.1546,
+          "accuracy": 0.1234,
+          "top5": 0.2854
+        },
+        "principal seul": {
+          "name": "principal seul",
+          "positions": 883,
+          "lossNats": 7.0442,
+          "bitsPerToken": 10.1627,
+          "accuracy": 0.1087,
+          "top5": 0.2695
+        },
+        "expert seul": {
+          "name": "expert seul",
+          "positions": 883,
+          "lossNats": 7.2432,
+          "bitsPerToken": 10.4497,
+          "accuracy": 0.0895,
+          "top5": 0.2492
+        }
+      }
+    }
+  },
+  "ngram": {
+    "order": 4,
+    "trainingMs": 1068.2,
+    "tableEntries": 17400,
+    "train": {
+      "positions": 17612,
+      "lossNats": 0.0948,
+      "bitsPerToken": 0.1368,
+      "accuracy": null,
+      "top5": null
+    },
+    "heldout": {
+      "positions": 4735,
+      "lossNats": 1.4639,
+      "bitsPerToken": 2.112,
+      "accuracy": 0.8013,
+      "top5": 0.8558
+    },
+    "heldoutBase2": {
+      "positions": 3852,
+      "lossNats": 0.1938,
+      "bitsPerToken": 0.2796,
+      "accuracy": null,
+      "top5": null
+    },
+    "heldoutExtras": {
+      "positions": 883,
+      "lossNats": 7.0047,
+      "bitsPerToken": 10.1057,
+      "accuracy": null,
+      "top5": null
+    }
+  },
+  "dense": {
+    "hiddenDim": 512,
+    "params": 882176,
+    "epochs": 4,
+    "lr": 0.35,
+    "trainingMs": 30136,
+    "updates": 14444055,
+    "steps": 70448,
+    "meanWeightUpdatesPerStep": 205,
+    "epochHeldoutSample": [
+      {
+        "epoch": 1,
+        "heldoutSampleCE": 3.4264,
+        "heldoutSampleAcc": 0.5785
+      },
+      {
+        "epoch": 2,
+        "heldoutSampleCE": 2.6595,
+        "heldoutSampleAcc": 0.6848
+      },
+      {
+        "epoch": 3,
+        "heldoutSampleCE": 2.4366,
+        "heldoutSampleAcc": 0.7139
+      },
+      {
+        "epoch": 4,
+        "heldoutSampleCE": 2.3215,
+        "heldoutSampleAcc": 0.7316
+      }
+    ],
+    "train": {
+      "positions": 17612,
+      "lossNats": 0.4396,
+      "bitsPerToken": 0.6342,
+      "accuracy": 0.963
+    },
+    "heldout": {
+      "positions": 4735,
+      "lossNats": 2.2081,
+      "bitsPerToken": 3.1856,
+      "accuracy": 0.7385
+    }
+  }
+}

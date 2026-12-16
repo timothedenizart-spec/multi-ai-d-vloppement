@@ -1,0 +1,360 @@
+{
+  "generatedAt": "2026-12-16T20:27:48.054Z",
+  "setup": {
+    "subsetExperts": [
+      "T-0001",
+      "T-0006",
+      "T-0011",
+      "T-0016",
+      "T-0021",
+      "R-0001",
+      "R-0007",
+      "R-0013",
+      "C-0001",
+      "C-0006",
+      "C-0011",
+      "M-0001",
+      "M-0006",
+      "V-0001",
+      "V-0007"
+    ],
+    "subsetNames": [
+      "Conversation",
+      "Poésie",
+      "Chimie",
+      "Économie",
+      "Technologie",
+      "Logique",
+      "Hypothèses",
+      "Analogies",
+      "JavaScript",
+      "Algorithmes",
+      "API",
+      "Mémoire longue",
+      "Consolidation",
+      "Vérification des faits",
+      "Sécurité des réponses"
+    ],
+    "subsetCount": 15,
+    "vocabSize": 620,
+    "trainLessonsPerExpert": 2,
+    "heldoutLessons": 37,
+    "trainPositions": 2606,
+    "heldoutPositions": 2146,
+    "heldoutRule": "leçon 2 (Que sais-tu sur ...) + leçons supplémentaires ; la réponse de la leçon 2 réutilise le texte knowledge vu ailleurs"
+  },
+  "results": [
+    {
+      "name": "référence (défaut AXONE)",
+      "options": {
+        "name": "référence (défaut AXONE)"
+      },
+      "trainingMs": 2596.2,
+      "wallMs": 3751,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 44011,
+      "mainActiveMicro": 20521,
+      "mainSynapses": 35159,
+      "materializedParams": 175634,
+      "train": {
+        "positions": 2606,
+        "lossNats": 0.449,
+        "bitsPerToken": 0.6478,
+        "accuracy": 0.9977
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 2.0303,
+        "bitsPerToken": 2.929,
+        "accuracy": 0.7707,
+        "top5": 0.8243
+      },
+      "modelReportedLossLast": 0.2458
+    },
+    {
+      "name": "budget réduit : 2 époques expert / 1 principale",
+      "options": {
+        "name": "budget réduit : 2 époques expert / 1 principale",
+        "epochs": 2,
+        "mainEpochs": 1
+      },
+      "trainingMs": 1701.4,
+      "wallMs": 2849.7,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 44026,
+      "mainActiveMicro": 20521,
+      "mainSynapses": 35074,
+      "materializedParams": 175564,
+      "train": {
+        "positions": 2606,
+        "lossNats": 1.0406,
+        "bitsPerToken": 1.5013,
+        "accuracy": 0.9946
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 2.5647,
+        "bitsPerToken": 3.7001,
+        "accuracy": 0.7731,
+        "top5": 0.8267
+      },
+      "modelReportedLossLast": 0.6664
+    },
+    {
+      "name": "budget réduit : 1 époque expert / 1 principale",
+      "options": {
+        "name": "budget réduit : 1 époque expert / 1 principale",
+        "epochs": 1,
+        "mainEpochs": 1
+      },
+      "trainingMs": 939.4,
+      "wallMs": 2060.2,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 43828,
+      "mainActiveMicro": 20521,
+      "mainSynapses": 35074,
+      "materializedParams": 175366,
+      "train": {
+        "positions": 2606,
+        "lossNats": 1.7448,
+        "bitsPerToken": 2.5173,
+        "accuracy": 0.9774
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 3.1548,
+        "bitsPerToken": 4.5514,
+        "accuracy": 0.7526,
+        "top5": 0.8276
+      },
+      "modelReportedLossLast": 2.2105
+    },
+    {
+      "name": "softmax complète (sans échantillonnage)",
+      "options": {
+        "name": "softmax complète (sans échantillonnage)",
+        "sampledSoftmax": false
+      },
+      "trainingMs": 5560.9,
+      "wallMs": 6642,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 44044,
+      "mainActiveMicro": 20470,
+      "mainSynapses": 35382,
+      "materializedParams": 175788,
+      "train": {
+        "positions": 2606,
+        "lossNats": 0.0302,
+        "bitsPerToken": 0.0436,
+        "accuracy": 0.9981
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 1.6392,
+        "bitsPerToken": 2.3649,
+        "accuracy": 0.7707,
+        "top5": 0.8309
+      },
+      "modelReportedLossLast": 0.505
+    },
+    {
+      "name": "tanh désactivé (activation linéaire g*x+b)",
+      "options": {
+        "name": "tanh désactivé (activation linéaire g*x+b)",
+        "useTanh": false
+      },
+      "trainingMs": 2780.6,
+      "wallMs": 3807.3,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 43823,
+      "mainActiveMicro": 20135,
+      "mainSynapses": 34091,
+      "materializedParams": 173606,
+      "train": {
+        "positions": 2606,
+        "lossNats": 0.0391,
+        "bitsPerToken": 0.0564,
+        "accuracy": 0.9958
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 1.6484,
+        "bitsPerToken": 2.3782,
+        "accuracy": 0.7735,
+        "top5": 0.8271
+      },
+      "modelReportedLossLast": 0.0488
+    },
+    {
+      "name": "gain et biais gelés (g=1, b=0)",
+      "options": {
+        "name": "gain et biais gelés (g=1, b=0)",
+        "updateGainBias": false
+      },
+      "trainingMs": 2554,
+      "wallMs": 3577.3,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 44016,
+      "mainActiveMicro": 20521,
+      "mainSynapses": 35175,
+      "materializedParams": 175655,
+      "train": {
+        "positions": 2606,
+        "lossNats": 0.4655,
+        "bitsPerToken": 0.6716,
+        "accuracy": 0.9969
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 2.0463,
+        "bitsPerToken": 2.9522,
+        "accuracy": 0.7707,
+        "top5": 0.8234
+      },
+      "modelReportedLossLast": 0.2492
+    },
+    {
+      "name": "sans mélange du corpus (ordre fixe)",
+      "options": {
+        "name": "sans mélange du corpus (ordre fixe)",
+        "shuffle": false
+      },
+      "trainingMs": 2457.7,
+      "wallMs": 3450.6,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 43985,
+      "mainActiveMicro": 20521,
+      "mainSynapses": 35213,
+      "materializedParams": 175662,
+      "train": {
+        "positions": 2606,
+        "lossNats": 0.4412,
+        "bitsPerToken": 0.6364,
+        "accuracy": 0.9942
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 2.0252,
+        "bitsPerToken": 2.9218,
+        "accuracy": 0.7749,
+        "top5": 0.822
+      },
+      "modelReportedLossLast": 0.242
+    },
+    {
+      "name": "capacité réduite à 4 096",
+      "options": {
+        "name": "capacité réduite à 4 096",
+        "capacityExpert": 4096,
+        "capacityMain": 4096
+      },
+      "trainingMs": 2976.2,
+      "wallMs": 4186.3,
+      "expertActiveMicro": 22314,
+      "expertSynapses": 43643,
+      "mainActiveMicro": 4074,
+      "mainSynapses": 32706,
+      "materializedParams": 129125,
+      "train": {
+        "positions": 2606,
+        "lossNats": 0.3971,
+        "bitsPerToken": 0.573,
+        "accuracy": 0.9977
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 1.9584,
+        "bitsPerToken": 2.8254,
+        "accuracy": 0.7717,
+        "top5": 0.8047
+      },
+      "modelReportedLossLast": 0.2563
+    },
+    {
+      "name": "capacité réduite à 16 384",
+      "options": {
+        "name": "capacité réduite à 16 384",
+        "capacityExpert": 16384,
+        "capacityMain": 16384
+      },
+      "trainingMs": 2939.8,
+      "wallMs": 4095.1,
+      "expertActiveMicro": 26200,
+      "expertSynapses": 43928,
+      "mainActiveMicro": 11681,
+      "mainSynapses": 34562,
+      "materializedParams": 154252,
+      "train": {
+        "positions": 2606,
+        "lossNats": 0.431,
+        "bitsPerToken": 0.6219,
+        "accuracy": 0.9977
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 2.0066,
+        "bitsPerToken": 2.8949,
+        "accuracy": 0.7703,
+        "top5": 0.8155
+      },
+      "modelReportedLossLast": 0.2489
+    },
+    {
+      "name": "softmax échantillonnée sans négatifs durs (0 dur, 4 aléatoires)",
+      "options": {
+        "name": "softmax échantillonnée sans négatifs durs (0 dur, 4 aléatoires)",
+        "negativeHard": 0
+      },
+      "trainingMs": 2169.1,
+      "wallMs": 3230.2,
+      "expertActiveMicro": 27711,
+      "expertSynapses": 44044,
+      "mainActiveMicro": 20504,
+      "mainSynapses": 35415,
+      "materializedParams": 175889,
+      "train": {
+        "positions": 2606,
+        "lossNats": 1.2665,
+        "bitsPerToken": 1.8272,
+        "accuracy": 0.9958
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 2.6951,
+        "bitsPerToken": 3.8882,
+        "accuracy": 0.7689,
+        "top5": 0.8318
+      },
+      "modelReportedLossLast": 0.1197
+    },
+    {
+      "name": "softmax échantillonnée cible seule (0 dur, 0 aléatoire)",
+      "options": {
+        "name": "softmax échantillonnée cible seule (0 dur, 0 aléatoire)",
+        "negativeHard": 0,
+        "negativeRandom": 0
+      },
+      "trainingMs": 1523.5,
+      "wallMs": 2187.9,
+      "expertActiveMicro": 0,
+      "expertSynapses": 0,
+      "mainActiveMicro": 0,
+      "mainSynapses": 0,
+      "materializedParams": 0,
+      "train": {
+        "positions": 2606,
+        "lossNats": 6.4297,
+        "bitsPerToken": 9.2761,
+        "accuracy": 1
+      },
+      "heldout": {
+        "positions": 2146,
+        "lossNats": 6.4297,
+        "bitsPerToken": 9.2761,
+        "accuracy": 1,
+        "top5": 1
+      },
+      "modelReportedLossLast": 0
+    }
+  ]
+}

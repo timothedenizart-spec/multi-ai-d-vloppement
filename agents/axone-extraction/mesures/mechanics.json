@@ -1,0 +1,222 @@
+{
+  "generatedAt": "2026-12-16T20:36:24.846Z",
+  "machine": {
+    "cores": 8,
+    "load": 0,
+    "loadRatio": 0,
+    "cpuAvailability": 1,
+    "memoryFreeMb": 6196,
+    "memoryTotalMb": 16327,
+    "memoryFactor": 1,
+    "concurrentJobs": 1,
+    "systemAvailability": 1,
+    "benchmarkOpsPerMs": 42001,
+    "platform": "win32 x64",
+    "cpuModel": "Intel(R) Core(TM) i7-4790K CPU @ 4.00GHz"
+  },
+  "benchmarksOpsPerMs": [
+    109288,
+    432955,
+    648688,
+    617505,
+    42001
+  ],
+  "unitTimings": {
+    "encodeMs": 0.0582,
+    "selectionMs": 0.8295,
+    "reconnaissanceMs": 2.1175,
+    "candidateMs": 0.01087,
+    "meanTokenMs": 1.976,
+    "generationMs": 112.66,
+    "generatedTokens": 58,
+    "evaluationMs": 0.02,
+    "monolithicInferenceMs": 118.2,
+    "note": "durées mesurées en mémoire sur le vrai code ; la persistance PostgreSQL par paquet n'est pas incluse"
+  },
+  "scheduler": {
+    "engineSource": "formules copiées de engine.ts (runNextPacket) : budgetMs=3+17*effectivePower, cooldown=duty>=0.985?0:computeMs*(1/duty-1), barrière de phase",
+    "job": {
+      "prompt": "Explique la photosynthèse.",
+      "maxTokens": 64,
+      "candidateLimit": 50,
+      "totalUnitsPlanned": 118,
+      "executedUnits": 112
+    },
+    "power70": {
+      "powerPercent": 70,
+      "effectivePower": 0.7,
+      "budgetMs": 14.9,
+      "duty": 0.7,
+      "packets": 10,
+      "computeMsTotal": 118.2,
+      "cooldownMsTotal": 50.7,
+      "wallMsWithCooldown": 168.9,
+      "cooldownOverheadRatio": 0.429,
+      "packetsDetail": [
+        {
+          "phase": "signal",
+          "units": 3,
+          "computeMs": 3.005,
+          "cooldownMs": 1.3,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "voisinage",
+          "units": 50,
+          "computeMs": 0.544,
+          "cooldownMs": 0.2,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "generation",
+          "units": 4,
+          "computeMs": 15.372,
+          "cooldownMs": 6.6,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "generation",
+          "units": 3,
+          "computeMs": 16.045,
+          "cooldownMs": 6.9,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "generation",
+          "units": 10,
+          "computeMs": 15.473,
+          "cooldownMs": 6.6,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "generation",
+          "units": 10,
+          "computeMs": 16.707,
+          "cooldownMs": 7.2,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "generation",
+          "units": 9,
+          "computeMs": 18.934,
+          "cooldownMs": 8.1,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "generation",
+          "units": 8,
+          "computeMs": 15.342,
+          "cooldownMs": 6.6,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "generation",
+          "units": 14,
+          "computeMs": 16.762,
+          "cooldownMs": 7.2,
+          "budgetMs": 14.9
+        },
+        {
+          "phase": "evaluation",
+          "units": 1,
+          "computeMs": 0.02,
+          "cooldownMs": 0,
+          "budgetMs": 14.9
+        }
+      ]
+    },
+    "power100": {
+      "powerPercent": 100,
+      "effectivePower": 1,
+      "budgetMs": 20,
+      "duty": 1,
+      "packets": 9,
+      "computeMsTotal": 118.2,
+      "cooldownMsTotal": 0,
+      "wallMsWithCooldown": 118.2,
+      "cooldownOverheadRatio": 0,
+      "packetsDetail": [
+        {
+          "phase": "signal",
+          "units": 3,
+          "computeMs": 3.005,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "voisinage",
+          "units": 50,
+          "computeMs": 0.544,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "generation",
+          "units": 6,
+          "computeMs": 20.622,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "generation",
+          "units": 6,
+          "computeMs": 20.862,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "generation",
+          "units": 14,
+          "computeMs": 20.034,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "generation",
+          "units": 10,
+          "computeMs": 21.013,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "generation",
+          "units": 14,
+          "computeMs": 21.324,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "generation",
+          "units": 8,
+          "computeMs": 10.78,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        },
+        {
+          "phase": "evaluation",
+          "units": 1,
+          "computeMs": 0.02,
+          "cooldownMs": 0,
+          "budgetMs": 20
+        }
+      ]
+    }
+  },
+  "sparseVsDense": {
+    "expertMicroMean": 2275.2,
+    "expertAvgOutDegree": 1.66,
+    "mainMicroActive": 93008,
+    "mainAvgOutDegree": 1.85,
+    "meanActiveMicroPerToken": 34.5,
+    "sparseSynapseReadsPerToken": 60.3,
+    "denseActiveBucketsPerPosition": 25.3,
+    "vocabSize": 1723,
+    "denseOutputOpsPerToken": 43592,
+    "sparseOverDenseOutputOpsRatio": 722.9,
+    "axoneMeanExpertSynapseUpdatesPerStep": 79.48,
+    "densMeanWeightUpdatesPerStep": 205,
+    "axoneMaterializedParamsFull": 958303,
+    "nominalAddressSlots": 76000000,
+    "materializedShareOfNominal": 0.01260925
+  }
+}

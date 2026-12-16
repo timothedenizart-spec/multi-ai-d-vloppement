@@ -1,0 +1,1959 @@
+{
+  "generatedAt": "2026-12-16T20:25:50.848Z",
+  "inferences": [
+    {
+      "label": "question du corpus (vue)",
+      "prompt": "Explique la photosynthèse.",
+      "text": "Pour avancer sur la biologie, partez de ce que vous voulez faire comprendre, puis choisissez les exemples qui le montrent le mieux. Les repères les plus utiles ici sont cellule, adn, gène, protéine. Si vous me donnez votre texte ou votre question précise, je peux travailler directement dessus.",
+      "generatedTokens": 57,
+      "family": "T",
+      "anchor": "T-0009",
+      "anchorScore": 0.4196,
+      "fallback": false,
+      "uncertain": true,
+      "chosen": [
+        {
+          "stableId": "T-0009",
+          "name": "Biologie",
+          "weight": 0.65,
+          "probability": 0.5273,
+          "score": 0.4196
+        },
+        {
+          "stableId": "R-0005",
+          "name": "Causalité",
+          "weight": 0.35,
+          "probability": 0.3868,
+          "score": 0.3979
+        }
+      ],
+      "routingNote": "2 experts",
+      "meanProb": 0.9696,
+      "perplexity": 1.05,
+      "expertShare": 0.3,
+      "meanMainActive": 15.5,
+      "meanExpertActive": 19,
+      "meanCandidatesConsidered": 386.4,
+      "durationMs": 71.51,
+      "msPerToken": 1.255,
+      "finishReason": "<fin>",
+      "sampleDecision": {
+        "token": "pour",
+        "probability": 0.2215,
+        "mainLogit": 1.546,
+        "expertLogit": 0.787,
+        "activatedMain": 10,
+        "activatedExpert": 18,
+        "topAlternatives": [
+          {
+            "token": "la",
+            "probability": 0.4078
+          },
+          {
+            "token": "pour",
+            "probability": 0.2215
+          },
+          {
+            "token": "un",
+            "probability": 0.0748
+          }
+        ],
+        "topContributions": [
+          {
+            "source": "principal",
+            "address": 1771994,
+            "label": "bigramme « . <reponse> »",
+            "activation": 0.917,
+            "weight": 1.113,
+            "contribution": 0.51
+          },
+          {
+            "source": "T-0009",
+            "address": 771994,
+            "label": "bigramme « . <reponse> »",
+            "activation": 0.928,
+            "weight": 0.498,
+            "contribution": 0.325
+          },
+          {
+            "source": "T-0009",
+            "address": 59978,
+            "label": "dernier jeton « <reponse> »",
+            "activation": 0.816,
+            "weight": 0.293,
+            "contribution": 0.168
+          }
+        ]
+      }
+    },
+    {
+      "label": "question du corpus (vue)",
+      "prompt": "Quels sont les principes de la cuisine ?",
+      "text": "Une bonne cuisine repose sur trois équilibres: le sel, l'acidité et la cuisson. Salez progressivement et goûtez souvent, car on ne rattrape pas un plat trop salé. Saisir une viande à feu vif crée des arômes, tandis qu'un mijotage doux attendrit les fibres. Voilà l'essentiel à retenir avant d'entrer dans les détails.",
+      "generatedTokens": 60,
+      "family": "T",
+      "anchor": "T-0018",
+      "anchorScore": 0.5265,
+      "fallback": false,
+      "uncertain": false,
+      "chosen": [
+        {
+          "stableId": "T-0018",
+          "name": "Cuisine",
+          "weight": 1,
+          "probability": 0.9667,
+          "score": 0.5265
+        }
+      ],
+      "routingNote": "seul T-0018",
+      "meanProb": 0.9989,
+      "perplexity": 1,
+      "expertShare": 0.503,
+      "meanMainActive": 17.2,
+      "meanExpertActive": 17.2,
+      "meanCandidatesConsidered": 279.3,
+      "durationMs": 41.69,
+      "msPerToken": 0.695,
+      "finishReason": "<fin>",
+      "sampleDecision": {
+        "token": "une",
+        "probability": 1,
+        "mainLogit": 2.08,
+        "expertLogit": 3.489,
+        "activatedMain": 15,
+        "activatedExpert": 15,
+        "topAlternatives": [
+          {
+            "token": "une",
+            "probability": 1
+          }
+        ],
+        "topContributions": [
+          {
+            "source": "T-0018",
+            "address": 301235,
+            "label": "bigramme « ? <reponse> »",
+            "activation": 0.931,
+            "weight": 0.721,
+            "contribution": 0.724
+          },
+          {
+            "source": "T-0018",
+            "address": 470255,
+            "label": "4-gramme « la cuisine ? <reponse> »",
+            "activation": 0.982,
+            "weight": 0.468,
+            "contribution": 0.496
+          },
+          {
+            "source": "T-0018",
+            "address": 257642,
+            "label": "signal « cuisine » × « <reponse> »",
+            "activation": 0.764,
+            "weight": 0.591,
+            "contribution": 0.488
+          }
+        ]
+      }
+    },
+    {
+      "label": "question du corpus (vue)",
+      "prompt": "Comment fonctionne un ordinateur ?",
+      "text": "Un ordinateur ne fait que manipuler des nombres très vite: le processeur exécute des instructions, la mémoire garde l'état, et le réseau déplace l'information. Les grands systèmes modernes découpent le travail en tâches indépendantes pour utiliser plusieurs machines à la fois. Comprendre où vivent les données éclaire presque tout le reste.",
+      "generatedTokens": 57,
+      "family": "T",
+      "anchor": "T-0021",
+      "anchorScore": 0.4442,
+      "fallback": false,
+      "uncertain": false,
+      "chosen": [
+        {
+          "stableId": "T-0021",
+          "name": "Technologie",
+          "weight": 1,
+          "probability": 0.8894,
+          "score": 0.4442
+        }
+      ],
+      "routingNote": "seul T-0021",
+      "meanProb": 0.9989,
+      "perplexity": 1,
+      "expertShare": 0.546,
+      "meanMainActive": 16.4,
+      "meanExpertActive": 15.8,
+      "meanCandidatesConsidered": 339.5,
+      "durationMs": 38,
+      "msPerToken": 0.667,
+      "finishReason": "<fin>",
+      "sampleDecision": {
+        "token": "un",
+        "probability": 0.9357,
+        "mainLogit": 1.934,
+        "expertLogit": 1.916,
+        "activatedMain": 12,
+        "activatedExpert": 10,
+        "topAlternatives": [
+          {
+            "token": "un",
+            "probability": 0.9357
+          },
+          {
+            "token": "pour",
+            "probability": 0.0198
+          },
+          {
+            "token": "vérifier",
+            "probability": 0.0176
+          }
+        ],
+        "topContributions": [
+          {
+            "source": "T-0021",
+            "address": 301235,
+            "label": "bigramme « ? <reponse> »",
+            "activation": 0.93,
+            "weight": 0.678,
+            "contribution": 0.681
+          },
+          {
+            "source": "T-0021",
+            "address": 59978,
+            "label": "dernier jeton « <reponse> »",
+            "activation": 0.815,
+            "weight": 0.525,
+            "contribution": 0.462
+          },
+          {
+            "source": "T-0021",
+            "address": 778200,
+            "label": "signal « ordinateur » × « <reponse> »",
+            "activation": 0.758,
+            "weight": 0.488,
+            "contribution": 0.4
+          }
+        ]
+      }
+    },
+    {
+      "label": "paraphrase nouvelle",
+      "prompt": "Parle-moi de la photosynthèse.",
+      "text": "Pour avancer sur la biologie, partez de ce que vous voulez faire comprendre, puis choisissez les exemples qui le montrent le mieux. Les repères les plus utiles ici sont cellule, adn, gène, protéine. Si vous me donnez votre texte ou votre question précise, je peux travailler directement dessus.",
+      "generatedTokens": 57,
+      "family": "T",
+      "anchor": "T-0009",
+      "anchorScore": 0.3735,
+      "fallback": false,
+      "uncertain": false,
+      "chosen": [
+        {
+          "stableId": "T-0009",
+          "name": "Biologie",
+          "weight": 1,
+          "probability": 0.7516,
+          "score": 0.3735
+        }
+      ],
+      "routingNote": "seul T-0009",
+      "meanProb": 0.9863,
+      "perplexity": 1.02,
+      "expertShare": 0.391,
+      "meanMainActive": 14.3,
+      "meanExpertActive": 14.3,
+      "meanCandidatesConsidered": 378.4,
+      "durationMs": 46.36,
+      "msPerToken": 0.813,
+      "finishReason": "<fin>",
+      "sampleDecision": {
+        "token": "pour",
+        "probability": 0.4488,
+        "mainLogit": 1.54,
+        "expertLogit": 1.21,
+        "activatedMain": 8,
+        "activatedExpert": 8,
+        "topAlternatives": [
+          {
+            "token": "pour",
+            "probability": 0.4488
+          },
+          {
+            "token": "la",
+            "probability": 0.2907
+          },
+          {
+            "token": "un",
+            "probability": 0.0432
+          }
+        ],
+        "topContributions": [
+          {
+            "source": "principal",
+            "address": 1771994,
+            "label": "bigramme « . <reponse> »",
+            "activation": 0.917,
+            "weight": 1.113,
+            "contribution": 0.51
+          },
+          {
+            "source": "T-0009",
+            "address": 771994,
+            "label": "bigramme « . <reponse> »",
+            "activation": 0.928,
+            "weight": 0.498,
+            "contribution": 0.499
+          },
+          {
+            "source": "T-0009",
+            "address": 59978,
+            "label": "dernier jeton « <reponse> »",
+            "activation": 0.816,
+            "weight": 0.293,
+            "contribution": 0.258
+          }
+        ]
+      }
+    },
+    {
+      "label": "paraphrase nouvelle",
+      "prompt": "Comment faire cuire un gâteau au chocolat ?",
+      "text": "Vérifier bonne cuisine repose sur trois équilibres: le sel, l'acidité et la cuisson. Salez progressivement et goûtez souvent, car on ne rattrape pas un plat trop salé. Saisir une viande à feu vif crée des arômes, tandis qu'un mijotage doux attendrit les fibres. Voilà l'essentiel à retenir avant d'entrer dans les détails.",
+      "generatedTokens": 60,
+      "family": "T",
+      "anchor": "T-0018",
+      "anchorScore": 0.3129,
+      "fallback": false,
+      "uncertain": false,
+      "chosen": [
+        {
+          "stableId": "T-0018",
+          "name": "Cuisine",
+          "weight": 1,
+          "probability": 0.5623,
+          "score": 0.3129
+        }
+      ],
+      "routingNote": "seul T-0018",
+      "meanProb": 0.9471,
+      "perplexity": 1.16,
+      "expertShare": 0.496,
+      "meanMainActive": 16.1,
+      "meanExpertActive": 15.7,
+      "meanCandidatesConsidered": 279.5,
+      "durationMs": 40.02,
+      "msPerToken": 0.667,
+      "finishReason": "<fin>",
+      "sampleDecision": {
+        "token": "vérifier",
+        "probability": 0.022,
+        "mainLogit": 1.466,
+        "expertLogit": 0,
+        "activatedMain": 8,
+        "activatedExpert": 8,
+        "topAlternatives": [
+          {
+            "token": "une",
+            "probability": 0.8878
+          },
+          {
+            "token": "un",
+            "probability": 0.0243
+          },
+          {
+            "token": "vérifier",
+            "probability": 0.022
+          }
+        ],
+        "topContributions": [
+          {
+            "source": "principal",
+            "address": 301235,
+            "label": "bigramme « ? <reponse> »",
+            "activation": 0.892,
+            "weight": 0.679,
+            "contribution": 0.303
+          },
+          {
+            "source": "principal",
+            "address": 1527194,
+            "label": "contexte « <reponse> »",
+            "activation": 0.586,
+            "weight": 0.728,
+            "contribution": 0.213
+          },
+          {
+            "source": "principal",
+            "address": 1059978,
+            "label": "dernier jeton « <reponse> »",
+            "activation": 0.558,
+            "weight": 0.639,
+            "contribution": 0.178
+          }
+        ]
+      }
+    },
+    {
+      "label": "paraphrase nouvelle",
+      "prompt": "Comment corrige-t-on un bug dans un programme informatique ?",
+      "text": "Déboguer commence par reproduire le problème de façon fiable, sinon on corrige à l'aveugle. Lisez le message d'erreur en entier, réduisez le cas fautif, puis vérifiez vos hypothèses une par une avec des observations. Une fois la cause trouvée, un test qui échoue avant la correction empêche le retour du bug.",
+      "generatedTokens": 58,
+      "family": "C",
+      "anchor": "C-0007",
+      "anchorScore": 0.2826,
+      "fallback": false,
+      "uncertain": true,
+      "chosen": [
+        {
+          "stableId": "C-0007",
+          "name": "Débogage",
+          "weight": 1,
+          "probability": 0.4726,
+          "score": 0.2826
+        }
+      ],
+      "routingNote": "1 experts",
+      "meanProb": 0.9958,
+      "perplexity": 1,
+      "expertShare": 0.529,
+      "meanMainActive": 16.4,
+      "meanExpertActive": 15.8,
+      "meanCandidatesConsidered": 343.2,
+      "durationMs": 46.26,
+      "msPerToken": 0.798,
+      "finishReason": "<fin>",
+      "sampleDecision": {
+        "token": "déboguer",
+        "probability": 0.7544,
+        "mainLogit": 1.089,
+        "expertLogit": 1.959,
+        "activatedMain": 16,
+        "activatedExpert": 10,
+        "topAlternatives": [
+          {
+            "token": "déboguer",
+            "probability": 0.7544
+          },
+          {
+            "token": "la",
+            "probability": 0.0428
+          },
+          {
+            "token": "un",
+            "probability": 0.0358
+          }
+        ],
+        "topContributions": [
+          {
+            "source": "C-0007",
+            "address": 301235,
+            "label": "bigramme « ? <reponse> »",
+            "activation": 0.93,
+            "weight": 0.568,
+            "contribution": 0.57
+          },
+          {
+            "source": "C-0007",
+            "address": 59978,
+            "label": "dernier jeton « <reponse> »",
+            "activation": 0.819,
+            "weight": 0.58,
+            "contribution": 0.512
+          },
+          {
+            "source": "C-0007",
+            "address": 878943,
+            "label": "signal « bug » × « <reponse> »",
+            "activation": 0.763,
+            "weight": 0.539,
+            "contribution": 0.444
+          }
+        ]
+      }
+    },
+    {
+      "label": "sujet hors corpus",
+      "prompt": "Quel temps fera-t-il demain à Marseille ?",
+      "text": "Garder l'historique plutôt que d'écraser l'état permet de comprendre comment on en est arrivé là, et de revenir en arrière si besoin. Chaque version devrait dire quand elle est née, pourquoi, et ce qu'elle remplaçait. C'est vrai pour un texte comme pour les poids d'un expert.",
+      "generatedTokens": 52,
+      "family": "M",
+      "anchor": "M-0005",
+      "anchorScore": 0.2509,
+      "fallback": false,
+      "uncertain": true,
+      "chosen": [
+        {
+          "stableId": "M-0005",
+          "name": "Chronologie",
+          "weight": 1,
+          "probability": 0.3847,
+          "score": 0.2509
+        }
+      ],
+      "routingNote": "1 experts",
+      "meanProb": 0.9927,
+      "perplexity": 1.01,
+      "expertShare": 0.524,
+      "meanMainActive": 15.2,
+      "meanExpertActive": 14.9,
+      "meanCandidatesConsidered": 326.7,
+      "durationMs": 57.34,
+      "msPerToken": 1.103,
+      "finishReason": "<fin>",
+      "sampleDecision": {
+        "token": "garder",
+        "probability": 0.6219,
+        "mainLogit": 1.098,
+        "expertLogit": 1.659,
+        "activatedMain": 10,
+        "activatedExpert": 8,
+        "topAlternatives": [
+          {
+            "token": "garder",
+            "probability": 0.6219
+          },
+          {
+            "token": "côté",
+            "probability": 0.0602
+          },
+          {
+            "token": "un",
+            "probability": 0.049
+          }
+        ],
+        "topContributions": [
+          {
+            "source": "M-0005",
+            "address": 301235,
+            "label": "bigramme « ? <reponse> »",
+            "activation": 0.93,
+            "weight": 0.615,
+            "contribution": 0.617
+          },
+          {
+            "source": "M-0005",
+            "address": 59978,
+            "label": "dernier jeton « <reponse> »",
+            "activation": 0.815,
+            "weight": 0.451,
+            "contribution": 0.397
+          },
+          {
+            "source": "M-0005",
+            "address": 420490,
+            "label": "signal « temps » × « <reponse> »",
+            "activation": 0.758,
+            "weight": 0.419,
+            "contribution": 0.343
+          }
+        ]
+      }
+    }
+  ],
+  "routing": {
+    "summary": {
+      "templateQuestions": 305,
+      "familyAccuracy": 0.9541,
+      "anchorTop1Accuracy": 0.941,
+      "chosenTop1Accuracy": 0.9508,
+      "expectedInCandidates50": 1,
+      "fallbackRate": 0.0197,
+      "uncertainRate": 0.0361,
+      "candidateCountMean": 50,
+      "uniquePrompts": 305,
+      "uniqueChosenExperts": 72,
+      "byExpert": {
+        "T-0001": {
+          "name": "Conversation",
+          "family": "T",
+          "n": 10,
+          "familyOk": 0.8,
+          "top1Ok": 0.9,
+          "chosen": [
+            "T-0001",
+            "M-0002"
+          ]
+        },
+        "T-0002": {
+          "name": "Identité du système",
+          "family": "T",
+          "n": 10,
+          "familyOk": 0.5,
+          "top1Ok": 0.3,
+          "chosen": [
+            "R-0005",
+            "T-0001",
+            "T-0002",
+            "V-0007",
+            "M-0010",
+            "R-0016"
+          ]
+        },
+        "T-0003": {
+          "name": "Rédaction",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0003"
+          ]
+        },
+        "T-0004": {
+          "name": "Résumé",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0004"
+          ]
+        },
+        "T-0005": {
+          "name": "Récit et fiction",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0005"
+          ]
+        },
+        "T-0006": {
+          "name": "Poésie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0006"
+          ]
+        },
+        "T-0007": {
+          "name": "Grammaire française",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0007"
+          ]
+        },
+        "T-0008": {
+          "name": "Argumentation",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0008"
+          ]
+        },
+        "T-0009": {
+          "name": "Biologie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0009"
+          ]
+        },
+        "T-0010": {
+          "name": "Physique",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0010"
+          ]
+        },
+        "T-0011": {
+          "name": "Chimie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 0.75,
+          "top1Ok": 0.75,
+          "chosen": [
+            "T-0011",
+            "V-0007"
+          ]
+        },
+        "T-0012": {
+          "name": "Astronomie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0012"
+          ]
+        },
+        "T-0013": {
+          "name": "Géographie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0013"
+          ]
+        },
+        "T-0014": {
+          "name": "Histoire",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0014"
+          ]
+        },
+        "T-0015": {
+          "name": "Philosophie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0015"
+          ]
+        },
+        "T-0016": {
+          "name": "Économie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0016"
+          ]
+        },
+        "T-0017": {
+          "name": "Santé",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0017"
+          ]
+        },
+        "T-0018": {
+          "name": "Cuisine",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0018"
+          ]
+        },
+        "T-0019": {
+          "name": "Musique",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0019"
+          ]
+        },
+        "T-0020": {
+          "name": "Sport",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0020"
+          ]
+        },
+        "T-0021": {
+          "name": "Technologie",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0021"
+          ]
+        },
+        "T-0022": {
+          "name": "Climat et environnement",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0022"
+          ]
+        },
+        "T-0023": {
+          "name": "Apprentissage et étude",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0023"
+          ]
+        },
+        "T-0024": {
+          "name": "Dialogue et théâtre",
+          "family": "T",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "T-0024"
+          ]
+        },
+        "R-0001": {
+          "name": "Logique",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0001"
+          ]
+        },
+        "R-0002": {
+          "name": "Mathématiques",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0002"
+          ]
+        },
+        "R-0003": {
+          "name": "Probabilités",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0003"
+          ]
+        },
+        "R-0004": {
+          "name": "Planification",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0004"
+          ]
+        },
+        "R-0005": {
+          "name": "Causalité",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0005"
+          ]
+        },
+        "R-0006": {
+          "name": "Comparaison",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0006"
+          ]
+        },
+        "R-0007": {
+          "name": "Hypothèses",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0007"
+          ]
+        },
+        "R-0008": {
+          "name": "Optimisation",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0008"
+          ]
+        },
+        "R-0009": {
+          "name": "Stratégie",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0009"
+          ]
+        },
+        "R-0010": {
+          "name": "Problèmes concrets",
+          "family": "R",
+          "n": 5,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0010"
+          ]
+        },
+        "R-0011": {
+          "name": "Systèmes complexes",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0011"
+          ]
+        },
+        "R-0012": {
+          "name": "Décision",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0012"
+          ]
+        },
+        "R-0013": {
+          "name": "Analogies",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0013"
+          ]
+        },
+        "R-0014": {
+          "name": "Éthique",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0014"
+          ]
+        },
+        "R-0015": {
+          "name": "Estimation",
+          "family": "R",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "R-0015"
+          ]
+        },
+        "R-0016": {
+          "name": "Intelligence artificielle",
+          "family": "R",
+          "n": 6,
+          "familyOk": 0.8333,
+          "top1Ok": 0.8333,
+          "chosen": [
+            "R-0016",
+            "T-0002"
+          ]
+        },
+        "C-0001": {
+          "name": "JavaScript",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0001"
+          ]
+        },
+        "C-0002": {
+          "name": "TypeScript",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0002"
+          ]
+        },
+        "C-0003": {
+          "name": "Python",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0003"
+          ]
+        },
+        "C-0004": {
+          "name": "Web et interfaces",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0004"
+          ]
+        },
+        "C-0005": {
+          "name": "Bases de données",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0005"
+          ]
+        },
+        "C-0006": {
+          "name": "Algorithmes",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0006"
+          ]
+        },
+        "C-0007": {
+          "name": "Débogage",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0007"
+          ]
+        },
+        "C-0008": {
+          "name": "Architecture logicielle",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0008"
+          ]
+        },
+        "C-0009": {
+          "name": "Sécurité",
+          "family": "C",
+          "n": 4,
+          "familyOk": 0.75,
+          "top1Ok": 0.75,
+          "chosen": [
+            "C-0009",
+            "V-0007"
+          ]
+        },
+        "C-0010": {
+          "name": "Tests",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0010"
+          ]
+        },
+        "C-0011": {
+          "name": "API",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0011"
+          ]
+        },
+        "C-0012": {
+          "name": "Performance",
+          "family": "C",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "C-0012"
+          ]
+        },
+        "M-0001": {
+          "name": "Mémoire longue",
+          "family": "M",
+          "n": 5,
+          "familyOk": 0.8,
+          "top1Ok": 0.8,
+          "chosen": [
+            "M-0001",
+            "T-0001"
+          ]
+        },
+        "M-0002": {
+          "name": "Contexte",
+          "family": "M",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0002"
+          ]
+        },
+        "M-0003": {
+          "name": "Rappel de documents",
+          "family": "M",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0003"
+          ]
+        },
+        "M-0004": {
+          "name": "Préférences",
+          "family": "M",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0004"
+          ]
+        },
+        "M-0005": {
+          "name": "Chronologie",
+          "family": "M",
+          "n": 4,
+          "familyOk": 0.75,
+          "top1Ok": 0.75,
+          "chosen": [
+            "R-0005",
+            "M-0005"
+          ]
+        },
+        "M-0006": {
+          "name": "Consolidation",
+          "family": "M",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0006"
+          ]
+        },
+        "M-0007": {
+          "name": "Indexation",
+          "family": "M",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0007"
+          ]
+        },
+        "M-0008": {
+          "name": "Connaissances personnelles",
+          "family": "M",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0008"
+          ]
+        },
+        "M-0009": {
+          "name": "Résumé de mémoire",
+          "family": "M",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0009"
+          ]
+        },
+        "M-0010": {
+          "name": "File de travail",
+          "family": "M",
+          "n": 5,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "M-0010"
+          ]
+        },
+        "V-0001": {
+          "name": "Vérification des faits",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0001"
+          ]
+        },
+        "V-0002": {
+          "name": "Cohérence",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0002"
+          ]
+        },
+        "V-0003": {
+          "name": "Contrôle de calcul",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0003"
+          ]
+        },
+        "V-0004": {
+          "name": "Relecture",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0004"
+          ]
+        },
+        "V-0005": {
+          "name": "Incertitude",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0005"
+          ]
+        },
+        "V-0006": {
+          "name": "Qualité du code",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0006"
+          ]
+        },
+        "V-0007": {
+          "name": "Sécurité des réponses",
+          "family": "V",
+          "n": 4,
+          "familyOk": 0.5,
+          "top1Ok": 0.5,
+          "chosen": [
+            "R-0005",
+            "T-0001",
+            "V-0007"
+          ]
+        },
+        "V-0008": {
+          "name": "Citations et sources",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0008"
+          ]
+        },
+        "V-0009": {
+          "name": "Biais et équité",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0009"
+          ]
+        },
+        "V-0010": {
+          "name": "Conformité",
+          "family": "V",
+          "n": 4,
+          "familyOk": 1,
+          "top1Ok": 1,
+          "chosen": [
+            "V-0010"
+          ]
+        }
+      }
+    },
+    "novel": [
+      {
+        "prompt": "Comment faire cuire un gâteau au chocolat ?",
+        "expected": "T-0018",
+        "expectedName": "Cuisine",
+        "top1": "T-0018",
+        "top1Name": "Cuisine",
+        "family": "T",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "T-0018",
+            "name": "Cuisine",
+            "weight": 1,
+            "probability": 0.5623,
+            "score": 0.3129
+          }
+        ],
+        "anchorScore": 0.3129,
+        "expectedRank": 1,
+        "expectedScore": 0.3093338245224831,
+        "expectedKeywordsMatched": [
+          "gâteau"
+        ]
+      },
+      {
+        "prompt": "Explique-moi comment fonctionne une cellule vivante.",
+        "expected": "T-0009",
+        "expectedName": "Biologie",
+        "top1": "T-0009",
+        "top1Name": "Biologie",
+        "family": "T",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "T-0009",
+            "name": "Biologie",
+            "weight": 1,
+            "probability": 0.9627,
+            "score": 0.5516
+          }
+        ],
+        "anchorScore": 0.5516,
+        "expectedRank": 1,
+        "expectedScore": 0.5479906949627322,
+        "expectedKeywordsMatched": [
+          "cellule",
+          "vivante"
+        ]
+      },
+      {
+        "prompt": "Pourquoi le ciel est-il bleu et comment voyage la lumière ?",
+        "expected": "T-0010",
+        "expectedName": "Physique",
+        "top1": "T-0010",
+        "top1Name": "Physique",
+        "family": "T",
+        "fallback": false,
+        "uncertain": true,
+        "chosen": [
+          {
+            "stableId": "T-0010",
+            "name": "Physique",
+            "weight": 1,
+            "probability": 0.4538,
+            "score": 0.2665
+          }
+        ],
+        "anchorScore": 0.2665,
+        "expectedRank": 1,
+        "expectedScore": 0.26281716451722836,
+        "expectedKeywordsMatched": [
+          "lumière"
+        ]
+      },
+      {
+        "prompt": "Qu'est-ce qu'une étoile et comment naît une galaxie ?",
+        "expected": "T-0012",
+        "expectedName": "Astronomie",
+        "top1": "T-0012",
+        "top1Name": "Astronomie",
+        "family": "T",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "T-0012",
+            "name": "Astronomie",
+            "weight": 1,
+            "probability": 0.9147,
+            "score": 0.4518
+          }
+        ],
+        "anchorScore": 0.4518,
+        "expectedRank": 1,
+        "expectedScore": 0.4482690999061404,
+        "expectedKeywordsMatched": [
+          "étoile",
+          "galaxie"
+        ]
+      },
+      {
+        "prompt": "Comment corrige-t-on un bug dans un programme informatique ?",
+        "expected": "C-0007",
+        "expectedName": "Débogage",
+        "top1": "C-0007",
+        "top1Name": "Débogage",
+        "family": "C",
+        "fallback": false,
+        "uncertain": true,
+        "chosen": [
+          {
+            "stableId": "C-0007",
+            "name": "Débogage",
+            "weight": 1,
+            "probability": 0.4726,
+            "score": 0.2826
+          }
+        ],
+        "anchorScore": 0.2826,
+        "expectedRank": 1,
+        "expectedScore": 0.2787622901092277,
+        "expectedKeywordsMatched": [
+          "bug"
+        ]
+      },
+      {
+        "prompt": "Comment écrire une requête SQL sur une base de données ?",
+        "expected": "C-0005",
+        "expectedName": "Bases de données",
+        "top1": "C-0005",
+        "top1Name": "Bases de données",
+        "family": "C",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "C-0005",
+            "name": "Bases de données",
+            "weight": 1,
+            "probability": 0.9976,
+            "score": 0.756
+          }
+        ],
+        "anchorScore": 0.756,
+        "expectedRank": 1,
+        "expectedScore": 0.7521916877626038,
+        "expectedKeywordsMatched": [
+          "requête",
+          "sql",
+          "base",
+          "données"
+        ]
+      },
+      {
+        "prompt": "Comment réviser un examen sans relire ses cours ?",
+        "expected": "T-0023",
+        "expectedName": "Apprentissage et étude",
+        "top1": "T-0023",
+        "top1Name": "Apprentissage et étude",
+        "family": "T",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "T-0023",
+            "name": "Apprentissage et étude",
+            "weight": 1,
+            "probability": 0.9334,
+            "score": 0.5653
+          }
+        ],
+        "anchorScore": 0.5653,
+        "expectedRank": 1,
+        "expectedScore": 0.561741849482663,
+        "expectedKeywordsMatched": [
+          "réviser",
+          "examen",
+          "cours"
+        ]
+      },
+      {
+        "prompt": "Quelle est la différence entre une cause et une corrélation ?",
+        "expected": "R-0005",
+        "expectedName": "Causalité",
+        "top1": "R-0005",
+        "top1Name": "Causalité",
+        "family": "R",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "R-0005",
+            "name": "Causalité",
+            "weight": 1,
+            "probability": 0.9906,
+            "score": 0.6624
+          }
+        ],
+        "anchorScore": 0.6624,
+        "expectedRank": 1,
+        "expectedScore": 0.6589612127202928,
+        "expectedKeywordsMatched": [
+          "cause",
+          "corrélation"
+        ]
+      },
+      {
+        "prompt": "Comment vérifier qu'un calcul est juste ?",
+        "expected": "V-0003",
+        "expectedName": "Contrôle de calcul",
+        "top1": "V-0003",
+        "top1Name": "Contrôle de calcul",
+        "family": "V",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "V-0003",
+            "name": "Contrôle de calcul",
+            "weight": 1,
+            "probability": 0.9292,
+            "score": 0.6094
+          }
+        ],
+        "anchorScore": 0.6094,
+        "expectedRank": 1,
+        "expectedScore": 0.6059056328441097,
+        "expectedKeywordsMatched": [
+          "vérifier",
+          "calcul"
+        ]
+      },
+      {
+        "prompt": "Comment découper un gros projet en étapes ?",
+        "expected": "R-0004",
+        "expectedName": "Planification",
+        "top1": "R-0004",
+        "top1Name": "Planification",
+        "family": "R",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "R-0004",
+            "name": "Planification",
+            "weight": 1,
+            "probability": 0.9724,
+            "score": 0.574
+          }
+        ],
+        "anchorScore": 0.574,
+        "expectedRank": 1,
+        "expectedScore": 0.5705054293731321,
+        "expectedKeywordsMatched": [
+          "projet",
+          "étapes"
+        ]
+      },
+      {
+        "prompt": "Comment retenir une information dans le long terme ?",
+        "expected": "M-0001",
+        "expectedName": "Mémoire longue",
+        "top1": "M-0001",
+        "top1Name": "Mémoire longue",
+        "family": "M",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "M-0001",
+            "name": "Mémoire longue",
+            "weight": 1,
+            "probability": 0.6252,
+            "score": 0.5285
+          }
+        ],
+        "anchorScore": 0.5285,
+        "expectedRank": 1,
+        "expectedScore": 0.5240726532845362,
+        "expectedKeywordsMatched": [
+          "retenir",
+          "long",
+          "terme"
+        ]
+      },
+      {
+        "prompt": "Parle-moi de la photosynthèse.",
+        "expected": "T-0009",
+        "expectedName": "Biologie",
+        "top1": "T-0009",
+        "top1Name": "Biologie",
+        "family": "T",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "T-0009",
+            "name": "Biologie",
+            "weight": 1,
+            "probability": 0.7516,
+            "score": 0.3735
+          }
+        ],
+        "anchorScore": 0.3735,
+        "expectedRank": 1,
+        "expectedScore": 0.3698818357865822,
+        "expectedKeywordsMatched": [
+          "photosynthèse"
+        ]
+      },
+      {
+        "prompt": "Parle-moi des trous noirs.",
+        "expected": "T-0012",
+        "expectedName": "Astronomie",
+        "top1": "T-0012",
+        "top1Name": "Astronomie",
+        "family": "T",
+        "fallback": false,
+        "uncertain": false,
+        "chosen": [
+          {
+            "stableId": "T-0012",
+            "name": "Astronomie",
+            "weight": 1,
+            "probability": 0.9748,
+            "score": 0.5356
+          }
+        ],
+        "anchorScore": 0.5356,
+        "expectedRank": 1,
+        "expectedScore": 0.532046405253843,
+        "expectedKeywordsMatched": [
+          "trous",
+          "noirs"
+        ]
+      },
+      {
+        "prompt": "Quel temps fera-t-il demain à Marseille ?",
+        "expected": null,
+        "expectedName": null,
+        "top1": "M-0005",
+        "top1Name": "Chronologie",
+        "family": "M",
+        "fallback": false,
+        "uncertain": true,
+        "chosen": [
+          {
+            "stableId": "M-0005",
+            "name": "Chronologie",
+            "weight": 1,
+            "probability": 0.3847,
+            "score": 0.2509
+          }
+        ],
+        "anchorScore": 0.2509,
+        "expectedRank": null,
+        "expectedScore": null,
+        "expectedKeywordsMatched": []
+      }
+    ],
+    "novelHard": [
+      {
+        "prompt": "Pourquoi les objets tombent-ils vers le sol ?",
+        "expected": "T-0010",
+        "expectedName": "Physique",
+        "top1": "C-0001",
+        "top1Name": "JavaScript",
+        "family": "C",
+        "fallback": false,
+        "uncertain": false,
+        "anchorScore": 0.3095,
+        "expectedRank": 7,
+        "expectedKeywordsMatched": [],
+        "expectedScore": 0.0496
+      },
+      {
+        "prompt": "Comment conserver des aliments au froid ?",
+        "expected": "T-0018",
+        "expectedName": "Cuisine",
+        "top1": "T-0001",
+        "top1Name": "Conversation",
+        "family": "C",
+        "fallback": true,
+        "uncertain": false,
+        "anchorScore": 0.0618,
+        "expectedRank": 63,
+        "expectedKeywordsMatched": [],
+        "expectedScore": -0.0462
+      },
+      {
+        "prompt": "Comment soigner une grippe ?",
+        "expected": "T-0017",
+        "expectedName": "Santé",
+        "top1": "T-0001",
+        "top1Name": "Conversation",
+        "family": "C",
+        "fallback": true,
+        "uncertain": false,
+        "anchorScore": 0.0852,
+        "expectedRank": 68,
+        "expectedKeywordsMatched": [],
+        "expectedScore": -0.0698
+      },
+      {
+        "prompt": "Comment débuter un instrument à cordes ?",
+        "expected": "T-0019",
+        "expectedName": "Musique",
+        "top1": "M-0007",
+        "top1Name": "Indexation",
+        "family": "M",
+        "fallback": false,
+        "uncertain": true,
+        "anchorScore": 0.1235,
+        "expectedRank": 71,
+        "expectedKeywordsMatched": [],
+        "expectedScore": -0.0652
+      },
+      {
+        "prompt": "Comment ranger ses pensées par écrit dans des fiches ?",
+        "expected": "M-0008",
+        "expectedName": "Connaissances personnelles",
+        "top1": "T-0015",
+        "top1Name": "Philosophie",
+        "family": "T",
+        "fallback": false,
+        "uncertain": true,
+        "anchorScore": 0.1912,
+        "expectedRank": 39,
+        "expectedKeywordsMatched": [],
+        "expectedScore": 0.0048
+      },
+      {
+        "prompt": "Comment expliquer un phénomène à quelqu'un qui doute ?",
+        "expected": "R-0001",
+        "expectedName": "Logique",
+        "top1": "V-0005",
+        "top1Name": "Incertitude",
+        "family": "V",
+        "fallback": false,
+        "uncertain": true,
+        "anchorScore": 0.2511,
+        "expectedRank": 48,
+        "expectedKeywordsMatched": [],
+        "expectedScore": -0.025
+      },
+      {
+        "prompt": "Comment faire pour qu'un programme aille plus vite ?",
+        "expected": "C-0012",
+        "expectedName": "Performance",
+        "top1": "T-0008",
+        "top1Name": "Argumentation",
+        "family": "T",
+        "fallback": false,
+        "uncertain": true,
+        "anchorScore": 0.1383,
+        "expectedRank": 54,
+        "expectedKeywordsMatched": [],
+        "expectedScore": -0.0152
+      },
+      {
+        "prompt": "Comment s'assurer qu'une affirmation est vraie ?",
+        "expected": "V-0001",
+        "expectedName": "Vérification des faits",
+        "top1": "V-0001",
+        "top1Name": "Vérification des faits",
+        "family": "V",
+        "fallback": false,
+        "uncertain": true,
+        "anchorScore": 0.2883,
+        "expectedRank": 1,
+        "expectedKeywordsMatched": [
+          "affirmation"
+        ],
+        "expectedScore": 0.2847
+      }
+    ],
+    "novelSummary": {
+      "prompts": 14,
+      "withExpected": 13,
+      "top1Accuracy": 1,
+      "familyAccuracy": 1,
+      "fallbackCount": 0,
+      "expectedRankMedian": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "novelHardSummary": {
+      "prompts": 8,
+      "top1Accuracy": 0.125,
+      "familyAccuracy": 0.125,
+      "countWithZeroKeywordMatch": 7,
+      "advancedPastGeneralist": 6
+    },
+    "candidateLimitAblation": [
+      {
+        "candidateLimit": 3,
+        "chosenTop1Accuracy": 0.9508,
+        "expectedInCandidates": 0.9803,
+        "fallbackRate": 0.0197,
+        "novelTop1Accuracy": 1
+      },
+      {
+        "candidateLimit": 10,
+        "chosenTop1Accuracy": 0.9508,
+        "expectedInCandidates": 0.9869,
+        "fallbackRate": 0.0197,
+        "novelTop1Accuracy": 1
+      },
+      {
+        "candidateLimit": 50,
+        "chosenTop1Accuracy": 0.9508,
+        "expectedInCandidates": 1,
+        "fallbackRate": 0.0197,
+        "novelTop1Accuracy": 1
+      }
+    ],
+    "scoreComponentAblation": [
+      {
+        "cosineWeight": 1,
+        "keywordWeight": 0,
+        "templateTop1Accuracy": 0.9377,
+        "templateFamilyAccuracy": 0.9508,
+        "novelTop1Accuracy": 1
+      },
+      {
+        "cosineWeight": 0,
+        "keywordWeight": 1,
+        "templateTop1Accuracy": 0.7902,
+        "templateFamilyAccuracy": 0.859,
+        "novelTop1Accuracy": 0.9231
+      },
+      {
+        "cosineWeight": 0.62,
+        "keywordWeight": 0.38,
+        "templateTop1Accuracy": 0.941,
+        "templateFamilyAccuracy": 0.9508,
+        "novelTop1Accuracy": 1
+      }
+    ]
+  },
+  "coefficientEval": {
+    "positions": 22347,
+    "results": [
+      {
+        "name": "défaut 0.50 principal + 1.08 expert",
+        "mainCoef": 0.5,
+        "expertCoef": 1.08,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 0.3395,
+        "bitsPerToken": 0.4898,
+        "accuracy": 0.9981
+      },
+      {
+        "name": "défaut × 2 (échelle)",
+        "mainCoef": 1,
+        "expertCoef": 2.16,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 0.007,
+        "bitsPerToken": 0.0101,
+        "accuracy": 0.9981
+      },
+      {
+        "name": "défaut × 0.5 (échelle)",
+        "mainCoef": 0.25,
+        "expertCoef": 0.54,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 3.1743,
+        "bitsPerToken": 4.5795,
+        "accuracy": 0.9981
+      },
+      {
+        "name": "principal seul (1, 0)",
+        "mainCoef": 1,
+        "expertCoef": 0,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 2.0424,
+        "bitsPerToken": 2.9465,
+        "accuracy": 0.972
+      },
+      {
+        "name": "expert seul (0, 1)",
+        "mainCoef": 0,
+        "expertCoef": 1,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 2.247,
+        "bitsPerToken": 3.2417,
+        "accuracy": 0.9901
+      },
+      {
+        "name": "même échelle, égaux (0.79, 0.79)",
+        "mainCoef": 0.79,
+        "expertCoef": 0.79,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 0.3649,
+        "bitsPerToken": 0.5264,
+        "accuracy": 0.9976
+      },
+      {
+        "name": "même échelle, égaux (0.50, 0.50)",
+        "mainCoef": 0.5,
+        "expertCoef": 0.5,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 2.0713,
+        "bitsPerToken": 2.9883,
+        "accuracy": 0.9976
+      },
+      {
+        "name": "égaux (1, 1)",
+        "mainCoef": 1,
+        "expertCoef": 1,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 0.0892,
+        "bitsPerToken": 0.1287,
+        "accuracy": 0.9976
+      },
+      {
+        "name": "même échelle, principal dominant (1.08, 0.50)",
+        "mainCoef": 1.08,
+        "expertCoef": 0.5,
+        "useGeneralist": false,
+        "positions": 22347,
+        "lossNats": 0.4188,
+        "bitsPerToken": 0.6042,
+        "accuracy": 0.9923
+      },
+      {
+        "name": "généraliste 0.55 (0.50 + 0.594 sur T-0001)",
+        "mainCoef": 0.5,
+        "expertCoef": 0.594,
+        "useGeneralist": true,
+        "positions": 22347,
+        "lossNats": 4.2183,
+        "bitsPerToken": 6.0858,
+        "accuracy": 0.9696
+      }
+    ],
+    "evalMs": 27192.6
+  }
+}

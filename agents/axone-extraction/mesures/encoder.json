@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-12-16T20:35:33.586Z",
+  "dimAbaltion": [
+    {
+      "dim": 16,
+      "evalMs": 3688.8,
+      "templateTop1Accuracy": 0.8098,
+      "templateFamilyAccuracy": 0.8787,
+      "templateFallbackRate": 0,
+      "novelTop1Accuracy": 0.6429,
+      "cosineVsLexicalJaccardPearson": 0.248,
+      "meanCosineExpectedExpert": 0.4207
+    },
+    {
+      "dim": 64,
+      "evalMs": 5416.9,
+      "templateTop1Accuracy": 0.9311,
+      "templateFamilyAccuracy": 0.941,
+      "templateFallbackRate": 0,
+      "novelTop1Accuracy": 0.8571,
+      "cosineVsLexicalJaccardPearson": 0.4384,
+      "meanCosineExpectedExpert": 0.3965
+    },
+    {
+      "dim": 256,
+      "evalMs": 12188.6,
+      "templateTop1Accuracy": 0.9508,
+      "templateFamilyAccuracy": 0.9541,
+      "templateFallbackRate": 0.0197,
+      "novelTop1Accuracy": 0.9286,
+      "cosineVsLexicalJaccardPearson": 0.4696,
+      "meanCosineExpectedExpert": 0.4023
+    },
+    {
+      "dim": 1024,
+      "evalMs": 40416.1,
+      "templateTop1Accuracy": 0.9639,
+      "templateFamilyAccuracy": 0.9672,
+      "templateFallbackRate": 0.0164,
+      "novelTop1Accuracy": 0.9286,
+      "cosineVsLexicalJaccardPearson": 0.5037,
+      "meanCosineExpectedExpert": 0.4002
+    }
+  ],
+  "tokenEmbeddings": {
+    "dim": 256,
+    "relatedPairs": [
+      {
+        "a": "chat",
+        "b": "chien",
+        "cosine": 0.0443
+      },
+      {
+        "a": "voiture",
+        "b": "auto",
+        "cosine": -0.0436
+      },
+      {
+        "a": "maison",
+        "b": "logement",
+        "cosine": -0.0575
+      },
+      {
+        "a": "bonjour",
+        "b": "salut",
+        "cosine": 0.0718
+      },
+      {
+        "a": "planète",
+        "b": "étoile",
+        "cosine": -0.044
+      },
+      {
+        "a": "cuisine",
+        "b": "recette",
+        "cosine": -0.0012
+      }
+    ],
+    "randomPairsMean": 0,
+    "randomPairsSd": 0.058,
+    "randomPairsMaxAbs": 0.1583,
+    "sameTokenCosine": 1,
+    "learned": false,
+    "note": "chaque jeton est un vecteur aléatoire déterministe dérivé du hachage de sa chaîne ; deux mots différents n'ont aucune proximité sémantique"
+  },
+  "noiseByDim": [
+    {
+      "dim": 16,
+      "mean": -0.033,
+      "sd": 0.2419,
+      "theoreticalSd": 0.25,
+      "maxAbs": 0.6026
+    },
+    {
+      "dim": 64,
+      "mean": -0.0071,
+      "sd": 0.1219,
+      "theoreticalSd": 0.125,
+      "maxAbs": 0.3111
+    },
+    {
+      "dim": 256,
+      "mean": 0,
+      "sd": 0.058,
+      "theoreticalSd": 0.0625,
+      "maxAbs": 0.1583
+    },
+    {
+      "dim": 1024,
+      "mean": 0.0018,
+      "sd": 0.0308,
+      "theoreticalSd": 0.0313,
+      "maxAbs": 0.1049
+    }
+  ]
+}

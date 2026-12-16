@@ -1,0 +1,808 @@
+{
+  "generatedAt": "2026-12-16T20:22:02.481Z",
+  "machine": {
+    "node": "v24.19.0",
+    "platform": "win32",
+    "arch": "x64",
+    "cpus": 8,
+    "totalMemMb": 16327
+  },
+  "corpus": {
+    "experts": 72,
+    "families": {
+      "T": 24,
+      "R": 16,
+      "C": 12,
+      "M": 10,
+      "V": 10
+    },
+    "lessons": 305,
+    "uniqueAnswers": 305,
+    "tokens": 24932,
+    "trainablePositions": 22347,
+    "uniqueContexts": 11049,
+    "vocabulary": 1723,
+    "specials": 4,
+    "embeddingDim": 256,
+    "corpusChars": 24539
+  },
+  "config": {
+    "expertEpochs": 4,
+    "expertLr": 0.35,
+    "expertCapacity": 1000000,
+    "mainEpochs": 2,
+    "mainLr": 0.28,
+    "mainCapacity": 4000000,
+    "routing": {
+      "cosineWeight": 0.62,
+      "keywordWeight": 0.38,
+      "candidateLimit": 50,
+      "softmaxTemperature": 0.07,
+      "generalistThreshold": 0.1,
+      "generalistWeight": 0.55,
+      "uncertainThreshold": 0.55
+    },
+    "generation": {
+      "mainCoef": 0.5,
+      "expertCoef": 1.08,
+      "temperatureDefault": 0.6,
+      "maxTokensDefault": 64
+    }
+  },
+  "seedRun": {
+    "trainingMs": 24372.6,
+    "expertTrainingMs": 12792.3,
+    "mainTrainingMs": 10769.8,
+    "expertLossBefore": 1.8018,
+    "expertLossAfter": 0.1723,
+    "mainLossFirst": 1.2022,
+    "mainLossLast": 0.2624,
+    "mainLossStored": 0.1723,
+    "totalExpertTokens": 22347,
+    "mainTrainedTokens": 22347,
+    "mainUpdates": 3298375,
+    "expertActiveMicroTotal": 163811,
+    "expertActiveMicroMean": 2275.2,
+    "expertActiveMicroMin": 1823,
+    "expertActiveMicroMax": 6860,
+    "expertSynapsesTotal": 272729,
+    "expertSynapsesMean": 3787.9,
+    "mainActiveMicro": 93008,
+    "mainSynapses": 171936,
+    "mainCapacity": 4000000,
+    "expertCapacity": 1000000,
+    "materializedParams": 958303,
+    "nominalAddressSlots": 76000000,
+    "materializedShareOfNominal": 0.01260925,
+    "bytesApproxWeightsJson": 12303750,
+    "expertLossesMin": 0.1434,
+    "expertLossesMax": 0.321
+  },
+  "verification": {
+    "trainConfigurableMatchesOriginal": true,
+    "sameLoss": true,
+    "sameWeights": true
+  },
+  "experts": [
+    {
+      "stableId": "T-0001",
+      "functionCode": "T",
+      "name": "Conversation",
+      "lessons": 10,
+      "trainedTokens": 515,
+      "lastLoss": 0.314,
+      "activeMicro": 4716,
+      "synapses": 8826
+    },
+    {
+      "stableId": "T-0002",
+      "functionCode": "T",
+      "name": "Identité du système",
+      "lessons": 10,
+      "trainedTokens": 704,
+      "lastLoss": 0.321,
+      "activeMicro": 6860,
+      "synapses": 12939
+    },
+    {
+      "stableId": "T-0003",
+      "functionCode": "T",
+      "name": "Rédaction",
+      "lessons": 4,
+      "trainedTokens": 321,
+      "lastLoss": 0.1476,
+      "activeMicro": 2428,
+      "synapses": 3889
+    },
+    {
+      "stableId": "T-0004",
+      "functionCode": "T",
+      "name": "Résumé",
+      "lessons": 4,
+      "trainedTokens": 297,
+      "lastLoss": 0.1707,
+      "activeMicro": 1913,
+      "synapses": 3195
+    },
+    {
+      "stableId": "T-0005",
+      "functionCode": "T",
+      "name": "Récit et fiction",
+      "lessons": 4,
+      "trainedTokens": 288,
+      "lastLoss": 0.163,
+      "activeMicro": 2073,
+      "synapses": 3418
+    },
+    {
+      "stableId": "T-0006",
+      "functionCode": "T",
+      "name": "Poésie",
+      "lessons": 4,
+      "trainedTokens": 282,
+      "lastLoss": 0.1706,
+      "activeMicro": 1932,
+      "synapses": 3201
+    },
+    {
+      "stableId": "T-0007",
+      "functionCode": "T",
+      "name": "Grammaire française",
+      "lessons": 4,
+      "trainedTokens": 288,
+      "lastLoss": 0.1638,
+      "activeMicro": 2009,
+      "synapses": 3288
+    },
+    {
+      "stableId": "T-0008",
+      "functionCode": "T",
+      "name": "Argumentation",
+      "lessons": 4,
+      "trainedTokens": 277,
+      "lastLoss": 0.1583,
+      "activeMicro": 1988,
+      "synapses": 3256
+    },
+    {
+      "stableId": "T-0009",
+      "functionCode": "T",
+      "name": "Biologie",
+      "lessons": 4,
+      "trainedTokens": 297,
+      "lastLoss": 0.1551,
+      "activeMicro": 2357,
+      "synapses": 3806
+    },
+    {
+      "stableId": "T-0010",
+      "functionCode": "T",
+      "name": "Physique",
+      "lessons": 4,
+      "trainedTokens": 303,
+      "lastLoss": 0.151,
+      "activeMicro": 2438,
+      "synapses": 3861
+    },
+    {
+      "stableId": "T-0011",
+      "functionCode": "T",
+      "name": "Chimie",
+      "lessons": 4,
+      "trainedTokens": 291,
+      "lastLoss": 0.1597,
+      "activeMicro": 2215,
+      "synapses": 3579
+    },
+    {
+      "stableId": "T-0012",
+      "functionCode": "T",
+      "name": "Astronomie",
+      "lessons": 4,
+      "trainedTokens": 295,
+      "lastLoss": 0.15,
+      "activeMicro": 2352,
+      "synapses": 3756
+    },
+    {
+      "stableId": "T-0013",
+      "functionCode": "T",
+      "name": "Géographie",
+      "lessons": 4,
+      "trainedTokens": 288,
+      "lastLoss": 0.1537,
+      "activeMicro": 2348,
+      "synapses": 3718
+    },
+    {
+      "stableId": "T-0014",
+      "functionCode": "T",
+      "name": "Histoire",
+      "lessons": 4,
+      "trainedTokens": 295,
+      "lastLoss": 0.1504,
+      "activeMicro": 2285,
+      "synapses": 3626
+    },
+    {
+      "stableId": "T-0015",
+      "functionCode": "T",
+      "name": "Philosophie",
+      "lessons": 4,
+      "trainedTokens": 291,
+      "lastLoss": 0.1609,
+      "activeMicro": 2079,
+      "synapses": 3494
+    },
+    {
+      "stableId": "T-0016",
+      "functionCode": "T",
+      "name": "Économie",
+      "lessons": 4,
+      "trainedTokens": 292,
+      "lastLoss": 0.1446,
+      "activeMicro": 2420,
+      "synapses": 3751
+    },
+    {
+      "stableId": "T-0017",
+      "functionCode": "T",
+      "name": "Santé",
+      "lessons": 4,
+      "trainedTokens": 300,
+      "lastLoss": 0.1672,
+      "activeMicro": 2064,
+      "synapses": 3455
+    },
+    {
+      "stableId": "T-0018",
+      "functionCode": "T",
+      "name": "Cuisine",
+      "lessons": 4,
+      "trainedTokens": 291,
+      "lastLoss": 0.1527,
+      "activeMicro": 2229,
+      "synapses": 3530
+    },
+    {
+      "stableId": "T-0019",
+      "functionCode": "T",
+      "name": "Musique",
+      "lessons": 4,
+      "trainedTokens": 291,
+      "lastLoss": 0.1641,
+      "activeMicro": 2067,
+      "synapses": 3426
+    },
+    {
+      "stableId": "T-0020",
+      "functionCode": "T",
+      "name": "Sport",
+      "lessons": 4,
+      "trainedTokens": 288,
+      "lastLoss": 0.1642,
+      "activeMicro": 2115,
+      "synapses": 3449
+    },
+    {
+      "stableId": "T-0021",
+      "functionCode": "T",
+      "name": "Technologie",
+      "lessons": 4,
+      "trainedTokens": 312,
+      "lastLoss": 0.1532,
+      "activeMicro": 2401,
+      "synapses": 3848
+    },
+    {
+      "stableId": "T-0022",
+      "functionCode": "T",
+      "name": "Climat et environnement",
+      "lessons": 4,
+      "trainedTokens": 315,
+      "lastLoss": 0.1624,
+      "activeMicro": 2152,
+      "synapses": 3579
+    },
+    {
+      "stableId": "T-0023",
+      "functionCode": "T",
+      "name": "Apprentissage et étude",
+      "lessons": 4,
+      "trainedTokens": 295,
+      "lastLoss": 0.1543,
+      "activeMicro": 2303,
+      "synapses": 3679
+    },
+    {
+      "stableId": "T-0024",
+      "functionCode": "T",
+      "name": "Dialogue et théâtre",
+      "lessons": 4,
+      "trainedTokens": 297,
+      "lastLoss": 0.1656,
+      "activeMicro": 2057,
+      "synapses": 3365
+    },
+    {
+      "stableId": "R-0001",
+      "functionCode": "R",
+      "name": "Logique",
+      "lessons": 4,
+      "trainedTokens": 303,
+      "lastLoss": 0.1587,
+      "activeMicro": 2175,
+      "synapses": 3597
+    },
+    {
+      "stableId": "R-0002",
+      "functionCode": "R",
+      "name": "Mathématiques",
+      "lessons": 4,
+      "trainedTokens": 280,
+      "lastLoss": 0.1658,
+      "activeMicro": 2040,
+      "synapses": 3360
+    },
+    {
+      "stableId": "R-0003",
+      "functionCode": "R",
+      "name": "Probabilités",
+      "lessons": 4,
+      "trainedTokens": 298,
+      "lastLoss": 0.1596,
+      "activeMicro": 2054,
+      "synapses": 3387
+    },
+    {
+      "stableId": "R-0004",
+      "functionCode": "R",
+      "name": "Planification",
+      "lessons": 4,
+      "trainedTokens": 285,
+      "lastLoss": 0.1595,
+      "activeMicro": 2086,
+      "synapses": 3479
+    },
+    {
+      "stableId": "R-0005",
+      "functionCode": "R",
+      "name": "Causalité",
+      "lessons": 4,
+      "trainedTokens": 282,
+      "lastLoss": 0.1685,
+      "activeMicro": 1923,
+      "synapses": 3166
+    },
+    {
+      "stableId": "R-0006",
+      "functionCode": "R",
+      "name": "Comparaison",
+      "lessons": 4,
+      "trainedTokens": 282,
+      "lastLoss": 0.1705,
+      "activeMicro": 1976,
+      "synapses": 3291
+    },
+    {
+      "stableId": "R-0007",
+      "functionCode": "R",
+      "name": "Hypothèses",
+      "lessons": 4,
+      "trainedTokens": 286,
+      "lastLoss": 0.1687,
+      "activeMicro": 1862,
+      "synapses": 3117
+    },
+    {
+      "stableId": "R-0008",
+      "functionCode": "R",
+      "name": "Optimisation",
+      "lessons": 4,
+      "trainedTokens": 286,
+      "lastLoss": 0.1598,
+      "activeMicro": 2018,
+      "synapses": 3326
+    },
+    {
+      "stableId": "R-0009",
+      "functionCode": "R",
+      "name": "Stratégie",
+      "lessons": 4,
+      "trainedTokens": 288,
+      "lastLoss": 0.1665,
+      "activeMicro": 2078,
+      "synapses": 3472
+    },
+    {
+      "stableId": "R-0010",
+      "functionCode": "R",
+      "name": "Problèmes concrets",
+      "lessons": 5,
+      "trainedTokens": 381,
+      "lastLoss": 0.2106,
+      "activeMicro": 2691,
+      "synapses": 4876
+    },
+    {
+      "stableId": "R-0011",
+      "functionCode": "R",
+      "name": "Systèmes complexes",
+      "lessons": 4,
+      "trainedTokens": 297,
+      "lastLoss": 0.1589,
+      "activeMicro": 2121,
+      "synapses": 3484
+    },
+    {
+      "stableId": "R-0012",
+      "functionCode": "R",
+      "name": "Décision",
+      "lessons": 4,
+      "trainedTokens": 295,
+      "lastLoss": 0.1602,
+      "activeMicro": 2236,
+      "synapses": 3680
+    },
+    {
+      "stableId": "R-0013",
+      "functionCode": "R",
+      "name": "Analogies",
+      "lessons": 4,
+      "trainedTokens": 277,
+      "lastLoss": 0.1619,
+      "activeMicro": 1891,
+      "synapses": 3057
+    },
+    {
+      "stableId": "R-0014",
+      "functionCode": "R",
+      "name": "Éthique",
+      "lessons": 4,
+      "trainedTokens": 301,
+      "lastLoss": 0.1568,
+      "activeMicro": 2047,
+      "synapses": 3373
+    },
+    {
+      "stableId": "R-0015",
+      "functionCode": "R",
+      "name": "Estimation",
+      "lessons": 4,
+      "trainedTokens": 295,
+      "lastLoss": 0.1649,
+      "activeMicro": 1952,
+      "synapses": 3349
+    },
+    {
+      "stableId": "R-0016",
+      "functionCode": "R",
+      "name": "Intelligence artificielle",
+      "lessons": 6,
+      "trainedTokens": 435,
+      "lastLoss": 0.2123,
+      "activeMicro": 4097,
+      "synapses": 6937
+    },
+    {
+      "stableId": "C-0001",
+      "functionCode": "C",
+      "name": "JavaScript",
+      "lessons": 4,
+      "trainedTokens": 305,
+      "lastLoss": 0.1637,
+      "activeMicro": 2135,
+      "synapses": 3593
+    },
+    {
+      "stableId": "C-0002",
+      "functionCode": "C",
+      "name": "TypeScript",
+      "lessons": 4,
+      "trainedTokens": 308,
+      "lastLoss": 0.1665,
+      "activeMicro": 2032,
+      "synapses": 3455
+    },
+    {
+      "stableId": "C-0003",
+      "functionCode": "C",
+      "name": "Python",
+      "lessons": 4,
+      "trainedTokens": 278,
+      "lastLoss": 0.1778,
+      "activeMicro": 1839,
+      "synapses": 3136
+    },
+    {
+      "stableId": "C-0004",
+      "functionCode": "C",
+      "name": "Web et interfaces",
+      "lessons": 4,
+      "trainedTokens": 316,
+      "lastLoss": 0.1527,
+      "activeMicro": 2430,
+      "synapses": 4066
+    },
+    {
+      "stableId": "C-0005",
+      "functionCode": "C",
+      "name": "Bases de données",
+      "lessons": 4,
+      "trainedTokens": 315,
+      "lastLoss": 0.1513,
+      "activeMicro": 2307,
+      "synapses": 3807
+    },
+    {
+      "stableId": "C-0006",
+      "functionCode": "C",
+      "name": "Algorithmes",
+      "lessons": 4,
+      "trainedTokens": 302,
+      "lastLoss": 0.155,
+      "activeMicro": 2209,
+      "synapses": 3681
+    },
+    {
+      "stableId": "C-0007",
+      "functionCode": "C",
+      "name": "Débogage",
+      "lessons": 4,
+      "trainedTokens": 317,
+      "lastLoss": 0.1603,
+      "activeMicro": 2211,
+      "synapses": 3750
+    },
+    {
+      "stableId": "C-0008",
+      "functionCode": "C",
+      "name": "Architecture logicielle",
+      "lessons": 4,
+      "trainedTokens": 317,
+      "lastLoss": 0.1434,
+      "activeMicro": 2474,
+      "synapses": 3978
+    },
+    {
+      "stableId": "C-0009",
+      "functionCode": "C",
+      "name": "Sécurité",
+      "lessons": 4,
+      "trainedTokens": 313,
+      "lastLoss": 0.1546,
+      "activeMicro": 2328,
+      "synapses": 3833
+    },
+    {
+      "stableId": "C-0010",
+      "functionCode": "C",
+      "name": "Tests",
+      "lessons": 4,
+      "trainedTokens": 304,
+      "lastLoss": 0.1637,
+      "activeMicro": 2073,
+      "synapses": 3506
+    },
+    {
+      "stableId": "C-0011",
+      "functionCode": "C",
+      "name": "API",
+      "lessons": 4,
+      "trainedTokens": 308,
+      "lastLoss": 0.1598,
+      "activeMicro": 2191,
+      "synapses": 3667
+    },
+    {
+      "stableId": "C-0012",
+      "functionCode": "C",
+      "name": "Performance",
+      "lessons": 4,
+      "trainedTokens": 308,
+      "lastLoss": 0.1573,
+      "activeMicro": 2191,
+      "synapses": 3605
+    },
+    {
+      "stableId": "M-0001",
+      "functionCode": "M",
+      "name": "Mémoire longue",
+      "lessons": 5,
+      "trainedTokens": 375,
+      "lastLoss": 0.197,
+      "activeMicro": 2928,
+      "synapses": 5116
+    },
+    {
+      "stableId": "M-0002",
+      "functionCode": "M",
+      "name": "Contexte",
+      "lessons": 4,
+      "trainedTokens": 298,
+      "lastLoss": 0.1668,
+      "activeMicro": 2005,
+      "synapses": 3279
+    },
+    {
+      "stableId": "M-0003",
+      "functionCode": "M",
+      "name": "Rappel de documents",
+      "lessons": 4,
+      "trainedTokens": 296,
+      "lastLoss": 0.1577,
+      "activeMicro": 2156,
+      "synapses": 3574
+    },
+    {
+      "stableId": "M-0004",
+      "functionCode": "M",
+      "name": "Préférences",
+      "lessons": 4,
+      "trainedTokens": 292,
+      "lastLoss": 0.1625,
+      "activeMicro": 1951,
+      "synapses": 3300
+    },
+    {
+      "stableId": "M-0005",
+      "functionCode": "M",
+      "name": "Chronologie",
+      "lessons": 4,
+      "trainedTokens": 297,
+      "lastLoss": 0.158,
+      "activeMicro": 2264,
+      "synapses": 3591
+    },
+    {
+      "stableId": "M-0006",
+      "functionCode": "M",
+      "name": "Consolidation",
+      "lessons": 4,
+      "trainedTokens": 294,
+      "lastLoss": 0.1568,
+      "activeMicro": 2079,
+      "synapses": 3307
+    },
+    {
+      "stableId": "M-0007",
+      "functionCode": "M",
+      "name": "Indexation",
+      "lessons": 4,
+      "trainedTokens": 307,
+      "lastLoss": 0.1581,
+      "activeMicro": 2157,
+      "synapses": 3523
+    },
+    {
+      "stableId": "M-0008",
+      "functionCode": "M",
+      "name": "Connaissances personnelles",
+      "lessons": 4,
+      "trainedTokens": 294,
+      "lastLoss": 0.1588,
+      "activeMicro": 2138,
+      "synapses": 3489
+    },
+    {
+      "stableId": "M-0009",
+      "functionCode": "M",
+      "name": "Résumé de mémoire",
+      "lessons": 4,
+      "trainedTokens": 287,
+      "lastLoss": 0.1659,
+      "activeMicro": 2008,
+      "synapses": 3177
+    },
+    {
+      "stableId": "M-0010",
+      "functionCode": "M",
+      "name": "File de travail",
+      "lessons": 5,
+      "trainedTokens": 370,
+      "lastLoss": 0.1956,
+      "activeMicro": 2849,
+      "synapses": 4775
+    },
+    {
+      "stableId": "V-0001",
+      "functionCode": "V",
+      "name": "Vérification des faits",
+      "lessons": 4,
+      "trainedTokens": 304,
+      "lastLoss": 0.156,
+      "activeMicro": 2057,
+      "synapses": 3385
+    },
+    {
+      "stableId": "V-0002",
+      "functionCode": "V",
+      "name": "Cohérence",
+      "lessons": 4,
+      "trainedTokens": 297,
+      "lastLoss": 0.175,
+      "activeMicro": 1840,
+      "synapses": 3032
+    },
+    {
+      "stableId": "V-0003",
+      "functionCode": "V",
+      "name": "Contrôle de calcul",
+      "lessons": 4,
+      "trainedTokens": 289,
+      "lastLoss": 0.1691,
+      "activeMicro": 1981,
+      "synapses": 3317
+    },
+    {
+      "stableId": "V-0004",
+      "functionCode": "V",
+      "name": "Relecture",
+      "lessons": 4,
+      "trainedTokens": 303,
+      "lastLoss": 0.1579,
+      "activeMicro": 2157,
+      "synapses": 3487
+    },
+    {
+      "stableId": "V-0005",
+      "functionCode": "V",
+      "name": "Incertitude",
+      "lessons": 4,
+      "trainedTokens": 322,
+      "lastLoss": 0.1575,
+      "activeMicro": 2180,
+      "synapses": 3530
+    },
+    {
+      "stableId": "V-0006",
+      "functionCode": "V",
+      "name": "Qualité du code",
+      "lessons": 4,
+      "trainedTokens": 280,
+      "lastLoss": 0.1691,
+      "activeMicro": 1946,
+      "synapses": 3222
+    },
+    {
+      "stableId": "V-0007",
+      "functionCode": "V",
+      "name": "Sécurité des réponses",
+      "lessons": 4,
+      "trainedTokens": 306,
+      "lastLoss": 0.1656,
+      "activeMicro": 2023,
+      "synapses": 3331
+    },
+    {
+      "stableId": "V-0008",
+      "functionCode": "V",
+      "name": "Citations et sources",
+      "lessons": 4,
+      "trainedTokens": 303,
+      "lastLoss": 0.1649,
+      "activeMicro": 1863,
+      "synapses": 3164
+    },
+    {
+      "stableId": "V-0009",
+      "functionCode": "V",
+      "name": "Biais et équité",
+      "lessons": 4,
+      "trainedTokens": 285,
+      "lastLoss": 0.1757,
+      "activeMicro": 1823,
+      "synapses": 3015
+    },
+    {
+      "stableId": "V-0010",
+      "functionCode": "V",
+      "name": "Conformité",
+      "lessons": 4,
+      "trainedTokens": 273,
+      "lastLoss": 0.1689,
+      "activeMicro": 1938,
+      "synapses": 3153
+    }
+  ]
+}
