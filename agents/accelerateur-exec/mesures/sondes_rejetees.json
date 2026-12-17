@@ -1,0 +1,23 @@
+{
+  "iterations": 50,
+  "lr": 0.003,
+  "wd": 0.01,
+  "defaut": {
+    "ms_wall_par_pas": 12.882202000000689,
+    "ms_cpu_par_pas": 10.0,
+    "poids_identiques_50_pas": true,
+    "diff_max": 0.0
+  },
+  "foreach_true": {
+    "ms_wall_par_pas": 10.276149999990594,
+    "ms_cpu_par_pas": 7.8125,
+    "poids_identiques_50_pas": true,
+    "diff_max": 0.0
+  },
+  "fused_true": {
+    "ms_wall_par_pas": 4.281479999990552,
+    "ms_cpu_par_pas": 3.75,
+    "poids_identiques_50_pas": true,
+    "diff_max": 0.0
+  }
+}

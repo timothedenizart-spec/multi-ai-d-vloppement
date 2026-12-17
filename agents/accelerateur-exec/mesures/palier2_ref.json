@@ -1,0 +1,50 @@
+{
+  "mode": "ref",
+  "pair": "socle+r1",
+  "seed": 0,
+  "steps": 2,
+  "phase": "joint",
+  "accum": 8,
+  "micro_batch": 8,
+  "seq_len": 128,
+  "replay_every": 5,
+  "kd_weight": 0.5,
+  "rows": [
+    {
+      "mode": "ref",
+      "global_step": 4,
+      "replay": false,
+      "ce": 3.6271068155765533,
+      "kd": 0.0,
+      "loss": 3.6271068155765533,
+      "grad_norm": 0.189350888133049,
+      "s_wall": 8.56510100000014,
+      "s_cpu": 7.0625
+    },
+    {
+      "mode": "ref",
+      "global_step": 5,
+      "replay": true,
+      "ce": 3.5998817086219788,
+      "kd": 0.00013732784827880096,
+      "loss": 3.599950372546118,
+      "grad_norm": 0.19543816149234772,
+      "s_wall": 8.303770200000145,
+      "s_cpu": 6.921875
+    }
+  ],
+  "total_s_wall": 16.86938209999971,
+  "rss_pic_gib": 0.5540733337402344,
+  "hash_modele": "e0a10f658a8a32d117558816d0d5aade898adfe1cd4ddca54796fc730decb480",
+  "hash_teacher": "75cedae304e08e0769ce0cf6caddac079ec7c01e051b28a15db2bc9a2c9381fb",
+  "hash_opt": "e3ea07df5cb6f67618d479ad697e6043bac76da3dc20a48b680f5f6892752d15",
+  "hash_grads": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "global_step": 5,
+  "counters": {
+    "fresh": 11,
+    "replay": 8
+  },
+  "hash_init_source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "checkpoint_save_ms": 50.30089999854681,
+  "checkpoint_octets": 11179151
+}
