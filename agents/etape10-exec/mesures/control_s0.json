@@ -1,0 +1,43 @@
+{
+  "part": "control",
+  "seed": 0,
+  "params": {
+    "base": 605538,
+    "key": 0,
+    "memory": 0,
+    "mlp": 0,
+    "total": 605538
+  },
+  "recipe": {
+    "steps": 600,
+    "batches": [
+      3601,
+      4200
+    ],
+    "lr_socle": 0.0015,
+    "loss": "CE_LM",
+    "bridge": null
+  },
+  "final": {
+    "val_bpc_full": 1.9195115841245167,
+    "test_bpc_e10": 2.173856902055156,
+    "test_bpc_e10_tokens": 550,
+    "test_bpc_large": 1.9357909524079768,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_bpc_ext": 1.9043626067325286,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462,
+    "test_ext_chars": 115610,
+    "selection_decile_large": 0.32758690135739316,
+    "selection_decile_large_majority": 0.11322350666612961,
+    "selection_decile_ext": 0.33037912358444116,
+    "selection_decile_ext_majority": 0.11294928606597734,
+    "eval_seconds": 130.16388463974
+  },
+  "train_seconds": 797.7825410366058,
+  "totals": {
+    "seconds": 982.3699882030487,
+    "peak_rss_gib": 1.0990142822265625
+  }
+}

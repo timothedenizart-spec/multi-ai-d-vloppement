@@ -1,0 +1,38 @@
+{
+  "part": "socle",
+  "seed": 0,
+  "params": 605538,
+  "recipe": {
+    "tokenizer": "e10_bpe1024_oov",
+    "d_model": 48,
+    "seq_len": 128,
+    "batch_size": 8,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "steps": 2800,
+    "note": "recette du code socle-e1/assemblage-v6 (e17_next2800_d48) ; le PLAN écrivait lot 64/lr 2e-3 mais le run publié est lot 8/lr 3e-3"
+  },
+  "final": {
+    "val_bpc_full": 1.9722341276047364,
+    "test_bpc_e10": 2.194007174180709,
+    "test_bpc_e10_tokens": 550,
+    "test_bpc_large": 1.9906763753787327,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_bpc_ext": 1.959227730372617,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462,
+    "test_ext_chars": 115610,
+    "selection_decile_large": 0.31594634873323396,
+    "selection_decile_large_majority": 0.11322350666612961,
+    "selection_decile_ext": 0.31619891678975875,
+    "selection_decile_ext_majority": 0.11294928606597734,
+    "eval_seconds": 145.4221909046173
+  },
+  "train_seconds": 3007.3739693164825,
+  "totals": {
+    "seconds": 3195.8978157043457,
+    "peak_rss_gib": 1.0570602416992188
+  }
+}
