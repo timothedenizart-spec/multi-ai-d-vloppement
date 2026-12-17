@@ -1,0 +1,514 @@
+[
+  {
+    "tag": "baseline_micro200",
+    "packet_size": 1,
+    "units": 600,
+    "total_seconds_profiled": 0.5720164999999998,
+    "functions": [
+      {
+        "function": "~:<built-in method nt.stat>(0)",
+        "ncalls": 1809,
+        "tottime": 0.2629575,
+        "cumtime": 0.26295850000000004
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_cpu_times(110)",
+        "ncalls": 607,
+        "tottime": 0.0682681,
+        "cumtime": 0.0732334
+      },
+      {
+        "function": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\threading.py:wait(637)",
+        "ncalls": 35,
+        "tottime": 0.0240544,
+        "cumtime": 0.34635180000000004
+      },
+      {
+        "function": "~:<method 'execute' of 'sqlite3.Connection' objects>(0)",
+        "ncalls": 1801,
+        "tottime": 0.0239193,
+        "cumtime": 0.0239193
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_sys_mem(100)",
+        "ncalls": 1838,
+        "tottime": 0.0179756,
+        "cumtime": 0.019312000000000003
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_mem(93)",
+        "ncalls": 1239,
+        "tottime": 0.014208900000000002,
+        "cumtime": 0.015521100000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:sample(212)",
+        "ncalls": 607,
+        "tottime": 0.0114433,
+        "cumtime": 0.19568080000000002
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\paquets-calcul\\engine.py:enqueue(203)",
+        "ncalls": 1,
+        "tottime": 0.009959,
+        "cumtime": 0.0159118
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\paquets-calcul\\engine.py:_load_packet(262)",
+        "ncalls": 600,
+        "tottime": 0.009783,
+        "cumtime": 0.0230207
+      },
+      {
+        "function": "<frozen ntpath>:split(236)",
+        "ncalls": 600,
+        "tottime": 0.0085024,
+        "cumtime": 0.015055500000000001
+      },
+      {
+        "function": "~:<method 'acquire' of '_thread.lock' objects>(0)",
+        "ncalls": 144,
+        "tottime": 0.0067676,
+        "cumtime": 0.5595585000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:mem_available_bytes(183)",
+        "ncalls": 1238,
+        "tottime": 0.006645900000000001,
+        "cumtime": 0.0843866
+      },
+      {
+        "function": "~:<built-in method _hashlib.openssl_sha256>(0)",
+        "ncalls": 1200,
+        "tottime": 0.005893600000000001,
+        "cumtime": 0.005893600000000001
+      },
+      {
+        "function": "~:<built-in method time.sleep>(0)",
+        "ncalls": 6,
+        "tottime": 0.005695100000000001,
+        "cumtime": 0.005695100000000001
+      },
+      {
+        "function": "~:<built-in method builtins.max>(0)",
+        "ncalls": 7831,
+        "tottime": 0.0055456,
+        "cumtime": 0.0055456
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\paquets-calcul\\engine.py:choose_packet_units(391)",
+        "ncalls": 600,
+        "tottime": 0.0054577,
+        "cumtime": 0.0072176
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\paquets-calcul\\engine.py:_queue_disk_bytes(190)",
+        "ncalls": 603,
+        "tottime": 0.0052199,
+        "cumtime": 0.2711949
+      },
+      {
+        "function": "~:<method 'tell' of '_io.BufferedWriter' objects>(0)",
+        "ncalls": 600,
+        "tottime": 0.0043571,
+        "cumtime": 0.0043571
+      },
+      {
+        "function": "<frozen genericpath>:getsize(60)",
+        "ncalls": 1809,
+        "tottime": 0.0038948000000000003,
+        "cumtime": 0.2671036
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_ft_val(107)",
+        "ncalls": 1821,
+        "tottime": 0.0038724000000000002,
+        "cumtime": 0.0038724000000000002
+      }
+    ]
+  },
+  {
+    "tag": "accel_micro200",
+    "packet_size": 1,
+    "units": 600,
+    "total_seconds_profiled": 0.10829420000000003,
+    "functions": [
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:mem_available_bytes(183)",
+        "ncalls": 15,
+        "tottime": 0.008522400000000001,
+        "cumtime": 0.0539542
+      },
+      {
+        "function": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\threading.py:run(1001)",
+        "ncalls": 2,
+        "tottime": 0.0080569,
+        "cumtime": 0.0003393
+      },
+      {
+        "function": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\threading.py:_bootstrap(1018)",
+        "ncalls": 2,
+        "tottime": 0.0062591,
+        "cumtime": 0.1048386
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\journal.py:add_packet_record(347)",
+        "ncalls": 600,
+        "tottime": 0.0058287,
+        "cumtime": 0.010490900000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_mem(93)",
+        "ncalls": 611,
+        "tottime": 0.0057711,
+        "cumtime": 0.006458500000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\journal.py:plan_packet(269)",
+        "ncalls": 600,
+        "tottime": 0.0053477,
+        "cumtime": 0.010700000000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_sys_mem(100)",
+        "ncalls": 615,
+        "tottime": 0.0047031,
+        "cumtime": 0.0050953000000000005
+      },
+      {
+        "function": "~:<built-in method _io.open>(0)",
+        "ncalls": 2,
+        "tottime": 0.0043002000000000005,
+        "cumtime": 0.0043002000000000005
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\fast_engine.py:choose_packet_units(266)",
+        "ncalls": 600,
+        "tottime": 0.0040026,
+        "cumtime": 0.0054429000000000005
+      },
+      {
+        "function": "~:<built-in method builtins.max>(0)",
+        "ncalls": 6024,
+        "tottime": 0.0028615000000000003,
+        "cumtime": 0.0028615000000000003
+      },
+      {
+        "function": "~:<built-in method _hashlib.openssl_sha256>(0)",
+        "ncalls": 1200,
+        "tottime": 0.0027105000000000002,
+        "cumtime": 0.0027105000000000002
+      },
+      {
+        "function": "~:<method 'write' of '_io.FileIO' objects>(0)",
+        "ncalls": 5,
+        "tottime": 0.0023238,
+        "cumtime": 0.0023238
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\fast_engine.py:flush_small_stage(402)",
+        "ncalls": 3,
+        "tottime": 0.0022736,
+        "cumtime": 0.0030105
+      },
+      {
+        "function": "~:<method 'append' of 'list' objects>(0)",
+        "ncalls": 4804,
+        "tottime": 0.002236,
+        "cumtime": 0.002236
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\fast_engine.py:_maybe_prefetch(308)",
+        "ncalls": 600,
+        "tottime": 0.00196,
+        "cumtime": 0.0024617000000000003
+      },
+      {
+        "function": "~:<method 'flush' of '_io.BufferedWriter' objects>(0)",
+        "ncalls": 3,
+        "tottime": 0.0018124,
+        "cumtime": 0.0018124
+      },
+      {
+        "function": "~:<built-in method builtins.min>(0)",
+        "ncalls": 3608,
+        "tottime": 0.0017326000000000002,
+        "cumtime": 0.0017326000000000002
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\fast_engine.py:flush_batch(437)",
+        "ncalls": 3,
+        "tottime": 0.0017218000000000001,
+        "cumtime": 0.0232521
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\profile_packets.py:ub(29)",
+        "ncalls": 600,
+        "tottime": 0.0015406,
+        "cumtime": 0.005382400000000001
+      },
+      {
+        "function": "~:<method 'join' of 'bytes' objects>(0)",
+        "ncalls": 607,
+        "tottime": 0.0015351000000000002,
+        "cumtime": 0.007971500000000001
+      }
+    ]
+  },
+  {
+    "tag": "baseline_range_ps64",
+    "packet_size": 64,
+    "units": 4096,
+    "total_seconds_profiled": 0.15014130000000006,
+    "functions": [
+      {
+        "function": "~:<built-in method nt.stat>(0)",
+        "ncalls": 201,
+        "tottime": 0.0402587,
+        "cumtime": 0.0402587
+      },
+      {
+        "function": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\threading.py:_bootstrap(1018)",
+        "ncalls": 1,
+        "tottime": 0.0226007,
+        "cumtime": 0.14678660000000002
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_cpu_times(110)",
+        "ncalls": 67,
+        "tottime": 0.0132882,
+        "cumtime": 0.014074600000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\profile_packets.py:ub(29)",
+        "ncalls": 4096,
+        "tottime": 0.0094728,
+        "cumtime": 0.025044300000000002
+      },
+      {
+        "function": "~:<method 'digest' of '_hashlib.HASH' objects>(0)",
+        "ncalls": 4096,
+        "tottime": 0.007586300000000001,
+        "cumtime": 0.007586300000000001
+      },
+      {
+        "function": "~:<built-in method _hashlib.openssl_sha256>(0)",
+        "ncalls": 4160,
+        "tottime": 0.0062353,
+        "cumtime": 0.0062353
+      },
+      {
+        "function": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\threading.py:wait(637)",
+        "ncalls": 9,
+        "tottime": 0.005800400000000001,
+        "cumtime": 0.11836250000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\profile_packets.py:<genexpr>(34)",
+        "ncalls": 4160,
+        "tottime": 0.0050379000000000005,
+        "cumtime": 0.030082200000000003
+      },
+      {
+        "function": "~:<method 'execute' of 'sqlite3.Connection' objects>(0)",
+        "ncalls": 193,
+        "tottime": 0.004312,
+        "cumtime": 0.004312
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_mem(93)",
+        "ncalls": 141,
+        "tottime": 0.0032821,
+        "cumtime": 0.0034933000000000004
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_sys_mem(100)",
+        "ncalls": 204,
+        "tottime": 0.0027118000000000003,
+        "cumtime": 0.0029200000000000003
+      },
+      {
+        "function": "~:<method 'join' of 'bytes' objects>(0)",
+        "ncalls": 64,
+        "tottime": 0.0026955,
+        "cumtime": 0.0327777
+      },
+      {
+        "function": "~:<method 'encode' of 'str' objects>(0)",
+        "ncalls": 4096,
+        "tottime": 0.0024082,
+        "cumtime": 0.0024082
+      },
+      {
+        "function": "~:<built-in method time.sleep>(0)",
+        "ncalls": 2,
+        "tottime": 0.0022871000000000002,
+        "cumtime": 0.0022871000000000002
+      },
+      {
+        "function": "~:<built-in method builtins.max>(0)",
+        "ncalls": 848,
+        "tottime": 0.0019917000000000003,
+        "cumtime": 0.0019917000000000003
+      },
+      {
+        "function": "~:<method 'write' of '_io.BufferedWriter' objects>(0)",
+        "ncalls": 64,
+        "tottime": 0.0019240000000000001,
+        "cumtime": 0.0019240000000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\paquets-calcul\\engine.py:_load_packet(262)",
+        "ncalls": 64,
+        "tottime": 0.0012943000000000002,
+        "cumtime": 0.0028295
+      },
+      {
+        "function": "~:<built-in method builtins.isinstance>(0)",
+        "ncalls": 197,
+        "tottime": 0.0010009,
+        "cumtime": 0.0010009
+      },
+      {
+        "function": "<frozen ntpath>:split(236)",
+        "ncalls": 64,
+        "tottime": 0.0009687000000000001,
+        "cumtime": 0.0019527000000000001
+      },
+      {
+        "function": "~:<built-in method _io.open>(0)",
+        "ncalls": 1,
+        "tottime": 0.0009072,
+        "cumtime": 0.0009072
+      }
+    ]
+  },
+  {
+    "tag": "accel_range_ps64",
+    "packet_size": 64,
+    "units": 4096,
+    "total_seconds_profiled": 0.050206600000000004,
+    "functions": [
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\profile_packets.py:ub(29)",
+        "ncalls": 4096,
+        "tottime": 0.008192900000000001,
+        "cumtime": 0.0197295
+      },
+      {
+        "function": "~:<method 'digest' of '_hashlib.HASH' objects>(0)",
+        "ncalls": 4096,
+        "tottime": 0.005864,
+        "cumtime": 0.005864
+      },
+      {
+        "function": "~:<built-in method _hashlib.openssl_sha256>(0)",
+        "ncalls": 4160,
+        "tottime": 0.0045995,
+        "cumtime": 0.0046002000000000005
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\journal.py:add_packet_record(347)",
+        "ncalls": 64,
+        "tottime": 0.0030249,
+        "cumtime": 0.0043209
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\profile_packets.py:<genexpr>(34)",
+        "ncalls": 4160,
+        "tottime": 0.0029872,
+        "cumtime": 0.022716700000000003
+      },
+      {
+        "function": "~:<method 'join' of 'bytes' objects>(0)",
+        "ncalls": 67,
+        "tottime": 0.0023428000000000004,
+        "cumtime": 0.025059500000000002
+      },
+      {
+        "function": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\threading.py:wait(323)",
+        "ncalls": 12,
+        "tottime": 0.0018367000000000001,
+        "cumtime": 0.0002565
+      },
+      {
+        "function": "~:<method 'encode' of 'str' objects>(0)",
+        "ncalls": 4160,
+        "tottime": 0.0017769,
+        "cumtime": 0.0017769
+      },
+      {
+        "function": "~:<built-in method _io.open>(0)",
+        "ncalls": 1,
+        "tottime": 0.0016973000000000001,
+        "cumtime": 0.0016973000000000001
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_mem(93)",
+        "ncalls": 73,
+        "tottime": 0.0012905,
+        "cumtime": 0.0014031
+      },
+      {
+        "function": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\threading.py:run(1001)",
+        "ncalls": 2,
+        "tottime": 0.0011272,
+        "cumtime": 0.0002924
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:_win_sys_mem(100)",
+        "ncalls": 75,
+        "tottime": 0.0009657000000000001,
+        "cumtime": 0.0010109000000000001
+      },
+      {
+        "function": "~:<built-in method time.sleep>(0)",
+        "ncalls": 1,
+        "tottime": 0.0009053,
+        "cumtime": 0.0009053
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\journal.py:plan_packet(269)",
+        "ncalls": 64,
+        "tottime": 0.000701,
+        "cumtime": 0.0007688
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\resources_nt.py:mem_info(173)",
+        "ncalls": 75,
+        "tottime": 0.0006143,
+        "cumtime": 0.007841800000000001
+      },
+      {
+        "function": "~:<method 'acquire' of '_thread.lock' objects>(0)",
+        "ncalls": 66,
+        "tottime": 0.0005782000000000001,
+        "cumtime": 0.047317700000000004
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\journal.py:_push_record(181)",
+        "ncalls": 128,
+        "tottime": 0.0005692000000000001,
+        "cumtime": 0.0010802000000000001
+      },
+      {
+        "function": "~:<method 'write' of '_io.FileIO' objects>(0)",
+        "ncalls": 2,
+        "tottime": 0.0005046,
+        "cumtime": 0.0005046
+      },
+      {
+        "function": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-conception\\agents\\accelerateur-conception\\accel\\fast_engine.py:choose_packet_units(266)",
+        "ncalls": 64,
+        "tottime": 0.0004907000000000001,
+        "cumtime": 0.0006769
+      },
+      {
+        "function": "~:<method 'append' of 'list' objects>(0)",
+        "ncalls": 513,
+        "tottime": 0.000413,
+        "cumtime": 0.000413
+      }
+    ]
+  }
+]
