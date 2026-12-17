@@ -1,0 +1,99 @@
+{
+  "regle": {
+    "unite": "tokens BPE e10_bpe1024_oov (tok.encode_with_lengths)",
+    "exclusion_8gram": "phrase (texte ou cible) : 8-gramme de tokens dans train_ids ou val_sub256",
+    "diagnostic_4gram": "compté mais non exclu : lignes de phrase partageant un 4-gramme",
+    "mots_isoles": "tache=categorie : mots du dictionnaire, hors règle de phrase (un mot est forcément dans le corpus)",
+    "val_sub256": "256 fenêtres de 129 tokens, starts=int(i*nw/256)*129, sans n-gramme à cheval",
+    "substring_train": "ligne exacte sous-chaîne de train.txt",
+    "dictionnaire": "tous les mots vérifiés dans dictionnaire.txt (43 995 mots du socle)"
+  },
+  "sources": {
+    "train_sha256": "1372c826630da0da5ad5ae266e50fcd3340f977a84e877701fd3903ac3ee3d51",
+    "val_sha256": "84903d80ff741e9ff40b56ee3c0fd65bce32b27b5c9b8d527b7c993e7a0d8e4e",
+    "train_tokens": 4603786,
+    "val_tokens": 527089,
+    "dict_mots": 43995
+  },
+  "candidats": 526,
+  "exclus": {
+    "mot_hors_dictionnaire": 0,
+    "train_8gram": 1,
+    "val_sub256_8gram": 0,
+    "substring_train": 0,
+    "doublon": 1
+  },
+  "diagnostic_4gram": {
+    "phrases": 461,
+    "lignes_hit_train_4gram": 358,
+    "lignes_hit_val_4gram": 0
+  },
+  "mots_hors_dictionnaire": {},
+  "gardes": 524,
+  "lignes_phrases": 461,
+  "lignes_mots_isoles": 63,
+  "jetons_total": 8778,
+  "jetons_par_ligne_min_max": {
+    "min": 4,
+    "max": 35
+  },
+  "phrases_ge_8_jetons": 456,
+  "phrases_lt_8_jetons": 5,
+  "jetons_par_tache": {
+    "analogie": 3269,
+    "categorie": 356,
+    "negation": 290,
+    "ordre": 420,
+    "temps": 871,
+    "transformation": 3572
+  },
+  "caracteres_total": 23020,
+  "par_tache": {
+    "analogie": 178,
+    "transformation": 182,
+    "temps": 40,
+    "negation": 16,
+    "ordre": 45,
+    "categorie": 63
+  },
+  "par_gravite": {
+    "genre": 61,
+    "nombre": 61,
+    "antonymie": 64,
+    "synonymie": 64,
+    "categorie": 110,
+    "temps_futur": 20,
+    "temps_imparfait": 20,
+    "negation": 16,
+    "ordre_svo": 45,
+    "categorie_grammaticale": 63
+  },
+  "sha256_csv": "61e0f5e7eb67bc958043e0ccf561f0a37a92318cb761ef005d32a1e48547581a",
+  "sha256_textes_txt": "4a02f741f5bba234f6d2e0f4735995ed62ea5aa94f301aad9c2aa5f7587d779f",
+  "sha256_cibles_txt": "2243bf73dc1ead40957d29367513c929f3c9c55df309ac766ec94da2b849d6fc",
+  "controles": {
+    "zero_8gram_train": true,
+    "zero_8gram_val_sub256": true,
+    "unique_lignes": true
+  },
+  "exclus_detail": [
+    {
+      "tache": "transformation",
+      "gravite": "categorie",
+      "famille": "lieux",
+      "texte": "le mot eglise se transforme en le mot batiment.",
+      "cible": "batiment",
+      "etiquette": "categorie",
+      "raison": "train_8gram"
+    },
+    {
+      "tache": "categorie",
+      "gravite": "categorie_grammaticale",
+      "famille": "adjectifs",
+      "texte": "noir",
+      "cible": "noir",
+      "etiquette": "adjectif",
+      "raison": "doublon"
+    }
+  ]
+}

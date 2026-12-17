@@ -1,0 +1,65 @@
+categorie,composant,valeur,source
+parametres,encodeur_mot::LayerNorm(48),96,formule
+parametres,encodeur_mot::Linear(48->256),12544,formule
+parametres,encodeur_mot::Linear(256->256),65792,formule
+parametres,pont::Linear(256->48),12336,formule
+parametres,pont::gate(48),48,formule
+parametres,"action::Conv1d(k=3, 40->128)",15488,formule
+parametres,action::Linear(128->256),33024,formule
+parametres,GRU::in_proj(256->128),32896,formule
+parametres,GRU::2 x couche(prep 512->128 + GRU 128),329472,formule
+parametres,GRU::out_proj(128->256),33024,formule
+parametres,SSM::in_proj(256->128),32896,formule
+parametres,SSM::2 x couche(prep 512->128 + SSM selectif),206144,formule
+parametres,SSM::out_proj(128->256),33024,formule
+parametres,Transformer::in_proj(256->128),32896,formule
+parametres,Transformer::2 x couche(attention 4x128 + MLP 384->256->128),394496,formule
+parametres,Transformer::out_proj(128->256),33024,formule
+parametres,encodeur_mot,78432,formule
+parametres,pont_injection,12384,formule
+parametres,encodeur_action_gravite,48512,formule
+parametres,predicteur_GRU,395392,formule
+parametres,sg_jepa_GRU_total,534720,formule
+parametres,predicteur_SSM,272064,formule
+parametres,sg_jepa_SSM_total,411392,formule
+parametres,predicteur_Transformer,460416,formule
+parametres,sg_jepa_Transformer_total,599744,formule
+parametres,socle_plus_sg_jepa_GRU,1140258,formule
+parametres,reference_d_mlp384,642978,formule
+parametres,d_mlp384_pont_seul,37440,formule
+temps_mesure,socle_base_s0,2499.2,repo/agents/assemblage-v7/work/base/base_s0_metrics.json : elapsed_s / 2800
+temps_mesure,socle_base_s1,2488.3,base_s1_metrics.json
+temps_mesure,socle_base_s2,2488.3,base_s2_metrics.json
+temps_mesure,accelerateur_abba_median_wall,0.5381487,accelerateur-exec/mesures/synthese.json : avant_apres.acc_ms_pas_median_wall / 1000 (40 pas)
+temps_mesure,accelerateur_abba_median_cpu,0.515625,synthese.json : acc_ms_pas_median_cpu / 1000
+temps_mesure,reference_abba_median_wall,0.6650575,synthese.json : ref_ms_pas_median_wall / 1000
+temps_mesure,verification_50pas_acc,0.5097,"accelerateur-exec/RAPPORT.md §4 : médiane 509,7 ms acc sur 50 pas réels"
+temps_mesure,verification_50pas_ref,0.6315,"accelerateur-exec/RAPPORT.md §4 : médiane 631,5 ms réf"
+temps_mesure,palier2_frozen,2305.398,"work10/agents/etape10-palier2/work/run_palier2/trace.jsonl : socle_r1_s0_frozen wall_s / 400 (lot effectif 64, rejeu 20%, KD)"
+temps_mesure,palier2_joint,4000.198,trace.jsonl : socle_r1_s0_joint compute_s / 600 (lot effectif 64)
+temps_mesure,ctrl_v7_joint,499.8333333333333,"assemblage-v7 mesures/arm_ctrl_s{0,1,2}.json stages.joint.train_seconds (moyenne)"
+temps_mesure,d_mlp384_v7_joint,496.3666666666666,"assemblage-v7 mesures/arm_d_mlp384_s{0,1,2}.json stages.joint.train_seconds (moyenne)"
+temps_mesure,d_mlp384_v7_frozen,325.8666666666667,assemblage-v7 ... stages.frozen.train_seconds (moyenne)
+temps_mesure,rss_socle_max,0.645050048828125,"base_s0..s2_metrics.json peak_rss_gib (max 0,645)"
+temps_mesure,rss_d_mlp384_max,1.2,"assemblage-v7 RAPPORT.md : pic 1,200 GiB (d_mlp384 s1)"
+temps_estime,pas_socle_acc_mesure_s,0.538,estimation dérivée
+temps_estime,pas_socle_direct_mesure_s,0.893,estimation dérivée
+temps_estime,pas_sg_jepa_hypothese_s::15%,0.619,estimation dérivée
+temps_estime,pas_sg_jepa_hypothese_s::30%,0.7,estimation dérivée
+temps_estime,run_600_joint_sg_jepa_min_hyp::15%,6.2,estimation dérivée
+temps_estime,run_600_joint_sg_jepa_min_hyp::30%,7.0,estimation dérivée
+temps_estime,run_600_joint_ctrl_min_mesure,8.3,estimation dérivée
+temps_estime,run_600_joint_d_mlp384_min_mesure,8.3,estimation dérivée
+temps_estime,run_800_frozen_d_mlp384_min_mesure,5.4,estimation dérivée
+temps_estime,granularite_palier2_socle_pas_s,5.76,estimation dérivée
+temps_estime,note,estimations dérivées ; le coût réel par pas doit être mesuré sur 50 pas avant les runs complets,estimation dérivée
+budget,ctrl (socle seul),10.2,mesuré v7 (train + éval ~115 s)
+budget,d_mlp384 (référence),15.6,mesuré v7 (train + éval ~115 s)
+budget,sg-jepa GRU (SIGReg + composition),12.9,"estimé : +30 % par pas joint, 0,30 s/pas gelé, éval 115 s"
+budget,sg-jepa sans SIGReg (ablation),12.9,"estimé, même coût que le bras principal"
+budget,sg-jepa sans composition (ablation),12.9,"estimé, même coût que le bras principal"
+budget,sg-jepa SSM ou Transformer (variante),12.9,"estimé, même coût que le bras principal"
+budget_resume,coeur_3_bras_3_graines_h,1.9,dérivé
+budget_resume,total_avec_ablations_et_variante_h,3.9,dérivé
+budget_resume,workers_conseilles_pendant_palier2,2,dérivé
+budget_resume,note,heures machine séquentielles 1 thread ; à 2 workers en parallèle le temps mural est divisé par ~2 si la RAM libre le permet,dérivé

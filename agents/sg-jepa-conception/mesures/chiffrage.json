@@ -1,0 +1,200 @@
+{
+  "parametres": {
+    "encodeur_mot": {
+      "LayerNorm(48)": 96,
+      "Linear(48->256)": 12544,
+      "Linear(256->256)": 65792
+    },
+    "encodeur_mot_total": 78432,
+    "pont_injection": {
+      "Linear(256->48)": 12336,
+      "gate(48)": 48
+    },
+    "pont_injection_total": 12384,
+    "encodeur_action_gravite": {
+      "Conv1d(k=3, 40->128)": 15488,
+      "Linear(128->256)": 33024
+    },
+    "encodeur_action_gravite_total": 48512,
+    "predicteur_GRU": {
+      "in_proj(256->128)": 32896,
+      "2 x couche(prep 512->128 + GRU 128)": 329472,
+      "out_proj(128->256)": 33024
+    },
+    "predicteur_GRU_total": 395392,
+    "predicteur_SSM": {
+      "in_proj(256->128)": 32896,
+      "2 x couche(prep 512->128 + SSM selectif)": 206144,
+      "out_proj(128->256)": 33024
+    },
+    "predicteur_SSM_total": 272064,
+    "predicteur_Transformer": {
+      "in_proj(256->128)": 32896,
+      "2 x couche(attention 4x128 + MLP 384->256->128)": 394496,
+      "out_proj(128->256)": 33024
+    },
+    "predicteur_Transformer_total": 460416,
+    "totaux": {
+      "encodeur_mot": 78432,
+      "pont_injection": 12384,
+      "encodeur_action_gravite": 48512,
+      "predicteur_GRU": 395392,
+      "sg_jepa_GRU_total": 534720,
+      "predicteur_SSM": 272064,
+      "sg_jepa_SSM_total": 411392,
+      "predicteur_Transformer": 460416,
+      "sg_jepa_Transformer_total": 599744,
+      "socle_plus_sg_jepa_GRU": 1140258,
+      "reference_d_mlp384": 642978,
+      "d_mlp384_pont_seul": 37440
+    }
+  },
+  "temps_mesures": {
+    "socle_base_s0": {
+      "s": 2499.2,
+      "pas": 2800,
+      "source": "repo/agents/assemblage-v7/work/base/base_s0_metrics.json : elapsed_s / 2800"
+    },
+    "socle_base_s1": {
+      "s": 2488.3,
+      "pas": 2800,
+      "source": "base_s1_metrics.json"
+    },
+    "socle_base_s2": {
+      "s": 2488.3,
+      "pas": 2800,
+      "source": "base_s2_metrics.json"
+    },
+    "accelerateur_abba_median_wall": {
+      "s": 0.5381487,
+      "pas": 1,
+      "source": "accelerateur-exec/mesures/synthese.json : avant_apres.acc_ms_pas_median_wall / 1000 (40 pas)"
+    },
+    "accelerateur_abba_median_cpu": {
+      "s": 0.515625,
+      "pas": 1,
+      "source": "synthese.json : acc_ms_pas_median_cpu / 1000"
+    },
+    "reference_abba_median_wall": {
+      "s": 0.6650575,
+      "pas": 1,
+      "source": "synthese.json : ref_ms_pas_median_wall / 1000"
+    },
+    "verification_50pas_acc": {
+      "s": 0.5097,
+      "pas": 1,
+      "source": "accelerateur-exec/RAPPORT.md §4 : médiane 509,7 ms acc sur 50 pas réels"
+    },
+    "verification_50pas_ref": {
+      "s": 0.6315,
+      "pas": 1,
+      "source": "accelerateur-exec/RAPPORT.md §4 : médiane 631,5 ms réf"
+    },
+    "palier2_frozen": {
+      "s": 2305.398,
+      "pas": 400,
+      "source": "work10/agents/etape10-palier2/work/run_palier2/trace.jsonl : socle_r1_s0_frozen wall_s / 400 (lot effectif 64, rejeu 20%, KD)"
+    },
+    "palier2_joint": {
+      "s": 4000.198,
+      "pas": 600,
+      "source": "trace.jsonl : socle_r1_s0_joint compute_s / 600 (lot effectif 64)"
+    },
+    "ctrl_v7_joint": {
+      "s": 499.8333333333333,
+      "pas": 600,
+      "source": "assemblage-v7 mesures/arm_ctrl_s{0,1,2}.json stages.joint.train_seconds (moyenne)"
+    },
+    "d_mlp384_v7_joint": {
+      "s": 496.3666666666666,
+      "pas": 600,
+      "source": "assemblage-v7 mesures/arm_d_mlp384_s{0,1,2}.json stages.joint.train_seconds (moyenne)"
+    },
+    "d_mlp384_v7_frozen": {
+      "s": 325.8666666666667,
+      "pas": 800,
+      "source": "assemblage-v7 ... stages.frozen.train_seconds (moyenne)"
+    },
+    "rss_socle_max": {
+      "gib": 0.645050048828125,
+      "source": "base_s0..s2_metrics.json peak_rss_gib (max 0,645)"
+    },
+    "rss_d_mlp384_max": {
+      "gib": 1.2,
+      "source": "assemblage-v7 RAPPORT.md : pic 1,200 GiB (d_mlp384 s1)"
+    }
+  },
+  "temps_estimes": {
+    "pas_socle_acc_mesure_s": 0.538,
+    "pas_socle_direct_mesure_s": 0.893,
+    "pas_sg_jepa_hypothese_s": {
+      "15%": 0.619,
+      "30%": 0.7
+    },
+    "run_600_joint_sg_jepa_min_hyp": {
+      "15%": 6.2,
+      "30%": 7.0
+    },
+    "run_600_joint_ctrl_min_mesure": 8.3,
+    "run_600_joint_d_mlp384_min_mesure": 8.3,
+    "run_800_frozen_d_mlp384_min_mesure": 5.4,
+    "granularite_palier2_socle_pas_s": 5.76,
+    "note": "estimations dérivées ; le coût réel par pas doit être mesuré sur 50 pas avant les runs complets"
+  },
+  "budget": [
+    {
+      "bras": "ctrl (socle seul)",
+      "graines": 3,
+      "pas_joint": 600,
+      "pas_gele": 0,
+      "min_par_graine": 10.2,
+      "source": "mesuré v7 (train + éval ~115 s)"
+    },
+    {
+      "bras": "d_mlp384 (référence)",
+      "graines": 3,
+      "pas_joint": 600,
+      "pas_gele": 800,
+      "min_par_graine": 15.6,
+      "source": "mesuré v7 (train + éval ~115 s)"
+    },
+    {
+      "bras": "sg-jepa GRU (SIGReg + composition)",
+      "graines": 3,
+      "pas_joint": 600,
+      "pas_gele": 800,
+      "min_par_graine": 12.9,
+      "source": "estimé : +30 % par pas joint, 0,30 s/pas gelé, éval 115 s"
+    },
+    {
+      "bras": "sg-jepa sans SIGReg (ablation)",
+      "graines": 3,
+      "pas_joint": 600,
+      "pas_gele": 800,
+      "min_par_graine": 12.9,
+      "source": "estimé, même coût que le bras principal"
+    },
+    {
+      "bras": "sg-jepa sans composition (ablation)",
+      "graines": 3,
+      "pas_joint": 600,
+      "pas_gele": 800,
+      "min_par_graine": 12.9,
+      "source": "estimé, même coût que le bras principal"
+    },
+    {
+      "bras": "sg-jepa SSM ou Transformer (variante)",
+      "graines": 3,
+      "pas_joint": 600,
+      "pas_gele": 800,
+      "min_par_graine": 12.9,
+      "source": "estimé, même coût que le bras principal"
+    }
+  ],
+  "budget_resume": {
+    "coeur_3_bras_3_graines_h": 1.9,
+    "total_avec_ablations_et_variante_h": 3.9,
+    "workers_conseilles_pendant_palier2": 2,
+    "note": "heures machine séquentielles 1 thread ; à 2 workers en parallèle le temps mural est divisé par ~2 si la RAM libre le permet"
+  }
+}
