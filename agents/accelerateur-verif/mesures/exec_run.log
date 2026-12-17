@@ -1,0 +1,20 @@
+[lots] True
+[delta isole] False
+[ctm isole] True
+[identite] True {'pertes_egales': True, 'gnorms_egaux': True, 'hash_snapshots_egaux': True, 'hash_modele_egal': True, 'hash_opt_egal': True, 'hash_grads_egal': True, 'hash_modele': 'd766124e088097ef63c6dc2d8c679fb1e4ed70481a0fe3f818cc9f4354fcecb2', 'hash_opt': '52afaee6f0827482c7c1274fdc9fa38879a9edca6f7f7d6eefaa75f41d28199d', 'hash_grads': '4b88b5f228c94617b015868aeac57158644f9d8430bfa8de8ae9ccdafde81fe2', 'pertes_hex': ['0x1.d75eea0000000p+1', '0x1.d07a9e0000000p+1', '0x1.bd9e3e0000000p+1', '0x1.bf84f60000000p+1', '0x1.c198800000000p+1', '0x1.d86e480000000p+1', '0x1.e188800000000p+1', '0x1.d8fe8c0000000p+1', '0x1.ec42280000000p+1', '0x1.c68a140000000p+1', '0x1.c6e9a00000000p+1', '0x1.d3e1120000000p+1', '0x1.d1fca00000000p+1', '0x1.d7a4ce0000000p+1', '0x1.db58060000000p+1', '0x1.cf41c00000000p+1', '0x1.cd93ae0000000p+1', '0x1.cced5c0000000p+1', '0x1.cae4360000000p+1', '0x1.d3b72e0000000p+1']}
+[variantes] {'lr_1e-3': {'pertes_egales': True, 'gnorms_egaux': True, 'hash_modele_egal': True, 'hash_opt_egal': True, 'hash_grads_egal': True}, 'wd_0': {'pertes_egales': True, 'gnorms_egaux': True, 'hash_modele_egal': True, 'hash_opt_egal': True, 'hash_grads_egal': True}, 'lr_1e-2_wd_0': {'pertes_egales': True, 'gnorms_egaux': True, 'hash_modele_egal': True, 'hash_opt_egal': True, 'hash_grads_egal': True}}
+[reprise] True {'ref_depuis_ref': True, 'ref_depuis_acc': True, 'acc_depuis_ref': True, 'acc_depuis_acc': True}
+[ABBA] bloc 1 ref: 650.7 ms wall 578.1 ms cpu RSS 0.499 GiB
+[ABBA] bloc 2 acc: 526.4 ms wall 459.4 ms cpu RSS 0.503 GiB
+[ABBA] bloc 3 acc: 531.9 ms wall 485.9 ms cpu RSS 0.496 GiB
+[ABBA] bloc 4 ref: 650.0 ms wall 575.0 ms cpu RSS 0.534 GiB
+[ABBA] bloc 5 ref: 653.0 ms wall 592.2 ms cpu RSS 0.497 GiB
+[ABBA] bloc 6 acc: 554.5 ms wall 485.9 ms cpu RSS 0.502 GiB
+[ABBA] bloc 7 acc: 519.1 ms wall 484.4 ms cpu RSS 0.497 GiB
+[ABBA] bloc 8 ref: 661.8 ms wall 604.7 ms cpu RSS 0.498 GiB
+[eval val] egal=True windows=512 ref=10.12s acc_froid=9.36s acc_chaud=9.55s
+[eval test40] egal=True phrases=40 ref=0.13s acc=0.09s
+[eval test_large] egal=True phrases=275 ref=5.74s acc=5.11s
+[eval test_ext] egal=True phrases=462 ref=9.66s acc=8.38s
+[eval bords] {'val_33_fenetres_egales': True, 'val_33_ref': 3.6929275050307764, 'val_33_acc': 3.6929275050307764, 'phrases_17_egales': True, 'phrases_17_ref_bpc': 2.1048438240578315, 'phrases_17_acc_bpc': 2.1048438240578315}
+[verif_exec] ecrit agents\accelerateur-verif\mesures\exec.json en 179.5s

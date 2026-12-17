@@ -1,0 +1,686 @@
+{
+  "steps": [
+    2801,
+    2802,
+    2803,
+    2804
+  ],
+  "machine": {
+    "platform": "win32",
+    "cpu_count": 8,
+    "total_ram_bytes": 17119600640,
+    "available_ram_end": 6696718336
+  },
+  "invariance": {
+    "state_sha256": "952c1eec2e71ca77018bbaa8635b58d4a9a9278db50b63aa0dc2effc23f78624",
+    "snapshots_sha256": "b3b6c3538beab36cc5a09f88f548a58719efa8c8c5dfa01c37f5baed1f3af2a2",
+    "loss_hex": [
+      "0x1.cb51ca0000000p+1",
+      "0x1.c13a9a0000000p+1",
+      "0x1.d8ed760000000p+1",
+      "0x1.c8ba7e0000000p+1"
+    ],
+    "all_bit_identical": true
+  },
+  "summary": {
+    "direct": {
+      "reps": 1,
+      "steps": 4,
+      "wall_per_step_s": 0.8318183749997843,
+      "cpu_per_step_s": 0.80078125,
+      "compute_wall_per_step_s": 0.812044049999713,
+      "data_wall_per_step_s": 0.000501650000387599,
+      "log_wall_per_step_s": 0.0003817249998974148,
+      "checkpoint_forced_per_step_s": 0.008046575000207667,
+      "management_per_step_s": 0.019774325000071258,
+      "management_fraction": 0.023772407047483637,
+      "phases_wall_per_step_s_median": {
+        "data": 0.000501650000387599,
+        "forward": 0.2990508749999208,
+        "loss": 0.005263299999569426,
+        "backward": 0.4903441750007005,
+        "clip": 0.0022074249995966966,
+        "opt": 0.015178274999925634,
+        "log": 0.0003817249998974148,
+        "ckpt": 0.008046575000207667
+      },
+      "total_wall_s_median": 3.328577199999927,
+      "total_proc_cpu_s_median": 3.203125,
+      "peak_rss_bytes_wset_max": 533311488,
+      "peak_rss_bytes_guard_max": 527196160,
+      "disk_dir_bytes": 7329608,
+      "disk_checkpoint_bytes": 7328908,
+      "disk_log_bytes": 1749,
+      "checkpoint": {
+        "wall_s": 0.03218630000083067,
+        "cpu_s": 0.03125,
+        "bytes": 7328908
+      },
+      "checkpoint_model_hash": "9cff4edb5b4e71c5a284eb01129c527e3651ec7debedab2ac20e877628da3638"
+    },
+    "packet": {
+      "baseline_ps1": {
+        "reps": 1,
+        "packet_size": 1,
+        "packets": 4,
+        "part_count": 4,
+        "part_files": 1,
+        "wall_per_step_s_median": 0.7481847999997626,
+        "cpu_per_step_s_median": 0.69140625,
+        "total_wall_s_median": 3.2804556999999477,
+        "total_proc_cpu_s_median": 2.921875,
+        "management_wall_s_median": 0.2690830999999889,
+        "management_cpu_s_median": 0.140625,
+        "management_wall_per_step_s_median": 0.06727077499999723,
+        "management_cpu_per_step_s_median": 0.03515625,
+        "management_fraction_median": 0.0481283422459893,
+        "snapshot_cpu_per_step_s_median": 0.00390625,
+        "peak_rss_bytes_wset_max": 527544320,
+        "disk_workdir_bytes": 10614504,
+        "disk_output_bytes": 10536408,
+        "disk_queue_bytes": 78096,
+        "bit_identical": true,
+        "checkpoint_probe": null
+      },
+      "baseline_ps2": {
+        "reps": 1,
+        "packet_size": 2,
+        "packets": 2,
+        "part_count": 2,
+        "part_files": 1,
+        "wall_per_step_s_median": 0.7741602000005514,
+        "cpu_per_step_s_median": 0.69140625,
+        "total_wall_s_median": 3.3361622000011266,
+        "total_proc_cpu_s_median": 2.921875,
+        "management_wall_s_median": 0.21672359999865876,
+        "management_cpu_s_median": 0.109375,
+        "management_wall_per_step_s_median": 0.05418089999966469,
+        "management_cpu_per_step_s_median": 0.02734375,
+        "management_fraction_median": 0.0374331550802139,
+        "snapshot_cpu_per_step_s_median": 0.01171875,
+        "peak_rss_bytes_wset_max": 531406848,
+        "disk_workdir_bytes": 10614504,
+        "disk_output_bytes": 10536408,
+        "disk_queue_bytes": 78096,
+        "bit_identical": true,
+        "checkpoint_probe": null
+      },
+      "accel_ps1": {
+        "reps": 1,
+        "packet_size": 1,
+        "packets": 4,
+        "part_count": 4,
+        "part_files": 1,
+        "wall_per_step_s_median": 0.8474635500001568,
+        "cpu_per_step_s_median": 0.67578125,
+        "total_wall_s_median": 3.744174400000702,
+        "total_proc_cpu_s_median": 2.84375,
+        "management_wall_s_median": 0.3384732999984408,
+        "management_cpu_s_median": 0.125,
+        "management_wall_per_step_s_median": 0.0846183249996102,
+        "management_cpu_per_step_s_median": 0.03125,
+        "management_fraction_median": 0.04395604395604396,
+        "snapshot_cpu_per_step_s_median": 0.00390625,
+        "peak_rss_bytes_wset_max": 526835712,
+        "disk_workdir_bytes": 10537404,
+        "disk_output_bytes": 10536408,
+        "disk_queue_bytes": 996,
+        "bit_identical": true,
+        "checkpoint_probe": null
+      },
+      "accel_ps2": {
+        "reps": 1,
+        "packet_size": 2,
+        "packets": 2,
+        "part_count": 2,
+        "part_files": 1,
+        "wall_per_step_s_median": 0.7618913000001157,
+        "cpu_per_step_s_median": 0.65234375,
+        "total_wall_s_median": 3.2802546999992046,
+        "total_proc_cpu_s_median": 2.765625,
+        "management_wall_s_median": 0.206654299998263,
+        "management_cpu_s_median": 0.140625,
+        "management_wall_per_step_s_median": 0.05166357499956575,
+        "management_cpu_per_step_s_median": 0.03515625,
+        "management_fraction_median": 0.05084745762711865,
+        "snapshot_cpu_per_step_s_median": 0.00390625,
+        "peak_rss_bytes_wset_max": 529203200,
+        "disk_workdir_bytes": 10536906,
+        "disk_output_bytes": 10536408,
+        "disk_queue_bytes": 498,
+        "bit_identical": true,
+        "checkpoint_probe": {
+          "baseline_atomic_save": {
+            "wall_s": 0.02903119999973569,
+            "cpu_s": 0.015625,
+            "bytes": 7327798
+          },
+          "async_serialize_main_thread": {
+            "wall_s": 0.05475320000005013,
+            "cpu_s": 0.0625
+          },
+          "async_submit_and_wait": {
+            "wall_s": 0.008037099998546182,
+            "cpu_s": 0.015625
+          },
+          "async_total_wall": 0.06279029999859631,
+          "async_file_bytes": 7326489,
+          "loaded_tensors_identical": true
+        }
+      },
+      "gain_ps1": {
+        "speedup_total_cpu": 1.0274725274725274,
+        "speedup_total_wall": 0.8761492787300006,
+        "speedup_management_cpu": 1.125,
+        "delta_management_cpu_per_step_s": 0.00390625
+      },
+      "gain_ps2": {
+        "speedup_total_cpu": 1.0564971751412429,
+        "speedup_total_wall": 1.017043646032101,
+        "speedup_management_cpu": 0.7777777777777778,
+        "delta_management_cpu_per_step_s": -0.0078125
+      }
+    }
+  },
+  "rows": {
+    "direct": [
+      {
+        "mode": "direct",
+        "steps": [
+          2801,
+          2802,
+          2803,
+          2804
+        ],
+        "loss_hex": [
+          "0x1.cb51ca0000000p+1",
+          "0x1.c13a9a0000000p+1",
+          "0x1.d8ed760000000p+1",
+          "0x1.c8ba7e0000000p+1"
+        ],
+        "state_sha256": "952c1eec2e71ca77018bbaa8635b58d4a9a9278db50b63aa0dc2effc23f78624",
+        "state_bytes": 2634102,
+        "snapshots_sha256": "b3b6c3538beab36cc5a09f88f548a58719efa8c8c5dfa01c37f5baed1f3af2a2",
+        "snapshots_bytes": 10536408,
+        "per_step": [
+          {
+            "step": 2801,
+            "wall_s": 1.062190599999667,
+            "cpu_s": 1.046875,
+            "data_s": 0.0008956000001489883,
+            "forward_s": 0.5129489000009926,
+            "loss_s": 0.005989100000078906,
+            "backward_s": 0.5072428000003129,
+            "clip_s": 0.0021956000000500353,
+            "opt_s": 0.021875100001125247,
+            "log_wall_s": 0.00039590000051248353,
+            "log_cpu_s": 0.0,
+            "checkpoint_wall_s": 0.0,
+            "checkpoint_cpu_s": 0.0
+          },
+          {
+            "step": 2802,
+            "wall_s": 0.7815952000000834,
+            "cpu_s": 0.734375,
+            "data_s": 0.0003587000010156771,
+            "forward_s": 0.2398443000001862,
+            "loss_s": 0.005259399998976733,
+            "backward_s": 0.4757552000010037,
+            "clip_s": 0.0016613999996479833,
+            "opt_s": 0.015018499998404877,
+            "log_wall_s": 0.0001542999998491723,
+            "log_cpu_s": 0.0,
+            "checkpoint_wall_s": 0.03218630000083067,
+            "checkpoint_cpu_s": 0.03125
+          },
+          {
+            "step": 2803,
+            "wall_s": 0.7490183999998408,
+            "cpu_s": 0.703125,
+            "data_s": 0.0004501000003074296,
+            "forward_s": 0.22763239999949292,
+            "loss_s": 0.004921600000670878,
+            "backward_s": 0.4896998000003805,
+            "clip_s": 0.002553799999077455,
+            "opt_s": 0.013528400000723195,
+            "log_wall_s": 0.0002451999989716569,
+            "log_cpu_s": 0.0,
+            "checkpoint_wall_s": 0.0,
+            "checkpoint_cpu_s": 0.0
+          },
+          {
+            "step": 2804,
+            "wall_s": 0.7344692999995459,
+            "cpu_s": 0.71875,
+            "data_s": 0.00030220000007830095,
+            "forward_s": 0.21577789999901142,
+            "loss_s": 0.004883099998551188,
+            "backward_s": 0.4886789000011049,
+            "clip_s": 0.0024188999996113125,
+            "opt_s": 0.010291099999449216,
+            "log_wall_s": 0.0007315000002563465,
+            "log_cpu_s": 0.0,
+            "checkpoint_wall_s": 0.0,
+            "checkpoint_cpu_s": 0.0
+          }
+        ],
+        "total_wall_s": 3.328577199999927,
+        "total_proc_cpu_s": 3.203125,
+        "peak_rss_bytes_guard": 527196160,
+        "peak_rss_bytes_wset": 533311488,
+        "guard_samples": 53,
+        "disk_log_bytes": 1749,
+        "disk_checkpoint_bytes": 7328908,
+        "disk_dir_bytes": 7329608,
+        "checkpoint": {
+          "wall_s": 0.03218630000083067,
+          "cpu_s": 0.03125,
+          "bytes": 7328908
+        },
+        "checkpoint_model_hash": "9cff4edb5b4e71c5a284eb01129c527e3651ec7debedab2ac20e877628da3638",
+        "bit_identical": true
+      }
+    ],
+    "baseline_ps1": [
+      {
+        "mode": "packet",
+        "engine": "baseline",
+        "packet_size": 1,
+        "steps": [
+          2801,
+          2802,
+          2803,
+          2804
+        ],
+        "loss_hex": [
+          "0x1.cb51ca0000000p+1",
+          "0x1.c13a9a0000000p+1",
+          "0x1.d8ed760000000p+1",
+          "0x1.c8ba7e0000000p+1"
+        ],
+        "state_sha256": "952c1eec2e71ca77018bbaa8635b58d4a9a9278db50b63aa0dc2effc23f78624",
+        "state_bytes": 2634102,
+        "snapshots_sha256": "b3b6c3538beab36cc5a09f88f548a58719efa8c8c5dfa01c37f5baed1f3af2a2",
+        "snapshots_bytes": 10536408,
+        "step_compute": [
+          {
+            "step": 2801,
+            "wall_s": 0.6738149999982852,
+            "cpu_s": 0.625,
+            "snapshot_wall_s": 0.004271399999197456,
+            "snapshot_cpu_s": 0.015625,
+            "data_s": 0.0005958000001555774,
+            "forward_s": 0.2152317000000039,
+            "loss_s": 0.0036586000005627284,
+            "backward_s": 0.43050380000022415,
+            "clip_s": 0.0032513999994989717,
+            "opt_s": 0.01608730000043579
+          },
+          {
+            "step": 2802,
+            "wall_s": 0.7156071000008524,
+            "cpu_s": 0.71875,
+            "snapshot_wall_s": 0.005704100000002654,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.0004714999995485414,
+            "forward_s": 0.21580720000019937,
+            "loss_s": 0.004733499999929336,
+            "backward_s": 0.4687731000012718,
+            "clip_s": 0.0019802999995590653,
+            "opt_s": 0.01222339999912947
+          },
+          {
+            "step": 2803,
+            "wall_s": 0.7925083999998606,
+            "cpu_s": 0.6875,
+            "snapshot_wall_s": 0.004279800001313561,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.0003361999988555908,
+            "forward_s": 0.24161089999870455,
+            "loss_s": 0.0060826999997516396,
+            "backward_s": 0.5230136000009225,
+            "clip_s": 0.0025385999997524777,
+            "opt_s": 0.012714800001049298
+          },
+          {
+            "step": 2804,
+            "wall_s": 0.8108087000000523,
+            "cpu_s": 0.734375,
+            "snapshot_wall_s": 0.004378100000394625,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.0011025000003428431,
+            "forward_s": 0.24784689999978582,
+            "loss_s": 0.004746700000396231,
+            "backward_s": 0.53628050000043,
+            "clip_s": 0.0018822000001819106,
+            "opt_s": 0.012783199999830686
+          }
+        ],
+        "total_wall_s": 3.2804556999999477,
+        "total_proc_cpu_s": 2.921875,
+        "engine_compute_s": 3.015000000003056,
+        "engine_spool_s": 0.0,
+        "management_wall_s": 0.2690830999999889,
+        "management_cpu_s": 0.140625,
+        "snapshot_wall_per_step_s": 0.004658350000227074,
+        "snapshot_cpu_per_step_s": 0.00390625,
+        "packets": 4,
+        "part_count": 4,
+        "part_files": 1,
+        "disk_output_bytes": 10536408,
+        "disk_workdir_bytes": 10614504,
+        "disk_queue_bytes": 78096,
+        "peak_rss_bytes_wset": 527544320,
+        "result_rss_peak_sampled": 526397440,
+        "result_vmhwm": 527544320,
+        "checkpoint_probe": null,
+        "bit_identical": true
+      }
+    ],
+    "baseline_ps2": [
+      {
+        "mode": "packet",
+        "engine": "baseline",
+        "packet_size": 2,
+        "steps": [
+          2801,
+          2802,
+          2803,
+          2804
+        ],
+        "loss_hex": [
+          "0x1.cb51ca0000000p+1",
+          "0x1.c13a9a0000000p+1",
+          "0x1.d8ed760000000p+1",
+          "0x1.c8ba7e0000000p+1"
+        ],
+        "state_sha256": "952c1eec2e71ca77018bbaa8635b58d4a9a9278db50b63aa0dc2effc23f78624",
+        "state_bytes": 2634102,
+        "snapshots_sha256": "b3b6c3538beab36cc5a09f88f548a58719efa8c8c5dfa01c37f5baed1f3af2a2",
+        "snapshots_bytes": 10536408,
+        "step_compute": [
+          {
+            "step": 2801,
+            "wall_s": 0.7943441000006715,
+            "cpu_s": 0.703125,
+            "snapshot_wall_s": 0.008576000000175554,
+            "snapshot_cpu_s": 0.015625,
+            "data_s": 0.0005894999994779937,
+            "forward_s": 0.25164179999956104,
+            "loss_s": 0.004453600000488223,
+            "backward_s": 0.5061631999997189,
+            "clip_s": 0.0031326999996963423,
+            "opt_s": 0.020199099999445025
+          },
+          {
+            "step": 2802,
+            "wall_s": 0.7719526999990194,
+            "cpu_s": 0.703125,
+            "snapshot_wall_s": 0.005543200000829529,
+            "snapshot_cpu_s": 0.015625,
+            "data_s": 0.00043709999954444356,
+            "forward_s": 0.24584990000039397,
+            "loss_s": 0.004703799999333569,
+            "backward_s": 0.49318160000075295,
+            "clip_s": 0.003398900000320282,
+            "opt_s": 0.01354670000000624
+          },
+          {
+            "step": 2803,
+            "wall_s": 0.7376883000015368,
+            "cpu_s": 0.703125,
+            "snapshot_wall_s": 0.005126300000483752,
+            "snapshot_cpu_s": 0.015625,
+            "data_s": 0.0005340999996406026,
+            "forward_s": 0.21228980000159936,
+            "loss_s": 0.004187900000033551,
+            "backward_s": 0.49921309999990626,
+            "clip_s": 0.0022600000011152588,
+            "opt_s": 0.010774799999126117
+          },
+          {
+            "step": 2804,
+            "wall_s": 0.792655700000978,
+            "cpu_s": 0.65625,
+            "snapshot_wall_s": 0.0035522999987733783,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.00033489999987068586,
+            "forward_s": 0.25668250000126136,
+            "loss_s": 0.0056333000011363765,
+            "backward_s": 0.5015364999999292,
+            "clip_s": 0.003595800000766758,
+            "opt_s": 0.014567099999112543
+          }
+        ],
+        "total_wall_s": 3.3361622000011266,
+        "total_proc_cpu_s": 2.921875,
+        "engine_compute_s": 3.1089999999985594,
+        "engine_spool_s": 0.0,
+        "management_wall_s": 0.21672359999865876,
+        "management_cpu_s": 0.109375,
+        "snapshot_wall_per_step_s": 0.0056994500000655535,
+        "snapshot_cpu_per_step_s": 0.01171875,
+        "packets": 2,
+        "part_count": 2,
+        "part_files": 1,
+        "disk_output_bytes": 10536408,
+        "disk_workdir_bytes": 10614504,
+        "disk_queue_bytes": 78096,
+        "peak_rss_bytes_wset": 531406848,
+        "result_rss_peak_sampled": 527470592,
+        "result_vmhwm": 531406848,
+        "checkpoint_probe": null,
+        "bit_identical": true
+      }
+    ],
+    "accel_ps1": [
+      {
+        "mode": "packet",
+        "engine": "accel",
+        "packet_size": 1,
+        "steps": [
+          2801,
+          2802,
+          2803,
+          2804
+        ],
+        "loss_hex": [
+          "0x1.cb51ca0000000p+1",
+          "0x1.c13a9a0000000p+1",
+          "0x1.d8ed760000000p+1",
+          "0x1.c8ba7e0000000p+1"
+        ],
+        "state_sha256": "952c1eec2e71ca77018bbaa8635b58d4a9a9278db50b63aa0dc2effc23f78624",
+        "state_bytes": 2634102,
+        "snapshots_sha256": "b3b6c3538beab36cc5a09f88f548a58719efa8c8c5dfa01c37f5baed1f3af2a2",
+        "snapshots_bytes": 10536408,
+        "step_compute": [
+          {
+            "step": 2801,
+            "wall_s": 0.8175959000000148,
+            "cpu_s": 0.65625,
+            "snapshot_wall_s": 0.003644100001110928,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.0007738999993307516,
+            "forward_s": 0.21643159999985073,
+            "loss_s": 0.004938400001265109,
+            "backward_s": 0.5694521000004897,
+            "clip_s": 0.003007600000273669,
+            "opt_s": 0.018167299998822273
+          },
+          {
+            "step": 2802,
+            "wall_s": 0.7759003000010125,
+            "cpu_s": 0.671875,
+            "snapshot_wall_s": 0.003855499999190215,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.000436700000136625,
+            "forward_s": 0.20488079999995534,
+            "loss_s": 0.004280299999663839,
+            "backward_s": 0.5426450000013574,
+            "clip_s": 0.0032831000007718103,
+            "opt_s": 0.013757499998973799
+          },
+          {
+            "step": 2803,
+            "wall_s": 0.9072608000005857,
+            "cpu_s": 0.671875,
+            "snapshot_wall_s": 0.0045291000005818205,
+            "snapshot_cpu_s": 0.015625,
+            "data_s": 0.0003139000000373926,
+            "forward_s": 0.2594343000000663,
+            "loss_s": 0.004155300001002615,
+            "backward_s": 0.6041549000001396,
+            "clip_s": 0.002355300000999705,
+            "opt_s": 0.015851500000280794
+          },
+          {
+            "step": 2804,
+            "wall_s": 0.8890971999990143,
+            "cpu_s": 0.703125,
+            "snapshot_wall_s": 0.0038182000007509487,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.00045569999929284677,
+            "forward_s": 0.29358460000003106,
+            "loss_s": 0.004468600000109291,
+            "backward_s": 0.5588034000011248,
+            "clip_s": 0.0035552999997889856,
+            "opt_s": 0.013172199998734868
+          }
+        ],
+        "total_wall_s": 3.744174400000702,
+        "total_proc_cpu_s": 2.84375,
+        "engine_compute_s": 3.4059359000002587,
+        "engine_spool_s": 0.013319400000909809,
+        "management_wall_s": 0.3384732999984408,
+        "management_cpu_s": 0.125,
+        "snapshot_wall_per_step_s": 0.003961725000408478,
+        "snapshot_cpu_per_step_s": 0.00390625,
+        "packets": 4,
+        "part_count": 4,
+        "part_files": 1,
+        "disk_output_bytes": 10536408,
+        "disk_workdir_bytes": 10537404,
+        "disk_queue_bytes": 996,
+        "peak_rss_bytes_wset": 526835712,
+        "result_rss_peak_sampled": 524677120,
+        "result_vmhwm": 526835712,
+        "checkpoint_probe": null,
+        "bit_identical": true
+      }
+    ],
+    "accel_ps2": [
+      {
+        "mode": "packet",
+        "engine": "accel",
+        "packet_size": 2,
+        "steps": [
+          2801,
+          2802,
+          2803,
+          2804
+        ],
+        "loss_hex": [
+          "0x1.cb51ca0000000p+1",
+          "0x1.c13a9a0000000p+1",
+          "0x1.d8ed760000000p+1",
+          "0x1.c8ba7e0000000p+1"
+        ],
+        "state_sha256": "952c1eec2e71ca77018bbaa8635b58d4a9a9278db50b63aa0dc2effc23f78624",
+        "state_bytes": 2634102,
+        "snapshots_sha256": "b3b6c3538beab36cc5a09f88f548a58719efa8c8c5dfa01c37f5baed1f3af2a2",
+        "snapshots_bytes": 10536408,
+        "step_compute": [
+          {
+            "step": 2801,
+            "wall_s": 0.7857246000003215,
+            "cpu_s": 0.625,
+            "snapshot_wall_s": 0.005995600000460399,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.0004859000000578817,
+            "forward_s": 0.23813609999888286,
+            "loss_s": 0.0034132999990106327,
+            "backward_s": 0.5208629999997356,
+            "clip_s": 0.002492800000254647,
+            "opt_s": 0.01496190000034403
+          },
+          {
+            "step": 2802,
+            "wall_s": 0.785915099999329,
+            "cpu_s": 0.640625,
+            "snapshot_wall_s": 0.006760799999028677,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.000534200000402052,
+            "forward_s": 0.2569223000009515,
+            "loss_s": 0.004924300001221127,
+            "backward_s": 0.49917549999918265,
+            "clip_s": 0.002312599999640952,
+            "opt_s": 0.013636600000609178
+          },
+          {
+            "step": 2803,
+            "wall_s": 0.7573931000006269,
+            "cpu_s": 0.671875,
+            "snapshot_wall_s": 0.009858600000370643,
+            "snapshot_cpu_s": 0.015625,
+            "data_s": 0.00042920000123558566,
+            "forward_s": 0.25217569999949774,
+            "loss_s": 0.005228199999692151,
+            "backward_s": 0.47944290000123146,
+            "clip_s": 0.00236610000138171,
+            "opt_s": 0.011271000001215725
+          },
+          {
+            "step": 2804,
+            "wall_s": 0.7185324000001856,
+            "cpu_s": 0.671875,
+            "snapshot_wall_s": 0.0034202000006189337,
+            "snapshot_cpu_s": 0.0,
+            "data_s": 0.00041340000097989105,
+            "forward_s": 0.231340000000273,
+            "loss_s": 0.004765199999383185,
+            "backward_s": 0.45000509999954375,
+            "clip_s": 0.0025698999997985084,
+            "opt_s": 0.018142099999749917
+          }
+        ],
+        "total_wall_s": 3.2802546999992046,
+        "total_proc_cpu_s": 2.765625,
+        "engine_compute_s": 3.0811462000019674,
+        "engine_spool_s": 0.0006560000001627486,
+        "management_wall_s": 0.206654299998263,
+        "management_cpu_s": 0.140625,
+        "snapshot_wall_per_step_s": 0.006508800000119663,
+        "snapshot_cpu_per_step_s": 0.00390625,
+        "packets": 2,
+        "part_count": 2,
+        "part_files": 1,
+        "disk_output_bytes": 10536408,
+        "disk_workdir_bytes": 10536906,
+        "disk_queue_bytes": 498,
+        "peak_rss_bytes_wset": 529203200,
+        "result_rss_peak_sampled": 525316096,
+        "result_vmhwm": 529203200,
+        "checkpoint_probe": {
+          "baseline_atomic_save": {
+            "wall_s": 0.02903119999973569,
+            "cpu_s": 0.015625,
+            "bytes": 7327798
+          },
+          "async_serialize_main_thread": {
+            "wall_s": 0.05475320000005013,
+            "cpu_s": 0.0625
+          },
+          "async_submit_and_wait": {
+            "wall_s": 0.008037099998546182,
+            "cpu_s": 0.015625
+          },
+          "async_total_wall": 0.06279029999859631,
+          "async_file_bytes": 7326489,
+          "loaded_tensors_identical": true
+        },
+        "bit_identical": true
+      }
+    ]
+  }
+}

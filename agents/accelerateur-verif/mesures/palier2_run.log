@@ -1,0 +1,3 @@
+[palier2] ref 19.64s (6898 ms/pas) acc 16.67s (5595 ms/pas) gain 1.178
+[palier2 reprise] {'loss_egale': True, 'hash_modele_egal': True, 'hash_teacher_egal': True, 'hash_opt_egal': True, 'etape1_s': 12.129686800000854, 'etape2_s': 12.58202110000093}
+[palier2] ecrit agents\accelerateur-verif\mesures\palier2.json identite={'ce_kd_loss_gnorm_egaux': True, 'hash_modele_egal': True, 'hash_teacher_egal': True, 'hash_opt_egal': True, 'hash_ema_egal': True} en 98.2s
