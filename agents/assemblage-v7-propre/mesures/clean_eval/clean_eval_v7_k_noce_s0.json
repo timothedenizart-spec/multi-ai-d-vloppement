@@ -1,0 +1,47 @@
+{
+  "family": "v7",
+  "tag": "v7_k_noce",
+  "arm": "k_noce",
+  "seed": 0,
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\repo\\agents\\assemblage-v7\\work\\full\\v7_k_noce_s0.pt",
+  "stage": "B_final",
+  "variant_in_ckpt": "k_noce",
+  "params": 660164,
+  "clean_bench": {
+    "rule": "verif-v2 : 8-grammes de tokens BPE exclus contre train.txt et val_sub256",
+    "test_large_v3_sha256": "db24705829b619412f713804117ae9138e104362aa92f1c323857bf25cd432dd",
+    "test_ext_v6_sha256": "c56cb312385b208fed10873f75f9ff4b1c33c1d85ca733526ddf6a530248bf26"
+  },
+  "clean_test_large": {
+    "test_bpc": 1.8558065958960166,
+    "test_nll": 15724.307067871094,
+    "test_chars": 12224,
+    "test_tokens": 4207,
+    "test_phrases": 116
+  },
+  "clean_test_ext": {
+    "test_bpc": 2.0068102016685607,
+    "test_nll": 42590.09216308594,
+    "test_chars": 30618,
+    "test_tokens": 10818,
+    "test_phrases": 232
+  },
+  "old_test_large": {
+    "test_bpc": 1.9266397764399292,
+    "test_nll": 93455.77157592773,
+    "test_chars": 69981,
+    "test_tokens": 24827,
+    "test_phrases": 275
+  },
+  "old_test_ext": {
+    "test_bpc": 1.895629448956021,
+    "test_nll": 151905.78353881836,
+    "test_chars": 115610,
+    "test_tokens": 40620,
+    "test_phrases": 462
+  },
+  "seconds": 10.45017385482788,
+  "peak_rss_gib": 1.0656547546386719,
+  "peak_rss_gib_proc": 1.0698051452636719,
+  "torch_threads": 1
+}

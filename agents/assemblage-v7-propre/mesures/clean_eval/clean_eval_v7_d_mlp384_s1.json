@@ -1,0 +1,33 @@
+{
+  "family": "v7",
+  "tag": "v7_d_mlp384",
+  "arm": "d_mlp384",
+  "seed": 1,
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\repo\\agents\\assemblage-v7\\work\\full\\v7_d_mlp384_s1.pt",
+  "stage": "B_final",
+  "variant_in_ckpt": "d_mlp384",
+  "params": 642978,
+  "clean_bench": {
+    "rule": "verif-v2 : 8-grammes de tokens BPE exclus contre train.txt et val_sub256",
+    "test_large_v3_sha256": "db24705829b619412f713804117ae9138e104362aa92f1c323857bf25cd432dd",
+    "test_ext_v6_sha256": "c56cb312385b208fed10873f75f9ff4b1c33c1d85ca733526ddf6a530248bf26"
+  },
+  "clean_test_large": {
+    "test_bpc": 1.8605807262320408,
+    "test_nll": 15764.758422851562,
+    "test_chars": 12224,
+    "test_tokens": 4207,
+    "test_phrases": 116
+  },
+  "clean_test_ext": {
+    "test_bpc": 2.023534338278439,
+    "test_nll": 42945.024841308594,
+    "test_chars": 30618,
+    "test_tokens": 10818,
+    "test_phrases": 232
+  },
+  "seconds": 2.118755578994751,
+  "peak_rss_gib": 0.5275115966796875,
+  "peak_rss_gib_proc": 0.5275115966796875,
+  "torch_threads": 1
+}
