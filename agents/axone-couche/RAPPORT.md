@@ -13,7 +13,7 @@
 - Clone HTTPS en lecture seule de `https://github.com/timothedenizart-spec/multi-ai-d-vloppement` dans `pulse-essaim-axone-couche/multi-ai-d-vloppement`, branche locale `freebuff/axone-couche` créée depuis `origin/freebuff/assemblage-v6`.
 - Code d'AXONE : archive de l'issue #1 téléchargée dans `/tmp/axone_dl/AXONE` (33 fichiers, sha ok). Les 4 fichiers utiles sont copiés dans `agents/axone-couche/axone_ref/`.
 - Corpus et assets : `train.txt` / `val.txt` récupérés depuis `socle-e1:agents/socle-e1/data/corpus2/` dans `pulse-essaim-axone-couche/work/data/` (non commités) ; tokenizer et tests copiés dans `agents/axone-couche/assets/` (déjà suivis ailleurs dans le dépôt).
-- Push : voir section 8 (résultat de la commande).
+- Push HTTPS réussi sur la branche `freebuff/axone-couche` (commit initial `c64ac1c`) ; voir section 8.
 
 ## 2. Vérification de l'analyse AXONE dans le code
 
@@ -125,4 +125,4 @@ Tous les pics RSS sont très en dessous de la garde 5,80 GiB par processus. Les 
   - agrégats : `python src/aggregate.py` ;
   - test AXONE : `python tests/test_axone_ref.py` ;
   - données : `python src/build_data.py`, `python src/build_axone_cache.py`, `python src/axone_prescan.py --seeds 0,1,2 --max-ngram 4`.
-- Push : commande exécutée après commit (`GIT_TERMINAL_PROMPT=0 git push origin HEAD:refs/heads/freebuff/axone-couche`) ; résultat consigné dans la réponse finale et dans le journal local. En cas d'échec d'authentification, tout reste dans `pulse-essaim-axone-couche/` (dépôt local `pulse-essaim-axone-couche/multi-ai-d-vloppement`, dossier `agents/axone-couche/`, et `pulse-essaim-axone-couche/work/`).
+- Push : `GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=echo git push https://github.com/timothedenizart-spec/multi-ai-d-vloppement.git HEAD:refs/heads/freebuff/axone-couche` → **réussi** (`* [new branch] HEAD -> freebuff/axone-couche`, exit 0). Les poids et le corpus brut restent locaux dans `pulse-essaim-axone-couche/work/` (non commités, `.gitignore` couvre `__pycache__`, `*.pyc`, `work/`, `*.pt`).
