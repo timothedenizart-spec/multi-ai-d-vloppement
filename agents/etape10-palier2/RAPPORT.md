@@ -57,7 +57,8 @@ graines depuis `work/palier1/socle_s*.pt`.
   `mesures/progress_palier2.json`) : `socle_r1_s0_init` OK en 14,83 s,
   pic 225,7 Mo, porte initiale 0,0 ; `socle_r1_s0_frozen` avance à ~6,6 s par
   pas de lot effectif 64 (pas 1 : CE 3,6279, étape 20 : CE 3,5774, rejeu vrai
-  au pas 20), RSS ~0,44–0,49 Go ; checkpoints internes tous les 50 pas.
+  au pas 20), RSS ~0,42–0,49 Go ; checkpoint interne vérifié au pas 50
+  (`state_internal.pt`, 6,3 Mo) ; au pas 55 à 354 s, soit ~6,4 s/pas.
 - Estimation de durée avec le contrôle à budget égal ajouté : ~42 h pour les
   63 étapes de paires/contrôles statiques + ~8 h estimées pour les 3 × 1 000
   pas du contrôle à budget égal, soit **~50 h** sur PC partagé à 1 thread

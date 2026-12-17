@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T18:20:10",
+ "updated": "2026-12-17T18:23:03",
  "run_dir": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\work10\\agents\\etape10-palier2\\work\\run_palier2",
  "stages_total": 69,
  "stages_ok": 1,
@@ -9,15 +9,15 @@
  ],
  "active_step_file": {
   "socle_r1_s0_frozen": {
-   "rows": 28,
+   "rows": 55,
    "last_phase": "frozen",
-   "last_global_step": 28,
-   "last_step_in_phase": 28,
-   "last_ce": 3.6257503926754,
-   "last_kd": 0.0062997082131914794,
-   "last_loss": 3.6289002467819955,
-   "elapsed_s_last": 177.76345777511597,
-   "rss_gb_last": 0.482455552
+   "last_global_step": 55,
+   "last_step_in_phase": 55,
+   "last_ce": 3.574324667453766,
+   "last_kd": 0.01852864772081375,
+   "last_loss": 3.5835889913141727,
+   "elapsed_s_last": 354.2976448535919,
+   "rss_gb_last": 0.422621184
   }
  },
  "completed_wall_s": 14.831220149993896,
