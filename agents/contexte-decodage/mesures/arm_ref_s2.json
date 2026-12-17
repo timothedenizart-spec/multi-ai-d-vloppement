@@ -1,0 +1,64 @@
+{
+  "arm": "ref",
+  "seed": 2,
+  "params": {
+    "base": 605538,
+    "head": 0,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "order": "B : joint 600 (3601..4200) puis tete/MLP seul 800 (2801..3600)",
+  "lr": {
+    "socle": 0.0015,
+    "tete_ou_mlp": 0.003
+  },
+  "loss": "CE_LM",
+  "mtp_lambda": null,
+  "mtp_depth": null,
+  "ref_hidden": 384,
+  "stages": {
+    "joint": {
+      "train_seconds": 538.0259053707123,
+      "steps": 600,
+      "start_batch": 3600,
+      "train_base": true,
+      "final_lm_loss": 3.5628342628479004,
+      "final_mtp_loss": null
+    },
+    "frozen": {
+      "train_seconds": 339.4311044216156,
+      "steps": 800,
+      "start_batch": 2800,
+      "train_base": false,
+      "final_lm_loss": 3.4248125553131104,
+      "final_mtp_loss": null
+    }
+  },
+  "log": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\ctxrepo\\agents\\contexte-decodage\\work\\logs\\ref_s2.jsonl",
+  "ckpt": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\ctxrepo\\agents\\contexte-decodage\\work\\ckpt\\ref_s2.pt",
+  "final": {
+    "val_full_bpc": 1.906977349537947,
+    "val_full_top1": 0.26853962668298653,
+    "val_full_tokens": 522880,
+    "val_sub256_bpc": 1.8796193599549944,
+    "val_sub256_top1": 0.270263671875,
+    "test40_bpc": 2.1314143898996396,
+    "test40_top1": 0.1690909090909091,
+    "test_large_bpc": 1.9249366823114318,
+    "test_large_top1": 0.2613686712047368,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_ext_bpc": 1.8963805687791317,
+    "test_ext_top1": 0.2605120630231413,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462
+  },
+  "totals": {
+    "seconds": 1007.5367035865784,
+    "peak_rss_gib": 1.0338516235351562,
+    "peak_rss_gib_proc": 1.0338516235351562,
+    "smoke": false,
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+  }
+}

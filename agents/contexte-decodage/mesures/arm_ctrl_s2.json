@@ -1,0 +1,56 @@
+{
+  "arm": "ctrl",
+  "seed": 2,
+  "params": {
+    "base": 605538,
+    "head": 0,
+    "bridge": 0,
+    "total": 605538
+  },
+  "order": "socle seul 600 (3601..4200)",
+  "lr": {
+    "socle": 0.0015,
+    "tete_ou_mlp": null
+  },
+  "loss": "CE_LM",
+  "mtp_lambda": null,
+  "mtp_depth": null,
+  "ref_hidden": null,
+  "stages": {
+    "joint": {
+      "train_seconds": 465.47808742523193,
+      "steps": 600,
+      "start_batch": 3600,
+      "train_base": true,
+      "final_lm_loss": 3.562760353088379,
+      "final_mtp_loss": null
+    }
+  },
+  "log": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\ctxrepo\\agents\\contexte-decodage\\work\\logs\\ctrl_s2.jsonl",
+  "ckpt": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\ctxrepo\\agents\\contexte-decodage\\work\\ckpt\\ctrl_s2.pt",
+  "final": {
+    "val_full_bpc": 1.9180612751408463,
+    "val_full_top1": 0.26415238678090575,
+    "val_full_tokens": 522880,
+    "val_sub256_bpc": 1.8900343552326753,
+    "val_sub256_top1": 0.26556396484375,
+    "test40_bpc": 2.1480530022075865,
+    "test40_top1": 0.15636363636363637,
+    "test_large_bpc": 1.9353413278624634,
+    "test_large_top1": 0.25665605993474844,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_ext_bpc": 1.9075505873749097,
+    "test_ext_top1": 0.25571147218119156,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462
+  },
+  "totals": {
+    "seconds": 593.250640630722,
+    "peak_rss_gib": 1.019775390625,
+    "peak_rss_gib_proc": 1.019775390625,
+    "smoke": false,
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+  }
+}

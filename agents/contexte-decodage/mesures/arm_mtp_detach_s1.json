@@ -1,0 +1,64 @@
+{
+  "arm": "mtp_detach",
+  "seed": 1,
+  "params": {
+    "base": 605538,
+    "head": 14448,
+    "bridge": 0,
+    "total": 619986
+  },
+  "order": "B : joint 600 (3601..4200) puis tete/MLP seul 800 (2801..3600)",
+  "lr": {
+    "socle": 0.0015,
+    "tete_ou_mlp": 0.003
+  },
+  "loss": "CE_LM + 0.3*CE_MTP_detache (joint), CE_MTP (gele)",
+  "mtp_lambda": 0.3,
+  "mtp_depth": 3,
+  "ref_hidden": null,
+  "stages": {
+    "joint": {
+      "train_seconds": 554.7654800415039,
+      "steps": 600,
+      "start_batch": 3600,
+      "train_base": true,
+      "final_lm_loss": 3.635694980621338,
+      "final_mtp_loss": 5.598050594329834
+    },
+    "frozen": {
+      "train_seconds": 294.94564414024353,
+      "steps": 800,
+      "start_batch": 2800,
+      "train_base": false,
+      "final_lm_loss": 0.0,
+      "final_mtp_loss": 5.036487102508545
+    }
+  },
+  "log": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\ctxrepo\\agents\\contexte-decodage\\work\\logs\\mtp_detach_s1.jsonl",
+  "ckpt": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\ctxrepo\\agents\\contexte-decodage\\work\\ckpt\\mtp_detach_s1.pt",
+  "final": {
+    "val_full_bpc": 1.9277504229426148,
+    "val_full_top1": 0.263484929620563,
+    "val_full_tokens": 522880,
+    "val_sub256_bpc": 1.898791755420944,
+    "val_sub256_top1": 0.2650146484375,
+    "test40_bpc": 2.1747135913779014,
+    "test40_top1": 0.16545454545454547,
+    "test_large_bpc": 1.9509337895736913,
+    "test_large_top1": 0.25512546824022236,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_ext_bpc": 1.9140328454520106,
+    "test_ext_top1": 0.2563515509601182,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462
+  },
+  "totals": {
+    "seconds": 979.0025284290314,
+    "peak_rss_gib": 1.1050949096679688,
+    "peak_rss_gib_proc": 1.1050949096679688,
+    "smoke": false,
+    "threads": 1,
+    "torch": "2.15.0+cpu"
+  }
+}
