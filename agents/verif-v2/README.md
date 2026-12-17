@@ -36,6 +36,11 @@ for pair in "d_nokey 0" "d_mlp 1" "d_nokey 1" "d_mlp 2" "d_nokey 2"; do
   set -- $pair; python src/train_missing.py --arm $1 --seed $2; done
 for x in d_nokey:0 d_mlp:1 d_nokey:1 d_mlp:2 d_nokey:2; do
   python src/eval_clean.py --arm ${x%:*} --seed ${x#*:}; done
+# extension 5 graines (d_mlp/d_nokey) et 3 graines (b/d/ctrl) :
+for pair in "d_mlp 3" "d_nokey 3" "d_mlp 4" "d_nokey 4" \
+            "b 1" "b 2" "d 1" "d 2" "ctrl 1" "ctrl 2"; do
+  set -- $pair; python src/train_missing.py --arm $1 --seed $2
+  python src/eval_clean.py --arm $1 --seed $2; done
 python src/analyze.py
 ```
 

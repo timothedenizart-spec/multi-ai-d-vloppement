@@ -137,6 +137,21 @@ def main():
             r["d_mlp_values"] = xs
             r["d_nokey_values"] = ys
             out["paired_d_mlp_vs_d_nokey"][m] = r
+    # toutes paires utiles sur graines communes (banc propre + anciens bancs)
+    pairs = [("b", "ctrl"), ("d", "ctrl"), ("d_mlp", "ctrl"), ("d_nokey", "ctrl"),
+             ("d", "b"), ("d_mlp", "b"), ("d_nokey", "b"),
+             ("d_mlp", "d"), ("d_nokey", "d"), ("d_mlp", "d_nokey")]
+    out["paired_all"] = {}
+    for x, y in pairs:
+        common = sorted({s for a, s in ce if a == x} & {s for a, s in ce if a == y})
+        if not common:
+            continue
+        for m in ("clean_test_large", "clean_test_ext", "old_test_large", "old_test_ext"):
+            xs = [ce[(x, s)][m]["test_bpc"] for s in common]
+            ys = [ce[(y, s)][m]["test_bpc"] for s in common]
+            r = paired(xs, ys)
+            r["seeds"] = common
+            out["paired_all"].setdefault(f"{x} - {y}", {})[m] = r
     # seed0 : 4 bras publiés + d_nokey si présent
     s0 = {}
     for arm in arms:

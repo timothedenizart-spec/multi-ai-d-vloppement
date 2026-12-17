@@ -1,0 +1,30 @@
+{
+  "arm": "ctrl",
+  "seed": 1,
+  "variant": "ctrl",
+  "params": {
+    "base": 605538,
+    "key": 0,
+    "memory": 0,
+    "mlp": 0,
+    "spec": 0,
+    "total": 605538
+  },
+  "loss": "CE_LM",
+  "lr": {
+    "socle_joint": 0.0015,
+    "ponts": 0.003
+  },
+  "order": "B : joint 600 (3601..4200) puis frozen 800 (2801..3600)",
+  "phases": {
+    "joint": {
+      "seconds": 230.0226058959961,
+      "steps": 600
+    }
+  },
+  "gates": {},
+  "seconds_total": 233.0708191394806,
+  "peak_rss_gib": 0.5084304809570312,
+  "peak_rss_gib_proc": 0.5107612609863281,
+  "note": "réentraînement verif-v2, même code/boucle/graines/budget que train_v6.py"
+}

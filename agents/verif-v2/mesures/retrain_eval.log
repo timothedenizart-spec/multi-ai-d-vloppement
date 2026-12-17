@@ -1,0 +1,10 @@
+[eval] d_mlp s3 old large 1.939384 ext 1.911267 | clean large 1.872044 (116p/4207t) ext 2.022682 (232p/10818t) 17.3s
+[eval] d_nokey s3 old large 1.939710 ext 1.911329 | clean large 1.871743 (116p/4207t) ext 2.022874 (232p/10818t) 19.3s
+[eval] d_mlp s4 old large 1.927726 ext 1.897073 | clean large 1.841585 (116p/4207t) ext 2.007322 (232p/10818t) 19.8s
+[eval] d_nokey s4 old large 1.927227 ext 1.896605 | clean large 1.842496 (116p/4207t) ext 2.007546 (232p/10818t) 22.1s
+[eval] b s1 old large 1.942104 ext 1.906562 | clean large 1.866994 (116p/4207t) ext 2.025876 (232p/10818t) 19.6s
+[eval] b s2 old large 1.928640 ext 1.901003 | clean large 1.857760 (116p/4207t) ext 2.009254 (232p/10818t) 20.8s
+[eval] d s1 old large 1.940415 ext 1.905148 | clean large 1.864807 (116p/4207t) ext 2.024171 (232p/10818t) 12.7s
+[eval] d s2 old large 1.928992 ext 1.900854 | clean large 1.857093 (116p/4207t) ext 2.009338 (232p/10818t) 13.2s
+[eval] ctrl s1 old large 1.950934 ext 1.914033 | clean large 1.873734 (116p/4207t) ext 2.035530 (232p/10818t) 12.2s
+[eval] ctrl s2 old large 1.935341 ext 1.907551 | clean large 1.866672 (116p/4207t) ext 2.016451 (232p/10818t) 9.8s
