@@ -1,0 +1,38 @@
+{
+  "arm": "d_mlp",
+  "seed": 2,
+  "variant": "d_mlp",
+  "params": {
+    "base": 605538,
+    "key": 0,
+    "memory": 0,
+    "mlp": 18816,
+    "spec": 0,
+    "total": 624354
+  },
+  "loss": "CE_LM",
+  "lr": {
+    "socle_joint": 0.0015,
+    "ponts": 0.003
+  },
+  "order": "B : joint 600 (3601..4200) puis frozen 800 (2801..3600)",
+  "phases": {
+    "joint": {
+      "seconds": 494.71340799331665,
+      "steps": 600
+    },
+    "frozen": {
+      "seconds": 262.26325154304504,
+      "steps": 800
+    }
+  },
+  "gates": {
+    "mlp_gate_abs_mean": 0.1717737317085266,
+    "mlp_gate_norm": 1.1988707780838013,
+    "mlp_gate_numel": 48
+  },
+  "seconds_total": 775.6024684906006,
+  "peak_rss_gib": 0.5117950439453125,
+  "peak_rss_gib_proc": 0.5138359069824219,
+  "note": "réentraînement verif-v2, même code/boucle/graines/budget que train_v6.py"
+}

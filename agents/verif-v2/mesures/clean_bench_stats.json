@@ -1,0 +1,99 @@
+{
+  "rule": {
+    "n": 8,
+    "unit": "tokens BPE (vocabulaire e10_bpe1024_oov, tok.encode_with_lengths, comme l'entraînement et l'évaluation)",
+    "exclusion_1": "phrase exclue si au moins un 8-gramme de tokens apparaît dans data.train_ids (train.txt), ou si la ligne est une sous-chaîne exacte de train.txt",
+    "exclusion_2": "phrase exclue si au moins un 8-gramme de tokens apparaît dans une des 256 fenêtres val_sub256 (129 tokens chacune, starts=int(i*nw/256)*129, sans 8-gramme à cheval entre fenêtres)",
+    "exclusion_3": "phrase exclue si son intervalle de tokens recoupe une fenêtre val_sub256 ou si doublon",
+    "note": "les phrases viennent de val.txt (jamais utilisé à l'entraînement ; batchs uniquement dans data.train_ids) ; seul val_sub256 est traité comme recoupement d'évaluation",
+    "diagnostic_char8": {
+      "char8_train_hits_large": 275,
+      "char8_train_hits_ext": 462
+    },
+    "hash": "hachage polynomial 64 bits pour l'index (collisions ~1e-8) ; sous-chaîne exacte de train.txt vérifiée littéralement"
+  },
+  "sources": {
+    "train_sha256": "1372c826630da0da5ad5ae266e50fcd3340f977a84e877701fd3903ac3ee3d51",
+    "val_sha256": "84903d80ff741e9ff40b56ee3c0fd65bce32b27b5c9b8d527b7c993e7a0d8e4e",
+    "test_large_v3_sha256": "40f0f59d56fb66413596b01c0a18d40aec5fa5942ad0c8401f0b5111a5282330",
+    "test_ext_v6_sha256": "1ee1481996335e327ba8a84088218603fc75c02f763a1427f05c20d96c6fe4c8",
+    "train_tokens": 4603786,
+    "val_tokens": 527089
+  },
+  "benches": {
+    "test_large_v3": {
+      "source_phrases": 275,
+      "source_tokens": 24827,
+      "source_chars": 69981,
+      "removed": {
+        "train_8gram": {
+          "phrases": 149,
+          "tokens": 19809
+        },
+        "val_sub256_8gram": {
+          "phrases": 9,
+          "tokens": 803
+        },
+        "val_sub256_interval": {
+          "phrases": 1,
+          "tokens": 8
+        },
+        "duplicate": {
+          "phrases": 0,
+          "tokens": 0
+        }
+      },
+      "removed_total": {
+        "phrases": 159,
+        "tokens": 20620
+      },
+      "kept_phrases": 116,
+      "kept_tokens": 4207,
+      "kept_chars": 12224,
+      "sha256_csv": "db24705829b619412f713804117ae9138e104362aa92f1c323857bf25cd432dd",
+      "sha256_phrases_txt": "fd4c6aa82a3fa0125e18574fcebb24edcb125a294f738e5ab3347700fe6cae9f",
+      "checks": {
+        "zero_8gram_in_train": true,
+        "zero_8gram_in_val_sub256": true,
+        "unique_lines": true
+      }
+    },
+    "test_ext_v6": {
+      "source_phrases": 462,
+      "source_tokens": 40620,
+      "source_chars": 115610,
+      "removed": {
+        "train_8gram": {
+          "phrases": 228,
+          "tokens": 29632
+        },
+        "val_sub256_8gram": {
+          "phrases": 2,
+          "tokens": 170
+        },
+        "val_sub256_interval": {
+          "phrases": 0,
+          "tokens": 0
+        },
+        "duplicate": {
+          "phrases": 0,
+          "tokens": 0
+        }
+      },
+      "removed_total": {
+        "phrases": 230,
+        "tokens": 29802
+      },
+      "kept_phrases": 232,
+      "kept_tokens": 10818,
+      "kept_chars": 30618,
+      "sha256_csv": "c56cb312385b208fed10873f75f9ff4b1c33c1d85ca733526ddf6a530248bf26",
+      "sha256_phrases_txt": "c60bd555fa935f67f288f4848827b891c80c5d495369e1ee5a7a5e9768514f93",
+      "checks": {
+        "zero_8gram_in_train": true,
+        "zero_8gram_in_val_sub256": true,
+        "unique_lines": true
+      }
+    }
+  }
+}

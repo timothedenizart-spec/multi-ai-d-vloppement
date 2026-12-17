@@ -1,0 +1,208 @@
+{
+  "rerun_seed0_verif_assemblage": {
+    "ctrl": {
+      "rerun": {
+        "metrics": {
+          "test_bpc_large": 1.9357909524079768,
+          "test_bpc_ext": 1.9043626067325286,
+          "val_bpc_full": 1.9195115841245167,
+          "val_bpc_sub256": 1.8907017943523035,
+          "test_bpc_e10": 2.173856902055156
+        },
+        "params_total": 605538
+      },
+      "published": {
+        "metrics": {
+          "test_bpc_large": 1.9358921841472696,
+          "val_bpc_full": 1.9195606189956587,
+          "val_bpc_sub256": 1.8907571594981203,
+          "test_bpc_e10": 2.173642471538169,
+          "test_bpc_ext": 1.9044004191734547
+        },
+        "params_total": 605538,
+        "source": "v5 arm_ctrl_s0.json + testext_v5_ctrl_s0.json"
+      },
+      "delta_rerun_minus_published": {
+        "test_bpc_large": -0.00010123173929277307,
+        "test_bpc_ext": -3.781244092615488e-05,
+        "val_bpc_full": -4.903487114193972e-05,
+        "val_bpc_sub256": -5.5365145816832495e-05,
+        "test_bpc_e10": 0.00021443051698710747
+      },
+      "max_abs_delta_bpc": 0.00021443051698710747,
+      "params_equal": true
+    },
+    "b": {
+      "rerun": {
+        "metrics": {
+          "test_bpc_large": 1.9323953065810673,
+          "test_bpc_ext": 1.9003985662031448,
+          "val_bpc_full": 1.914499349046485,
+          "val_bpc_sub256": 1.885859990629077,
+          "test_bpc_e10": 2.1587983899066026
+        },
+        "params_total": 635255
+      },
+      "published": {
+        "metrics": {
+          "test_bpc_large": 1.9324352900541961,
+          "val_bpc_full": 1.914526435149587,
+          "val_bpc_sub256": 1.885941496286897,
+          "test_bpc_e10": 2.15838822699629,
+          "test_bpc_ext": 1.9003695657480237
+        },
+        "params_total": 635255,
+        "source": "v5 arm_b_s0.json + testext_v5_b_s0.json"
+      },
+      "delta_rerun_minus_published": {
+        "test_bpc_large": -3.99834731288351e-05,
+        "test_bpc_ext": 2.9000455121108715e-05,
+        "val_bpc_full": -2.7086103101980896e-05,
+        "val_bpc_sub256": -8.150565782005792e-05,
+        "test_bpc_e10": 0.00041016291031237273
+      },
+      "max_abs_delta_bpc": 0.00041016291031237273,
+      "params_equal": true
+    },
+    "d": {
+      "rerun": {
+        "metrics": {
+          "test_bpc_large": 1.931230067015102,
+          "test_bpc_ext": 1.8989563283390016,
+          "val_bpc_full": 1.9130926178397571,
+          "val_bpc_sub256": 1.8849973957718125,
+          "test_bpc_e10": 2.1525563691943748
+        },
+        "params_total": 644614
+      },
+      "published": {
+        "metrics": {
+          "test_bpc_large": 1.9310090698223736,
+          "val_bpc_full": 1.9130154875053438,
+          "val_bpc_sub256": 1.884840289001647,
+          "test_bpc_e10": 2.1523623761613897,
+          "test_bpc_ext": 1.898776579290206
+        },
+        "params_total": 644614,
+        "source": "v5 arm_d_s0.json + testext_v5_d_s0.json"
+      },
+      "delta_rerun_minus_published": {
+        "test_bpc_large": 0.00022099719272827834,
+        "test_bpc_ext": 0.0001797490487955855,
+        "val_bpc_full": 7.71303344133667e-05,
+        "val_bpc_sub256": 0.0001571067701655604,
+        "test_bpc_e10": 0.00019399303298506254
+      },
+      "max_abs_delta_bpc": 0.00022099719272827834,
+      "params_equal": true
+    },
+    "d_mlp": {
+      "rerun": {
+        "metrics": {
+          "test_bpc_large": 1.928348975073954,
+          "test_bpc_ext": 1.896864336860214,
+          "val_bpc_full": 1.910755965420253,
+          "val_bpc_sub256": 1.8827210883943561,
+          "test_bpc_e10": 2.157989532993223
+        },
+        "params_total": 624354
+      },
+      "published": {
+        "metrics": {
+          "test_bpc_large": 1.9283842507232285,
+          "test_bpc_ext": 1.8968969662281114,
+          "val_bpc_full": 1.9107899128609964,
+          "val_bpc_sub256": 1.8827927684299013,
+          "test_bpc_e10": 2.1579103377427162
+        },
+        "params_total": 624354,
+        "source": "v6 arm_d_mlp_s0.json"
+      },
+      "delta_rerun_minus_published": {
+        "test_bpc_large": -3.527564927452431e-05,
+        "test_bpc_ext": -3.2629367897385464e-05,
+        "val_bpc_full": -3.3947440743364865e-05,
+        "val_bpc_sub256": -7.16800355451408e-05,
+        "test_bpc_e10": 7.919525050681386e-05
+      },
+      "max_abs_delta_bpc": 7.919525050681386e-05,
+      "params_equal": true
+    }
+  },
+  "fresh_eval_published_bench_s0": {
+    "ctrl": {
+      "fresh": {
+        "test_bpc_large": 1.9357909524079768,
+        "test_bpc_ext": 1.9043626067325286
+      },
+      "published": {
+        "test_bpc_large": 1.9358921841472696,
+        "test_bpc_ext": 1.9044004191734547
+      },
+      "delta": {
+        "test_bpc_large": -0.00010123173929277307,
+        "test_bpc_ext": -3.781244092615488e-05
+      },
+      "params_total": 605538,
+      "params_equal": true
+    },
+    "b": {
+      "fresh": {
+        "test_bpc_large": 1.9323953065810673,
+        "test_bpc_ext": 1.9003985662031448
+      },
+      "published": {
+        "test_bpc_large": 1.9324352900541961,
+        "test_bpc_ext": 1.9003695657480237
+      },
+      "delta": {
+        "test_bpc_large": -3.99834731288351e-05,
+        "test_bpc_ext": 2.9000455121108715e-05
+      },
+      "params_total": 635255,
+      "params_equal": true
+    },
+    "d": {
+      "fresh": {
+        "test_bpc_large": 1.931230067015102,
+        "test_bpc_ext": 1.8989563283390016
+      },
+      "published": {
+        "test_bpc_large": 1.9310090698223736,
+        "test_bpc_ext": 1.898776579290206
+      },
+      "delta": {
+        "test_bpc_large": 0.00022099719272827834,
+        "test_bpc_ext": 0.0001797490487955855
+      },
+      "params_total": 644614,
+      "params_equal": true
+    },
+    "d_mlp": {
+      "fresh": {
+        "test_bpc_large": 1.928348975073954,
+        "test_bpc_ext": 1.896864336860214
+      },
+      "published": {
+        "test_bpc_large": 1.9283842507232285,
+        "test_bpc_ext": 1.8968969662281114
+      },
+      "delta": {
+        "test_bpc_large": -3.527564927452431e-05,
+        "test_bpc_ext": -3.2629367897385464e-05
+      },
+      "params_total": 624354,
+      "params_equal": true
+    }
+  },
+  "base_s0_rerun": {
+    "step": 2800,
+    "params": 605538,
+    "val_bpc_full": 1.9722341276047364,
+    "test_bpc": 2.194007221741343,
+    "elapsed_s": 2551.4682862758636,
+    "peak_rss_gib": 0.6421279907226562,
+    "seed": 0,
+    "threads": 1
+  }
+}

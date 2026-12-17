@@ -1,0 +1,36 @@
+{
+  "arm": "d",
+  "seed": 0,
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\fresh\\agents\\assemblage-v6\\work\\full\\v6_d_s0.pt",
+  "checkpoint_stage": "B_final",
+  "params": 644614,
+  "old_test_large": {
+    "test_bpc": 1.931230067015102,
+    "test_nll": 93678.43341064453,
+    "test_chars": 69981,
+    "test_tokens": 24827,
+    "test_phrases": 275
+  },
+  "old_test_ext": {
+    "test_bpc": 1.8989563283390016,
+    "test_nll": 152172.38217163086,
+    "test_chars": 115610,
+    "test_tokens": 40620,
+    "test_phrases": 462
+  },
+  "clean_test_large": {
+    "test_bpc": 1.8606110383993637,
+    "test_nll": 15765.015258789062,
+    "test_chars": 12224,
+    "test_tokens": 4207,
+    "test_phrases": 116
+  },
+  "clean_test_ext": {
+    "test_bpc": 2.009038056816826,
+    "test_nll": 42637.373443603516,
+    "test_chars": 30618,
+    "test_tokens": 10818,
+    "test_phrases": 232
+  },
+  "seconds": 29.704874515533447
+}
