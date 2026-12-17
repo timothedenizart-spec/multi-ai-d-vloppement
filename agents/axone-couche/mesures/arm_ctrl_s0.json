@@ -1,0 +1,50 @@
+{
+  "arm": "ctrl",
+  "seed": 0,
+  "variant": "ctrl",
+  "device": "cpu",
+  "threads": 1,
+  "order": "contrôle : socle seul 600 (3601..4200), aucun pont",
+  "lr": {
+    "socle_joint": 0.0015,
+    "ponts": 0.003
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 0,
+    "total": 605538
+  },
+  "axone_config": {},
+  "stages": {
+    "joint": {
+      "steps": 600,
+      "train_seconds": 772.0229065418243,
+      "gates": {}
+    }
+  },
+  "log_every": 100,
+  "final": {
+    "val_bpc_full": 1.9195115841245167,
+    "val_bpc_sub256": 1.8907017943523035,
+    "val_top1_full": 0.264358935128519,
+    "test_bpc_e10": 2.173856902055156,
+    "test_top1_e10": 0.16,
+    "test_bpc_large": 1.9357909524079768,
+    "test_top1_large": 0.2556893704434688,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_bpc_ext": 1.9043626067325286,
+    "test_top1_ext": 0.25718857705563763,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462,
+    "test_ext_chars": 115610,
+    "routing": {},
+    "gates": {}
+  },
+  "totals": {
+    "seconds": 994.1394147872925,
+    "eval_seconds": 202.56588530540466,
+    "peak_rss_gib": 1.0547523498535156,
+    "peak_rss_gib_proc": 1.0951576232910156
+  }
+}

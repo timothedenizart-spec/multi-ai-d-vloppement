@@ -1,0 +1,151 @@
+{
+  "arm": "axone_noaux",
+  "seed": 2,
+  "variant": "axone_noaux",
+  "device": "cpu",
+  "threads": 1,
+  "order": "B : conjoint 600 (3601..4200) puis gelé 800 (2801..3600)",
+  "lr": {
+    "socle_joint": 0.0015,
+    "ponts": 0.003
+  },
+  "params": {
+    "base": 605538,
+    "bridge_sparse_materialized": 15023270,
+    "bridge_dense": 816,
+    "bridge": 15024086,
+    "total": 15629624,
+    "main_rows": 1355125,
+    "expert_rows": 147202
+  },
+  "axone_config": {
+    "d_model": 48,
+    "vocab_size": 1024,
+    "embed_dim": 256,
+    "max_ngram": 4,
+    "bag_lags": 8,
+    "micro_dim": 8,
+    "routing_window": 32,
+    "candidate_limit": 50,
+    "aux_weight": 0.0,
+    "use_routing": true,
+    "use_experts": true,
+    "use_main": true,
+    "use_aux": false,
+    "generalist_weight": 0.55,
+    "main_coef": 0.5,
+    "expert_coef": 1.08,
+    "router_temp": 0.07,
+    "uncertainty_threshold": 0.55,
+    "fallback_threshold": 0.1,
+    "expert_micro_capacity": 1000000,
+    "main_micro_capacity": 4000000
+  },
+  "stages": {
+    "joint": {
+      "steps": 600,
+      "train_seconds": 1009.94797706604,
+      "gates": {
+        "gate_abs_mean": 0.12488368153572083,
+        "gate_norm": 0.9349955916404724,
+        "gate_nonzero": 48,
+        "main_rows_materialized": 1355125,
+        "main_rows_touched": 840167,
+        "expert_rows_materialized": 147202,
+        "expert_rows_touched": 99455,
+        "main_micro_address_space": 4000000,
+        "expert_micro_address_space_per_expert": 1000000,
+        "main_v_norm": 255.92864990234375,
+        "main_gain_range": [
+          0.20000000298023224,
+          2.5
+        ],
+        "expert_v_norm": 121.52323150634766
+      }
+    },
+    "frozen": {
+      "steps": 800,
+      "train_seconds": 912.2397613525391,
+      "gates": {
+        "gate_abs_mean": 0.12577341496944427,
+        "gate_norm": 0.9163386225700378,
+        "gate_nonzero": 48,
+        "main_rows_materialized": 1355125,
+        "main_rows_touched": 1355125,
+        "expert_rows_materialized": 147202,
+        "expert_rows_touched": 118320,
+        "main_micro_address_space": 4000000,
+        "expert_micro_address_space_per_expert": 1000000,
+        "main_v_norm": 431.14044189453125,
+        "main_gain_range": [
+          0.20000000298023224,
+          2.5
+        ],
+        "expert_v_norm": 240.73004150390625
+      }
+    }
+  },
+  "log_every": 100,
+  "final": {
+    "val_bpc_full": 1.9074791219334988,
+    "val_bpc_sub256": 1.878663450348961,
+    "val_top1_full": 0.26788555691554466,
+    "test_bpc_e10": 2.138937395147692,
+    "test_top1_e10": 0.16545454545454547,
+    "test_bpc_large": 1.9262400719397694,
+    "test_top1_large": 0.2594755709509808,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_bpc_ext": 1.897870308879215,
+    "test_top1_ext": 0.26021664204825207,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462,
+    "test_ext_chars": 115610,
+    "routing": {
+      "cos_top": 0.15286610089242458,
+      "base_top": 0.106002576649189,
+      "fallback_rate": 0.29296875,
+      "uncertain_rate": 0.6976318359375,
+      "n_active_experts": 1.00439453125,
+      "family_hist": [
+        2962,
+        1577,
+        1379,
+        1285,
+        989
+      ],
+      "family_share": [
+        0.361572265625,
+        0.1925048828125,
+        0.1683349609375,
+        0.1568603515625,
+        0.1207275390625
+      ],
+      "experts_used_top1": 72,
+      "top1_expert_entropy": 3.3972803911292058
+    },
+    "gates": {
+      "gate_abs_mean": 0.12577341496944427,
+      "gate_norm": 0.9163386225700378,
+      "gate_nonzero": 48,
+      "main_rows_materialized": 1355125,
+      "main_rows_touched": 1355125,
+      "expert_rows_materialized": 147202,
+      "expert_rows_touched": 124599,
+      "main_micro_address_space": 4000000,
+      "expert_micro_address_space_per_expert": 1000000,
+      "main_v_norm": 431.14044189453125,
+      "main_gain_range": [
+        0.20000000298023224,
+        2.5
+      ],
+      "expert_v_norm": 240.73004150390625
+    }
+  },
+  "totals": {
+    "seconds": 2265.532532453537,
+    "eval_seconds": 326.6903040409088,
+    "peak_rss_gib": 1.1920280456542969,
+    "peak_rss_gib_proc": 1.2334709167480469
+  }
+}
