@@ -1,0 +1,14 @@
+cle,valeur
+identite_tous_verifiee,True
+ref_pas,50
+ref_s_par_pas,0.6590639000005467
+acc_s_par_pas,0.5381487000013294
+acceleration_wall_median,1.2358247822556983
+acceleration_cpu_median,1.2424242424242424
+acceleration_palier2,1.2679568451051484
+rss_ref_gib,0.5035133361816406
+rss_acc_gib,0.5898551940917969
+eval_512_ref_s,11.812108199999784
+eval_512_acc_s,10.55169129999922
+eval_acceleration,1.119451646581118
+checkpoint_octets,7327613

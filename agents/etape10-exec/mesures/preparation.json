@@ -1,0 +1,40 @@
+{
+  "train_chars": 13251160,
+  "val_chars": 1474533,
+  "train_tokens": 4603786,
+  "val_tokens": 527089,
+  "train_sha256": "dc00c9b6cbd122a5a537f6209f3aaa9e56b2d09c06b263a7938981f1ffd57fde",
+  "val_sha256": "50ea0a1d87b076b1eb4622e501a38b3f02c768e415b79fdf16ebf7135b704ea3",
+  "task_labels_match_v3_json": true,
+  "test_ext": {
+    "phrases": 462,
+    "tokens": 40620,
+    "chars": 115610,
+    "excluded": {
+      "in_train_substring": 24,
+      "in_test_large_or_e10": 0,
+      "overlap_val_sub256": 64
+    },
+    "sha256": "1ee1481996335e327ba8a84088218603fc75c02f763a1427f05c20d96c6fe4c8",
+    "phrases_ref": 462,
+    "tokens_ref": 40620,
+    "chars_ref": 115610,
+    "sha256_ref": "1ee1481996335e327ba8a84088218603fc75c02f763a1427f05c20d96c6fe4c8"
+  },
+  "test_large": {
+    "phrases": 275,
+    "tokens": 24827,
+    "tokens_ref": 24827
+  },
+  "test_e10": {
+    "phrases": 40
+  },
+  "checks": {
+    "ext_phrases_ok": true,
+    "ext_tokens_ok": true,
+    "ext_chars_ok": true,
+    "ext_sha_ok": true,
+    "large_tokens_ok": true,
+    "labels_ok": true
+  }
+}

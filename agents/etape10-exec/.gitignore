@@ -1,0 +1,9 @@
+work/
+__pycache__/
+*.pyc
+*.pt
+*.npy
+*.npz
+.venv/
+assets/e10_test_phrases.csv
+assets/test_large_v3.csv

@@ -1,0 +1,15 @@
+{
+  "mode": "fused",
+  "losses_eq_ref": true,
+  "hash": "1efcef0c5a542da9e21acb3e6ae0119c17eb912798f72a87f6ea622cba4e416f",
+  "hash_eq_ref": true,
+  "diff_max_perte": 0.0,
+  "opt_ms_median": 4.100699999980861,
+  "premieres_pertes": [
+    3.682584047317505,
+    3.628741979598999,
+    3.481391668319702,
+    3.4962451457977295,
+    3.5124664306640625
+  ]
+}

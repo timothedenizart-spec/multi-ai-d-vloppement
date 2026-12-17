@@ -1,0 +1,10 @@
+{
+  "0.01": {
+    "fused_identique_50_pas": true,
+    "diff_max": 0.0
+  },
+  "0.0": {
+    "fused_identique_50_pas": false,
+    "diff_max": 3.725290298461914e-09
+  }
+}

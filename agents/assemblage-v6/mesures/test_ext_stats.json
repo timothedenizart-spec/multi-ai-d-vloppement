@@ -1,0 +1,28 @@
+{
+  "file": "work/test_ext_v6.csv (non commité, corpus brut ; reconstruit par src/build_test_ext.py)",
+  "source": "work/val.txt (jamais utilisé pour l'entraînement ; batchs uniquement dans data.train_ids)",
+  "selection": "lignes len>=20, indices i%20 dans {13,17} (test_large_v3 : i%20==7)",
+  "candidates": 550,
+  "excluded": {
+    "in_train_substring": 24,
+    "in_test_large_or_e10": 0,
+    "overlap_val_sub256": 64
+  },
+  "phrases": 462,
+  "tokens": 40620,
+  "chars": 115610,
+  "avg_chars": 250.2,
+  "checks": {
+    "zero_line_in_train_txt": true,
+    "zero_line_in_test_large_or_e10": true,
+    "zero_overlap_val_sub256_windows": true,
+    "unique_lines": true,
+    "included_in_val_full": true,
+    "note": "val.txt n'est jamais vu à l'entraînement ; le test recoupe val_full (val.txt entier) mais pas test_large_v3 ni val_sub256."
+  },
+  "sha256_csv": "1ee1481996335e327ba8a84088218603fc75c02f763a1427f05c20d96c6fe4c8",
+  "test_large_reference": {
+    "phrases": 275,
+    "tokens": 24827
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "note": "perte LM seule, 2 batches de 1024 tokens (3603..3604), <grad_delta, delta> = variation linéarisée de la perte si le résidu spécialiste est ajouté",
+  "per_seed": [
+    {
+      "seed": 0,
+      "linearized_grad_dot_delta_nats_per_char": -1.6443514154698253e-05,
+      "linearized_grad_dot_delta_bpc": -2.372297632577064e-05,
+      "grad_delta_norm": 33.604498643806046,
+      "delta_rms": 0.0022776913829147816,
+      "chars": 5963
+    },
+    {
+      "seed": 1,
+      "linearized_grad_dot_delta_nats_per_char": 1.940839641319125e-07,
+      "linearized_grad_dot_delta_bpc": 2.800039725691816e-07,
+      "grad_delta_norm": 34.69463609028779,
+      "delta_rms": 0.0001735029582050629,
+      "chars": 5642
+    },
+    {
+      "seed": 2,
+      "linearized_grad_dot_delta_nats_per_char": -6.452474607222679e-06,
+      "linearized_grad_dot_delta_bpc": -9.308953117302122e-06,
+      "grad_delta_norm": 34.29781106353582,
+      "delta_rms": 0.0012192417634651065,
+      "chars": 6003
+    }
+  ],
+  "aggregate": {
+    "linearized_grad_dot_delta_nats_per_char": {
+      "mean": -7.567301599263006e-06,
+      "std": 6.837862590388975e-06
+    },
+    "linearized_grad_dot_delta_bpc": {
+      "mean": -1.0917308490167861e-05,
+      "std": 9.864950449434333e-06
+    },
+    "grad_delta_norm": {
+      "mean": 34.19898193254321,
+      "std": 0.45049995257491204
+    },
+    "delta_rms": {
+      "mean": 0.001223478701528317,
+      "std": 0.0008590365515714706
+    },
+    "chars": {
+      "mean": 5869.333333333333,
+      "std": 161.57626338323612
+    }
+  }
+}
