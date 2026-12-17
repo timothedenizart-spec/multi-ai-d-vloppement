@@ -1,0 +1,41 @@
+{
+ "note": "entrees palier 10.1 reutilisees (copiees dans work/palier1 et work/, hors git) pour le palier 2 reel",
+ "sources": "work/repo/agents/etape10-exec/work/{base/base_s*.pt,e10_tok.pt,test_ext_v6.csv,r1_run/*_metrics.json} (palier 10.1, non modifie)",
+ "files": {
+  "socle_s0": {
+   "sha256": "17614ed1e004e02fa5dc958e8a699844c8f9725cd3dc3521b6ac3dc7b44e0e03",
+   "bytes": 2447958,
+   "src": "agents/etape10-exec/work\\base\\base_s0.pt"
+  },
+  "socle_s1": {
+   "sha256": "43fbc02e544d52778fce5c9c46338bad5f7ceb94599ebfe3fef08f67a9d505f7",
+   "bytes": 2447958,
+   "src": "agents/etape10-exec/work\\base\\base_s1.pt"
+  },
+  "socle_s2": {
+   "sha256": "bdcb40b51283692af23020712a29e77f1792778da1f3b69f05b8c5c60a3dd798",
+   "bytes": 2447958,
+   "src": "agents/etape10-exec/work\\base\\base_s2.pt"
+  },
+  "e10_tok.pt": {
+   "sha256": "371ea58fcc49714ea3d87a17e0098379ac03ff08ac2681911b251f69ff002e2f",
+   "bytes": 82096349,
+   "src": "agents/etape10-exec/work\\e10_tok.pt"
+  },
+  "test_ext_v6.csv": {
+   "sha256": "1ee1481996335e327ba8a84088218603fc75c02f763a1427f05c20d96c6fe4c8",
+   "bytes": 119959,
+   "src": "agents/etape10-exec/work\\test_ext_v6.csv"
+  },
+  "r1_direct_metrics.json": {
+   "sha256": "4cadeef26bbcbd29f701827b076c09e7c0d87c4a291f1453be990aac4ffe4a8f",
+   "bytes": null,
+   "src": "agents/etape10-exec/work\\r1_run\\direct_metrics.json"
+  },
+  "r1_staged_metrics.json": {
+   "sha256": "5561380c523acade5e8cb23d17558a3360bf147cac7efbe93be3af7451ac9499",
+   "bytes": null,
+   "src": "agents/etape10-exec/work\\r1_run\\staged_metrics.json"
+  }
+ }
+}

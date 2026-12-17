@@ -2,13 +2,79 @@
 
 ## Verdict
 
-**Réussi** pour le livrable demandé : spécification (`PLAN-palier2.md`),
-script bloquant/repreneur (`run_palier2.py` + `palier2/`), essai à blanc
-2 + 2 pas validé (`mesures/dry_run.json`, `dry_run_ok: true`), chiffrage
-(`chiffrage.csv`). **Le palier 2 réel n'a pas été lancé** : les poids du
-palier 10.1 et le corpus tokenisé `e10_tok.pt` ne sont pas dans ce dépôt/chat,
-et le coût estimé est de ~42 h sur ce PC partagé. `agents/etape10-exec/` n'a
-été ni lu ni modifié.
+**Palier réel en cours d'exécution** depuis le 2026-12-17 18:16:30 (processus
+détaché, reprise disque, 1 thread, garde 5,80 Go). Le livrable de conception et
+l'essai à blanc restent **réussis** (`mesures/dry_run.json`, `dry_run_ok: true`).
+Les entrées du palier 10.1 ont été trouvées et réutilisées ; les contrôles et
+les 15 paires-graines s'enchaînent seuls. **Les résultats finaux contre le
+contrôle à budget égal (SE, graines gagnantes, t, p) ne sont pas encore
+ disponibles** : l'agrégateur est prêt et tournera dès que les évaluations
+seront terminées. `agents/etape10-exec/` n'a été ni modifié ni relancé.
+
+## Palier réel — lancement, entrées réutilisées et avancement
+
+### Entrées réutilisées du palier 10.1
+
+Trouvées dans `work/repo/agents/etape10-exec/work/` (dossier du chat 10.1,
+non modifié ; copies locales dans `work/` hors git), avec empreintes dans
+`mesures/reused_palier1.json` :
+- **socle** : `base/base_s0..2.pt` (3 × 2 447 958 o) copiés en
+  `work/palier1/socle_s0..2.pt` ; métriques identiques à `mesures/socle_s0.json`
+  du palier 10.1 (test élargi 1,990676 pour s0) ; SHA-256 `17614ed1…e0e03`,
+  `43fbc02e…d505f7`, `bdcb40b5…dd798` ;
+- **corpus tokenisé** : `e10_tok.pt` (82 096 349 o, SHA-256 `371ea58f…002e2f`),
+  4 603 786 jetons train / 527 089 val, conforme à `preparation.json` du
+  palier 10.1 ;
+- **test externe** : `test_ext_v6.csv` (462 phrases, 119 959 o, SHA-256
+  `1ee14819…fe4c8`) ;
+- **tokenisation r1** : `r1_run/direct_metrics.json` et `staged_metrics.json`
+  copiés dans `work/palier1/` (`identical_bit_for_bit: true` : BPE
+  `c6964d2c…7746f6`, `train_ids.npy` `2448cd18…c2f1`, `valid_ids.npy`
+  `9176741e…86c8`) ; ces fichiers sont la preuve r1 direct = par étapes.
+
+Poids partenaires 10.1 absents pour r2, réseau et mémoire (le palier 10.1 n'a
+produit que socle, tokenisation r1 et pont 384) : ces partenaires sont
+initialisés par `build_pair` avec graine fixe (`--allow-init-missing`) ; r1 et
+règles sont des tables figées déterministes. Le socle est chargé pour les 3
+graines depuis `work/palier1/socle_s*.pt`.
+
+### Lancement détaché et plan
+
+- `launch_palier2_detached.ps1` lance `supervise_palier2.py` en processus
+  Windows détaché (`Start-Process -WindowStyle Hidden`, logs
+  `work/logs/supervisor.out.log`, PID `work/logs/supervisor.pid` = 7540) ;
+  le superviseur appelle `run_palier2.py` (cwd `agents/etape10-palier2`,
+  `--threads 1 --batch 64 --micro-batch 8 --accum 8 --frozen-steps 400
+  --joint-steps 600 --allow-init-missing --run-dir work/run_palier2`), avec
+  reprise sur `trace.jsonl` et `state_internal.pt` ; en cas de sortie non nulle
+  il attend 15 s et relance sans jamais repartir de zéro.
+- Plan : **69 étapes** = 5 paires × 3 graines × 4 (init, 400 gelés, 600
+  conjoints, éval+export) + 3 contrôles à budget égal × 2 (1 000 pas socle
+  seul, éval) + 3 contrôles statiques (éval poids palier 1). Les contrôles sont
+  évalués après les paires (aucun effet sur les poids) pour que le premier pas
+  réel démarre immédiatement.
+- Mesures réelles de démarrage (horodatées dans
+  `mesures/progress_palier2.json`) : `socle_r1_s0_init` OK en 14,83 s,
+  pic 225,7 Mo, porte initiale 0,0 ; `socle_r1_s0_frozen` avance à ~6,6 s par
+  pas de lot effectif 64 (pas 1 : CE 3,6279, étape 20 : CE 3,5774, rejeu vrai
+  au pas 20), RSS ~0,44–0,49 Go ; checkpoints internes tous les 50 pas.
+- Estimation de durée avec le contrôle à budget égal ajouté : ~42 h pour les
+  63 étapes de paires/contrôles statiques + ~8 h estimées pour les 3 × 1 000
+  pas du contrôle à budget égal, soit **~50 h** sur PC partagé à 1 thread
+  (estimation dérivée du dry-run, à confirmer quand le contrôle tournera ; la
+  mesure réelle des premiers pas est proche du chiffrage : 6,6 s contre 7,1 s
+  par pas gelé estimé).
+
+### Résultats (à compléter par l'agrégateur)
+
+`aggregate_palier2.py` lit `work/run_palier2` et écrit
+`mesures/progress_palier2.json`, `mesures/resultats_palier2.json` et
+`mesures/resultats_palier2.md`. Pour chaque paire et chaque métrique (val_full,
+test40, test élargi, test externe), il calcule l'écart apparié contre le
+**contrôle à budget égal** (et contre le contrôle statique), avec moyenne, SE
+(ddof=1), graines gagnantes, t et p bilatérale Student ; pour `socle+reseau`,
+la sélection est comparée au hasard 10 % (+5 points requis). État actuel :
+0 évaluation de paire/contrôle terminée, résultats en attente.
 
 ## Ce que fait le palier 2 par 2
 

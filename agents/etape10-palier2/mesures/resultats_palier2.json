@@ -1,0 +1,442 @@
+{
+ "generated": "2026-12-17T18:20:10",
+ "run_dir": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\work10\\agents\\etape10-palier2\\work\\run_palier2",
+ "progress": {
+  "updated": "2026-12-17T18:20:10",
+  "run_dir": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\work10\\agents\\etape10-palier2\\work\\run_palier2",
+  "stages_total": 69,
+  "stages_ok": 1,
+  "stages_failed": [],
+  "stages_ok_ids": [
+   "socle_r1_s0_init"
+  ],
+  "active_step_file": {
+   "socle_r1_s0_frozen": {
+    "rows": 28,
+    "last_phase": "frozen",
+    "last_global_step": 28,
+    "last_step_in_phase": 28,
+    "last_ce": 3.6257503926754,
+    "last_kd": 0.0062997082131914794,
+    "last_loss": 3.6289002467819955,
+    "elapsed_s_last": 177.76345777511597,
+    "rss_gb_last": 0.482455552
+   }
+  },
+  "completed_wall_s": 14.831220149993896,
+  "max_child_peak_rss_bytes": 225722368.0,
+  "max_child_peak_rss_gb": 0.225722368,
+  "trace_rows": 1
+ },
+ "controls": {
+  "budget_equal": {},
+  "static": {}
+ },
+ "pairs": {
+  "socle+r1": {
+   "pair": "socle+r1",
+   "eval_seeds": [],
+   "complete_3seeds": false,
+   "params": null,
+   "gates": {},
+   "metrics": {
+    "val_full_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test40_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_large_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_ext_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    }
+   },
+   "verdict": {
+    "primary_control": "budget_equal",
+    "status": "en attente des 3 graines"
+   }
+  },
+  "socle+r2": {
+   "pair": "socle+r2",
+   "eval_seeds": [],
+   "complete_3seeds": false,
+   "params": null,
+   "gates": {},
+   "metrics": {
+    "val_full_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test40_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_large_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_ext_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    }
+   },
+   "verdict": {
+    "primary_control": "budget_equal",
+    "status": "en attente des 3 graines"
+   }
+  },
+  "socle+reseau": {
+   "pair": "socle+reseau",
+   "eval_seeds": [],
+   "complete_3seeds": false,
+   "params": null,
+   "gates": {},
+   "metrics": {
+    "val_full_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test40_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_large_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_ext_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    }
+   },
+   "verdict": {
+    "primary_control": "budget_equal",
+    "status": "en attente des 3 graines"
+   }
+  },
+  "socle+memoire": {
+   "pair": "socle+memoire",
+   "eval_seeds": [],
+   "complete_3seeds": false,
+   "params": null,
+   "gates": {},
+   "metrics": {
+    "val_full_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test40_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_large_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_ext_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    }
+   },
+   "verdict": {
+    "primary_control": "budget_equal",
+    "status": "en attente des 3 graines"
+   }
+  },
+  "socle+regles": {
+   "pair": "socle+regles",
+   "eval_seeds": [],
+   "complete_3seeds": false,
+   "params": null,
+   "gates": {},
+   "metrics": {
+    "val_full_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test40_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_large_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    },
+    "test_ext_bpc": {
+     "pair_mean": null,
+     "controls": {
+      "budget_equal": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      },
+      "static": {
+       "control_mean": null,
+       "paired": {
+        "n": 0
+       }
+      }
+     }
+    }
+   },
+   "verdict": {
+    "primary_control": "budget_equal",
+    "status": "en attente des 3 graines"
+   }
+  }
+ }
+}

@@ -41,9 +41,10 @@ La porte à 0 est vérifiée à l'init : `max |logits(lien ON) − logits(lien O
 
 ### 1.3 Ordre, gel/dégel, budget
 
-Pour chaque graine (0, 1, 2) : évaluation du **contrôle socle seul** (poids du
-palier 1, sans partenaire ni lien), puis pour chaque paire dans l'ordre
-`socle+r1`, `socle+r2`, `socle+reseau`, `socle+memoire`, `socle+regles` :
+Pour chaque graine (0, 1, 2), d'abord les paires dans l'ordre `socle+r1`,
+`socle+r2`, `socle+reseau`, `socle+memoire`, `socle+regles`, puis les contrôles
+(évaluations indépendantes, après l'entraînement pour que le premier pas réel
+démarre tout de suite) :
 
 1. `init` : charge les poids du palier 1 (socle et partenaire), crée la liaison
    à porte 0, vérifie delta logits = 0,0, copie le professeur 1-par-1.
@@ -85,13 +86,21 @@ externe` 462 phrases / 40 620 jetons (reconstruit depuis val.txt par
 `build_test_ext_csv`, jamais vu à l'entraînement), `sélection` (paires avec
 routage : `socle+reseau`, hasard = 10 %), pic RSS et temps par étape.
 
-Contrôle = **socle seul** (poids palier 1, même graine, même protocole de
-mesure). Seuil de réussite d'une paire : delta apparié (paire − contrôle) sur le
-test élargi **≤ −2 erreurs-types appariées** (SE = σ_apparié(ddof=1)/√3 sur
-3 graines minimum) ; pour `socle+reseau`, la sélection doit aussi gagner
-**+5 points** sur le hasard (10 %). Sinon : bruit. Les références v5
-(contrôle socle seul 1,941773 ± 0,006928 bpc) restent des repères, pas le
-contrôle de ce palier.
+Deux contrôles, même graine et même protocole de mesure :
+- **contrôle à budget égal** (critère principal demandé) : socle seul entraîné
+  **1 000 pas** = budget total d'une paire (400 gelés + 600 conjoints), même
+  flux de données (rejeu 20 % et compteurs fresh/replay), même perte CE + KD
+  (professeur = socle initial, T = 1,0, poids 0,5), AdamW lr **3e-4** = lr
+  socle de la phase conjointe, wd 0,01, clip 1,0, sans lien ni partenaire ;
+- **contrôle statique** : socle seul aux poids du palier 1, sans aucun pas
+  supplémentaire (comparaison secondaire).
+
+Seuil de réussite d'une paire : delta apparié (paire − contrôle à budget égal)
+sur le test élargi **≤ −2 erreurs-types appariées** (SE = σ_apparié(ddof=1)/√3
+sur 3 graines minimum) avec 3/3 graines gagnantes ; pour `socle+reseau`, la
+sélection doit aussi gagner **+5 points** sur le hasard (10 %). Sinon : bruit.
+Les références v5 (contrôle socle seul 1,941773 ± 0,006928 bpc) restent des
+repères, pas le contrôle de ce palier.
 
 ## 2. Script, reprise, garde et une seule commande
 
@@ -130,7 +139,27 @@ relance saute ces étapes (`resumed: true`). Pendant `train_phase`, un
 checkpoint interne est écrit tous les 50 pas (`--checkpoint-every`) ; un worker
 interrompu reprend depuis ce checkpoint (modèle, optimiseurs, EMA, compteurs,
 pas). Disque : 4 étapes par paire-graine (init, gelé, conjoint, éval+export) +
-1 évaluation contrôle par graine.
+2 étapes par contrôle à budget égal (entraînement 1 000 pas, évaluation) +
+1 évaluation contrôle statique par graine, soit **69 étapes** au total.
+
+Supervision et agrégation :
+- `launch_palier2_detached.ps1` lance `supervise_palier2.py` en processus
+détaché Windows (log `work/logs/supervisor.out.log`, PID
+`work/logs/supervisor.pid`) ; le superviseur rappelle `run_palier2.py` en
+reprise tant que le plan n'est pas complet (rc=0), avec garde 5,80 Go,
+1 thread, checkpoints disque ;
+- `aggregate_palier2.py` lit `work/run_palier2` et écrit
+`mesures/progress_palier2.json`, `mesures/resultats_palier2.json` et
+`mesures/resultats_palier2.md` (deltas appariés contre les deux contrôles,
+SE ddof=1, graines gagnantes, t, p bilatérale Student).
+
+Entrées réutilisées du palier 10.1 (trouvées dans
+`work/repo/agents/etape10-exec/work/`, non modifié) : socle `base_s0..2.pt`
+(copié en `socle_s0..2.pt` dans `work/palier1/`), `e10_tok.pt`
+(4 603 786 jetons train / 527 089 val), `test_ext_v6.csv` (462 phrases,
+SHA-256 `1ee14819…fe4c8`), preuve r1 direct = par étapes (SHA égaux). r2,
+réseau et mémoire n'ont pas de poids 10.1 : ils sont initialisés par
+`build_pair` (graine fixe) ; r1 et règles sont des tables figées.
 
 Essai à blanc (`--dry-run`) : corpus minuscule construit depuis les phrases des
 assets (pas le corpus), poids palier 1 factices, **2 pas gelés + 2 pas

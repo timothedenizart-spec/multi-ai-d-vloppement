@@ -587,6 +587,156 @@ def export_pair(ctx):
             "alloc_bytes": 50_000_000, "note": "export des poids finaux (pas dans git)"}
 
 
+def train_control_budget(ctx):
+    """Controle a budget egal : socle seul, 1000 pas (meme flux, meme perte
+    CE+KD, meme lr socle 3e-4 que la phase conjointe de la paire), sans lien
+    ni partenaire. Reprise interne tous les 50 pas."""
+    a = ctx["args"]
+    torch.set_num_threads(int(a.get("threads", 1)))
+    cfg = _config_of(a)
+    seed = int(a["seed"])
+    n_steps = int(a.get("n_steps", 1000))
+    out_dir = ctx["out_dir"]
+    model = build_pair("ctrl", seed, cfg)
+    socle_path = _resolve_weight(a.get("palier1_dir") or "", "socle", seed)
+    if socle_path:
+        payload = _load_payload_sd(socle_path)
+        model.socle.load_state_dict(_extract_socle_sd(payload), strict=True)
+    elif not a.get("allow_init_missing", False):
+        raise FileNotFoundError(f"poids socle palier 1 introuvable (seed {seed})")
+    teacher = build_pair("ctrl", seed, cfg)
+    teacher.load_state_dict(model.state_dict())
+    teacher.eval()
+    for p in teacher.parameters():
+        p.requires_grad = False
+    for p in model.parameters():
+        p.requires_grad = True
+    lr_part = float(cfg["lr_link"]) / max(1e-9, float(cfg["lr_part_ratio"]))
+    opt = torch.optim.AdamW(model.parameters(), lr=lr_part, weight_decay=0.01)
+    data = TokenizedCorpus.load(a["tok_pt"])
+    internal = os.path.join(out_dir, "state_internal.pt")
+    step0 = 0
+    counters = {"fresh": 0, "replay": 0}
+    elapsed0 = 0.0
+    if os.path.exists(internal):
+        try:
+            st = ckpt.load_torch(internal)
+            if int(st.get("n_steps", -1)) == n_steps:
+                model.load_state_dict(st["model"])
+                opt.load_state_dict(st["opt"])
+                step0 = int(st["step"])
+                counters = dict(st.get("counters") or counters)
+                elapsed0 = float(st.get("elapsed_s", 0.0))
+        except Exception:
+            step0 = 0
+    accum = max(1, int(cfg["accum"]))
+    micro_bs = int(cfg["micro_batch"])
+    seq_len = int(cfg["seq_len"])
+    replay_every = max(1, int(cfg["replay_every"]))
+    kd_weight = float(cfg["kd_weight"])
+    temperature = max(1e-6, float(cfg["temperature"]))
+    log_path = os.path.join(out_dir, "steps.jsonl")
+    model.train()
+    t0 = time.time()
+    log_fh = open(log_path, "a" if step0 > 0 else "w", encoding="utf-8")
+    try:
+        for global_step in range(step0 + 1, n_steps + 1):
+            replay = (global_step % replay_every == 0)
+            used = dict(counters)
+            opt_ce = opt_kd = 0.0
+            for _mb in range(accum):
+                if replay:
+                    used["replay"] += 1
+                    x, y, _yl = token_batch(data, micro_bs, seq_len, used["replay"], seed=seed)
+                else:
+                    used["fresh"] += 1
+                    x, y, _yl = token_batch(data, micro_bs, seq_len, used["fresh"], seed=seed + 1000)
+                opt.zero_grad(set_to_none=True)
+                logits = model(x)["logits"]
+                ce = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1))
+                with torch.no_grad():
+                    tl = teacher(x)["logits"]
+                    log_pt = F.log_softmax(tl / temperature, dim=-1)
+                    pt = log_pt.exp()
+                    log_ps = F.log_softmax(logits / temperature, dim=-1)
+                    kd = (pt * (log_pt - log_ps)).sum(dim=-1).mean() * (temperature * temperature)
+                loss = ce + kd_weight * kd
+                (loss / accum).backward()
+                opt_ce += float(ce.detach()) / accum
+                opt_kd += float(kd.detach()) / accum
+            gnorm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0))
+            opt.step()
+            counters = used
+            row = {"phase": "ctrl_budget", "global_step": global_step, "replay": bool(replay),
+                   "ce": opt_ce, "kd": opt_kd, "loss": opt_ce + kd_weight * opt_kd,
+                   "grad_norm": gnorm, "elapsed_s": elapsed0 + (time.time() - t0)}
+            log_fh.write(json.dumps(row) + "\n")
+            log_fh.flush()
+            if global_step % 50 == 0 and global_step < n_steps:
+                ckpt.save_torch(internal, {
+                    "model": {k: v.detach().clone() for k, v in model.state_dict().items()},
+                    "opt": opt.state_dict(), "step": global_step, "n_steps": n_steps,
+                    "counters": counters, "elapsed_s": elapsed0 + (time.time() - t0),
+                }, estimate_bytes=20_000_000)
+    finally:
+        log_fh.close()
+    out_state = {
+        "pair": "ctrl_budget", "seed": seed, "config": cfg,
+        "model": {k: v.detach().clone() for k, v in model.state_dict().items()},
+        "step": n_steps, "socle_path": socle_path, "counters": counters,
+    }
+    size = ckpt.save_torch(os.path.join(out_dir, "state.pt"), out_state,
+                           estimate_bytes=20_000_000)
+    if os.path.exists(internal):
+        try:
+            os.remove(internal)
+        except OSError:
+            pass
+    rows = []
+    if os.path.exists(log_path):
+        with open(log_path, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    rows.append(json.loads(line))
+    losses = [r["loss"] for r in rows]
+    metrics = {
+        "pair": "ctrl_budget", "seed": seed, "n_steps": n_steps,
+        "step": n_steps, "lr_part": lr_part, "socle_path": socle_path,
+        "loss_first": losses[0] if losses else None,
+        "loss_last": losses[-1] if losses else None,
+        "loss_mean": (sum(losses) / len(losses)) if losses else None,
+        "replay_steps": sum(1 for r in rows if r.get("replay")),
+        "state_bytes": size,
+    }
+    return {"outputs": ["state.pt", "steps.jsonl"], "metrics": metrics,
+            "alloc_bytes": 50_000_000,
+            "note": "controle a budget egal : socle seul 1000 pas, CE+KD, lr 3e-4"}
+
+
+def eval_control_budget(ctx):
+    a = ctx["args"]
+    torch.set_num_threads(int(a.get("threads", 1)))
+    state = ckpt.load_torch(ctx["inputs"]["state"])
+    cfg = state["config"]
+    seed = int(state["seed"])
+    model = build_pair("ctrl", seed, cfg)
+    model.load_state_dict(state["model"])
+    model.eval()
+    t0 = time.time()
+    metrics = data_mod.evaluate_all(
+        model, cfg.get("assets_dir", ASSETS), a["tok_pt"], a.get("test_ext"))
+    metrics.update({
+        "pair": "ctrl_budget", "seed": seed, "step": int(state.get("step", 0)),
+        "params": model.param_counts(), "eval_seconds": time.time() - t0,
+        "socle_path": state.get("socle_path"),
+    })
+    ckpt.save_json(os.path.join(ctx["out_dir"], "eval.json"), metrics)
+    return {"outputs": ["eval.json"], "metrics": metrics,
+            "alloc_bytes": 200_000_000,
+            "note": "evaluation controle a budget egal (socle seul 1000 pas)"}
+
+
 def prepare_data(ctx):
     a = ctx["args"]
     tok_pt = a.get("tok_pt")

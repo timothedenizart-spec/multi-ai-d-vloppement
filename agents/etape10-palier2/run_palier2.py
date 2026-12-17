@@ -73,22 +73,6 @@ def build_plan(run_dir: str, cfg: dict, pairs: list[str], seeds: list[int],
         pairs = [only_pair_tuple[0]]
         seeds = [only_pair_tuple[1]]
         include_controls = False
-    for seed in seeds:
-        if not include_controls:
-            break
-        sid = f"ctrl_s{seed}_eval"
-        stages.append({
-            "id": sid,
-            "label": f"controle socle seul seed {seed}",
-            "module": "palier2.stages", "func": "eval_control",
-            "inputs": {},
-            "outputs": ["eval.json"],
-            "free_inputs": False,
-            "args": {**cfg, "pair": "ctrl", "seed": int(seed),
-                     "palier1_dir": palier1_dir,
-                     "allow_init_missing": bool(allow_init_missing),
-                     "tok_pt": tok_pt, "test_ext": test_ext},
-        })
     for pair in pairs:
         slug = _slug(pair)
         for seed in seeds:
@@ -139,6 +123,52 @@ def build_plan(run_dir: str, cfg: dict, pairs: list[str], seeds: list[int],
                 "args": {"tok_pt": tok_pt, "test_ext": test_ext,
                          "threads": int(cfg["threads"])},
             })
+    # Controles : d'abord le controle a budget egal (socle seul, 1000 pas : memes
+    # graines, meme flux, meme perte CE+KD, lr socle 3e-4 que la phase conjointe),
+    # puis le controle statique (poids palier 1). Les evaluations n'influencent
+    # jamais l'entrainement.
+    if include_controls:
+        for seed in seeds:
+            btrain = f"ctrl_budget_s{seed}_train"
+            beval = f"ctrl_budget_s{seed}_eval"
+            stages.append({
+                "id": btrain,
+                "label": f"controle a budget egal socle seul seed {seed} (1000 pas)",
+                "module": "palier2.stages", "func": "train_control_budget",
+                "inputs": {}, "outputs": ["state.pt", "steps.jsonl"],
+                "free_inputs": False,
+                "args": {**cfg, "seed": int(seed), "palier1_dir": palier1_dir,
+                         "allow_init_missing": bool(allow_init_missing),
+                         "tok_pt": tok_pt, "n_steps": int(frozen_steps) + int(joint_steps),
+                         "checkpoint_every": int(checkpoint_every),
+                         "threads": int(cfg["threads"])},
+            })
+            stages.append({
+                "id": beval,
+                "label": f"evaluation controle a budget egal seed {seed}",
+                "module": "palier2.stages", "func": "eval_control_budget",
+                "inputs": {"state": f"ckpt/{btrain}/state.pt"},
+                "outputs": ["eval.json"],
+                "free_inputs": False,
+                "args": {"tok_pt": tok_pt, "test_ext": test_ext,
+                         "threads": int(cfg["threads"])},
+            })
+    for seed in seeds:
+        if not include_controls:
+            break
+        sid = f"ctrl_s{seed}_eval"
+        stages.append({
+            "id": sid,
+            "label": f"controle socle seul seed {seed}",
+            "module": "palier2.stages", "func": "eval_control",
+            "inputs": {},
+            "outputs": ["eval.json"],
+            "free_inputs": False,
+            "args": {**cfg, "pair": "ctrl", "seed": int(seed),
+                     "palier1_dir": palier1_dir,
+                     "allow_init_missing": bool(allow_init_missing),
+                     "tok_pt": tok_pt, "test_ext": test_ext},
+        })
     return {
         "name": "etape10-palier2-2-par-2",
         "run_dir": run_dir,
