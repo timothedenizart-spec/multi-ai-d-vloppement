@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.so
+*.dll
+*.dylib
+*.pt
+*.pth
+*.npy
+*.npz
+work/
+work_*.log
+mesures/_tmp*

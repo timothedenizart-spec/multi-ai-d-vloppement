@@ -1,0 +1,15 @@
+cas,variante,unites,paquet,mural_s,cpu_s,fusion_murale_s,paquets,fichiers_parties,disque_o
+micro2000,defaut,2000,1,0.168,0.1406,0.022,2000,1,476071
+micro2000,sans_coalescence,2000,1,0.3019,0.3125,0.0211,2000,1,496071
+micro2000,sans_async_inline,2000,1,0.208,0.1406,0.0258,2000,1,498071
+micro2000,sans_echantillonneur,2000,1,0.1986,0.1406,0.0223,2000,1,504071
+micro2000,sans_prelecture,2000,1,0.1744,0.1406,0.0212,2000,1,494071
+micro2000,gouverneur_chaque_paquet,2000,1,0.6322,0.2344,0.0255,2000,1,512071
+range_ps64,defaut,65536,64,0.2737,0.2656,0.0455,1024,1,2358272
+range_ps64,sans_echantillonneur,65536,64,0.2698,0.25,0.0391,1024,1,2372608
+range_ps64,gouverneur_chaque_paquet,65536,64,0.4558,0.3125,0.0434,1024,1,2376704
+range_ps64,hachage_thread_principal,65536,64,0.2741,0.25,0.0401,1024,1,2376704
+range_ps64,sans_coalescence,65536,64,0.3958,0.3125,0.044,1024,1,2368512
+range_ps64,mmap_desactive,65536,64,0.2633,0.2656,0.0515,1024,1,2366464
+payload_prefetch,defaut_prelecture,8000,16,1.4127,0.25,0.027,500,1,561027
+payload_prefetch,sans_prelecture,8000,16,1.432,0.4062,0.0302,500,1,560027
