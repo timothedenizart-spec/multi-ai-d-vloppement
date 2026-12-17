@@ -288,6 +288,111 @@ def test_resume_and_rotation() -> dict:
     return out
 
 
+def test_negative_step_refused() -> dict:
+    """Une plage a pas negatif doit etre refusee proprement (pas de faux resultat)."""
+    tmp = tempfile.mkdtemp(prefix="accel_neg_")
+    try:
+        wd = os.path.join(tmp, "a")
+        eng = AcceleratedPacketEngine(wd, AccelConfig(max_packet_units=3))
+        dest = os.path.join(tmp, "neg.bin")
+        erreur = None
+        try:
+            eng.run("neg", range(10, 0, -1), lambda us: _concat_units(us), 32,
+                    destination=dest, keep_parts=True, log_events=False)
+        except Exception as exc:  # noqa: BLE001
+            erreur = {"type": type(exc).__name__, "message": str(exc)}
+        pending = eng.pending_units()
+        parts = eng.part_count()
+        eng.close()
+        return {
+            "refuse": erreur is not None and erreur["type"] == "ValueError",
+            "erreur": erreur,
+            "aucune_partie": parts == 0,
+            "pending_zero": pending == 0,
+            "fichier_absent": not os.path.exists(dest),
+        }
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_corrupt_journal_merge_refused() -> dict:
+    """Corruption au milieu du journal : fusion/lecture refusees, reprise complete OK."""
+    tmp = tempfile.mkdtemp(prefix="accel_corrupt_")
+    try:
+        units = [f"u{i}" for i in range(60)]
+        expected = hashlib.sha256(_concat_units(units)).hexdigest()
+        wd = os.path.join(tmp, "mid")
+        eng = AcceleratedPacketEngine(wd, AccelConfig(max_packet_units=5))
+        eng.run("all", units, lambda us: _concat_units(us), 32,
+                keep_parts=True, log_events=False)
+        eng.close()
+        jpath = os.path.join(wd, "queue.journal")
+        raw = open(jpath, "rb").read()
+        pos = 0
+        seen = 0
+        corrupt_at = None
+        while pos + 13 <= len(raw):
+            typ = raw[pos + 4]
+            length = struct.unpack_from("<I", raw, pos + 5)[0]
+            if typ == 3:
+                seen += 1
+                if seen == 2:
+                    corrupt_at = pos + 13 + min(10, length - 1)
+                    break
+            pos += 13 + length
+        b = bytearray(raw)
+        b[corrupt_at] ^= 0x01
+        with open(jpath, "wb") as f:
+            f.write(bytes(b))
+
+        eng2 = AcceleratedPacketEngine(wd, AccelConfig(max_packet_units=5))
+        dest = os.path.join(tmp, "avant.bin")
+        erreurs = {}
+        for nom, fn in (
+            ("merge", lambda: eng2.merge_parts(dest)),
+            ("iter", lambda: list(eng2.iter_parts())),
+            ("reduce", lambda: eng2.ordered_reduce(0, lambda a, c: a + len(c))),
+        ):
+            try:
+                fn()
+                erreurs[nom] = None
+            except Exception as exc:  # noqa: BLE001
+                erreurs[nom] = type(exc).__name__
+        corruption = bool(eng2.journal.corrupted)
+        pending = eng2.pending_units()
+        # reprise complete : les unites restantes sont recalculees
+        dest2 = os.path.join(tmp, "apres.bin")
+        eng2.run("suite", [], lambda us: _concat_units(us), 32,
+                 destination=dest2, keep_parts=True, log_events=False)
+        pending_final = eng2.pending_units()
+        eng2.close()
+        sha_ok = _sha_file(dest2) == expected
+        return {
+            "corruption_detectee": corruption,
+            "pending_apres_corruption": pending,
+            "fusion_refusee": erreurs["merge"] == "RuntimeError",
+            "lecture_refusee": erreurs["iter"] == "RuntimeError",
+            "reduction_refusee": erreurs["reduce"] == "RuntimeError",
+            "fichier_partiel_absent": not os.path.exists(dest),
+            "reprise_complete_ok": sha_ok and pending_final == 0,
+        }
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def test_linux_vmhwm_parser() -> dict:
+    """Relecture du parseur VmHWM Linux sur un faux fichier status."""
+    tmp = tempfile.mkdtemp(prefix="accel_vmhwm_")
+    try:
+        p = os.path.join(tmp, "status")
+        with open(p, "w", encoding="ascii") as f:
+            f.write("Name:\tpython\nVmPeak:\t 1000 kB\nVmHWM:\t 123456 kB\nVmRSS:\t 120000 kB\n")
+        val = resources_nt.linux_vmhwm_bytes(p)
+        return {"valeur": val, "ok": val == 123456 * 1024}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def test_socle_steps() -> dict:
     import torch
 
@@ -425,6 +530,12 @@ def main() -> int:
     print("[test] ordered_reduce ok", flush=True)
     out["resume"] = test_resume_and_rotation()
     print("[test] resume ok", flush=True)
+    out["pas_negatif"] = test_negative_step_refused()
+    print("[test] pas_negatif", out["pas_negatif"], flush=True)
+    out["corruption_journal"] = test_corrupt_journal_merge_refused()
+    print("[test] corruption_journal", out["corruption_journal"], flush=True)
+    out["linux_vmhwm"] = test_linux_vmhwm_parser()
+    print("[test] linux_vmhwm", out["linux_vmhwm"], flush=True)
     if not args.skip_socle:
         out["socle"] = test_socle_steps()
         print("[test] socle ok", flush=True)
@@ -435,12 +546,25 @@ def main() -> int:
         "synthetic": all(r["bit_identical"] for r in out["synthetic"]),
         "ordered_reduce": out["ordered_reduce"]["all_equal"],
         "resume": out["resume"]["bit_identical"],
+        "pas_negatif": bool(out["pas_negatif"]["refuse"] and out["pas_negatif"]["aucune_partie"]
+                            and out["pas_negatif"]["pending_zero"] and out["pas_negatif"]["fichier_absent"]),
+        "corruption_journal": bool(
+            out["corruption_journal"]["corruption_detectee"]
+            and out["corruption_journal"]["fusion_refusee"]
+            and out["corruption_journal"]["lecture_refusee"]
+            and out["corruption_journal"]["reduction_refusee"]
+            and out["corruption_journal"]["fichier_partiel_absent"]
+            and out["corruption_journal"]["reprise_complete_ok"]),
+        "linux_vmhwm": bool(out["linux_vmhwm"]["ok"]),
         "socle": out["socle"].get("bit_identical", None) if not args.skip_socle else None,
     }
     out["all_passed"] = bool(
         out["checks"]["synthetic"]
         and out["checks"]["ordered_reduce"]
         and out["checks"]["resume"]
+        and out["checks"]["pas_negatif"]
+        and out["checks"]["corruption_journal"]
+        and out["checks"]["linux_vmhwm"]
         and (args.skip_socle or out["checks"]["socle"])
     )
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

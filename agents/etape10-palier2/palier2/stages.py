@@ -60,6 +60,8 @@ def _config_of(args: dict, state: dict | None = None) -> dict:
         "temperature": float(args.get("temperature", 1.0)),
         "aux_weight": float(args.get("aux_weight", 1.0)),
         "threads": int(args.get("threads", 1)),
+        # Drapeau opt-in : accélérateur bit-exact, désactivé par défaut.
+        "accelerateur": bool(args.get("accelerateur", False)),
     }
     return cfg
 
@@ -334,6 +336,15 @@ def run_phase(state: dict, data: TokenizedCorpus, phase: str, n_steps: int,
     temperature = float(cfg["temperature"])
     aux_weight = float(cfg["aux_weight"])
     ema_decay = float(cfg["ema_decay"])
+    # Accélérateur opt-in (drapeau dans la config) : mêmes maths, repli
+    # automatique sur le chemin d'origine hors des formes DeltaNet validées.
+    actif_acc = bool(cfg.get("accelerateur", False))
+    flux = None
+    if actif_acc:
+        from palier2 import accelerateur as acc
+        acc.activer_modele(model)
+        acc.activer_modele(teacher)
+        flux = acc.FluxLots(data, micro_bs, seq_len)
     counters = dict(state.get("counters") or {"fresh": 0, "replay": 0})
     global_step = int(state.get("global_step", 0))
     step_in_phase = int(state.get("step_in_phase", 0)) if state.get("phase") == phase else 0
@@ -356,12 +367,18 @@ def run_phase(state: dict, data: TokenizedCorpus, phase: str, n_steps: int,
         for mb in range(accum):
             if replay:
                 used_counters["replay"] += 1
-                x, y, yl = token_batch(data, micro_bs, seq_len,
-                                       used_counters["replay"], seed=seed)
+                if flux is not None:
+                    x, y, yl = flux.lot(used_counters["replay"], seed=seed)
+                else:
+                    x, y, yl = token_batch(data, micro_bs, seq_len,
+                                           used_counters["replay"], seed=seed)
             else:
                 used_counters["fresh"] += 1
-                x, y, yl = token_batch(data, micro_bs, seq_len,
-                                       used_counters["fresh"], seed=seed + 1000)
+                if flux is not None:
+                    x, y, yl = flux.lot(used_counters["fresh"], seed=seed + 1000)
+                else:
+                    x, y, yl = token_batch(data, micro_bs, seq_len,
+                                           used_counters["fresh"], seed=seed + 1000)
             use_aux = model.aux_head is not None
             out = model(x, use_link=True, return_internals=use_aux)
             logits = out["logits"]

@@ -1,0 +1,177 @@
+{
+  "delta_isole": {
+    "cas": [
+      {
+        "b": 1,
+        "L": 1,
+        "d": 48,
+        "heads": 2,
+        "key_shift": 0,
+        "forme_validee": false,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 1,
+        "L": 128,
+        "d": 48,
+        "heads": 2,
+        "key_shift": 1,
+        "forme_validee": false,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 2,
+        "L": 7,
+        "d": 48,
+        "heads": 2,
+        "key_shift": 1,
+        "forme_validee": true,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 8,
+        "L": 128,
+        "d": 48,
+        "heads": 2,
+        "key_shift": 1,
+        "forme_validee": true,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 4,
+        "L": 33,
+        "d": 64,
+        "heads": 4,
+        "key_shift": 0,
+        "forme_validee": true,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 8,
+        "L": 128,
+        "d": 96,
+        "heads": 4,
+        "key_shift": 1,
+        "forme_validee": true,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 3,
+        "L": 5,
+        "d": 16,
+        "heads": 1,
+        "key_shift": 0,
+        "forme_validee": false,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 1,
+        "L": 128,
+        "d": 16,
+        "heads": 1,
+        "key_shift": 0,
+        "forme_validee": false,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 2,
+        "L": 5,
+        "d": 16,
+        "heads": 1,
+        "key_shift": 0,
+        "forme_validee": false,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 16,
+        "L": 33,
+        "d": 48,
+        "heads": 2,
+        "key_shift": 1,
+        "forme_validee": true,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      },
+      {
+        "b": 32,
+        "L": 7,
+        "d": 48,
+        "heads": 2,
+        "key_shift": 1,
+        "forme_validee": true,
+        "sortie_egale": true,
+        "grad_x_egal": true,
+        "grads_params_egaux": true,
+        "return_state_egal": true,
+        "max_diff_sortie": 0.0
+      }
+    ],
+    "tout_egal": true
+  },
+  "modele_reel_batches": {
+    "batch_1": {
+      "logits_egaux": true,
+      "max_diff": 0.0,
+      "bit_identiques": true
+    },
+    "batch_2": {
+      "logits_egaux": true,
+      "max_diff": 0.0,
+      "bit_identiques": true
+    },
+    "batch_8": {
+      "logits_egaux": true,
+      "max_diff": 0.0,
+      "bit_identiques": true
+    }
+  },
+  "modele_reel_tout_egal": true,
+  "rss_linux": {
+    "resources_nt_valeur": 126418944,
+    "palier2_measure_valeur": 126418944,
+    "parseur_ok": true,
+    "peak_rss_windows_bytes": 348471296,
+    "peak_rss_positif": true,
+    "avertissement": "chemin /proc/self/status non execute sur un vrai Linux ici"
+  },
+  "all_passed": true
+}

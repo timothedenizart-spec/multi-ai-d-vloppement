@@ -28,11 +28,19 @@ import torch
 import torch.nn.functional as F
 
 _HERE = Path(__file__).resolve()
-_AGENT = _HERE.parents[1]
-_EXEC = _AGENT.parent / "etape10-exec"
-_VENDOR = _EXEC / "vendor" / "socle_e1"
-if str(_VENDOR) not in sys.path and _VENDOR.exists():
-    sys.path.insert(0, str(_VENDOR))
+_PARENTS = list(_HERE.parents)
+_VENDOR_CANDIDATES = []
+for _base in _PARENTS:
+    _VENDOR_CANDIDATES.extend([
+        _base / "vendor" / "socle_e1",
+        _base / "vendor",
+        _base / "etape10-exec" / "vendor" / "socle_e1",
+        _base / "etape10-palier2" / "vendor",
+    ])
+for _cand in _VENDOR_CANDIDATES:
+    if _cand.exists() and str(_cand) not in sys.path:
+        sys.path.insert(0, str(_cand))
+        break
 
 from pulse.memory import DeltaNetMemory, _causal_shift  # noqa: E402
 from pulse.ctm import CTMCore  # noqa: E402
@@ -132,9 +140,20 @@ class DeltaLoop(torch.autograd.Function):
 _ORIG_DELTA_FORWARD = DeltaNetMemory.forward
 
 
+# Formes (heads, d_head) et batch pour lesquelles DeltaLoop est prouve bit-exact
+# (sortie + gradient x + gradients parametres) par les tests de verification.
+# Hors de ces formes, on delegue au chemin d'origine (aucun compromis).
+_DELTA_FORMES_PROUVEES = frozenset({(2, 24), (4, 16), (4, 24)})
+
+
+def delta_forme_valide(b: int, heads: int, dh: int) -> bool:
+    return int(b) >= 2 and (int(heads), int(dh)) in _DELTA_FORMES_PROUVEES
+
+
 def delta_forward_accel(self, x: torch.Tensor, return_state: bool = False) -> dict:
-    if return_state:
-        return _ORIG_DELTA_FORWARD(self, x, return_state=True)
+    b = int(x.shape[0])
+    if (return_state or not delta_forme_valide(b, self.n_heads, self.d_head)):
+        return _ORIG_DELTA_FORWARD(self, x, return_state=return_state)
     b, length, d = x.shape
     heads, dh = self.n_heads, self.d_head
     keys_src = _causal_shift(x, self.key_shift)
@@ -412,6 +431,36 @@ def rss_gib() -> float:
     return psutil.Process().memory_info().rss / (1024 ** 3)
 
 
+def peak_rss_bytes() -> int:
+    """Pic RSS du processus (Windows PeakWorkingSetSize, Linux VmHWM).
+
+    Sous Windows, ``peak_wset`` est fiable. Sous Linux, psutil n'expose pas
+    ``peak_wset`` : on lit ``VmHWM`` dans ``/proc/self/status``. Repli sur le
+    RSS courant si la lecture echoue. Le chemin Linux n'est pas executable sur
+    cette machine Windows ; il est teste sur un faux contenu ``status``.
+    """
+    try:
+        import psutil
+        proc = psutil.Process()
+        mi = proc.memory_info()
+        pk = int(getattr(mi, "peak_wset", 0) or 0)
+        if pk:
+            return pk
+        if os.name != "nt":
+            try:
+                with open("/proc/self/status", "r", encoding="ascii", errors="replace") as f:
+                    for line in f:
+                        if line.startswith("VmHWM:"):
+                            parts = line.split()
+                            if len(parts) >= 2:
+                                return int(parts[1]) * 1024
+            except OSError:
+                pass
+        return int(mi.rss)
+    except Exception:
+        return 0
+
+
 class PicRSS:
     """Suit le pic RSS du processus et applique la garde 5,80 Gio."""
 
@@ -445,7 +494,7 @@ class PicRSS:
     def stop(self) -> float:
         self._stop.set()
         self._thread.join(timeout=1.0)
-        self.peak = max(self.peak, rss_gib())
+        self.peak = max(self.peak, rss_gib(), peak_rss_bytes() / (1024 ** 3))
         return self.peak
 
     def __enter__(self):

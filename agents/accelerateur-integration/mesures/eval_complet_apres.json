@@ -1,0 +1,30 @@
+{
+  "fenetres": 4085,
+  "ref": {
+    "val_loss": 3.8244730245527174,
+    "val_bpc": 1.9722341276047364,
+    "val_tokens": 522880,
+    "val_chars": 1462816,
+    "windows": 4085
+  },
+  "acc_froid": {
+    "val_loss": 3.8244730245527174,
+    "val_bpc": 1.9722341276047364,
+    "val_tokens": 522880,
+    "val_chars": 1462816,
+    "windows": 4085
+  },
+  "acc_chaud": {
+    "val_loss": 3.8244730245527174,
+    "val_bpc": 1.9722341276047364,
+    "val_tokens": 522880,
+    "val_chars": 1462816,
+    "windows": 4085
+  },
+  "egales": true,
+  "s_ref": 49.659891600000265,
+  "s_acc_froid": 46.50603600000068,
+  "s_acc_chaud": 47.60864510000101,
+  "acceleration_froid": 1.0678160486522554,
+  "acceleration_chaud": 1.043085588671777
+}

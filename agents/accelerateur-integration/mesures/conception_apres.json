@@ -1,0 +1,249 @@
+{
+  "machine": {
+    "platform": "win32",
+    "cpu_count": 8,
+    "ram_total_bytes": 17119600640,
+    "ram_available_bytes": 11083005952
+  },
+  "moteur_reference_module": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\accelerateur-integration\\agents\\paquets-calcul\\engine.py",
+  "synthetique": {
+    "cas": [
+      {
+        "cas": "range",
+        "paquet": 1,
+        "unites": 300,
+        "paquets_ref": 300,
+        "paquets_acc": 300,
+        "octets_ref": 9600,
+        "octets_acc": 9600,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      },
+      {
+        "cas": "range",
+        "paquet": 17,
+        "unites": 300,
+        "paquets_ref": 18,
+        "paquets_acc": 18,
+        "octets_ref": 9600,
+        "octets_acc": 9600,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      },
+      {
+        "cas": "range",
+        "paquet": 64,
+        "unites": 300,
+        "paquets_ref": 5,
+        "paquets_acc": 5,
+        "octets_ref": 9600,
+        "octets_acc": 9600,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      },
+      {
+        "cas": "payload",
+        "paquet": 1,
+        "unites": 240,
+        "paquets_ref": 240,
+        "paquets_acc": 240,
+        "octets_ref": 7680,
+        "octets_acc": 7680,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      },
+      {
+        "cas": "payload",
+        "paquet": 16,
+        "unites": 240,
+        "paquets_ref": 15,
+        "paquets_acc": 15,
+        "octets_ref": 7680,
+        "octets_acc": 7680,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      },
+      {
+        "cas": "payload",
+        "paquet": 64,
+        "unites": 240,
+        "paquets_ref": 4,
+        "paquets_acc": 4,
+        "octets_ref": 7680,
+        "octets_acc": 7680,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      },
+      {
+        "cas": "payload_dicts",
+        "paquet": 1,
+        "unites": 120,
+        "paquets_ref": 120,
+        "paquets_acc": 120,
+        "octets_ref": 3840,
+        "octets_acc": 3840,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      },
+      {
+        "cas": "payload_dicts",
+        "paquet": 33,
+        "unites": 120,
+        "paquets_ref": 4,
+        "paquets_acc": 4,
+        "octets_ref": 3840,
+        "octets_acc": 3840,
+        "sha_identique": true,
+        "contenu_identique": true,
+        "attendu_identique": true,
+        "chunks_101_identiques": true,
+        "chunks_defaut_identiques": true,
+        "fichiers_parties_ref": 1,
+        "fichiers_parties_acc": 1,
+        "pending_final_zero": true
+      }
+    ],
+    "tout_egal": true
+  },
+  "range_pas_positif": {
+    "unites_demandees": 100,
+    "attendu_sha": "f7960cabfaa3a1fee86103939996f29a62cac66b06de9ac49c814d190ab95003",
+    "accel": {
+      "units": 100,
+      "octets": 3200,
+      "sha_ok": true
+    },
+    "ref": {
+      "units": 100,
+      "octets": 3200,
+      "sha_ok": false
+    }
+  },
+  "reduction": {
+    "bits_ref": "45f348456fa59ac2",
+    "ref_ps37": {
+      "bits": "45f348456fa59ac2",
+      "egal": true
+    },
+    "acc_ps37": {
+      "bits": "45f348456fa59ac2",
+      "egal": true
+    },
+    "acc_ps501": {
+      "bits": "45f348456fa59ac2",
+      "egal": true
+    },
+    "tout_egal": true
+  },
+  "reprise_failles": {
+    "panne_milieu": {
+      "pending_apres_panne": 105,
+      "parts_apres_panne": 3,
+      "pending_final": 0,
+      "parts_final": 24,
+      "fichiers_parties": 3,
+      "sha_ok": true,
+      "sqlite_absent": true,
+      "journal_present": true
+    },
+    "troncature_fin": {
+      "sha_ok": true
+    },
+    "queue_junk": {
+      "sha_ok": true
+    },
+    "corruption_milieu": {
+      "parts_apres_corruption": 1,
+      "pending_apres_corruption": 55,
+      "corruption_detectee": true,
+      "fusion_refusee": true,
+      "erreur_fusion": "RuntimeError('fusion des parties refusée: journal corrompu (CRC32 invalide à 235), 55 unités en attente')",
+      "fichier_partiel_absent": true,
+      "octets_fusion_avant_reprise": 0,
+      "sha_final_apres_reprise_ok": true
+    },
+    "oom": {
+      "oom_retries": 1,
+      "sha_ok": true,
+      "parts": 3
+    },
+    "file_vide": {
+      "sha_ok": true,
+      "units": 0,
+      "pending": 0
+    },
+    "pas_negatif": {
+      "attendu_unites": 10,
+      "accel": {
+        "erreur": "ValueError('plage à pas négatif ou nul non supportée: step=-1')"
+      },
+      "ref": {
+        "erreur": "RuntimeError('file incohérente: attendu 3, chargé 0')"
+      }
+    },
+    "garde_disque": {
+      "leve_DiskLimitExceeded": true,
+      "message": "Garde-fou disque: 2000 octets de résultats requis, 1000 disponibles (20 octets/unité, max 50 unités)."
+    }
+  },
+  "rotation": {
+    "ref": {
+      "fichiers": 16,
+      "parts": 16,
+      "sha": "2f2b7974e6b787cc3d1e7627c878e06d58deacd2c4fcb06781e49e8cb2adb8d2",
+      "chunks_777": "8044e6769bede56c8853e6c69f3beb8ff6220d80e9f01908b02cb5f6c92334ad",
+      "nb_chunks": 48
+    },
+    "acc": {
+      "fichiers": 16,
+      "parts": 16,
+      "sha": "2f2b7974e6b787cc3d1e7627c878e06d58deacd2c4fcb06781e49e8cb2adb8d2",
+      "chunks_777": "8044e6769bede56c8853e6c69f3beb8ff6220d80e9f01908b02cb5f6c92334ad",
+      "nb_chunks": 48
+    },
+    "tout_egal": true
+  },
+  "secondes_total": 2.7706687450408936
+}

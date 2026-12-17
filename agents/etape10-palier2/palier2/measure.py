@@ -35,8 +35,24 @@ def rss_bytes():
         return 0
 
 
+def _linux_vmhwm_bytes(status_path="/proc/self/status"):
+    """Lit VmHWM (pic RSS, en Ko) dans /proc/self/status sous Linux."""
+    with open(status_path, "r", encoding="ascii", errors="replace") as f:
+        for line in f:
+            if line.startswith("VmHWM:"):
+                parts = line.split()
+                if len(parts) >= 2:
+                    return int(parts[1]) * 1024
+    raise OSError("VmHWM absent")
+
+
 def peak_rss_bytes():
-    """Pic RSS du processus depuis son demarrage, en octets."""
+    """Pic RSS du processus depuis son demarrage, en octets.
+
+    Windows : peak_wset. Linux : VmHWM (/proc/self/status), puis repli sur le
+    RSS courant. Le chemin Linux est teste sur un faux fichier status ; pas
+    encore execute sur un vrai noyau Linux.
+    """
     proc = _self_process()
     if proc is None:
         return 0
@@ -45,6 +61,11 @@ def peak_rss_bytes():
         pk = getattr(mi, "peak_wset", None)
         if pk:
             return int(pk)
+        if os.name != "nt":
+            try:
+                return _linux_vmhwm_bytes()
+            except OSError:
+                pass
         return int(mi.rss)
     except Exception:
         return 0

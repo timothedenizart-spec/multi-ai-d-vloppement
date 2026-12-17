@@ -59,6 +59,7 @@ def common_cfg_args(a, accum=None) -> dict:
         "temperature": float(a.temperature),
         "aux_weight": float(a.aux_weight),
         "threads": int(a.threads),
+        "accelerateur": bool(getattr(a, "accelerateur", False)),
     }
 
 
@@ -177,6 +178,7 @@ def build_plan(run_dir: str, cfg: dict, pairs: list[str], seeds: list[int],
         "stages": stages,
         "meta": {"pairs": pairs, "seeds": seeds,
                  "frozen_steps": int(frozen_steps), "joint_steps": int(joint_steps),
+                 "accelerateur": bool(cfg.get("accelerateur", False)),
                  "tok_pt": tok_pt, "test_ext": test_ext,
                  "palier1_dir": palier1_dir},
     }
@@ -602,6 +604,8 @@ def main() -> int:
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--aux-weight", type=float, default=1.0)
     ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--accelerateur", action="store_true",
+                    help="activer l'accelerateur bit-exact (desactive par defaut)")
     ap.add_argument("--reseau-layers", type=int, default=350)
     ap.add_argument("--reseau-width", type=int, default=8)
     ap.add_argument("--reseau-links", type=int, default=8)

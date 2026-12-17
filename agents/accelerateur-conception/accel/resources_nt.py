@@ -160,11 +160,33 @@ def current_rss_bytes() -> int:
     return _psutil_mem()[0]
 
 
+def linux_vmhwm_bytes(status_path: str = "/proc/self/status") -> int:
+    """Lit VmHWM (pic RSS, en Ko) dans /proc/self/status sous Linux."""
+    with open(status_path, "r", encoding="ascii", errors="replace") as f:
+        for line in f:
+            if line.startswith("VmHWM:"):
+                parts = line.split()
+                if len(parts) >= 2:
+                    return int(parts[1]) * 1024
+    raise OSError("VmHWM absent de /proc/self/status")
+
+
 def peak_rss_bytes() -> int:
-    """Pic RSS du processus depuis son démarrage (PeakWorkingSetSize)."""
+    """Pic RSS du processus depuis son démarrage.
+
+    Windows : PeakWorkingSetSize. Linux : VmHWM (/proc/self/status), puis
+    psutil ; repli final sur le RSS courant. Le chemin Linux est relu et testé
+    sur un faux fichier status ici (Windows), pas encore exécuté sur un vrai
+    noyau Linux.
+    """
     if _HAS_WIN:
         try:
             return _win_mem()[1]
+        except OSError:
+            pass
+    if not _HAS_WIN:
+        try:
+            return linux_vmhwm_bytes()
         except OSError:
             pass
     return _psutil_mem()[1]

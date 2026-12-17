@@ -199,6 +199,9 @@ class AcceleratedPacketEngine:
             raise ValueError("bytes_per_unit doit être > 0")
         cfg = self.cfg
         if isinstance(units, range):
+            if units.step <= 0:
+                raise ValueError(
+                    f"plage à pas négatif ou nul non supportée: step={units.step}")
             chunk = max(1, int(cfg.spool_chunk_units))
             if cfg.max_packet_units is not None:
                 chunk = min(chunk, max(1, int(cfg.max_packet_units)))
@@ -671,6 +674,15 @@ class AcceleratedPacketEngine:
         return result
 
     # ---------- résultats sur disque ----------
+    def _exiger_journal_complet(self, action: str) -> None:
+        """Refuse de livrer un résultat partiel si le journal est incomplet/corrompu."""
+        pending = int(self.journal.pending_units)
+        if self.journal.corrupted or pending > 0:
+            etat = "corrompu" if self.journal.corrupted else "incomplet"
+            detail = f" ({self.journal.corruption_detail})" if self.journal.corruption_detail else ""
+            raise RuntimeError(
+                f"{action} refusée: journal {etat}{detail}, {pending} unités en attente")
+
     def iter_parts(self, chunk_size: int = 1024 * 1024) -> Iterable[bytes]:
         """Relit les parties dans l'ordre exact des validations du journal.
 
@@ -678,6 +690,7 @@ class AcceleratedPacketEngine:
         (une partie = des lectures de ``min(chunk_size, restant)``), ce qui garde
         exactement la même séquence d'octets pour ``ordered_reduce``.
         """
+        self._exiger_journal_complet("lecture des parties")
         rows = self.journal.parts
         cur_path: str | None = None
         fh = None
@@ -702,12 +715,14 @@ class AcceleratedPacketEngine:
                 fh.close()
 
     def ordered_reduce(self, initial: Any, step: Callable[[Any, bytes], Any]) -> Any:
+        self._exiger_journal_complet("réduction ordonnée")
         acc = initial
         for chunk in self.iter_parts():
             acc = step(acc, chunk)
         return acc
 
     def merge_parts(self, destination: str, chunk_size: int = 1024 * 1024) -> str:
+        self._exiger_journal_complet("fusion des parties")
         os.makedirs(os.path.dirname(os.path.abspath(destination)), exist_ok=True)
         h = hashlib.sha256()
         tmp = destination + ".tmp"

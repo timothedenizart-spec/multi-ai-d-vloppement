@@ -54,6 +54,8 @@ class JournalStore:
         self._payload_cache_seq: int | None = None
         self._payload_cache_list: list[Any] | None = None
         self.prefetcher: Any = None
+        self.corrupted = False
+        self.corruption_detail = ""
         self._replay()
         # Position d'écriture des lots picklés (fin réelle du fichier).
         self._payload_end = os.path.getsize(self.payload_path) if os.path.exists(self.payload_path) else 0
@@ -68,6 +70,8 @@ class JournalStore:
     def _apply_record(self, typ: int, payload: bytes) -> None:
         if typ == T_ENQ_RANGE:
             seq, start, stop, step, n_units, bpu = _ENQ_RANGE.unpack_from(payload, 0)
+            if int(step) <= 0 or int(n_units) < 0:
+                raise ValueError(f"plage invalide dans le journal: step={step}, n_units={n_units}")
             if seq > self._max_seq:
                 self._max_seq = seq
             row = {
@@ -128,6 +132,29 @@ class JournalStore:
                 self._payload_cache_seq = None
                 self._payload_cache_list = None
 
+    @staticmethod
+    def _valid_record_after(f, start_offset: int) -> bool:
+        """Vrai si un enregistrement valide (magic + CRC32) existe après offset."""
+        try:
+            f.seek(int(start_offset))
+            blob = f.read()
+        except OSError:
+            return False
+        pos = 0
+        while True:
+            j = blob.find(MAGIC, pos)
+            if j < 0:
+                return False
+            if j + _HDR.size <= len(blob):
+                magic, typ, length, crc = _HDR.unpack_from(blob, j)
+                end = j + _HDR.size + length
+                if (typ in (T_ENQ_RANGE, T_ENQ_PAYLOAD, T_PACKET)
+                        and length <= (1 << 30) and end <= len(blob)):
+                    payload = blob[j + _HDR.size:end]
+                    if (zlib.crc32(payload) & 0xFFFFFFFF) == crc:
+                        return True
+            pos = j + 1
+
     def _replay(self) -> None:
         if not os.path.exists(self.journal_path):
             return
@@ -135,16 +162,23 @@ class JournalStore:
         valid_end = 0
         with open(self.journal_path, "rb") as f:
             while True:
+                rec_start = f.tell()
                 hdr = f.read(_HDR.size)
                 if len(hdr) < _HDR.size:
                     break
                 magic, typ, length, crc = _HDR.unpack(hdr)
                 if magic != MAGIC or length > (1 << 30):
+                    if self._valid_record_after(f, rec_start + 1):
+                        self.corrupted = True
+                        self.corruption_detail = f"en-tête invalide à {rec_start}"
                     break
                 payload = f.read(length)
                 if len(payload) < length:
                     break
                 if (zlib.crc32(payload) & 0xFFFFFFFF) != crc:
+                    if self._valid_record_after(f, f.tell()):
+                        self.corrupted = True
+                        self.corruption_detail = f"CRC32 invalide à {rec_start}"
                     break
                 snap_pending = len(self.pending)
                 snap_units = self.pending_units
@@ -159,6 +193,9 @@ class JournalStore:
                     del self.parts[snap_parts:]
                     self.pending_units = snap_units
                     self.parts_bytes = snap_bytes
+                    if self._valid_record_after(f, f.tell()):
+                        self.corrupted = True
+                        self.corruption_detail = f"enregistrement incohérent à {rec_start}"
                     break
                 valid_end = f.tell()
         if valid_end != size:
@@ -185,6 +222,10 @@ class JournalStore:
         self._buf_bytes += len(rec)
 
     def add_range_row(self, start: int, stop: int, step: int, n_units: int, bpu: int) -> dict[str, Any]:
+        if int(step) <= 0:
+            raise ValueError(f"plage à pas négatif ou nul refusée: step={step}")
+        if int(n_units) < 0:
+            raise ValueError(f"nombre d'unités négatif refusé: {n_units}")
         seq = self._alloc_seq()
         payload = _ENQ_RANGE.pack(seq, int(start), int(stop), int(step), int(n_units), int(bpu))
         self._push_record(T_ENQ_RANGE, payload)
@@ -240,6 +281,10 @@ class JournalStore:
             os.fsync(self._jf.fileno())
         self._buf_parts.clear()
         self._buf_bytes = 0
+        # Le journal a été tronqué au dernier enregistrement valide puis complété
+        # par de nouveaux enregistrements valides : la corruption est réparée.
+        self.corrupted = False
+        self.corruption_detail = ""
 
     # ------------------------------------------------------------------ #
     # Lecture d'un paquet (sans mutation : un MemoryError peut réessayer)
