@@ -1,0 +1,234 @@
+"""v7 : entraînement d'un bras (ordre B) pour une graine, sans multiprocessing (Windows OK).
+
+Ordre B : conjoint 600 pas (batchs 3601..4200, lr socle 1,5e-3, ponts 3e-3) puis ponts
+seuls 800 pas (batchs 2801..3600, socle figé, lr ponts 3e-3).
+Contrôle ctrl : socle seul 600 pas (batchs 3601..4200, lr 1,5e-3, CE_LM), aucun pont.
+Perte CE_key (poids 1) uniquement pour k_ce et ce_nokey ; CE_LM seule sinon.
+Évaluations finales : val_full (toutes fenêtres), val_sub256, test40, test élargi,
+test externe v6. val_full intermédiaire optionnel (--val-every).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import time
+
+import torch
+import torch.nn.functional as F
+
+from common import (
+    ROOT, MemoryGuard, evaluate_phrases_batched, evaluate_val_batched, load_inputs,
+    load_task_labels, load_test_ext_rows, load_test_large_rows, load_test_rows, make_cfg,
+    peak_rss_gib, save_json,
+)
+from pulse.langue import build_model
+from pulse.tokenizer import token_batch
+from v7_model import PulseV7
+
+AUX_WEIGHT = 1.0
+LR_BASE = 1.5e-3
+LR_BRIDGE = 3e-3
+JOINT_STEPS = 600
+FROZEN_STEPS = 800
+
+
+def grad_groups(model: PulseV7) -> dict:
+    groups = {"socle": list(model.base.parameters())}
+    for name in ("key", "key_head", "mlp"):
+        mod = getattr(model, name, None)
+        if mod is not None:
+            groups[name] = list(mod.parameters())
+    return groups
+
+
+def grad_norm_dict(groups: dict) -> dict:
+    out = {}
+    for name, params in groups.items():
+        sq = 0.0
+        nz = 0
+        for p in params:
+            if p.grad is not None:
+                sq += float(p.grad.detach().pow(2).sum())
+                nz += int((p.grad.detach() != 0).sum())
+        out[name] = {"grad_norm": math.sqrt(sq), "nonzero_grad_elems": nz}
+    return out
+
+
+def compute_losses(model, out, y, task_labels):
+    logits = out["logits"]
+    lm = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1))
+    if model.key_loss:
+        tgt = task_labels[y]
+        key_ce = F.cross_entropy(out["key_task_logits"].reshape(-1, 10), tgt.reshape(-1))
+        return lm, key_ce, lm + AUX_WEIGHT * key_ce
+    zero = torch.zeros((), dtype=lm.dtype)
+    return lm, zero, lm
+
+
+def train_phase(model, opt, data, seed, task_labels, start_batch, n_steps, phase,
+                groups, guard, log_fh, tag, milestones, val_every, val_curve):
+    model.train()
+    t0 = time.time()
+    grad_events = {}
+    for step in range(1, n_steps + 1):
+        x, y, _ = token_batch(data, 8, 128, start_batch + step, seed=seed)
+        opt.zero_grad(set_to_none=True)
+        out = model(x, return_internals=True)
+        lm, key_ce, loss = compute_losses(model, out, y, task_labels)
+        loss.backward()
+        if step in milestones:
+            grad_events[f"step_{step}"] = grad_norm_dict(groups)
+        trainable = [p for p in model.parameters() if p.requires_grad]
+        gnorm = float(torch.nn.utils.clip_grad_norm_(trainable, 1.0))
+        opt.step()
+        val_bpc = None
+        if val_every > 0 and (step % val_every == 0 or (step == n_steps and n_steps % val_every != 0)):
+            tv = time.time()
+            val = evaluate_val_batched(model, data, 128, max_windows=None, batch_size=32)
+            model.train()
+            val_bpc = val["val_bpc"]
+            val_curve[f"{phase}_step_{step}"] = {
+                "val_bpc": val_bpc, "val_seconds": time.time() - tv,
+                "elapsed_s": time.time() - t0,
+            }
+        if step <= 2 or step % 100 == 0 or step == n_steps:
+            row = {"tag": tag, "phase": phase, "step": step, "batch": start_batch + step,
+                   "lm_loss": float(lm.detach()), "key_ce": float(key_ce.detach()),
+                   "loss": float(loss.detach()), "grad_norm": gnorm,
+                   "val_full_bpc": val_bpc, "elapsed_s": time.time() - t0,
+                   "rss_gib": guard.peak}
+            log_fh.write(json.dumps(row) + "\n")
+            log_fh.flush()
+            print(f"[{tag} {phase} s{seed}] {step}/{n_steps} lm {row['lm_loss']:.4f} "
+                  f"key {row['key_ce']:.4f} g {gnorm:.3f} "
+                  f"val {val_bpc if val_bpc is not None else 'nan'} {row['elapsed_s']:.1f}s",
+                  flush=True)
+    return {"seconds": time.time() - t0, "grad_events": grad_events}
+
+
+def run_one(arm, seed, args, tok, data, rows40, rows_large, rows_ext, task_labels):
+    torch.set_num_threads(1)
+    tag = f"{arm}_s{seed}"
+    guard = MemoryGuard(f"v7_{tag}").start()
+    out_dir = ROOT / "work" / "full"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    log_fh = (ROOT / "work" / "logs" / f"v7_{tag}.jsonl").open("w", encoding="utf-8")
+    t0 = time.time()
+    payload = torch.load(ROOT / "work" / "base" / f"base_s{seed}.pt", map_location="cpu",
+                         weights_only=False)
+    cfg = make_cfg(seed, max_steps=2800)
+    base = build_model(cfg)
+    base.load_state_dict(payload["model"], strict=True)
+    base.eval()
+    model = PulseV7(base, seed=seed, variant=arm)
+    model.eval()
+    val_every = args.val_every
+    joint_steps = 2 if args.smoke else JOINT_STEPS
+    frozen_steps = 2 if args.smoke else FROZEN_STEPS
+    metrics = {
+        "arm": arm, "seed": seed, "variant": arm,
+        "params": model.param_groups_counts(),
+        "loss": f"CE_LM + {AUX_WEIGHT} * CE_key" if model.key_loss else "CE_LM",
+        "lr": {"socle_joint": LR_BASE, "ponts": LR_BRIDGE},
+        "order": "B : joint 600 (3601..4200) puis frozen 800 (2801..3600)",
+        "stages": {},
+        "val_curve": {},
+    }
+    if args.smoke:
+        metrics["smoke"] = {"joint_steps": 2, "frozen_steps": 2, "val_windows": 64}
+    groups_all = grad_groups(model)
+    phases = [("joint", 3600, joint_steps, True)]
+    if arm != "ctrl":
+        phases.append(("frozen", 2800, frozen_steps, False))
+    for phase, start_batch, n_steps, train_base in phases:
+        for p in model.base.parameters():
+            p.requires_grad = bool(train_base)
+        for p in model.bridge_params():
+            p.requires_grad = True
+        pg = []
+        if train_base:
+            pg.append({"params": model.base_params(), "lr": LR_BASE})
+        if model.bridge_params():
+            pg.append({"params": model.bridge_params(), "lr": LR_BRIDGE})
+        opt = torch.optim.AdamW(pg, weight_decay=0.01)
+        if phase == "joint":
+            milestones = (1, 2, 10, 50, 100, 200, 300, 400, 500, 600)
+        else:
+            milestones = (1, 2, 10, 50, 100, 200, 300, 400, 500, 600, 700, 800)
+        if args.smoke:
+            milestones = (1, 2)
+        if train_base:
+            groups = groups_all
+        else:
+            groups = {k: v for k, v in groups_all.items() if k != "socle"}
+        info = train_phase(model, opt, data, seed, task_labels, start_batch, n_steps, phase,
+                           groups, guard, log_fh, tag, milestones, val_every,
+                           metrics["val_curve"])
+        metrics["stages"][phase] = {
+            "train_seconds": info["seconds"], "grad_events": info["grad_events"],
+            "gates": model.gates_info(),
+        }
+    last_phase = "joint" if arm == "ctrl" else "frozen"
+    last_step = joint_steps if arm == "ctrl" else frozen_steps
+    curve_key = f"{last_phase}_step_{last_step}"
+    if curve_key in metrics["val_curve"]:
+        val_full_bpc = metrics["val_curve"][curve_key]["val_bpc"]
+    else:
+        val_full_bpc = evaluate_val_batched(model, data, 128, max_windows=None,
+                                            batch_size=32)["val_bpc"]
+    if args.smoke:
+        val_sub_bpc = float("nan")
+        t40 = tl = te = {"test_bpc": float("nan")}
+    else:
+        val_sub = evaluate_val_batched(model, data, 128, max_windows=256, batch_size=8)
+        val_sub_bpc = val_sub["val_bpc"]
+        t40 = evaluate_phrases_batched(model, tok, rows40, batch_size=16)
+        tl = evaluate_phrases_batched(model, tok, rows_large, batch_size=16)
+        te = evaluate_phrases_batched(model, tok, rows_ext, batch_size=16)
+    metrics["final"] = {
+        "val_bpc_full": val_full_bpc,
+        "val_bpc_sub256": val_sub_bpc,
+        "test_bpc_e10": t40["test_bpc"],
+        "test_bpc_large": tl["test_bpc"],
+        "test_large_tokens": tl.get("test_tokens"),
+        "test_large_phrases": tl.get("test_phrases"),
+        "test_bpc_ext": te["test_bpc"],
+        "test_ext_tokens": te.get("test_tokens"),
+        "test_ext_phrases": te.get("test_phrases"),
+        "test_ext_chars": te.get("test_chars"),
+        "gates": model.gates_info(),
+    }
+    metrics["totals"] = {"seconds": time.time() - t0, "peak_rss_gib": guard.stop(),
+                         "peak_rss_gib_proc": peak_rss_gib()}
+    torch.save({"model": model.state_dict(), "seed": seed, "cfg": cfg.to_dict(),
+                "variant": arm, "stage": "B_final"},
+               out_dir / f"v7_{arm}_s{seed}.pt")
+    save_json(ROOT / "mesures" / f"arm_{arm}_s{seed}.json", metrics)
+    log_fh.close()
+    print(f"[v7 arm {tag}] FINAL val_full {val_full_bpc:.6f} test40 {t40['test_bpc']:.6f} "
+          f"large {tl['test_bpc']:.6f} ext {te['test_bpc']:.6f} params {metrics['params']} "
+          f"{metrics['totals']['seconds']:.1f}s rss {metrics['totals']['peak_rss_gib']:.3f}",
+          flush=True)
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", required=True)
+    ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--val-every", type=int, default=0)
+    ap.add_argument("--smoke", action="store_true")
+    args = ap.parse_args()
+    torch.set_num_threads(1)
+    tok, data = load_inputs()
+    rows40 = load_test_rows()
+    rows_large = load_test_large_rows()
+    rows_ext = load_test_ext_rows()
+    task_labels = load_task_labels()
+    return run_one(args.arm, args.seed, args, tok, data, rows40, rows_large, rows_ext,
+                   task_labels)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

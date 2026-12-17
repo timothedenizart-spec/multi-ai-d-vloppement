@@ -1,0 +1,107 @@
+{
+  "arm": "ctrl",
+  "seed": 9,
+  "variant": "ctrl",
+  "params": {
+    "base": 605538,
+    "key": 0,
+    "key_head": 0,
+    "memory": 0,
+    "mlp": 0,
+    "spec": 0,
+    "total": 605538
+  },
+  "loss": "CE_LM",
+  "lr": {
+    "socle_joint": 0.0015,
+    "ponts": 0.003
+  },
+  "order": "B : joint 600 (3601..4200) puis frozen 800 (2801..3600)",
+  "stages": {
+    "joint": {
+      "train_seconds": 395.6500518321991,
+      "grad_events": {
+        "step_1": {
+          "socle": {
+            "grad_norm": 0.45815286897392715,
+            "nonzero_grad_elems": 572944
+          }
+        },
+        "step_2": {
+          "socle": {
+            "grad_norm": 0.44743422917160264,
+            "nonzero_grad_elems": 571456
+          }
+        },
+        "step_10": {
+          "socle": {
+            "grad_norm": 0.47677352524107885,
+            "nonzero_grad_elems": 572320
+          }
+        },
+        "step_50": {
+          "socle": {
+            "grad_norm": 0.46234179107164924,
+            "nonzero_grad_elems": 573856
+          }
+        },
+        "step_100": {
+          "socle": {
+            "grad_norm": 0.4642205390201297,
+            "nonzero_grad_elems": 571888
+          }
+        },
+        "step_200": {
+          "socle": {
+            "grad_norm": 0.4846354560632718,
+            "nonzero_grad_elems": 571120
+          }
+        },
+        "step_300": {
+          "socle": {
+            "grad_norm": 0.45475497437821705,
+            "nonzero_grad_elems": 572848
+          }
+        },
+        "step_400": {
+          "socle": {
+            "grad_norm": 0.5024482755896686,
+            "nonzero_grad_elems": 571648
+          }
+        },
+        "step_500": {
+          "socle": {
+            "grad_norm": 0.5004593598273024,
+            "nonzero_grad_elems": 571936
+          }
+        },
+        "step_600": {
+          "socle": {
+            "grad_norm": 0.49837943306106885,
+            "nonzero_grad_elems": 571840
+          }
+        }
+      },
+      "gates": {}
+    }
+  },
+  "val_curve": {},
+  "final": {
+    "val_bpc_full": 1.9266242341489903,
+    "val_bpc_sub256": 1.8967539228898311,
+    "test_bpc_e10": 2.15146981253162,
+    "test_bpc_large": 1.945801301510947,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_bpc_ext": 1.9111560125666789,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462,
+    "test_ext_chars": 115610,
+    "gates": {}
+  },
+  "totals": {
+    "seconds": 483.9609889984131,
+    "peak_rss_gib": 1.049224853515625,
+    "peak_rss_gib_proc": 1.092559814453125
+  }
+}

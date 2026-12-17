@@ -1,0 +1,328 @@
+{
+  "arm": "k_noce",
+  "seed": 2,
+  "variant": "k_noce",
+  "params": {
+    "base": 605538,
+    "key": 17186,
+    "key_head": 0,
+    "memory": 0,
+    "mlp": 37440,
+    "spec": 0,
+    "total": 660164
+  },
+  "loss": "CE_LM",
+  "lr": {
+    "socle_joint": 0.0015,
+    "ponts": 0.003
+  },
+  "order": "B : joint 600 (3601..4200) puis frozen 800 (2801..3600)",
+  "stages": {
+    "joint": {
+      "train_seconds": 425.8958683013916,
+      "grad_events": {
+        "step_1": {
+          "socle": {
+            "grad_norm": 0.487868196198346,
+            "nonzero_grad_elems": 572416
+          },
+          "key": {
+            "grad_norm": 2.1905340498566e-05,
+            "nonzero_grad_elems": 1
+          },
+          "mlp": {
+            "grad_norm": 0.017724305511752858,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_2": {
+          "socle": {
+            "grad_norm": 0.4804498146194858,
+            "nonzero_grad_elems": 572656
+          },
+          "key": {
+            "grad_norm": 7.169801912235743e-05,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.017589687296856414,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_10": {
+          "socle": {
+            "grad_norm": 0.46494759211034736,
+            "nonzero_grad_elems": 571696
+          },
+          "key": {
+            "grad_norm": 0.0006433258555956291,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.018276157662684513,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_50": {
+          "socle": {
+            "grad_norm": 0.45132626981656654,
+            "nonzero_grad_elems": 572704
+          },
+          "key": {
+            "grad_norm": 0.0015618241673406915,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.011807896445645566,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_100": {
+          "socle": {
+            "grad_norm": 0.47717333744340196,
+            "nonzero_grad_elems": 571216
+          },
+          "key": {
+            "grad_norm": 0.0017594865108807964,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.008487939338391612,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_200": {
+          "socle": {
+            "grad_norm": 0.48056616481059306,
+            "nonzero_grad_elems": 572656
+          },
+          "key": {
+            "grad_norm": 0.001673185390919551,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.006249113125560344,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_300": {
+          "socle": {
+            "grad_norm": 0.5240090341121565,
+            "nonzero_grad_elems": 571648
+          },
+          "key": {
+            "grad_norm": 0.0009713056755294043,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.007371099533962152,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_400": {
+          "socle": {
+            "grad_norm": 0.477857730962964,
+            "nonzero_grad_elems": 572704
+          },
+          "key": {
+            "grad_norm": 0.0006019857315082179,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.00525983077686844,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_500": {
+          "socle": {
+            "grad_norm": 0.4795124398174915,
+            "nonzero_grad_elems": 571360
+          },
+          "key": {
+            "grad_norm": 0.0006502081333163704,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.005390285237330668,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_600": {
+          "socle": {
+            "grad_norm": 0.48087786746956673,
+            "nonzero_grad_elems": 572560
+          },
+          "key": {
+            "grad_norm": 0.000796100544000044,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.0062361408512632945,
+            "nonzero_grad_elems": 37440
+          }
+        }
+      },
+      "gates": {
+        "key_gate": 0.006544254254549742,
+        "mlp_gate_abs_mean": 0.015526593662798405,
+        "mlp_gate_norm": 0.1377096176147461,
+        "mlp_gate_numel": 48
+      }
+    },
+    "frozen": {
+      "train_seconds": 305.0160393714905,
+      "grad_events": {
+        "step_1": {
+          "key": {
+            "grad_norm": 0.0006728623599415898,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.005557458476594055,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_2": {
+          "key": {
+            "grad_norm": 0.0002129359701704716,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.00598734018388788,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_10": {
+          "key": {
+            "grad_norm": 0.001561110436543917,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.008211278095345102,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_50": {
+          "key": {
+            "grad_norm": 0.005351818727929133,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.01507093584597197,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_100": {
+          "key": {
+            "grad_norm": 0.0025906115780986914,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.027127685709585514,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_200": {
+          "key": {
+            "grad_norm": 0.005798868539250823,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.04347450520839056,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_300": {
+          "key": {
+            "grad_norm": 0.0020918140932440423,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.05197039134385806,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_400": {
+          "key": {
+            "grad_norm": 0.0028825081787734567,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.05096621150396121,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_500": {
+          "key": {
+            "grad_norm": 0.011577418670588722,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.045988202554685415,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_600": {
+          "key": {
+            "grad_norm": 0.0024138979423021165,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.044256611227771206,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_700": {
+          "key": {
+            "grad_norm": 0.005467222016901024,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.05517286357000087,
+            "nonzero_grad_elems": 37440
+          }
+        },
+        "step_800": {
+          "key": {
+            "grad_norm": 0.007130642506369711,
+            "nonzero_grad_elems": 17186
+          },
+          "mlp": {
+            "grad_norm": 0.058833712834116654,
+            "nonzero_grad_elems": 37440
+          }
+        }
+      },
+      "gates": {
+        "key_gate": 0.06458840519189835,
+        "mlp_gate_abs_mean": 0.1507723033428192,
+        "mlp_gate_norm": 1.0529730319976807,
+        "mlp_gate_numel": 48
+      }
+    }
+  },
+  "val_curve": {},
+  "final": {
+    "val_bpc_full": 1.9073670396138218,
+    "val_bpc_sub256": 1.880185389939242,
+    "test_bpc_e10": 2.1328719738650435,
+    "test_bpc_large": 1.9253901389236427,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_bpc_ext": 1.8970685289919826,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462,
+    "test_ext_chars": 115610,
+    "gates": {
+      "key_gate": 0.06458840519189835,
+      "mlp_gate_abs_mean": 0.1507723033428192,
+      "mlp_gate_norm": 1.0529730319976807,
+      "mlp_gate_numel": 48
+    }
+  },
+  "totals": {
+    "seconds": 838.4311168193817,
+    "peak_rss_gib": 1.0724105834960938,
+    "peak_rss_gib_proc": 1.0912704467773438
+  }
+}

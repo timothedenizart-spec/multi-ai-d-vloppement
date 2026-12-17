@@ -1,0 +1,167 @@
+{
+  "arm": "d_mlp384",
+  "seed": 0,
+  "source_checkpoint": "v7_d_mlp384_s0.pt",
+  "extra_steps": 3200,
+  "start_batch": 8000,
+  "batches": [
+    8001,
+    11200
+  ],
+  "lr_bridges": 0.003,
+  "loss": "CE_LM",
+  "extension_curve": {
+    "1000": {
+      "val_bpc": 1.9079849558479776,
+      "val_seconds": 79.97589325904846,
+      "elapsed_s": 156.560852766037
+    },
+    "1200": {
+      "val_bpc": 1.9074697015596254,
+      "val_seconds": 80.94344544410706,
+      "elapsed_s": 306.7419202327728
+    },
+    "1600": {
+      "val_bpc": 1.90560574753239,
+      "val_seconds": 78.64765691757202,
+      "elapsed_s": 540.003830909729
+    },
+    "2000": {
+      "val_bpc": 1.9033749084198297,
+      "val_seconds": 72.04015684127808,
+      "elapsed_s": 749.8302850723267
+    },
+    "2400": {
+      "val_bpc": 1.902726725827534,
+      "val_seconds": 79.2035756111145,
+      "elapsed_s": 958.0344002246857
+    },
+    "2800": {
+      "val_bpc": 1.902437321655918,
+      "val_seconds": 76.72636938095093,
+      "elapsed_s": 1178.3689041137695
+    },
+    "3200": {
+      "val_bpc": 1.9013752320487154,
+      "val_seconds": 78.17385745048523,
+      "elapsed_s": 1393.7091851234436
+    },
+    "3600": {
+      "val_bpc": 1.9006321532272648,
+      "val_seconds": 71.92894244194031,
+      "elapsed_s": 1699.917261838913
+    },
+    "4000": {
+      "val_bpc": 1.8996620068928427,
+      "val_seconds": 82.26273679733276,
+      "elapsed_s": 1913.6669642925262
+    }
+  },
+  "grad_events": {
+    "step_1": {
+      "mlp": {
+        "grad_norm": 0.050462549053359826,
+        "nonzero_grad_elems": 37440
+      }
+    },
+    "step_100": {
+      "mlp": {
+        "grad_norm": 0.05462673216493293,
+        "nonzero_grad_elems": 37440
+      }
+    },
+    "step_400": {
+      "mlp": {
+        "grad_norm": 0.05278300693658121,
+        "nonzero_grad_elems": 37440
+      }
+    },
+    "step_800": {
+      "mlp": {
+        "grad_norm": 0.060339793004807844,
+        "nonzero_grad_elems": 37440
+      }
+    },
+    "step_1200": {
+      "mlp": {
+        "grad_norm": 0.06402984443842236,
+        "nonzero_grad_elems": 37440
+      }
+    },
+    "step_1600": {
+      "mlp": {
+        "grad_norm": 0.06752168296681806,
+        "nonzero_grad_elems": 37440
+      }
+    },
+    "step_2400": {
+      "mlp": {
+        "grad_norm": 0.07035859282305981,
+        "nonzero_grad_elems": 37440
+      }
+    },
+    "step_3200": {
+      "mlp": {
+        "grad_norm": 0.07330251444443504,
+        "nonzero_grad_elems": 37440
+      }
+    }
+  },
+  "snapshots": {
+    "3200": {
+      "val_bpc_full": 1.9013752320487154,
+      "val_bpc_sub256": 1.873640344595117,
+      "test_bpc_e10": 2.1450589108013243,
+      "test_bpc_large": 1.9174273773711532,
+      "test_large_tokens": 24827,
+      "test_large_phrases": 275,
+      "test_bpc_ext": 1.8865451065634957,
+      "test_ext_tokens": 40620,
+      "test_ext_phrases": 462,
+      "seconds_eval": 1487.5928606987
+    },
+    "4000": {
+      "val_bpc_full": 1.8996620068928427,
+      "val_bpc_sub256": 1.8712814958758128,
+      "test_bpc_e10": 2.1441896654711203,
+      "test_bpc_large": 1.9166643796103868,
+      "test_large_tokens": 24827,
+      "test_large_phrases": 275,
+      "test_bpc_ext": 1.8853245876915175,
+      "test_ext_tokens": 40620,
+      "test_ext_phrases": 462,
+      "seconds_eval": 2008.349853515625
+    }
+  },
+  "final": {
+    "val_bpc_full": 1.8996620068928427,
+    "val_bpc_sub256": 1.8712814958758128,
+    "test_bpc_e10": 2.1441896654711203,
+    "test_bpc_large": 1.9166643796103868,
+    "test_large_tokens": 24827,
+    "test_large_phrases": 275,
+    "test_bpc_ext": 1.8853245876915175,
+    "test_ext_tokens": 40620,
+    "test_ext_phrases": 462,
+    "seconds_eval": 2008.349853515625
+  },
+  "params": {
+    "base": 605538,
+    "key": 0,
+    "key_head": 0,
+    "memory": 0,
+    "mlp": 37440,
+    "spec": 0,
+    "total": 642978
+  },
+  "gates": {
+    "mlp_gate_abs_mean": 0.20732353627681732,
+    "mlp_gate_norm": 1.444550633430481,
+    "mlp_gate_numel": 48
+  },
+  "totals": {
+    "seconds": 2008.3700602054596,
+    "peak_rss_gib": 0.9150581359863281,
+    "peak_rss_gib_proc": 0.9334297180175781
+  }
+}
