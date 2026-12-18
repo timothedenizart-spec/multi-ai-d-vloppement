@@ -19,6 +19,7 @@ et ce qui manque avant le premier run.
 | `src/common.py`, `src/model_v6.py` | chemins, chargement du tokenizer, du corpus, des poids v6 (d) (socle + pont MLP dense 384), evaluation des bancs |
 | `src/../vendor/socle_e1/pulse/` | socle P.U.L.S.E. copie de `freebuff/axone-couche` |
 | `tests/test_wiki_couches.py` | 6 tests unitaires sans reseau et sans calcul lourd |
+| `src/build_prereqs.py` | construit `questions.csv` (24 questions verifiees via l'API) et `sait_pas_sait.csv` (etiquettes mesurees sur le modele v6) |
 | `chain_wikipedia.py`, `launch_chain_wikipedia_detached.ps1` | second script d'attente detache : attend la fin complete de la chaine AXONE puis lance Wikipedia |
 | `briefs/agent_A_brief.md`, `briefs/agent_B_brief.md`, `briefs/agent_C_brief.md` | briefs des agents A, B, C du plan |
 
@@ -36,19 +37,26 @@ et ce qui manque avant le premier run.
   page (`page_<k>.pt`), rollback verifie identique au bit, retention sur val_full, test40,
   test large, test externe avant et apres les 5 pages.
 
-## 3. Ce qui manque avant de lancer (preuves a fournir par Timotee)
+## 3. Prerequis construits (18 decembre)
 
-1. **Jeu de questions de test** : le plan exige des questions dont la reponse se trouve dans les
-   pages recuperees (pour mesurer exactitude / bpc avant-apres Wikipedia), mais aucun jeu n'est
-   fourni dans le depot. Attendu : `wiki-work/questions.csv`, colonne `question`.
-   Le script `run_wiki.py` et le script d'attente refusent de lancer sans ce fichier et
-   ecrivent un etat `blocked_missing_prerequisites`.
-2. **Jeu etiquete « sait / ne sait pas »** pour calibrer le seuil de la couche « je ne sais pas » :
-   a construire a partir des questions et des reponses de reference (agent A).
-3. **Ordre du plan** : Wikipedia vient apres AXONE like/dislike + distillation + verification
-   (`agents/axone-boucle`, `distillation-feedback`, `verif-raffinage`), qui n'existent pas
-   encore dans le depot. La chaine lancee ici ne fait que les ablations de la couche AXONE
-   (`axone_noroute`, `axone_noexp`, `axone_nomain`, `axone_ng2`, `axone_noroutenoexp`).
+- **`wiki-work/questions.csv`** : 24 questions francaises verifiees via l'API Wikipedia fr.
+  Colonnes : `question`, `expected_answer`, `page_title`, `page_url`, `page_sha256`,
+  `fetched_at`, `expected_in_page`, `from_cache`, `chars_extract`. Chaque reponse attendue
+  est verifiee presente dans le resume de la page (extrait court, pas la page entiere).
+  Copie dans `assets/wiki_prereqs/questions.csv`.
+- **`wiki-work/sait_pas_sait.csv`** : 27 lignes etiquetees par une mesure reelle du modele
+  v6 (d) graine 0 (generation gloutonne de 12 jetons, 1 thread, calcul leger) :
+  - 24 questions Wikipedia -> 0 `sait`, 24 `ne_sait_pas` (le petit modele ne repond a
+    aucune des 24 questions ; ses reponses sont journalisees dans `model_answer`) ;
+  - 3 exemples `sait` ajoutes depuis le corpus d'entrainement (debut de phrase, mot suivant
+    attendu retrouve dans la generation) pour equilibrer legerement le jeu.
+  Copie dans `assets/wiki_prereqs/sait_pas_sait.csv`. Le jeu reste tres desequilibre
+  (3 `sait` / 24 `ne_sait_pas`) : a completer par l'agent A.
+- Generateur : `src/build_prereqs.py` (relance reproductible, cache dans `wiki-work/cache/`).
+
+Reste non fourni par le plan : rien de bloquant pour `run_wiki.py` (questions presentes).
+L'ordre du plan est respecte : Wikipedia attend la chaine AXONE (`chain_axone`), et la boucle
+AXONE complete est preparee dans `agents/axone-boucle/` (branche `freebuff/axone-boucle`).
 
 ## 4. Tests executes
 

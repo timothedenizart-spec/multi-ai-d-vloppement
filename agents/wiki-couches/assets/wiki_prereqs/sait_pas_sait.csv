@@ -1,0 +1,28 @@
+question,expected_answer,label,model_answer,mean_neg_logprob,source
+Quelle est la capitale de la France ?,Paris,ne_sait_pas,c'est ce que je ne sais pas de la,1.6918,wikipedia_question
+Quel fleuve traverse Paris ?,Seine,ne_sait_pas,c'est ce que je ne sais pas de la,1.7014,wikipedia_question
+Quelle est la planète la plus proche du Soleil ?,Soleil,ne_sait_pas,c'est ce que je ne sais pas de la,1.7019,wikipedia_question
+Quel est le plus grand océan du monde ?,Pacifique,ne_sait_pas,c'est ce que je ne sais pas de la,1.6999,wikipedia_question
+Qui a peint la Joconde ?,Léonard de Vinci,ne_sait_pas,c'est ce que je ne sais pas de la,1.6985,wikipedia_question
+Quelle est la capitale de l'Espagne ?,Madrid,ne_sait_pas,c'est ce que je ne sais pas de la,1.6969,wikipedia_question
+Quelle est la capitale du Japon ?,Tokyo,ne_sait_pas,c'est ce que je ne sais pas de la,1.7048,wikipedia_question
+En quelle année a eu lieu la Révolution française ?,1789,ne_sait_pas,c'est ce que je ne sais pas de la,1.696,wikipedia_question
+Quel est le symbole chimique de l'or ?,Au,ne_sait_pas,c'est ce que je ne sais pas de la,1.7031,wikipedia_question
+Combien de côtés a un hexagone ?,six,ne_sait_pas,c'est ce que je ne sais pas de la,1.6992,wikipedia_question
+Quelle est la plus haute montagne du monde ?,Everest,ne_sait_pas,c'est ce que je ne sais pas de la,1.701,wikipedia_question
+Qui a écrit Les Misérables ?,Victor Hugo,ne_sait_pas,c'est ce que je ne sais pas de la,1.694,wikipedia_question
+Quelle est la capitale de l'Italie ?,Rome,ne_sait_pas,c'est ce que je ne sais pas de la,1.6945,wikipedia_question
+Quelle est la vitesse de la lumière ?,299,ne_sait_pas,c'est ce que je ne sais pas de la,1.6844,wikipedia_question
+Quel est le plus long fleuve de France ?,Loire,ne_sait_pas,c'est ce que je ne sais pas de la,1.6903,wikipedia_question
+Qui a inventé l'imprimerie en Europe ?,Gutenberg,ne_sait_pas,c'est ce que je ne sais pas de la,1.6954,wikipedia_question
+Quelle est la capitale de l'Allemagne ?,Berlin,ne_sait_pas,c'est ce que je ne sais pas de la,1.7001,wikipedia_question
+Quelle est la capitale du Royaume-Uni ?,Londres,ne_sait_pas,c'est ce que je ne sais pas de la,1.7009,wikipedia_question
+Quelle est la capitale de la Russie ?,Moscou,ne_sait_pas,c'est ce que je ne sais pas de la,1.6907,wikipedia_question
+Quelle est la monnaie des États-Unis ?,dollar,ne_sait_pas,c'est ce que je ne sais pas de la,1.6966,wikipedia_question
+Qui a écrit Roméo et Juliette ?,Shakespeare,ne_sait_pas,c'est ce que je ne sais pas de la,1.6942,wikipedia_question
+Quelle est la plus grande planète du Système solaire ?,Jupiter,ne_sait_pas,c'est ce que je ne sais pas de la,1.696,wikipedia_question
+En quelle année l'homme a-t-il marché sur la Lune ?,1969,ne_sait_pas,c'est ce que je ne sais pas de la,1.6815,wikipedia_question
+Quel océan se trouve entre l'Afrique et l'Australie ?,Indien,ne_sait_pas,c'est ce que je ne sais pas de la,1.6964,wikipedia_question
+"non, non, je ne veux rien entendre, et il faut ",que,sait,que je ne sais,2.063,corpus_val
+"seigneur anselme, vous me voyez le plus infortune de tous ",les,sait,"les autres, et",1.8286,corpus_val
+"ce n'est point une imposture, et je n'avance rien qu'il ",ne,sait,ne s'en,1.7947,corpus_val
