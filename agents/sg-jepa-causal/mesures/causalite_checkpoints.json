@@ -1,0 +1,71 @@
+{
+  "batch": 2,
+  "seq": 32,
+  "real_batch_step": 3601,
+  "runs": {
+    "ctrl_s0": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\ctrl_s0.pt",
+      "gate_norm": null,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "ctrl_s1": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\ctrl_s1.pt",
+      "gate_norm": null,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "ctrl_s2": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\ctrl_s2.pt",
+      "gate_norm": null,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "d_mlp384_s0": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\d_mlp384_s0.pt",
+      "gate_norm": null,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "d_mlp384_s1": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\d_mlp384_s1.pt",
+      "gate_norm": null,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "d_mlp384_s2": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\d_mlp384_s2.pt",
+      "gate_norm": null,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "sgjepa_gru_s0": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\sgjepa_gru_s0.pt",
+      "gate_norm": 0.5545457005500793,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "sgjepa_gru_s1": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\sgjepa_gru_s1.pt",
+      "gate_norm": 0.5698227882385254,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    },
+    "sgjepa_gru_s2": {
+      "checkpoint": "sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\sgjepa_gru_s2.pt",
+      "gate_norm": 0.551886260509491,
+      "max_abs_diff_logits_past": 0.0,
+      "worst_t": null,
+      "causal": true
+    }
+  },
+  "passed": true
+}

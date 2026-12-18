@@ -1,0 +1,229 @@
+{
+  "tests": {
+    "gate_zero_logits_bitexact": {
+      "max_abs_diff": 0.0,
+      "torch_equal": true,
+      "gate_numel": 48,
+      "gate_max_abs": 0.0,
+      "real_batch_step": 3601,
+      "n_words_max": 78,
+      "passed": true,
+      "seconds": 0.35157132148742676
+    },
+    "causalite_logits": {
+      "batch": 2,
+      "seq": 32,
+      "real_batch_step": 3601,
+      "seed": 0,
+      "gate_sgjepa_test": 1.0,
+      "arms": {
+        "ctrl": {
+          "max_abs_diff_logits_past": 0.0,
+          "worst_t": null,
+          "positions_t_checked": 31,
+          "causal": true
+        },
+        "d_mlp384": {
+          "max_abs_diff_logits_past": 0.0,
+          "worst_t": null,
+          "positions_t_checked": 31,
+          "causal": true
+        },
+        "sgjepa_gru": {
+          "max_abs_diff_logits_past": 0.0,
+          "worst_t": null,
+          "positions_t_checked": 31,
+          "causal": true
+        }
+      },
+      "passed": true,
+      "seconds": 1.6145861148834229
+    },
+    "parametres_exacts": {
+      "counts": {
+        "base": 605538,
+        "encodeur_mot": 78432,
+        "encodeur_action_gravite": 48512,
+        "predicteur_GRU": 395392,
+        "pont_injection": 12384,
+        "couche": 534720,
+        "total": 1140258
+      },
+      "expected": {
+        "encodeur_mot": 78432,
+        "pont_injection": 12384,
+        "encodeur_action_gravite": 48512,
+        "predicteur_GRU": 395392,
+        "couche": 534720,
+        "base": 605538,
+        "total": 1140258
+      },
+      "passed": true,
+      "seconds": 0.08107233047485352
+    },
+    "determinisme": {
+      "loss_run1": 4.515581130981445,
+      "loss_run2": 4.515581130981445,
+      "hash_run1": "24f751c37f167ff3",
+      "hash_run2": "24f751c37f167ff3",
+      "passed": true,
+      "seconds": 4.458693742752075
+    },
+    "reprise_checkpoint": {
+      "step1_loss": 4.515581130981445,
+      "step2_continu": 4.501758098602295,
+      "step2_reprise": 4.501758098602295,
+      "hash_continu": "5659897209de6258",
+      "hash_reprise": "5659897209de6258",
+      "passed": true,
+      "seconds": 2.496204376220703
+    },
+    "socle_sans_couche_identique": {
+      "loss_base": 3.5056684017181396,
+      "loss_wrapper_gate0": 3.5056684017181396,
+      "grad_norm_base": 0.4630020558834076,
+      "grad_norm_wrapper": 0.4630020558834076,
+      "hash_base": "b5d80b237df9f1e4",
+      "hash_wrapper": "b5d80b237df9f1e4",
+      "passed": true,
+      "seconds": 0.9538793563842773
+    },
+    "pertes_comp_sigreg": {
+      "sigreg_value": 0.1785205900669098,
+      "sigreg_z_grad": 2.5474181175231934,
+      "rollout_grad": 1.945244312286377,
+      "L_comp_hist": [
+        {
+          "iter": 0,
+          "L_comp": 0.1255393922328949,
+          "grad": 71.35309243830852
+        },
+        {
+          "iter": 39,
+          "L_comp": 0.0016015872824937105,
+          "grad": 5.759780380642042
+        }
+      ],
+      "composition_grad_nonzero": 71.35309243830852,
+      "passed": true,
+      "seconds": 0.7821512222290039
+    },
+    "gradient_couche": {
+      "grads_after_step2": {
+        "word_encoder": {
+          "grad_norm": 0.3052902644475669,
+          "nonzero": 78432
+        },
+        "action_encoder": {
+          "grad_norm": 0.0048333724912087515,
+          "nonzero": 37632
+        },
+        "predictor": {
+          "grad_norm": 0.04222550610531999,
+          "nonzero": 395392
+        },
+        "injector": {
+          "grad_norm": 0.002576977975967834,
+          "nonzero": 12384
+        }
+      },
+      "gate_norm_after_step2": 0.03257240727543831,
+      "loss_step2": 4.501758098602295,
+      "passed": true,
+      "seconds": 1.5435912609100342
+    },
+    "anti_fuite_n_grammes": {
+      "n_grammes": {
+        "rows": 524,
+        "lignes_hit_train_8gram": 0,
+        "lignes_hit_val_sub256_8gram": 0,
+        "zero_8gram_train": true,
+        "zero_8gram_val_sub256": true,
+        "phrases_diagnostic_4gram": 461,
+        "phrases_hit_train_4gram": 351,
+        "detail_hits": []
+      },
+      "splits": {
+        "G1": 238,
+        "G2": 20,
+        "G3": 30,
+        "train": 236,
+        "total": 524
+      },
+      "overlap": {
+        "G1_G2": 0,
+        "G1_G3": 0,
+        "G2_G3": 0,
+        "train_test": 0
+      },
+      "passed": true,
+      "seconds": 1.0385732650756836
+    },
+    "banc_sha256": {
+      "sha256": "61e0f5e7eb67bc958043e0ccf561f0a37a92318cb761ef005d32a1e48547581a",
+      "attendu": "61e0f5e7eb67bc958043e0ccf561f0a37a92318cb761ef005d32a1e48547581a",
+      "lignes": 524,
+      "passed": true,
+      "seconds": 0.0064852237701416016
+    },
+    "eval_smoke": {
+      "bpc_smoke": {
+        "val_bpc_full": 2.065459477332849,
+        "val_seconds": 0.11335515975952148,
+        "val_windows": 8
+      },
+      "logical_summary": {
+        "retrieval_train_global": {
+          "acc": 0.0,
+          "n": 221,
+          "candidats": 225
+        },
+        "retrieval_G1": {
+          "acc": 0.008333333333333333,
+          "n": 238,
+          "candidats": 240
+        },
+        "retrieval_G2": {
+          "acc": 0.1,
+          "n": 20,
+          "candidats": 20
+        },
+        "retrieval_G3": null,
+        "composition": {
+          "composition_mse_moy": 0.0035385741502977908,
+          "inverse_mse_moy": 0.031641144305467606,
+          "noncomm_diff_moy": 2.413850552329677e-06,
+          "n_latents": 32
+        },
+        "probes": {
+          "categorie": {
+            "acc_interne": 0.2222222238779068,
+            "n_train": 37,
+            "n_test": 18
+          },
+          "ordre": {
+            "acc_interne": 1.0,
+            "n_train": 15,
+            "n_test": 15
+          },
+          "temps": {
+            "acc_interne": 1.0,
+            "n_train": 27,
+            "n_test": 13
+          },
+          "negation": {
+            "acc_interne": 1.0,
+            "n_train": 11,
+            "n_test": 5
+          }
+        },
+        "banc_sha_ok": true
+      },
+      "passed": true,
+      "seconds": 0.768604040145874
+    }
+  },
+  "passed": 11,
+  "failed": 0,
+  "total": 11
+}

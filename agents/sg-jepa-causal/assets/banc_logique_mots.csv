@@ -1,0 +1,525 @@
+id,tache,gravite,famille,texte,cible,etiquette
+1,analogie,genre,humains,chat est a chatte ce que voisin est a ?,voisine,genre
+2,analogie,genre,humains,chien est a chienne ce que cousin est a ?,cousine,genre
+3,analogie,genre,humains,loup est a louve ce que roi est a ?,reine,genre
+4,analogie,genre,humains,cheval est a jument ce que homme est a ?,femme,genre
+5,analogie,genre,humains,coq est a poule ce que pere est a ?,mere,genre
+6,analogie,genre,humains,canard est a cane ce que frere est a ?,soeur,genre
+7,analogie,genre,humains,ami est a amie ce que oncle est a ?,tante,genre
+8,analogie,genre,humains,voisin est a voisine ce que prince est a ?,princesse,genre
+9,analogie,genre,humains,cousin est a cousine ce que maitre est a ?,maitresse,genre
+10,analogie,genre,metiers,roi est a reine ce que acteur est a ?,actrice,genre
+11,analogie,genre,metiers,homme est a femme ce que directeur est a ?,directrice,genre
+12,analogie,genre,metiers,pere est a mere ce que instituteur est a ?,institutrice,genre
+13,analogie,genre,metiers,frere est a soeur ce que berger est a ?,bergere,genre
+14,analogie,genre,metiers,oncle est a tante ce que fermier est a ?,fermiere,genre
+15,analogie,genre,metiers,prince est a princesse ce que ouvrier est a ?,ouvriere,genre
+16,analogie,genre,metiers,maitre est a maitresse ce que cavalier est a ?,cavaliere,genre
+17,analogie,genre,metiers,acteur est a actrice ce que marchand est a ?,marchande,genre
+18,analogie,genre,humains,directeur est a directrice ce que etudiant est a ?,etudiante,genre
+19,analogie,genre,metiers,instituteur est a institutrice ce que danseur est a ?,danseuse,genre
+20,analogie,genre,metiers,berger est a bergere ce que chanteur est a ?,chanteuse,genre
+21,analogie,genre,metiers,ouvrier est a ouvriere ce que ecrivain est a ?,ecrivaine,genre
+22,analogie,genre,humains,cavalier est a cavaliere ce que sorcier est a ?,sorciere,genre
+23,analogie,genre,humains,marchand est a marchande ce que dieu est a ?,deesse,genre
+24,analogie,genre,animaux,etudiant est a etudiante ce que chat est a ?,chatte,genre
+25,analogie,genre,animaux,danseur est a danseuse ce que chien est a ?,chienne,genre
+26,analogie,genre,animaux,chanteur est a chanteuse ce que loup est a ?,louve,genre
+27,analogie,genre,animaux,peintre est a peintre ce que cheval est a ?,jument,genre
+28,analogie,genre,animaux,ecrivain est a ecrivaine ce que coq est a ?,poule,genre
+29,analogie,genre,animaux,sorcier est a sorciere ce que canard est a ?,cane,genre
+30,analogie,genre,humains,dieu est a deesse ce que ami est a ?,amie,genre
+31,analogie,nombre,lieux,chat est a chats ce que ville est a ?,villes,nombre
+32,analogie,nombre,humains,chien est a chiens ce que roi est a ?,rois,nombre
+33,analogie,nombre,humains,maison est a maisons ce que enfant est a ?,enfants,nombre
+34,analogie,nombre,animaux,table est a tables ce que cheval est a ?,chevaux,nombre
+35,analogie,nombre,animaux,livre est a livres ce que oiseau est a ?,oiseaux,nombre
+36,analogie,nombre,lieux,arbre est a arbres ce que jardin est a ?,jardins,nombre
+37,analogie,nombre,objets,fleur est a fleurs ce que porte est a ?,portes,nombre
+38,analogie,nombre,objets,ville est a villes ce que fenetre est a ?,fenetres,nombre
+39,analogie,nombre,objets,roi est a rois ce que chaise est a ?,chaises,nombre
+40,analogie,nombre,corps,enfant est a enfants ce que cheveu est a ?,cheveux,nombre
+41,analogie,nombre,objets,cheval est a chevaux ce que jeu est a ?,jeux,nombre
+42,analogie,nombre,nature,oiseau est a oiseaux ce que feu est a ?,feux,nombre
+43,analogie,nombre,objets,jardin est a jardins ce que journal est a ?,journaux,nombre
+44,analogie,nombre,animaux,porte est a portes ce que animal est a ?,animaux,nombre
+45,analogie,nombre,humains,fenetre est a fenetres ce que general est a ?,generaux,nombre
+46,analogie,nombre,activites,chaise est a chaises ce que travail est a ?,travaux,nombre
+47,analogie,nombre,corps,cheveu est a cheveux ce que oeil est a ?,yeux,nombre
+48,analogie,nombre,nature,jeu est a jeux ce que ciel est a ?,cieux,nombre
+49,analogie,nombre,humains,general est a generaux ce que ami est a ?,amis,nombre
+50,analogie,nombre,humains,travail est a travaux ce que femme est a ?,femmes,nombre
+51,analogie,nombre,nature,oeil est a yeux ce que pierre est a ?,pierres,nombre
+52,analogie,nombre,nature,ciel est a cieux ce que etoile est a ?,etoiles,nombre
+53,analogie,nombre,animaux,bras est a bras ce que chat est a ?,chats,nombre
+54,analogie,nombre,animaux,voix est a voix ce que chien est a ?,chiens,nombre
+55,analogie,nombre,lieux,pays est a pays ce que maison est a ?,maisons,nombre
+56,analogie,nombre,objets,ami est a amis ce que table est a ?,tables,nombre
+57,analogie,nombre,objets,femme est a femmes ce que livre est a ?,livres,nombre
+58,analogie,nombre,nature,pierre est a pierres ce que arbre est a ?,arbres,nombre
+59,analogie,nombre,nature,etoile est a etoiles ce que fleur est a ?,fleurs,nombre
+60,analogie,antonymie,force,grand est a petit ce que fort est a ?,faible,antonymie
+61,analogie,antonymie,vitesse,beau est a laid ce que rapide est a ?,lent,antonymie
+62,analogie,antonymie,temperature,bon est a mauvais ce que chaud est a ?,froid,antonymie
+63,analogie,antonymie,fortune,noir est a blanc ce que riche est a ?,pauvre,antonymie
+64,analogie,antonymie,etat,jeune est a vieux ce que propre est a ?,sale,antonymie
+65,analogie,antonymie,action,content est a triste ce que ouvrir est a ?,fermer,antonymie
+66,analogie,antonymie,action,heureux est a malheureux ce que monter est a ?,descendre,antonymie
+67,analogie,antonymie,action,fort est a faible ce que entrer est a ?,sortir,antonymie
+68,analogie,antonymie,action,rapide est a lent ce que donner est a ?,recevoir,antonymie
+69,analogie,antonymie,sentiment,chaud est a froid ce que aimer est a ?,hair,antonymie
+70,analogie,antonymie,emotion,riche est a pauvre ce que rire est a ?,pleurer,antonymie
+71,analogie,antonymie,parole,propre est a sale ce que parler est a ?,taire,antonymie
+72,analogie,antonymie,temps,ouvrir est a fermer ce que jour est a ?,nuit,antonymie
+73,analogie,antonymie,temps,monter est a descendre ce que matin est a ?,soir,antonymie
+74,analogie,antonymie,nature,entrer est a sortir ce que eau est a ?,feu,antonymie
+75,analogie,antonymie,nature,donner est a recevoir ce que terre est a ?,ciel,antonymie
+76,analogie,antonymie,vie,aimer est a hair ce que mort est a ?,vivant,antonymie
+77,analogie,antonymie,jeu,rire est a pleurer ce que gagner est a ?,perdre,antonymie
+78,analogie,antonymie,commerce,parler est a taire ce que acheter est a ?,vendre,antonymie
+79,analogie,antonymie,temps_verbe,jour est a nuit ce que commencer est a ?,finir,antonymie
+80,analogie,antonymie,lumiere,matin est a soir ce que clair est a ?,sombre,antonymie
+81,analogie,antonymie,quantite,eau est a feu ce que plein est a ?,vide,antonymie
+82,analogie,antonymie,toucher,terre est a ciel ce que doux est a ?,dur,antonymie
+83,analogie,antonymie,verite,mort est a vivant ce que vrai est a ?,faux,antonymie
+84,analogie,antonymie,distance,gagner est a perdre ce que proche est a ?,lointain,antonymie
+85,analogie,antonymie,taille,acheter est a vendre ce que grand est a ?,petit,antonymie
+86,analogie,antonymie,apparence,commencer est a finir ce que beau est a ?,laid,antonymie
+87,analogie,antonymie,valeur,clair est a sombre ce que bon est a ?,mauvais,antonymie
+88,analogie,antonymie,couleur,plein est a vide ce que noir est a ?,blanc,antonymie
+89,analogie,antonymie,age,doux est a dur ce que jeune est a ?,vieux,antonymie
+90,analogie,antonymie,emotion,vrai est a faux ce que content est a ?,triste,antonymie
+91,analogie,antonymie,emotion,proche est a lointain ce que heureux est a ?,malheureux,antonymie
+92,analogie,synonymie,humains,beau est a joli ce que ami est a ?,camarade,synonymie
+93,analogie,synonymie,objets,grand est a vaste ce que bateau est a ?,navire,synonymie
+94,analogie,synonymie,lieux,content est a heureux ce que chemin est a ?,route,synonymie
+95,analogie,synonymie,etat,bon est a excellent ce que sommeil est a ?,repos,synonymie
+96,analogie,synonymie,emotion,maison est a demeure ce que peur est a ?,crainte,synonymie
+97,analogie,synonymie,emotion,enfant est a gamin ce que joie est a ?,bonheur,synonymie
+98,analogie,synonymie,emotion,roi est a monarque ce que triste est a ?,malheureux,synonymie
+99,analogie,synonymie,vitesse,ami est a camarade ce que rapide est a ?,prompt,synonymie
+100,analogie,synonymie,force,bateau est a navire ce que fort est a ?,puissant,synonymie
+101,analogie,synonymie,action,chemin est a route ce que cacher est a ?,dissimuler,synonymie
+102,analogie,synonymie,action,sommeil est a repos ce que montrer est a ?,presenter,synonymie
+103,analogie,synonymie,parole,peur est a crainte ce que parler est a ?,causer,synonymie
+104,analogie,synonymie,action,joie est a bonheur ce que regarder est a ?,observer,synonymie
+105,analogie,synonymie,action,triste est a malheureux ce que ecouter est a ?,entendre,synonymie
+106,analogie,synonymie,action,rapide est a prompt ce que penser est a ?,reflechir,synonymie
+107,analogie,synonymie,temps_verbe,fort est a puissant ce que commencer est a ?,debuter,synonymie
+108,analogie,synonymie,temps_verbe,cacher est a dissimuler ce que finir est a ?,achever,synonymie
+109,analogie,synonymie,action,montrer est a presenter ce que demander est a ?,questionner,synonymie
+110,analogie,synonymie,action,parler est a causer ce que repondre est a ?,repliquer,synonymie
+111,analogie,synonymie,action,regarder est a observer ce que courir est a ?,galoper,synonymie
+112,analogie,synonymie,action,ecouter est a entendre ce que marcher est a ?,avancer,synonymie
+113,analogie,synonymie,emotion,penser est a reflechir ce que pleurer est a ?,sangloter,synonymie
+114,analogie,synonymie,emotion,commencer est a debuter ce que rire est a ?,sourire,synonymie
+115,analogie,synonymie,age,finir est a achever ce que vieux est a ?,ancien,synonymie
+116,analogie,synonymie,apparence,demander est a questionner ce que joli est a ?,gracieux,synonymie
+117,analogie,synonymie,apparence,repondre est a repliquer ce que beau est a ?,joli,synonymie
+118,analogie,synonymie,taille,courir est a galoper ce que grand est a ?,vaste,synonymie
+119,analogie,synonymie,emotion,marcher est a avancer ce que content est a ?,heureux,synonymie
+120,analogie,synonymie,valeur,pleurer est a sangloter ce que bon est a ?,excellent,synonymie
+121,analogie,synonymie,lieux,rire est a sourire ce que maison est a ?,demeure,synonymie
+122,analogie,synonymie,humains,vieux est a ancien ce que enfant est a ?,gamin,synonymie
+123,analogie,synonymie,humains,joli est a gracieux ce que roi est a ?,monarque,synonymie
+124,analogie,categorie,objets,chien est a animal ce que table est a ?,meuble,categorie
+125,analogie,categorie,objets,cheval est a animal ce que chaise est a ?,meuble,categorie
+126,analogie,categorie,objets,oiseau est a animal ce que lit est a ?,meuble,categorie
+127,analogie,categorie,objets,poisson est a animal ce que armoire est a ?,meuble,categorie
+128,analogie,categorie,objets,loup est a animal ce que bureau est a ?,meuble,categorie
+129,analogie,categorie,objets,mouton est a animal ce que fauteuil est a ?,meuble,categorie
+130,analogie,categorie,nature,vache est a animal ce que rose est a ?,fleur,categorie
+131,analogie,categorie,nature,table est a meuble ce que tulipe est a ?,fleur,categorie
+132,analogie,categorie,nature,chaise est a meuble ce que lys est a ?,fleur,categorie
+133,analogie,categorie,nature,lit est a meuble ce que violette est a ?,fleur,categorie
+134,analogie,categorie,nature,armoire est a meuble ce que chene est a ?,arbre,categorie
+135,analogie,categorie,nature,bureau est a meuble ce que bouleau est a ?,arbre,categorie
+136,analogie,categorie,nature,fauteuil est a meuble ce que sapin est a ?,arbre,categorie
+137,analogie,categorie,nature,rose est a fleur ce que saule est a ?,arbre,categorie
+138,analogie,categorie,lieux,tulipe est a fleur ce que maison est a ?,batiment,categorie
+139,analogie,categorie,lieux,lys est a fleur ce que eglise est a ?,batiment,categorie
+140,analogie,categorie,lieux,violette est a fleur ce que palais est a ?,batiment,categorie
+141,analogie,categorie,lieux,chene est a arbre ce que chateau est a ?,batiment,categorie
+142,analogie,categorie,lieux,bouleau est a arbre ce que tour est a ?,batiment,categorie
+143,analogie,categorie,lieux,sapin est a arbre ce que cabane est a ?,batiment,categorie
+144,analogie,categorie,couleurs,saule est a arbre ce que rouge est a ?,couleur,categorie
+145,analogie,categorie,couleurs,maison est a batiment ce que bleu est a ?,couleur,categorie
+146,analogie,categorie,couleurs,eglise est a batiment ce que vert est a ?,couleur,categorie
+147,analogie,categorie,couleurs,palais est a batiment ce que jaune est a ?,couleur,categorie
+148,analogie,categorie,couleurs,chateau est a batiment ce que blanc est a ?,couleur,categorie
+149,analogie,categorie,couleurs,tour est a batiment ce que noir est a ?,couleur,categorie
+150,analogie,categorie,temps,cabane est a batiment ce que lundi est a ?,jour,categorie
+151,analogie,categorie,temps,rouge est a couleur ce que mardi est a ?,jour,categorie
+152,analogie,categorie,temps,bleu est a couleur ce que mercredi est a ?,jour,categorie
+153,analogie,categorie,temps,vert est a couleur ce que jeudi est a ?,jour,categorie
+154,analogie,categorie,temps,jaune est a couleur ce que vendredi est a ?,jour,categorie
+155,analogie,categorie,temps,blanc est a couleur ce que samedi est a ?,jour,categorie
+156,analogie,categorie,temps,noir est a couleur ce que dimanche est a ?,jour,categorie
+157,analogie,categorie,temps,lundi est a jour ce que janvier est a ?,mois,categorie
+158,analogie,categorie,temps,mardi est a jour ce que fevrier est a ?,mois,categorie
+159,analogie,categorie,temps,mercredi est a jour ce que mars est a ?,mois,categorie
+160,analogie,categorie,temps,jeudi est a jour ce que avril est a ?,mois,categorie
+161,analogie,categorie,temps,vendredi est a jour ce que mai est a ?,mois,categorie
+162,analogie,categorie,temps,samedi est a jour ce que juin est a ?,mois,categorie
+163,analogie,categorie,temps,dimanche est a jour ce que juillet est a ?,mois,categorie
+164,analogie,categorie,verbes,janvier est a mois ce que manger est a ?,verbe,categorie
+165,analogie,categorie,verbes,fevrier est a mois ce que courir est a ?,verbe,categorie
+166,analogie,categorie,verbes,mars est a mois ce que chanter est a ?,verbe,categorie
+167,analogie,categorie,verbes,avril est a mois ce que lire est a ?,verbe,categorie
+168,analogie,categorie,adjectifs,mai est a mois ce que grand est a ?,adjectif,categorie
+169,analogie,categorie,adjectifs,juin est a mois ce que petit est a ?,adjectif,categorie
+170,analogie,categorie,adjectifs,juillet est a mois ce que beau est a ?,adjectif,categorie
+171,analogie,categorie,adjectifs,manger est a verbe ce que noir est a ?,adjectif,categorie
+172,analogie,categorie,animaux,courir est a verbe ce que chat est a ?,animal,categorie
+173,analogie,categorie,animaux,chanter est a verbe ce que chien est a ?,animal,categorie
+174,analogie,categorie,animaux,lire est a verbe ce que cheval est a ?,animal,categorie
+175,analogie,categorie,animaux,grand est a adjectif ce que oiseau est a ?,animal,categorie
+176,analogie,categorie,animaux,petit est a adjectif ce que poisson est a ?,animal,categorie
+177,analogie,categorie,animaux,beau est a adjectif ce que loup est a ?,animal,categorie
+178,analogie,categorie,animaux,noir est a adjectif ce que mouton est a ?,animal,categorie
+179,transformation,genre,animaux,le mot chat se transforme en le mot chatte.,chatte,genre
+180,transformation,genre,animaux,le mot chien se transforme en le mot chienne.,chienne,genre
+181,transformation,genre,animaux,le mot loup se transforme en le mot louve.,louve,genre
+182,transformation,genre,animaux,le mot cheval se transforme en le mot jument.,jument,genre
+183,transformation,genre,animaux,le mot coq se transforme en le mot poule.,poule,genre
+184,transformation,genre,animaux,le mot canard se transforme en le mot cane.,cane,genre
+185,transformation,genre,humains,le mot ami se transforme en le mot amie.,amie,genre
+186,transformation,genre,humains,le mot voisin se transforme en le mot voisine.,voisine,genre
+187,transformation,genre,humains,le mot cousin se transforme en le mot cousine.,cousine,genre
+188,transformation,genre,humains,le mot roi se transforme en le mot reine.,reine,genre
+189,transformation,genre,humains,le mot homme se transforme en le mot femme.,femme,genre
+190,transformation,genre,humains,le mot pere se transforme en le mot mere.,mere,genre
+191,transformation,genre,humains,le mot frere se transforme en le mot soeur.,soeur,genre
+192,transformation,genre,humains,le mot oncle se transforme en le mot tante.,tante,genre
+193,transformation,genre,humains,le mot prince se transforme en le mot princesse.,princesse,genre
+194,transformation,genre,humains,le mot maitre se transforme en le mot maitresse.,maitresse,genre
+195,transformation,genre,metiers,le mot acteur se transforme en le mot actrice.,actrice,genre
+196,transformation,genre,metiers,le mot directeur se transforme en le mot directrice.,directrice,genre
+197,transformation,genre,metiers,le mot instituteur se transforme en le mot institutrice.,institutrice,genre
+198,transformation,genre,metiers,le mot berger se transforme en le mot bergere.,bergere,genre
+199,transformation,genre,metiers,le mot fermier se transforme en le mot fermiere.,fermiere,genre
+200,transformation,genre,metiers,le mot ouvrier se transforme en le mot ouvriere.,ouvriere,genre
+201,transformation,genre,metiers,le mot cavalier se transforme en le mot cavaliere.,cavaliere,genre
+202,transformation,genre,metiers,le mot marchand se transforme en le mot marchande.,marchande,genre
+203,transformation,genre,humains,le mot etudiant se transforme en le mot etudiante.,etudiante,genre
+204,transformation,genre,metiers,le mot danseur se transforme en le mot danseuse.,danseuse,genre
+205,transformation,genre,metiers,le mot chanteur se transforme en le mot chanteuse.,chanteuse,genre
+206,transformation,genre,metiers,le mot peintre se transforme en le mot peintre.,peintre,genre
+207,transformation,genre,metiers,le mot ecrivain se transforme en le mot ecrivaine.,ecrivaine,genre
+208,transformation,genre,humains,le mot sorcier se transforme en le mot sorciere.,sorciere,genre
+209,transformation,genre,humains,le mot dieu se transforme en le mot deesse.,deesse,genre
+210,transformation,nombre,animaux,le mot chat se transforme en le mot chats.,chats,nombre
+211,transformation,nombre,animaux,le mot chien se transforme en le mot chiens.,chiens,nombre
+212,transformation,nombre,lieux,le mot maison se transforme en le mot maisons.,maisons,nombre
+213,transformation,nombre,objets,le mot table se transforme en le mot tables.,tables,nombre
+214,transformation,nombre,objets,le mot livre se transforme en le mot livres.,livres,nombre
+215,transformation,nombre,nature,le mot arbre se transforme en le mot arbres.,arbres,nombre
+216,transformation,nombre,nature,le mot fleur se transforme en le mot fleurs.,fleurs,nombre
+217,transformation,nombre,lieux,le mot ville se transforme en le mot villes.,villes,nombre
+218,transformation,nombre,humains,le mot roi se transforme en le mot rois.,rois,nombre
+219,transformation,nombre,humains,le mot enfant se transforme en le mot enfants.,enfants,nombre
+220,transformation,nombre,animaux,le mot cheval se transforme en le mot chevaux.,chevaux,nombre
+221,transformation,nombre,animaux,le mot oiseau se transforme en le mot oiseaux.,oiseaux,nombre
+222,transformation,nombre,lieux,le mot jardin se transforme en le mot jardins.,jardins,nombre
+223,transformation,nombre,objets,le mot porte se transforme en le mot portes.,portes,nombre
+224,transformation,nombre,objets,le mot fenetre se transforme en le mot fenetres.,fenetres,nombre
+225,transformation,nombre,objets,le mot chaise se transforme en le mot chaises.,chaises,nombre
+226,transformation,nombre,corps,le mot cheveu se transforme en le mot cheveux.,cheveux,nombre
+227,transformation,nombre,objets,le mot jeu se transforme en le mot jeux.,jeux,nombre
+228,transformation,nombre,nature,le mot feu se transforme en le mot feux.,feux,nombre
+229,transformation,nombre,objets,le mot journal se transforme en le mot journaux.,journaux,nombre
+230,transformation,nombre,animaux,le mot animal se transforme en le mot animaux.,animaux,nombre
+231,transformation,nombre,humains,le mot general se transforme en le mot generaux.,generaux,nombre
+232,transformation,nombre,activites,le mot travail se transforme en le mot travaux.,travaux,nombre
+233,transformation,nombre,corps,le mot oeil se transforme en le mot yeux.,yeux,nombre
+234,transformation,nombre,nature,le mot ciel se transforme en le mot cieux.,cieux,nombre
+235,transformation,nombre,corps,le mot bras se transforme en le mot bras.,bras,nombre
+236,transformation,nombre,humains,le mot voix se transforme en le mot voix.,voix,nombre
+237,transformation,nombre,lieux,le mot pays se transforme en le mot pays.,pays,nombre
+238,transformation,nombre,humains,le mot ami se transforme en le mot amis.,amis,nombre
+239,transformation,nombre,humains,le mot femme se transforme en le mot femmes.,femmes,nombre
+240,transformation,nombre,nature,le mot pierre se transforme en le mot pierres.,pierres,nombre
+241,transformation,nombre,nature,le mot etoile se transforme en le mot etoiles.,etoiles,nombre
+242,transformation,antonymie,taille,le mot grand se transforme en le mot petit.,petit,antonymie
+243,transformation,antonymie,apparence,le mot beau se transforme en le mot laid.,laid,antonymie
+244,transformation,antonymie,valeur,le mot bon se transforme en le mot mauvais.,mauvais,antonymie
+245,transformation,antonymie,couleur,le mot noir se transforme en le mot blanc.,blanc,antonymie
+246,transformation,antonymie,age,le mot jeune se transforme en le mot vieux.,vieux,antonymie
+247,transformation,antonymie,emotion,le mot content se transforme en le mot triste.,triste,antonymie
+248,transformation,antonymie,emotion,le mot heureux se transforme en le mot malheureux.,malheureux,antonymie
+249,transformation,antonymie,force,le mot fort se transforme en le mot faible.,faible,antonymie
+250,transformation,antonymie,vitesse,le mot rapide se transforme en le mot lent.,lent,antonymie
+251,transformation,antonymie,temperature,le mot chaud se transforme en le mot froid.,froid,antonymie
+252,transformation,antonymie,fortune,le mot riche se transforme en le mot pauvre.,pauvre,antonymie
+253,transformation,antonymie,etat,le mot propre se transforme en le mot sale.,sale,antonymie
+254,transformation,antonymie,action,le mot ouvrir se transforme en le mot fermer.,fermer,antonymie
+255,transformation,antonymie,action,le mot monter se transforme en le mot descendre.,descendre,antonymie
+256,transformation,antonymie,action,le mot entrer se transforme en le mot sortir.,sortir,antonymie
+257,transformation,antonymie,action,le mot donner se transforme en le mot recevoir.,recevoir,antonymie
+258,transformation,antonymie,sentiment,le mot aimer se transforme en le mot hair.,hair,antonymie
+259,transformation,antonymie,emotion,le mot rire se transforme en le mot pleurer.,pleurer,antonymie
+260,transformation,antonymie,parole,le mot parler se transforme en le mot taire.,taire,antonymie
+261,transformation,antonymie,temps,le mot jour se transforme en le mot nuit.,nuit,antonymie
+262,transformation,antonymie,temps,le mot matin se transforme en le mot soir.,soir,antonymie
+263,transformation,antonymie,nature,le mot eau se transforme en le mot feu.,feu,antonymie
+264,transformation,antonymie,nature,le mot terre se transforme en le mot ciel.,ciel,antonymie
+265,transformation,antonymie,vie,le mot mort se transforme en le mot vivant.,vivant,antonymie
+266,transformation,antonymie,jeu,le mot gagner se transforme en le mot perdre.,perdre,antonymie
+267,transformation,antonymie,commerce,le mot acheter se transforme en le mot vendre.,vendre,antonymie
+268,transformation,antonymie,temps_verbe,le mot commencer se transforme en le mot finir.,finir,antonymie
+269,transformation,antonymie,lumiere,le mot clair se transforme en le mot sombre.,sombre,antonymie
+270,transformation,antonymie,quantite,le mot plein se transforme en le mot vide.,vide,antonymie
+271,transformation,antonymie,toucher,le mot doux se transforme en le mot dur.,dur,antonymie
+272,transformation,antonymie,verite,le mot vrai se transforme en le mot faux.,faux,antonymie
+273,transformation,antonymie,distance,le mot proche se transforme en le mot lointain.,lointain,antonymie
+274,transformation,synonymie,apparence,le mot beau se transforme en le mot joli.,joli,synonymie
+275,transformation,synonymie,taille,le mot grand se transforme en le mot vaste.,vaste,synonymie
+276,transformation,synonymie,emotion,le mot content se transforme en le mot heureux.,heureux,synonymie
+277,transformation,synonymie,valeur,le mot bon se transforme en le mot excellent.,excellent,synonymie
+278,transformation,synonymie,lieux,le mot maison se transforme en le mot demeure.,demeure,synonymie
+279,transformation,synonymie,humains,le mot enfant se transforme en le mot gamin.,gamin,synonymie
+280,transformation,synonymie,humains,le mot roi se transforme en le mot monarque.,monarque,synonymie
+281,transformation,synonymie,humains,le mot ami se transforme en le mot camarade.,camarade,synonymie
+282,transformation,synonymie,objets,le mot bateau se transforme en le mot navire.,navire,synonymie
+283,transformation,synonymie,lieux,le mot chemin se transforme en le mot route.,route,synonymie
+284,transformation,synonymie,etat,le mot sommeil se transforme en le mot repos.,repos,synonymie
+285,transformation,synonymie,emotion,le mot peur se transforme en le mot crainte.,crainte,synonymie
+286,transformation,synonymie,emotion,le mot joie se transforme en le mot bonheur.,bonheur,synonymie
+287,transformation,synonymie,emotion,le mot triste se transforme en le mot malheureux.,malheureux,synonymie
+288,transformation,synonymie,vitesse,le mot rapide se transforme en le mot prompt.,prompt,synonymie
+289,transformation,synonymie,force,le mot fort se transforme en le mot puissant.,puissant,synonymie
+290,transformation,synonymie,action,le mot cacher se transforme en le mot dissimuler.,dissimuler,synonymie
+291,transformation,synonymie,action,le mot montrer se transforme en le mot presenter.,presenter,synonymie
+292,transformation,synonymie,parole,le mot parler se transforme en le mot causer.,causer,synonymie
+293,transformation,synonymie,action,le mot regarder se transforme en le mot observer.,observer,synonymie
+294,transformation,synonymie,action,le mot ecouter se transforme en le mot entendre.,entendre,synonymie
+295,transformation,synonymie,action,le mot penser se transforme en le mot reflechir.,reflechir,synonymie
+296,transformation,synonymie,temps_verbe,le mot commencer se transforme en le mot debuter.,debuter,synonymie
+297,transformation,synonymie,temps_verbe,le mot finir se transforme en le mot achever.,achever,synonymie
+298,transformation,synonymie,action,le mot demander se transforme en le mot questionner.,questionner,synonymie
+299,transformation,synonymie,action,le mot repondre se transforme en le mot repliquer.,repliquer,synonymie
+300,transformation,synonymie,action,le mot courir se transforme en le mot galoper.,galoper,synonymie
+301,transformation,synonymie,action,le mot marcher se transforme en le mot avancer.,avancer,synonymie
+302,transformation,synonymie,emotion,le mot pleurer se transforme en le mot sangloter.,sangloter,synonymie
+303,transformation,synonymie,emotion,le mot rire se transforme en le mot sourire.,sourire,synonymie
+304,transformation,synonymie,age,le mot vieux se transforme en le mot ancien.,ancien,synonymie
+305,transformation,synonymie,apparence,le mot joli se transforme en le mot gracieux.,gracieux,synonymie
+306,transformation,categorie,animaux,le mot chat se transforme en le mot animal.,animal,categorie
+307,transformation,categorie,animaux,le mot chien se transforme en le mot animal.,animal,categorie
+308,transformation,categorie,animaux,le mot cheval se transforme en le mot animal.,animal,categorie
+309,transformation,categorie,animaux,le mot oiseau se transforme en le mot animal.,animal,categorie
+310,transformation,categorie,animaux,le mot poisson se transforme en le mot animal.,animal,categorie
+311,transformation,categorie,animaux,le mot loup se transforme en le mot animal.,animal,categorie
+312,transformation,categorie,animaux,le mot mouton se transforme en le mot animal.,animal,categorie
+313,transformation,categorie,animaux,le mot vache se transforme en le mot animal.,animal,categorie
+314,transformation,categorie,objets,le mot table se transforme en le mot meuble.,meuble,categorie
+315,transformation,categorie,objets,le mot chaise se transforme en le mot meuble.,meuble,categorie
+316,transformation,categorie,objets,le mot lit se transforme en le mot meuble.,meuble,categorie
+317,transformation,categorie,objets,le mot armoire se transforme en le mot meuble.,meuble,categorie
+318,transformation,categorie,objets,le mot bureau se transforme en le mot meuble.,meuble,categorie
+319,transformation,categorie,objets,le mot fauteuil se transforme en le mot meuble.,meuble,categorie
+320,transformation,categorie,nature,le mot rose se transforme en le mot fleur.,fleur,categorie
+321,transformation,categorie,nature,le mot tulipe se transforme en le mot fleur.,fleur,categorie
+322,transformation,categorie,nature,le mot lys se transforme en le mot fleur.,fleur,categorie
+323,transformation,categorie,nature,le mot violette se transforme en le mot fleur.,fleur,categorie
+324,transformation,categorie,nature,le mot chene se transforme en le mot arbre.,arbre,categorie
+325,transformation,categorie,nature,le mot bouleau se transforme en le mot arbre.,arbre,categorie
+326,transformation,categorie,nature,le mot sapin se transforme en le mot arbre.,arbre,categorie
+327,transformation,categorie,nature,le mot saule se transforme en le mot arbre.,arbre,categorie
+328,transformation,categorie,lieux,le mot maison se transforme en le mot batiment.,batiment,categorie
+329,transformation,categorie,lieux,le mot palais se transforme en le mot batiment.,batiment,categorie
+330,transformation,categorie,lieux,le mot chateau se transforme en le mot batiment.,batiment,categorie
+331,transformation,categorie,lieux,le mot tour se transforme en le mot batiment.,batiment,categorie
+332,transformation,categorie,lieux,le mot cabane se transforme en le mot batiment.,batiment,categorie
+333,transformation,categorie,couleurs,le mot rouge se transforme en le mot couleur.,couleur,categorie
+334,transformation,categorie,couleurs,le mot bleu se transforme en le mot couleur.,couleur,categorie
+335,transformation,categorie,couleurs,le mot vert se transforme en le mot couleur.,couleur,categorie
+336,transformation,categorie,couleurs,le mot jaune se transforme en le mot couleur.,couleur,categorie
+337,transformation,categorie,couleurs,le mot blanc se transforme en le mot couleur.,couleur,categorie
+338,transformation,categorie,couleurs,le mot noir se transforme en le mot couleur.,couleur,categorie
+339,transformation,categorie,temps,le mot lundi se transforme en le mot jour.,jour,categorie
+340,transformation,categorie,temps,le mot mardi se transforme en le mot jour.,jour,categorie
+341,transformation,categorie,temps,le mot mercredi se transforme en le mot jour.,jour,categorie
+342,transformation,categorie,temps,le mot jeudi se transforme en le mot jour.,jour,categorie
+343,transformation,categorie,temps,le mot vendredi se transforme en le mot jour.,jour,categorie
+344,transformation,categorie,temps,le mot samedi se transforme en le mot jour.,jour,categorie
+345,transformation,categorie,temps,le mot dimanche se transforme en le mot jour.,jour,categorie
+346,transformation,categorie,temps,le mot janvier se transforme en le mot mois.,mois,categorie
+347,transformation,categorie,temps,le mot fevrier se transforme en le mot mois.,mois,categorie
+348,transformation,categorie,temps,le mot mars se transforme en le mot mois.,mois,categorie
+349,transformation,categorie,temps,le mot avril se transforme en le mot mois.,mois,categorie
+350,transformation,categorie,temps,le mot mai se transforme en le mot mois.,mois,categorie
+351,transformation,categorie,temps,le mot juin se transforme en le mot mois.,mois,categorie
+352,transformation,categorie,temps,le mot juillet se transforme en le mot mois.,mois,categorie
+353,transformation,categorie,verbes,le mot manger se transforme en le mot verbe.,verbe,categorie
+354,transformation,categorie,verbes,le mot courir se transforme en le mot verbe.,verbe,categorie
+355,transformation,categorie,verbes,le mot chanter se transforme en le mot verbe.,verbe,categorie
+356,transformation,categorie,verbes,le mot lire se transforme en le mot verbe.,verbe,categorie
+357,transformation,categorie,adjectifs,le mot grand se transforme en le mot adjectif.,adjectif,categorie
+358,transformation,categorie,adjectifs,le mot petit se transforme en le mot adjectif.,adjectif,categorie
+359,transformation,categorie,adjectifs,le mot beau se transforme en le mot adjectif.,adjectif,categorie
+360,transformation,categorie,adjectifs,le mot noir se transforme en le mot adjectif.,adjectif,categorie
+361,temps,temps_futur,maison,demain il chante dans la maison.,il chantera dans la maison.,present_futur
+362,temps,temps_imparfait,maison,autrefois il chante dans la maison.,il chantait dans la maison.,present_imparfait
+363,temps,temps_futur,jardin,demain elle mange dans le jardin.,elle mangera dans le jardin.,present_futur
+364,temps,temps_imparfait,jardin,autrefois elle mange dans le jardin.,elle mangeait dans le jardin.,present_imparfait
+365,temps,temps_futur,table,demain le roi parle sur la table.,le roi parlera sur la table.,present_futur
+366,temps,temps_imparfait,table,autrefois le roi parle sur la table.,le roi parlait sur la table.,present_imparfait
+367,temps,temps_futur,cour,demain la reine danse dans la cour.,la reine dansera dans la cour.,present_futur
+368,temps,temps_imparfait,cour,autrefois la reine danse dans la cour.,la reine dansait dans la cour.,present_imparfait
+369,temps,temps_futur,porte,demain le garcon joue pres de la porte.,le garcon jouera pres de la porte.,present_futur
+370,temps,temps_imparfait,porte,autrefois le garcon joue pres de la porte.,le garcon jouait pres de la porte.,present_imparfait
+371,temps,temps_futur,amis,demain la fille donne avec ses amis.,la fille donnera avec ses amis.,present_futur
+372,temps,temps_imparfait,amis,autrefois la fille donne avec ses amis.,la fille donnait avec ses amis.,present_imparfait
+373,temps,temps_futur,ville,demain mon frere aime dans la ville.,mon frere aimera dans la ville.,present_futur
+374,temps,temps_imparfait,ville,autrefois mon frere aime dans la ville.,mon frere aimait dans la ville.,present_imparfait
+375,temps,temps_futur,arbre,demain ma soeur marche sous le grand arbre.,ma soeur marchera sous le grand arbre.,present_futur
+376,temps,temps_imparfait,arbre,autrefois ma soeur marche sous le grand arbre.,ma soeur marchait sous le grand arbre.,present_imparfait
+377,temps,temps_futur,chemin,demain le maitre travaille sur le chemin.,le maitre travaillera sur le chemin.,present_futur
+378,temps,temps_imparfait,chemin,autrefois le maitre travaille sur le chemin.,le maitre travaillait sur le chemin.,present_imparfait
+379,temps,temps_futur,salle,demain l'enfant ecoute dans la salle.,l'enfant ecoutera dans la salle.,present_futur
+380,temps,temps_imparfait,salle,autrefois l'enfant ecoute dans la salle.,l'enfant ecoutait dans la salle.,present_imparfait
+381,temps,temps_futur,maison,demain il regarde dans la maison.,il regardera dans la maison.,present_futur
+382,temps,temps_imparfait,maison,autrefois il regarde dans la maison.,il regardait dans la maison.,present_imparfait
+383,temps,temps_futur,jardin,demain elle porte dans le jardin.,elle portera dans le jardin.,present_futur
+384,temps,temps_imparfait,jardin,autrefois elle porte dans le jardin.,elle portait dans le jardin.,present_imparfait
+385,temps,temps_futur,table,demain le roi demande sur la table.,le roi demandera sur la table.,present_futur
+386,temps,temps_imparfait,table,autrefois le roi demande sur la table.,le roi demandait sur la table.,present_imparfait
+387,temps,temps_futur,cour,demain la reine trouve dans la cour.,la reine trouvera dans la cour.,present_futur
+388,temps,temps_imparfait,cour,autrefois la reine trouve dans la cour.,la reine trouvait dans la cour.,present_imparfait
+389,temps,temps_futur,porte,demain le garcon entre pres de la porte.,le garcon entrera pres de la porte.,present_futur
+390,temps,temps_imparfait,porte,autrefois le garcon entre pres de la porte.,le garcon entrait pres de la porte.,present_imparfait
+391,temps,temps_futur,amis,demain la fille prepare avec ses amis.,la fille preparera avec ses amis.,present_futur
+392,temps,temps_imparfait,amis,autrefois la fille prepare avec ses amis.,la fille preparait avec ses amis.,present_imparfait
+393,temps,temps_futur,ville,demain mon frere achete dans la ville.,mon frere achetera dans la ville.,present_futur
+394,temps,temps_imparfait,ville,autrefois mon frere achete dans la ville.,mon frere achetait dans la ville.,present_imparfait
+395,temps,temps_futur,arbre,demain ma soeur appelle sous le grand arbre.,ma soeur appellera sous le grand arbre.,present_futur
+396,temps,temps_imparfait,arbre,autrefois ma soeur appelle sous le grand arbre.,ma soeur appelait sous le grand arbre.,present_imparfait
+397,temps,temps_futur,chemin,demain le maitre cherche sur le chemin.,le maitre cherchera sur le chemin.,present_futur
+398,temps,temps_imparfait,chemin,autrefois le maitre cherche sur le chemin.,le maitre cherchait sur le chemin.,present_imparfait
+399,temps,temps_futur,salle,demain l'enfant garde dans la salle.,l'enfant gardera dans la salle.,present_futur
+400,temps,temps_imparfait,salle,autrefois l'enfant garde dans la salle.,l'enfant gardait dans la salle.,present_imparfait
+401,negation,negation,schema_0,il mange le pain.,il ne mange pas le pain.,affirmative_negative
+402,negation,negation,schema_1,elle chante dans la maison.,elle ne chante pas dans la maison.,affirmative_negative
+403,negation,negation,schema_2,le chat dort sur la table.,le chat ne dort pas sur la table.,affirmative_negative
+404,negation,negation,schema_3,nous lisons le livre.,nous ne lisons pas le livre.,affirmative_negative
+405,negation,negation,schema_0,ils jouent dans la cour.,ils ne jouent pas dans la cour.,affirmative_negative
+406,negation,negation,schema_1,tu regardes la fenetre.,tu ne regardes pas la fenetre.,affirmative_negative
+407,negation,negation,schema_2,je parle au maitre.,je ne parle pas au maitre.,affirmative_negative
+408,negation,negation,schema_3,le roi ouvre la porte.,le roi n'ouvre pas la porte.,affirmative_negative
+409,negation,negation,schema_0,la reine garde le tresor.,la reine ne garde pas le tresor.,affirmative_negative
+410,negation,negation,schema_1,l'enfant cherche le chat.,l'enfant ne cherche pas le chat.,affirmative_negative
+411,negation,negation,schema_2,le chien suit le maitre.,le chien ne suit pas le maitre.,affirmative_negative
+412,negation,negation,schema_3,vous ecoutez la musique.,vous n'ecoutez pas la musique.,affirmative_negative
+413,negation,negation,schema_0,elle donne la fleur.,elle ne donne pas la fleur.,affirmative_negative
+414,negation,negation,schema_1,le fermier vend le cheval.,le fermier ne vend pas le cheval.,affirmative_negative
+415,negation,negation,schema_2,je trouve la cle.,je ne trouve pas la cle.,affirmative_negative
+416,negation,negation,schema_3,il travaille le matin.,il ne travaille pas le matin.,affirmative_negative
+417,ordre,ordre_svo,schema_0,le chat mange le pain.,,correct
+418,ordre,ordre_svo,schema_0,le pain mange le chat.,,altere
+419,ordre,ordre_svo,schema_0,mange le chat le pain.,,altere
+420,ordre,ordre_svo,schema_1,le chien garde la maison.,,correct
+421,ordre,ordre_svo,schema_1,la maison garde le chien.,,altere
+422,ordre,ordre_svo,schema_1,garde le chien la maison.,,altere
+423,ordre,ordre_svo,schema_2,la femme lit le livre.,,correct
+424,ordre,ordre_svo,schema_2,le livre lit la femme.,,altere
+425,ordre,ordre_svo,schema_2,lit la femme le livre.,,altere
+426,ordre,ordre_svo,schema_0,le roi ouvre la porte.,,correct
+427,ordre,ordre_svo,schema_0,la porte ouvre le roi.,,altere
+428,ordre,ordre_svo,schema_0,ouvre le roi la porte.,,altere
+429,ordre,ordre_svo,schema_1,l'enfant porte la chaise.,,correct
+430,ordre,ordre_svo,schema_1,la chaise porte l'enfant.,,altere
+431,ordre,ordre_svo,schema_1,porte l'enfant la chaise.,,altere
+432,ordre,ordre_svo,schema_2,le maitre appelle l'ami.,,correct
+433,ordre,ordre_svo,schema_2,l'ami appelle le maitre.,,altere
+434,ordre,ordre_svo,schema_2,appelle le maitre l'ami.,,altere
+435,ordre,ordre_svo,schema_0,la reine regarde le jardin.,,correct
+436,ordre,ordre_svo,schema_0,le jardin regarde la reine.,,altere
+437,ordre,ordre_svo,schema_0,regarde la reine le jardin.,,altere
+438,ordre,ordre_svo,schema_1,le fermier soigne le cheval.,,correct
+439,ordre,ordre_svo,schema_1,le cheval soigne le fermier.,,altere
+440,ordre,ordre_svo,schema_1,soigne le fermier le cheval.,,altere
+441,ordre,ordre_svo,schema_2,le marchand vend la fleur.,,correct
+442,ordre,ordre_svo,schema_2,la fleur vend le marchand.,,altere
+443,ordre,ordre_svo,schema_2,vend le marchand la fleur.,,altere
+444,ordre,ordre_svo,schema_0,la fille cherche le chat.,,correct
+445,ordre,ordre_svo,schema_0,le chat cherche la fille.,,altere
+446,ordre,ordre_svo,schema_0,cherche la fille le chat.,,altere
+447,ordre,ordre_svo,schema_1,le garcon trouve la cle.,,correct
+448,ordre,ordre_svo,schema_1,la cle trouve le garcon.,,altere
+449,ordre,ordre_svo,schema_1,trouve le garcon la cle.,,altere
+450,ordre,ordre_svo,schema_2,la soeur garde le tresor.,,correct
+451,ordre,ordre_svo,schema_2,le tresor garde la soeur.,,altere
+452,ordre,ordre_svo,schema_2,garde la soeur le tresor.,,altere
+453,ordre,ordre_svo,schema_0,le berger conduit le troupeau.,,correct
+454,ordre,ordre_svo,schema_0,le troupeau conduit le berger.,,altere
+455,ordre,ordre_svo,schema_0,conduit le berger le troupeau.,,altere
+456,ordre,ordre_svo,schema_1,l'ouvrier construit la maison.,,correct
+457,ordre,ordre_svo,schema_1,la maison construit l'ouvrier.,,altere
+458,ordre,ordre_svo,schema_1,construit l'ouvrier la maison.,,altere
+459,ordre,ordre_svo,schema_2,le prince visite la ville.,,correct
+460,ordre,ordre_svo,schema_2,la ville visite le prince.,,altere
+461,ordre,ordre_svo,schema_2,visite le prince la ville.,,altere
+462,categorie,categorie_grammaticale,animaux,chat,chat,animal
+463,categorie,categorie_grammaticale,animaux,chien,chien,animal
+464,categorie,categorie_grammaticale,animaux,cheval,cheval,animal
+465,categorie,categorie_grammaticale,animaux,oiseau,oiseau,animal
+466,categorie,categorie_grammaticale,animaux,poisson,poisson,animal
+467,categorie,categorie_grammaticale,animaux,loup,loup,animal
+468,categorie,categorie_grammaticale,animaux,mouton,mouton,animal
+469,categorie,categorie_grammaticale,animaux,vache,vache,animal
+470,categorie,categorie_grammaticale,objets,table,table,meuble
+471,categorie,categorie_grammaticale,objets,chaise,chaise,meuble
+472,categorie,categorie_grammaticale,objets,lit,lit,meuble
+473,categorie,categorie_grammaticale,objets,armoire,armoire,meuble
+474,categorie,categorie_grammaticale,objets,bureau,bureau,meuble
+475,categorie,categorie_grammaticale,objets,fauteuil,fauteuil,meuble
+476,categorie,categorie_grammaticale,nature,rose,rose,fleur
+477,categorie,categorie_grammaticale,nature,tulipe,tulipe,fleur
+478,categorie,categorie_grammaticale,nature,lys,lys,fleur
+479,categorie,categorie_grammaticale,nature,violette,violette,fleur
+480,categorie,categorie_grammaticale,nature,chene,chene,arbre
+481,categorie,categorie_grammaticale,nature,bouleau,bouleau,arbre
+482,categorie,categorie_grammaticale,nature,sapin,sapin,arbre
+483,categorie,categorie_grammaticale,nature,saule,saule,arbre
+484,categorie,categorie_grammaticale,lieux,maison,maison,batiment
+485,categorie,categorie_grammaticale,lieux,eglise,eglise,batiment
+486,categorie,categorie_grammaticale,lieux,palais,palais,batiment
+487,categorie,categorie_grammaticale,lieux,chateau,chateau,batiment
+488,categorie,categorie_grammaticale,lieux,tour,tour,batiment
+489,categorie,categorie_grammaticale,lieux,cabane,cabane,batiment
+490,categorie,categorie_grammaticale,couleurs,rouge,rouge,couleur
+491,categorie,categorie_grammaticale,couleurs,bleu,bleu,couleur
+492,categorie,categorie_grammaticale,couleurs,vert,vert,couleur
+493,categorie,categorie_grammaticale,couleurs,jaune,jaune,couleur
+494,categorie,categorie_grammaticale,couleurs,blanc,blanc,couleur
+495,categorie,categorie_grammaticale,couleurs,noir,noir,couleur
+496,categorie,categorie_grammaticale,temps,lundi,lundi,jour
+497,categorie,categorie_grammaticale,temps,mardi,mardi,jour
+498,categorie,categorie_grammaticale,temps,mercredi,mercredi,jour
+499,categorie,categorie_grammaticale,temps,jeudi,jeudi,jour
+500,categorie,categorie_grammaticale,temps,vendredi,vendredi,jour
+501,categorie,categorie_grammaticale,temps,samedi,samedi,jour
+502,categorie,categorie_grammaticale,temps,dimanche,dimanche,jour
+503,categorie,categorie_grammaticale,temps,janvier,janvier,mois
+504,categorie,categorie_grammaticale,temps,fevrier,fevrier,mois
+505,categorie,categorie_grammaticale,temps,mars,mars,mois
+506,categorie,categorie_grammaticale,temps,avril,avril,mois
+507,categorie,categorie_grammaticale,temps,mai,mai,mois
+508,categorie,categorie_grammaticale,temps,juin,juin,mois
+509,categorie,categorie_grammaticale,temps,juillet,juillet,mois
+510,categorie,categorie_grammaticale,verbes,manger,manger,verbe
+511,categorie,categorie_grammaticale,verbes,courir,courir,verbe
+512,categorie,categorie_grammaticale,verbes,chanter,chanter,verbe
+513,categorie,categorie_grammaticale,verbes,lire,lire,verbe
+514,categorie,categorie_grammaticale,adjectifs,grand,grand,adjectif
+515,categorie,categorie_grammaticale,adjectifs,petit,petit,adjectif
+516,categorie,categorie_grammaticale,adjectifs,beau,beau,adjectif
+517,categorie,categorie_grammaticale,adverbes,vite,vite,adverbe
+518,categorie,categorie_grammaticale,adverbes,bien,bien,adverbe
+519,categorie,categorie_grammaticale,adverbes,hier,hier,adverbe
+520,categorie,categorie_grammaticale,adverbes,toujours,toujours,adverbe
+521,categorie,categorie_grammaticale,prepositions,dans,dans,preposition
+522,categorie,categorie_grammaticale,prepositions,sur,sur,preposition
+523,categorie,categorie_grammaticale,prepositions,sous,sous,preposition
+524,categorie,categorie_grammaticale,prepositions,avec,avec,preposition

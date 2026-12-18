@@ -1,0 +1,155 @@
+{
+  "variant": "ctrl",
+  "seed": 1,
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\sg-jepa-causal\\agents\\sg-jepa-causal\\work\\checkpoints\\ctrl_s1.pt",
+  "params": {
+    "base": 605538,
+    "encodeur_mot": 0,
+    "encodeur_action_gravite": 0,
+    "predicteur_GRU": 0,
+    "pont_injection": 0,
+    "couche": 0,
+    "total": 605538
+  },
+  "bpc": {
+    "val_bpc_sub256": 1.898791755420944,
+    "val_sub_seconds": 3.2000248432159424,
+    "val_bpc_full": 1.9277504229426148,
+    "val_seconds": 49.866634368896484,
+    "val_windows": 4085,
+    "test_bpc_large": 1.8737339089457958,
+    "test_tokens_large": 4207,
+    "test_phrases_large": 116,
+    "test_bpc_ext": 2.035530079307838,
+    "test_tokens_ext": 10818,
+    "test_phrases_ext": 232
+  },
+  "logical": {
+    "retrieval": {
+      "analogie": {
+        "acc": 0.29245283018867924,
+        "n": 53,
+        "candidats": 106
+      },
+      "transformation": {
+        "acc": 0.00909090909090909,
+        "n": 57,
+        "candidats": 110
+      },
+      "temps": {
+        "acc": 0.225,
+        "n": 40,
+        "candidats": 40
+      },
+      "negation": {
+        "acc": 1.0,
+        "n": 16,
+        "candidats": 16
+      },
+      "categorie": {
+        "acc": 0.0,
+        "n": 55,
+        "candidats": 59
+      },
+      "train_global": {
+        "acc": 0.08444444444444445,
+        "n": 221,
+        "candidats": 225
+      },
+      "G1": {
+        "acc": 0.03333333333333333,
+        "n": 238,
+        "candidats": 240
+      },
+      "G1_analogie": {
+        "acc": 0.008333333333333333,
+        "n": 119,
+        "candidats": 240
+      },
+      "G1_transformation": {
+        "acc": 0.0,
+        "n": 119,
+        "candidats": 240
+      },
+      "G1_temps": null,
+      "G1_negation": null,
+      "G1_categorie": null,
+      "G2": {
+        "acc": 0.8,
+        "n": 20,
+        "candidats": 20
+      },
+      "G2_analogie": {
+        "acc": 0.3333333333333333,
+        "n": 6,
+        "candidats": 12
+      },
+      "G2_transformation": {
+        "acc": 0.0,
+        "n": 6,
+        "candidats": 12
+      },
+      "G2_temps": null,
+      "G2_negation": null,
+      "G2_categorie": {
+        "acc": 1.0,
+        "n": 8,
+        "candidats": 8
+      },
+      "G3": null,
+      "G3_analogie": null,
+      "G3_transformation": null,
+      "G3_temps": null,
+      "G3_negation": null,
+      "G3_categorie": null
+    },
+    "probes": {
+      "categorie": {
+        "acc_interne": 0.2777777910232544,
+        "n_train": 37,
+        "n_test": 18,
+        "classes": [
+          "adjectif",
+          "adverbe",
+          "animal",
+          "batiment",
+          "couleur",
+          "jour",
+          "meuble",
+          "mois",
+          "preposition",
+          "verbe"
+        ]
+      },
+      "ordre": {
+        "acc_interne": 1.0,
+        "n_train": 15,
+        "n_test": 15,
+        "classes": [
+          "correct"
+        ]
+      },
+      "temps": {
+        "acc_interne": 1.0,
+        "n_train": 27,
+        "n_test": 13,
+        "classes": [
+          "present_futur",
+          "present_imparfait"
+        ]
+      },
+      "negation": {
+        "acc_interne": 1.0,
+        "n_train": 11,
+        "n_test": 5,
+        "classes": [
+          "affirmative_negative"
+        ]
+      }
+    },
+    "composition": {},
+    "pertes_latentes": {},
+    "banc_sha256": "61e0f5e7eb67bc958043e0ccf561f0a37a92318cb761ef005d32a1e48547581a",
+    "banc_sha_ok": true
+  }
+}

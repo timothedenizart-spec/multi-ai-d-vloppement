@@ -1,0 +1,64 @@
+{
+  "test": "src/test_causalite.py",
+  "commande_new": "pytest -q test_causalite.py (code corrige)",
+  "commande_old": "pytest -q test_causalite.py sur copie de 49d8c0b (ancien pooling)",
+  "pytest_old_exit": "rc=1",
+  "code_corrige": {
+    "batch": 2,
+    "seq": 32,
+    "real_batch_step": 3601,
+    "seed": 0,
+    "gate_sgjepa_test": 1.0,
+    "arms": {
+      "ctrl": {
+        "max_abs_diff_logits_past": 0.0,
+        "worst_t": null,
+        "positions_t_checked": 31,
+        "causal": true
+      },
+      "d_mlp384": {
+        "max_abs_diff_logits_past": 0.0,
+        "worst_t": null,
+        "positions_t_checked": 31,
+        "causal": true
+      },
+      "sgjepa_gru": {
+        "max_abs_diff_logits_past": 0.0,
+        "worst_t": null,
+        "positions_t_checked": 31,
+        "causal": true
+      }
+    },
+    "passed": true
+  },
+  "ancien_code": {
+    "batch": 2,
+    "seq": 32,
+    "real_batch_step": 3601,
+    "seed": 0,
+    "gate_sgjepa_test": 1.0,
+    "arms": {
+      "ctrl": {
+        "max_abs_diff_logits_past": 0.0,
+        "worst_t": null,
+        "positions_t_checked": 31,
+        "causal": true
+      },
+      "d_mlp384": {
+        "max_abs_diff_logits_past": 0.0,
+        "worst_t": null,
+        "positions_t_checked": 31,
+        "causal": true
+      },
+      "sgjepa_gru": {
+        "max_abs_diff_logits_past": 0.5240154266357422,
+        "worst_t": 28,
+        "positions_t_checked": 31,
+        "causal": false
+      }
+    },
+    "passed": false
+  },
+  "ancien_code_echoue": true,
+  "code_corrige_passe": true
+}
