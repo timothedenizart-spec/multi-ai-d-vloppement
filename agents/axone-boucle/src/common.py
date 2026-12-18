@@ -103,8 +103,38 @@ def forward_logits(model, x: torch.Tensor, **kw) -> torch.Tensor:
     return out["logits"] if isinstance(out, dict) else out
 
 
+LIAISON_PREFIXES = ("latent.", "feedback.")
+
+
+def sanitize_for_socle(text: str) -> str:
+    """Normalisation avant encodage par le tokenizer du socle (alphabet 33 caracteres).
+
+    Retire les accents (NFKD + ASCII), passe en minuscules, remplace tout caractere
+    hors alphabet (a-z, espace, . , ! ? ' et retour ligne) par un espace, puis
+    reduit les espaces multiples.
+    """
+    import re
+    import unicodedata
+    t = (text or "").replace("œ", "oe").replace("Œ", "oe").replace("æ", "ae").replace("Æ", "ae")
+    t = unicodedata.normalize("NFKD", t)
+    t = "".join(ch for ch in t if not unicodedata.combining(ch))
+    t = t.encode("ascii", "ignore").decode("ascii").lower()
+    t = re.sub(r"[^a-z.,!?'\n ]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def encode_socle(tok, text: str) -> tuple[list[int], list[int]]:
+    """Encode toujours un texte normalise pour le tokenizer du socle."""
+    return tok.encode_with_lengths(sanitize_for_socle(text))
+
+
 def load_boucle_model(seed: int = 0):
-    """Reference v6 (d) enveloppee dans PulseAxoneBoucle (couches de liaison a zero)."""
+    """Reference v6 (d) enveloppee dans PulseAxoneBoucle (couches de liaison a zero).
+
+    Les poids v6 ne contiennent pas les cles des couches de liaison (latent.*,
+    feedback.*) : elles restent a leur initialisation (portes a zero). Tout autre
+    cle manquante ou inattendue leve une erreur explicite.
+    """
     from pulse.langue import build_model
     from couches import PulseAxoneBoucle
     path = AXONE_WORK / "full" / f"ref_v6_s{seed}.pt"
@@ -116,7 +146,13 @@ def load_boucle_model(seed: int = 0):
     sd = {}
     for k, v in payload["model"].items():
         sd[("v6." + k[4:]) if k.startswith("mlp.") else k] = v
-    model.load_state_dict(sd, strict=True)
+    missing, unexpected = model.load_state_dict(sd, strict=False)
+    missing_non_liaison = [k for k in missing if not k.startswith(LIAISON_PREFIXES)]
+    if missing_non_liaison or unexpected:
+        raise RuntimeError(
+            f"chargement des poids v6 invalide : cles manquantes hors liaison="
+            f"{missing_non_liaison!r} ; cles inattendues={list(unexpected)!r}")
+    model.liaison_keys_kept_at_init = list(missing)
     model.eval()
     return model
 

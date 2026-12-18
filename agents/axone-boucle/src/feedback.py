@@ -17,7 +17,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from common import forward_logits, save_json
+from common import encode_socle, forward_logits, save_json
 from couches import signal_tensor
 
 
@@ -67,8 +67,8 @@ class VersionStore:
 
 def encode_qa(tok, question: str, answer: str) -> tuple[list[int], int]:
     """Jetons de question + reponse ; start = premier indice cible de la reponse."""
-    ids_q, _ = tok.encode_with_lengths(question)
-    ids, _ = tok.encode_with_lengths(question + " " + answer)
+    ids_q, _ = encode_socle(tok, question)
+    ids, _ = encode_socle(tok, question + " " + answer)
     start = max(1, len(ids_q))
     if start >= len(ids):
         start = max(1, len(ids) - 1)

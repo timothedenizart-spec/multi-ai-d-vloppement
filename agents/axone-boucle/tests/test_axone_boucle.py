@@ -36,7 +36,7 @@ class ToyTok:
         return ids, [1] * len(ids)
 
     def decode(self, ids):
-        return " ".join(str(i) for i in ids)
+        return "reponse generee"
 
 
 def tiny_model(with_bridge: bool = True):
@@ -170,11 +170,12 @@ def test_verification():
 def test_boucle_complete():
     tok = ToyTok()
     model = tiny_model(with_bridge=False)
-    rows = [{"question": "q1", "answer": "a1 reponse"}, {"question": "q2", "answer": "a2 reponse"}]
+    rows = [{"question": "question un", "answer": "reponse un"},
+            {"question": "question deux", "answer": "reponse deux"}]
     with tempfile.TemporaryDirectory() as td:
         store = VersionStore(Path(td) / "versions")
         jp = Path(td) / "journal.jsonl"
-        rec = run_boucle(model, tok, store, "q1", expected="a1 reponse", feedback="like",
+        rec = run_boucle(model, tok, store, "question un", expected="reponse un", feedback="like",
                          verifier=Verifier(), lr=5e-3, steps=2, max_new_tokens=4,
                          eval_rows=rows, journal_path=jp)
         assert rec["feedback"]["kind"] == "like"
@@ -185,7 +186,7 @@ def test_boucle_complete():
         assert jp.exists() and len(jp.read_text(encoding="utf-8").splitlines()) == 1
         # correction humaine : entrainable, versionnee, rollback possible
         before_v = rec["version_after"]
-        rec2 = run_boucle(model, tok, store, "q2", expected="a2 reponse", correction="bonne reponse",
+        rec2 = run_boucle(model, tok, store, "question deux", expected="reponse deux", correction="bonne reponse",
                           verifier=Verifier(), lr=5e-3, steps=2, max_new_tokens=4)
         assert rec2["feedback"]["kind"] == "correction"
         assert rec2["feedback"]["prob_after"] > rec2["feedback"]["prob_before"]
@@ -196,8 +197,47 @@ def test_boucle_complete():
     assert isinstance(generate_greedy(model, tok, "q", max_new_tokens=2), str)
 
 
+def test_chargement_vrai_v6():
+    from common import AXONE_WORK, load_boucle_model
+    import run_axone_boucle  # noqa: F401  (le module d'entree doit s'importer)
+    w = AXONE_WORK / "full" / "ref_v6_s0.pt"
+    if not w.exists():
+        return  # poids non presents dans un clone nu : rien a charger
+    model = load_boucle_model(0)
+    kept = getattr(model, "liaison_keys_kept_at_init", [])
+    assert kept and all(k.startswith(("latent.", "feedback.")) for k in kept), kept
+    info = model.gates_info()
+    assert info["latent_gate_norm"] == 0.0 and info["feedback_gate_norm"] == 0.0
+    x = torch.tensor([[12, 45, 88, 130, 7, 3, 250, 64]], dtype=torch.long)
+    model.eval()
+    with torch.no_grad():
+        logits = model(x)["logits"]
+    assert logits.shape == (1, x.shape[1], 1024)
+    assert torch.isfinite(logits).all()
+
+
+def test_sanitize_et_encodage_reel():
+    from common import encode_socle, sanitize_for_socle
+    from feedback import encode_qa
+    assert sanitize_for_socle("Explique la conversation.") == "explique la conversation."
+    assert sanitize_for_socle("Quels sont les principes de l'été ?") == "quels sont les principes de l'ete ?"
+    assert sanitize_for_socle("Réponse accentuée : cœur, naïve, à côté.") == "reponse accentuee coeur, naive, a cote."
+    tok = load_tokenizer()
+    rows = [
+        ("Explique la conversation.", "la conversation commence par ecouter."),
+        ("Quels sont les principes de la cuisine ?", "la cuisine repose sur le sel, l'acidite et la cuisson."),
+        ("Réponse accentuée : été, cœur, naïve.", "l'été est une saison chaude."),
+    ]
+    for q, a in rows:
+        ids, start = encode_qa(tok, q, a)
+        assert 0 < start < len(ids), (q, start, len(ids))
+    ids, _ = encode_socle(tok, "Été à côté : œuvre, déjà.")
+    assert len(ids) > 0
+
+
 TESTS = [test_predefinies_bank, test_router, test_gates_zero_bitexact, test_gates_trainable,
-         test_feedback_and_versions, test_distillation, test_verification, test_boucle_complete]
+         test_feedback_and_versions, test_distillation, test_verification, test_boucle_complete,
+         test_chargement_vrai_v6, test_sanitize_et_encodage_reel]
 
 
 def main() -> int:

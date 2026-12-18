@@ -13,7 +13,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
-from common import forward_logits
+from common import encode_socle, forward_logits
 from feedback import VersionStore, answer_nll, apply_feedback
 from verification import Verifier, refine_if_error
 
@@ -25,7 +25,7 @@ def now() -> str:
 @torch.no_grad()
 def generate_greedy(model, tok, prompt: str, max_new_tokens: int = 24) -> str:
     model.eval()
-    ids_q, _ = tok.encode_with_lengths(prompt)
+    ids_q, _ = encode_socle(tok, prompt)
     ids = list(ids_q) or [0]
     out_ids = []
     for _ in range(max_new_tokens):

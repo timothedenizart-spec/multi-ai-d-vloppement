@@ -47,10 +47,18 @@ reste a mesurer. Le plan (`etape-apres-sg-jepa-axone.md`) prevoit 4 agents A–D
 
 ## 3. Tests executes
 
-`python tests/test_axone_boucle.py` -> `mesures/tests.json` : 8/8 OK
+`python tests/test_axone_boucle.py` -> `mesures/tests.json` : **10/10 OK**
 (banque etanche, routeur, portes a zero bit-exactes, portes entrainables, like/dislike/
 correction + versions + rollback, distillation texte et distribution, verification,
-boucle complete).
+boucle complete, chargement des vrais poids v6 graine 0, normalisation du texte et
+encodage reel de phrases avec majuscules et accents).
+
+Corrections apres la verification independante (`freebuff/axone-boucle-verif`) :
+- `common.load_boucle_model` charge en `strict=False` et n'accepte que les cles manquantes
+  de liaison (`latent.*`, `feedback.*`), qui restent a zero ;
+- `common.sanitize_for_socle` (accents retires par NFD, minuscules, œ/æ -> oe/ae,
+  caracteres hors alphabet remplaces) est applique avant tout encodage (`encode_socle`).
+Verdict apres correction : reussi (10/10 controles de l'agent D).
 
 ## 4. Reste a faire (agents)
 

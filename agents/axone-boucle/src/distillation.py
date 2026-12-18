@@ -14,7 +14,7 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
-from common import forward_logits
+from common import encode_socle, forward_logits
 from feedback import answer_nll, encode_qa
 
 
@@ -89,6 +89,6 @@ def distill_answer(model, tok, question: str, teacher_answer: str, mode: str = "
                     "reason": "AXONE fournit une reponse texte (vocabulaire mots), pas des logits "
                               "alignes sur le vocabulaire BPE 1024 de P.U.L.S.E. ; "
                               "aucun fournisseur de logits enseignant n'est defini."}
-        ids, _ = tok.encode_with_lengths(question + " " + teacher_answer)
+        ids, _ = encode_socle(tok, question + " " + teacher_answer)
         return distill_distribution(model, list(ids), teacher_logits, **kw)
     raise ValueError(f"mode de distillation inconnu : {mode}")
