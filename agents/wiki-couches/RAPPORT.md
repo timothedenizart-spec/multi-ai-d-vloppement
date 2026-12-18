@@ -44,14 +44,14 @@ et ce qui manque avant le premier run.
   `fetched_at`, `expected_in_page`, `from_cache`, `chars_extract`. Chaque reponse attendue
   est verifiee presente dans le resume de la page (extrait court, pas la page entiere).
   Copie dans `assets/wiki_prereqs/questions.csv`.
-- **`wiki-work/sait_pas_sait.csv`** : 27 lignes etiquetees par une mesure reelle du modele
-  v6 (d) graine 0 (generation gloutonne de 12 jetons, 1 thread, calcul leger) :
+- **`wiki-work/sait_pas_sait.csv`** : **48 lignes equilibrees (24 `sait`, 24 `ne_sait_pas`)**, etiquetees par une mesure reelle du modele v6 (d) graine 0
+  (generation gloutonne, 1 thread, 20 s au total) :
   - 24 questions Wikipedia -> 0 `sait`, 24 `ne_sait_pas` (le petit modele ne repond a
     aucune des 24 questions ; ses reponses sont journalisees dans `model_answer`) ;
-  - 3 exemples `sait` ajoutes depuis le corpus d'entrainement (debut de phrase, mot suivant
-    attendu retrouve dans la generation) pour equilibrer legerement le jeu.
-  Copie dans `assets/wiki_prereqs/sait_pas_sait.csv`. Le jeu reste tres desequilibre
-  (3 `sait` / 24 `ne_sait_pas`) : a completer par l'agent A.
+  - 24 exemples `sait` mesures depuis le corpus d'entrainement (debut de phrase de
+    `val.txt` / `train.txt`, mot suivant attendu retrouve dans la generation gloutonne ;
+    colonne `source` = `corpus_val` ou `corpus_train`).
+  Copie dans `assets/wiki_prereqs/sait_pas_sait.csv`.
 - Generateur : `src/build_prereqs.py` (relance reproductible, cache dans `wiki-work/cache/`).
 
 Reste non fourni par le plan : rien de bloquant pour `run_wiki.py` (questions presentes).

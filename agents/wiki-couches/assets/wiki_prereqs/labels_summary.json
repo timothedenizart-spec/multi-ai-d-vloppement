@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-18T19:30:23",
- "n": 27,
- "n_sait": 3,
+ "updated": "2026-12-18T19:34:30",
+ "n": 48,
+ "n_sait": 24,
  "n_ne_sait_pas": 24,
  "labeled_by": "generation gloutonne 12 jetons du modele ref_v6_s0, reponse attendue en mot normalise",
  "questions": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\wiki-work\\questions.csv",

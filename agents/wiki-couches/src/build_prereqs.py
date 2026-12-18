@@ -16,6 +16,7 @@ import csv
 import datetime
 import re
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -96,29 +97,45 @@ def norm(s: str) -> str:
     return " ".join(tokenize_words(s))
 
 
-def corpus_sait_examples(model, tok, limit: int = 12, scan: int = 80) -> list[dict]:
-    """Exemples ou le modele repond juste : debut de phrase du corpus d'entrainement,
-    mot suivant attendu, verifie dans la generation gloutonne."""
-    path = AXONE_WORK / "data" / "val.txt"
+def corpus_sait_examples(model, tok, limit: int = 24, max_sentences: int = 700,
+                         budget_s: float = 300.0) -> list[dict]:
+    """Exemples ou le modele repond juste : debut de phrase du corpus d'entrainement
+    (val.txt puis train.txt), mot suivant attendu, verifie dans la generation gloutonne."""
     out = []
-    if not path.exists():
-        return out
-    text = path.read_text(encoding="utf-8", errors="ignore")
-    sentences = [s.strip() for s in re.split(r"[.!?\n]+", text) if s.strip()]
-    for s in sentences[:scan]:
-        s_clean = clean_for_socle(s)
-        words = s_clean.split()
-        if len(words) < 12:
+    seen_prompts = set()
+    scanned = 0
+    t_start = time.time()
+    for name in ("val.txt", "train.txt"):
+        path = AXONE_WORK / "data" / name
+        if not path.exists():
             continue
-        prompt = " ".join(words[:10]) + " "
-        expected = words[10]
-        gen, conf = greedy_answer(model, tok, prompt, max_new_tokens=4)
-        if expected in norm(gen).split():
-            out.append({"question": prompt, "expected_answer": expected, "label": "sait",
-                        "model_answer": gen, "mean_neg_logprob": round(conf, 4),
-                        "source": "corpus_val"})
-            if len(out) >= limit:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        sentences = [s.strip() for s in re.split(r"[.!?\n]+", text) if s.strip()]
+        for s in sentences:
+            if len(out) >= limit or scanned >= max_sentences or (time.time() - t_start) > budget_s:
                 break
+            s_clean = clean_for_socle(s)
+            words = s_clean.split()
+            if len(words) < 12:
+                continue
+            scanned += 1
+            hit = None
+            for n_prompt in (10, 8):
+                prompt = " ".join(words[:n_prompt]) + " "
+                if prompt in seen_prompts:
+                    continue
+                expected = words[n_prompt]
+                gen, conf = greedy_answer(model, tok, prompt, max_new_tokens=4)
+                if expected in norm(gen).split():
+                    hit = {"question": prompt, "expected_answer": expected, "label": "sait",
+                           "model_answer": gen, "mean_neg_logprob": round(conf, 4),
+                           "source": f"corpus_{name[:-4]}"}
+                    break
+            if hit is not None:
+                seen_prompts.add(hit["question"])
+                out.append(hit)
+        if len(out) >= limit or scanned >= max_sentences or (time.time() - t_start) > budget_s:
+            break
     return out
 
 
