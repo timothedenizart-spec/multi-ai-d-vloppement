@@ -1,0 +1,41 @@
+id,text,words,chars,held_out
+1,la petite fille pose un livre sur la table.,9,43,written for E10; 5-gram clean
+2,mon voisin cultive des tomates derriere sa maison.,8,50,written for E10; 5-gram clean
+3,le train vert arrive avec un peu de retard.,9,43,written for E10; 5-gram clean
+4,nous cherchons une cle sous le banc du jardin.,9,46,written for E10; 5-gram clean
+5,elle ecrit une lettre a sa cousine de lyon.,9,43,written for E10; 5-gram clean
+6,le chien noir dort au pied du vieux mur.,9,40,written for E10; 5-gram clean
+7,ce matin le boulanger a prepare du pain chaud.,9,46,written for E10; 5-gram clean
+8,les enfants courent autour de la vieille ecole.,8,47,written for E10; 5-gram clean
+9,un homme porte une caisse jusqu au grenier.,8,43,written for E10; 5-gram clean
+10,la pluie tombe doucement sur les toits gris.,8,44,written for E10; 5-gram clean
+11,il faut fermer la porte avant de partir.,8,40,written for E10; 5-gram clean
+12,ma soeur range ses chaussures dans le placard.,8,46,written for E10; 5-gram clean
+13,le facteur passe devant la maison chaque matin.,8,47,written for E10; 5-gram clean
+14,nous avons vu un oiseau sur la branche.,8,39,written for E10; 5-gram clean
+15,le vieux chat cherche un coin chaud.,7,36,written for E10; 5-gram clean
+16,elle prepare une soupe avec des legumes du jardin.,9,50,written for E10; 5-gram clean
+17,les voyageurs attendent le bateau sur le quai.,8,46,written for E10; 5-gram clean
+18,un enfant dessine une maison au crayon rouge.,8,45,written for E10; 5-gram clean
+19,le vent pousse les feuilles vers la riviere.,8,44,written for E10; 5-gram clean
+20,mon oncle repare une chaise dans son atelier.,8,45,written for E10; 5-gram clean
+21,la lune brille au dessus des champs.,7,36,written for E10; 5-gram clean
+22,ils prennent le chemin qui longe le bois.,8,41,written for E10; 5-gram clean
+23,le marchand vend des pommes et des poires.,8,42,written for E10; 5-gram clean
+24,je range mes livres sur l etagere du haut.,9,42,written for E10; 5-gram clean
+25,la voisine arrose les fleurs avant le repas.,8,44,written for E10; 5-gram clean
+26,un chat gris dort sur le fauteuil.,7,34,written for E10; 5-gram clean
+27,nous entendons une cloche au loin.,6,34,written for E10; 5-gram clean
+28,le cuisinier coupe des carottes dans la cuisine.,8,48,written for E10; 5-gram clean
+29,elle ouvre la fenetre pour laisser entrer l air.,9,48,written for E10; 5-gram clean
+30,les eleves lisent un texte court en classe.,8,43,written for E10; 5-gram clean
+31,le berger marche avec son chien dans la plaine.,9,47,written for E10; 5-gram clean
+32,un bateau blanc quitte le port ce soir.,8,39,written for E10; 5-gram clean
+33,la serveuse apporte deux tasses sur le plateau.,8,47,written for E10; 5-gram clean
+34,il pleut sans arret depuis hier soir.,7,37,written for E10; 5-gram clean
+35,mon pere plante un arbre pres du mur.,8,37,written for E10; 5-gram clean
+36,les oiseaux chantent dans le jardin calme.,7,42,written for E10; 5-gram clean
+37,elle prend un parapluie avant de sortir.,7,40,written for E10; 5-gram clean
+38,le garcon remplit un seau avec de l eau.,9,40,written for E10; 5-gram clean
+39,nous regardons les nuages depuis la fenetre.,7,44,written for E10; 5-gram clean
+40,la vieille dame tricote pres de la cheminee.,8,44,written for E10; 5-gram clean
