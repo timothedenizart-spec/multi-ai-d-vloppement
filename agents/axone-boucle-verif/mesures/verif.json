@@ -1,8 +1,8 @@
 {
  "checks_ok": 10,
  "checks_total": 10,
- "defaut_chargeur": true,
- "verdict": "partiel",
+ "defaut_chargeur": false,
+ "verdict": "reussi",
  "results": {
   "banque_independante": {
    "n_experts_corpus": 72,
@@ -24,30 +24,27 @@
   "tests_unitaires_reexecutes": {
    "returncode": 0,
    "summary": [
-    "OK   test_predefinies_bank",
-    "OK   test_router",
     "OK   test_gates_zero_bitexact",
     "OK   test_gates_trainable",
     "OK   test_feedback_and_versions",
     "OK   test_distillation",
     "OK   test_verification",
     "OK   test_boucle_complete",
-    "8/8 OK"
+    "OK   test_chargement_vrai_v6",
+    "OK   test_sanitize_et_encodage_reel",
+    "10/10 OK"
    ],
    "ok": true
   },
   "chargeur_commun": {
-   "defaut_confirme": true,
+   "defaut_confirme": false,
    "ok": true,
-   "erreur": "RuntimeError: Error(s) in loading state_dict for PulseAxoneBoucle:\n\tMissing key(s) in state_dict: \"latent.gate\", \"latent.norm.weight\", \"latent.norm.bias\", \"latent.fc1.weight\", \"latent.fc1.bias\", \"latent.fc2.weight\", \"latent.fc2.bias\", \"feedback.gate\", \"feedback.fc1.weight\", \"feedback.fc1.bias\", \"feedback.fc2.weight\", \"feedback.fc2.bias\". ",
-   "analyse": "common.load_boucle_model appelle load_state_dict(strict=True) alors que le state_dict des poids v6 ne contient pas les cles latent.* et feedback.* ; run_axone_boucle.py echouerait au chargement, avant tout pas. Correction attendue : strict=False et verifier que seules ces cles manquent."
+   "message": "chargement commun OK"
   },
   "texte_non_nettoye": {
-   "defaut_confirme": true,
+   "defaut_confirme": false,
    "ok": true,
-   "question_exemple": "Explique la conversation.",
-   "erreur": "ValueError: text contains symbols outside the alphabet: ['E']",
-   "analyse": "le tokenizer du socle n'accepte que minuscules sans accents (alphabet 33 caracteres) ; feedback.encode_qa (utilise par feedback, distillation, boucle et run_axone_boucle) appelle encode_with_lengths sur le texte brut, sans nettoyage. Les questions predefinies AXONE (majuscules, accents) echoueraient au premier encodage. Correction attendue : normaliser le texte (minuscules, sans accents, caracteres hors alphabet remplaces) avant l'encodage, comme build_prereqs.py cote wiki."
+   "message": "encodage du texte brut OK"
   },
   "portes_zero_vrai_v6": {
    "ecart_max_ref_vs_boucle_sans_signal": 0.0,

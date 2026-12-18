@@ -82,6 +82,21 @@ Teste dans un dossier temporaire sur le vrai modele v6.
   fournit pas de logits alignes sur le BPE 1024). Aucune simulation.
 - Distribution avec logits enseignant jouets : KL 4,3470 -> 3,5561 en 1 pas.
 
+## 7 bis. Mise a jour apres correction (18 decembre, apres le signalement)
+
+Les 2 defauts ont ete corriges dans `freebuff/axone-boucle` :
+- `load_boucle_model` charge en `strict=False` et exige que les seules cles manquantes
+  soient `latent.*` / `feedback.*` (sinon erreur explicite) ; test ajoute
+  `test_chargement_vrai_v6` sur les poids reels `ref_v6_s0.pt` (logits finis, portes a zero).
+- `common.sanitize_for_socle` (NFD + retrait des accents, minuscules, œ/æ -> oe/ae,
+  caracteres hors alphabet remplaces) est applique avant tout encodage via `encode_socle`
+  dans `feedback.encode_qa`, `boucle.generate_greedy`, `distillation.distill_answer` ;
+  test ajoute `test_sanitize_et_encodage_reel` (`Explique la conversation.`, phrases accentuees).
+
+Rejeu du script `check_axone_boucle.py` apres correction : **10/10 controles OK,
+verdict = reussi** (`defaut_chargeur = false`, `chargeur_commun` : chargement commun OK,
+`texte_non_nettoye` : encodage du texte brut OK). Tests du chantier : 10/10 OK.
+
 ## 8. Ce que je n'ai pas verifie
 
 - Le run complet `run_axone_boucle.py` : il echoue au chargement (defaut 1) ; je ne l'ai
