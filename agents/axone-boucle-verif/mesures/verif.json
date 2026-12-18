@@ -1,0 +1,126 @@
+{
+ "checks_ok": 10,
+ "checks_total": 10,
+ "defaut_chargeur": true,
+ "verdict": "partiel",
+ "results": {
+  "banque_independante": {
+   "n_experts_corpus": 72,
+   "n_extra_corpus": 17,
+   "n_lessons_attendu": 305,
+   "n_lessons_banque": 305,
+   "n_train": 289,
+   "n_test": 16,
+   "counts_ok": true,
+   "questions_uniques": true,
+   "aucune_lecon_de_base_dans_test": true,
+   "ngram8_partages_recalcules": 0,
+   "sha256_banque_declare": "3fdb452f31894eb037b57e97a0def588d96a02c24b033f79129e28b252b96b87",
+   "sha256_banque_reconstruit": "3fdb452f31894eb037b57e97a0def588d96a02c24b033f79129e28b252b96b87",
+   "sha256_identiques": true,
+   "split_identique_au_rebuild": true,
+   "ok": true
+  },
+  "tests_unitaires_reexecutes": {
+   "returncode": 0,
+   "summary": [
+    "OK   test_predefinies_bank",
+    "OK   test_router",
+    "OK   test_gates_zero_bitexact",
+    "OK   test_gates_trainable",
+    "OK   test_feedback_and_versions",
+    "OK   test_distillation",
+    "OK   test_verification",
+    "OK   test_boucle_complete",
+    "8/8 OK"
+   ],
+   "ok": true
+  },
+  "chargeur_commun": {
+   "defaut_confirme": true,
+   "ok": true,
+   "erreur": "RuntimeError: Error(s) in loading state_dict for PulseAxoneBoucle:\n\tMissing key(s) in state_dict: \"latent.gate\", \"latent.norm.weight\", \"latent.norm.bias\", \"latent.fc1.weight\", \"latent.fc1.bias\", \"latent.fc2.weight\", \"latent.fc2.bias\", \"feedback.gate\", \"feedback.fc1.weight\", \"feedback.fc1.bias\", \"feedback.fc2.weight\", \"feedback.fc2.bias\". ",
+   "analyse": "common.load_boucle_model appelle load_state_dict(strict=True) alors que le state_dict des poids v6 ne contient pas les cles latent.* et feedback.* ; run_axone_boucle.py echouerait au chargement, avant tout pas. Correction attendue : strict=False et verifier que seules ces cles manquent."
+  },
+  "texte_non_nettoye": {
+   "defaut_confirme": true,
+   "ok": true,
+   "question_exemple": "Explique la conversation.",
+   "erreur": "ValueError: text contains symbols outside the alphabet: ['E']",
+   "analyse": "le tokenizer du socle n'accepte que minuscules sans accents (alphabet 33 caracteres) ; feedback.encode_qa (utilise par feedback, distillation, boucle et run_axone_boucle) appelle encode_with_lengths sur le texte brut, sans nettoyage. Les questions predefinies AXONE (majuscules, accents) echoueraient au premier encodage. Correction attendue : normaliser le texte (minuscules, sans accents, caracteres hors alphabet remplaces) avant l'encodage, comme build_prereqs.py cote wiki."
+  },
+  "portes_zero_vrai_v6": {
+   "ecart_max_ref_vs_boucle_sans_signal": 0.0,
+   "logits_egaux_au_bit_sans_signal": true,
+   "logits_egaux_au_bit_avec_signal_et_retour": true,
+   "gates": {
+    "latent_gate_norm": 0.0,
+    "latent_gate_abs_mean": 0.0,
+    "feedback_gate_norm": 0.0,
+    "feedback_gate_abs_mean": 0.0
+   },
+   "ok": true
+  },
+  "feedback_vrai_modele": {
+   "like": {
+    "nll_before": 5.242794990539551,
+    "nll_after": 4.078190803527832,
+    "prob_before": 0.00528546329587698,
+    "prob_after": 0.01693808287382126,
+    "delta_prob": 0.011652619577944279,
+    "effect_ok": true
+   },
+   "dislike": {
+    "nll_before": 8.50513744354248,
+    "nll_after": 11.310733795166016,
+    "prob_before": 0.00020242574100848287,
+    "prob_after": 1.2240826436027419e-05,
+    "delta_prob": -0.00019018491457245545,
+    "effect_ok": true
+   },
+   "correction": {
+    "prob_before": 0.00528546329587698,
+    "prob_after": 0.01693808287382126,
+    "delta_prob": 0.011652619577944279,
+    "effect_ok": true
+   },
+   "ok": true
+  },
+  "verification_raffinage_si_erreur": {
+   "reponse_correcte_raffinee": false,
+   "appels_regen_apres_correcte": 0,
+   "reponse_fausse_detectee": true,
+   "reponse_fausse_raffinee": true,
+   "appels_regen_apres_fausse": 1,
+   "sans_signal_has_error": null,
+   "similarite_identique": true,
+   "ok": true
+  },
+  "rollback_exact": {
+   "h_init_egal_v0": true,
+   "etat_change_apres_like": true,
+   "rollback_exact": true,
+   "retour_v1_exact": true,
+   "ok": true
+  },
+  "distillation": {
+   "text_nll_before": 5.7949371337890625,
+   "text_nll_after": 3.1693902015686035,
+   "text_avant_egal_mesure_independante": true,
+   "text_ok": true,
+   "distribution_sans_logits_available": false,
+   "distribution_sans_logits_reason": "AXONE fournit une reponse texte (vocabulaire mots), pas des logits alignes sur le vocabulaire BPE 1024 de P.U.L.S.E. ; aucun fournisseur de logits enseignant n'est defini.",
+   "distribution_kl_before": 4.346977710723877,
+   "distribution_kl_after": 3.5560693740844727,
+   "distribution_ok": true,
+   "ok": true
+  },
+  "gradient_portes": {
+   "grad_latent": 0.018408136442303658,
+   "grad_feedback": 0.014687445014715195,
+   "gate_latent_apres_pas": 0.4799365997314453,
+   "gate_feedback_apres_pas": 0.4798389673233032,
+   "ok": true
+  }
+ }
+}
