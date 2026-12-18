@@ -1,0 +1,49 @@
+{
+  "note": "derive de mesures/verif_eval.json et des JSON eval_ctrl_s*.json",
+  "deltas": {
+    "0": {
+      "standard_minus_ctrl_large": -0.061220896539277536,
+      "standard_minus_ctrl_ext": -0.11550593623717531,
+      "causal_minus_ctrl_large": 0.29855825135308045,
+      "causal_minus_ctrl_ext": 0.3463594860823771,
+      "causal_minus_standard_large": 0.359779147892358,
+      "causal_minus_standard_ext": 0.4618654223195524
+    },
+    "1": {
+      "standard_minus_ctrl_large": -0.07198433079549393,
+      "standard_minus_ctrl_ext": -0.14245353855720766,
+      "causal_minus_ctrl_large": 0.2651797864390082,
+      "causal_minus_ctrl_ext": 0.29803025897753654,
+      "causal_minus_standard_large": 0.3371641172345021,
+      "causal_minus_standard_ext": 0.4404837975347442
+    },
+    "2": {
+      "standard_minus_ctrl_large": -0.07544503232817701,
+      "standard_minus_ctrl_ext": -0.140999819549412,
+      "causal_minus_ctrl_large": 0.2602662114891452,
+      "causal_minus_ctrl_ext": 0.2900630726351028,
+      "causal_minus_standard_large": 0.3357112438173222,
+      "causal_minus_standard_ext": 0.43106289218451477
+    },
+    "mean_causal_minus_ctrl_large": {
+      "mean": 0.27466808309374463,
+      "std_ddof1": 0.020834848434570227,
+      "se": 0.012029005352224174
+    },
+    "mean_causal_minus_ctrl_ext": {
+      "mean": 0.3114842725650055,
+      "std_ddof1": 0.03046439566059798,
+      "se": 0.017588627035345514
+    },
+    "mean_causal_minus_standard_large": {
+      "mean": 0.3442181696480608,
+      "std_ddof1": 0.013495767604371581,
+      "se": 0.007791785059304564
+    },
+    "mean_causal_minus_standard_ext": {
+      "mean": 0.44447070401293715,
+      "std_ddof1": 0.015783552614331415,
+      "se": 0.009112638350652864
+    }
+  }
+}

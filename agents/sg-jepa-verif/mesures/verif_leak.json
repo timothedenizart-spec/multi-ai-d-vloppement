@@ -1,0 +1,41 @@
+{
+  "commands": "python src/verif_leak.py",
+  "method": "remplacer x[t+1] par un autre token, lire max|logits[t]-logits'[t]|",
+  "cases": [
+    {
+      "text": "l'audace est merveilleuse! apprenez, pour vous confondre, qu'il y a seize ans, pour le moins, que l'homme dont vous nous parlez perit sur mer avec ses enfants et sa femme, en voulant derober leur vie aux cruelles persecutions qui ont accompagne les desordres de naples, et qui en firent exiler plusieurs nobles familles.",
+      "position": 2,
+      "token_avant": 636,
+      "token_apres": 320
+    },
+    {
+      "text": "ne vous mettez point en peine. il est en lieu dont je reponds, et tout ne depend que de moi. c'est a vous de me dire a quoi vous vous determinez, et vous pouvez choisir, ou de me donner mariane, ou de perdre votre cassette.",
+      "position": 2,
+      "token_avant": 48,
+      "token_apres": 167
+    },
+    {
+      "text": "helas! comment faut il donc faire? on me donne des coups de baton pour dire vrai, et on me veut pendre pour mentir!",
+      "position": 0,
+      "token_avant": 7,
+      "token_apres": 66
+    }
+  ],
+  "max_abs_diff_logits_t": {
+    "ctrl": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "d_mlp384": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sgjepa_gru": [
+      5.304603576660156,
+      4.972009181976318,
+      6.042933940887451
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "commands": "python src/verif_eval.py",
+  "bpc_eval": {
+    "sgjepa_gru_s0_standard": {
+      "large": {
+        "bpc": 1.807217502707696,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 1.9009594121182214,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      },
+      "val_sub256": {
+        "bpc": 1.6960915182444594,
+        "tokens": 32768
+      },
+      "published": {
+        "large": 1.807217502707696,
+        "ext": 1.9009594121182214,
+        "val_sub256": 1.6960915182444594
+      }
+    },
+    "sgjepa_gru_s0_causal": {
+      "large": {
+        "bpc": 2.166996650600054,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 2.362824834437774,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      },
+      "val_sub256": {
+        "bpc": 2.222546601741668,
+        "tokens": 32768
+      }
+    },
+    "sgjepa_gru_s0_base_only": {
+      "large": {
+        "bpc": 2.1803242507347655,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 2.3572017884552636,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      },
+      "val_sub256": {
+        "bpc": 2.2263188648876056,
+        "tokens": 32768
+      }
+    },
+    "sgjepa_gru_s1_standard": {
+      "large": {
+        "bpc": 1.801749578150302,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 1.8930765407506305,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      },
+      "published": {
+        "large": 1.801749578150302,
+        "ext": 1.8930765407506305
+      }
+    },
+    "sgjepa_gru_s1_causal": {
+      "large": {
+        "bpc": 2.138913695384804,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 2.3335603382853747,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      }
+    },
+    "sgjepa_gru_s2_standard": {
+      "large": {
+        "bpc": 1.7912266890945157,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 1.8754509909975827,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      },
+      "published": {
+        "large": 1.7912266890945157,
+        "ext": 1.8754509909975827
+      }
+    },
+    "sgjepa_gru_s2_causal": {
+      "large": {
+        "bpc": 2.126937932911838,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 2.3065138831820975,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      }
+    },
+    "ctrl_s0_standard": {
+      "large": {
+        "bpc": 1.8684383992469735,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 2.0164653483553967,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      },
+      "published": {
+        "large": 1.8684383992469735,
+        "ext": 2.0164653483553967
+      }
+    },
+    "d_mlp384_s0_standard": {
+      "large": {
+        "bpc": 1.8559307835777286,
+        "tokens": 4207,
+        "chars": 12224,
+        "phrases": 116
+      },
+      "ext": {
+        "bpc": 2.006688217808564,
+        "tokens": 10818,
+        "chars": 30618,
+        "phrases": 232
+      },
+      "published": {
+        "large": 1.8559307835777286,
+        "ext": 2.006688217808564
+      }
+    }
+  },
+  "leak_positions": {
+    "large": {
+      "positions_predites": 3212,
+      "cible_dans_meme_mot": 1463,
+      "fraction_fuite_intra_mot": 0.4554794520547945
+    },
+    "ext": {
+      "positions_predites": 8248,
+      "cible_dans_meme_mot": 3946,
+      "fraction_fuite_intra_mot": 0.47841901066925313
+    },
+    "val_sub256": {
+      "positions_predites": 24469,
+      "cible_dans_meme_mot": 11591,
+      "fraction_fuite_intra_mot": 0.4737014181208877
+    }
+  },
+  "init_gate0": {
+    "max_abs_diff_logits_init_vs_base": 0.0,
+    "gate_norm_at_init": 0.0,
+    "params": {
+      "base": 605538,
+      "encodeur_mot": 78432,
+      "encodeur_action_gravite": 48512,
+      "predicteur_GRU": 395392,
+      "pont_injection": 12384,
+      "couche": 534720,
+      "total": 1140258
+    }
+  },
+  "params": {},
+  "peak_rss_gib": 0.5775833129882812
+}
