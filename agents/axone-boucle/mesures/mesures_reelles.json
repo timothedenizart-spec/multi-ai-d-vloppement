@@ -1,0 +1,2610 @@
+{
+ "date": "2026-12-19 13:34:49",
+ "torch_version": "2.15.0+cpu",
+ "threads": 1,
+ "lr": 0.001,
+ "steps": 1,
+ "weight": 1.0,
+ "bank": {
+  "n_lessons": 305,
+  "n_train": 289,
+  "n_test": 16,
+  "leak_shared": 0,
+  "sha256": "3fdb452f31894eb037b57e97a0def588d96a02c24b033f79129e28b252b96b87"
+ },
+ "gates": [
+  {
+   "seed": 0,
+   "params_total": 684418,
+   "params_liaison": {
+    "adapter": 39648,
+    "feedback": 1792,
+    "total_liaison": 41440
+   },
+   "liaison_keys_kept_at_init": [
+    "latent.gate",
+    "latent.norm.weight",
+    "latent.norm.bias",
+    "latent.fc1.weight",
+    "latent.fc1.bias",
+    "latent.fc2.weight",
+    "latent.fc2.bias",
+    "feedback.gate",
+    "feedback.fc1.weight",
+    "feedback.fc1.bias",
+    "feedback.fc2.weight",
+    "feedback.fc2.bias"
+   ],
+   "latent_gate_norm": 0.0,
+   "feedback_gate_norm": 0.0,
+   "logits_max_abs_diff_vs_ref_v6": 0.0,
+   "logits_max_abs_diff_with_signal_feedback": 0.0,
+   "logits_bit_equal_vs_ref_v6": true,
+   "logits_bit_equal_with_signal_feedback": true
+  },
+  {
+   "seed": 1,
+   "params_total": 684418,
+   "params_liaison": {
+    "adapter": 39648,
+    "feedback": 1792,
+    "total_liaison": 41440
+   },
+   "liaison_keys_kept_at_init": [
+    "latent.gate",
+    "latent.norm.weight",
+    "latent.norm.bias",
+    "latent.fc1.weight",
+    "latent.fc1.bias",
+    "latent.fc2.weight",
+    "latent.fc2.bias",
+    "feedback.gate",
+    "feedback.fc1.weight",
+    "feedback.fc1.bias",
+    "feedback.fc2.weight",
+    "feedback.fc2.bias"
+   ],
+   "latent_gate_norm": 0.0,
+   "feedback_gate_norm": 0.0,
+   "logits_max_abs_diff_vs_ref_v6": 0.0,
+   "logits_max_abs_diff_with_signal_feedback": 0.0,
+   "logits_bit_equal_vs_ref_v6": true,
+   "logits_bit_equal_with_signal_feedback": true
+  },
+  {
+   "seed": 2,
+   "params_total": 684418,
+   "params_liaison": {
+    "adapter": 39648,
+    "feedback": 1792,
+    "total_liaison": 41440
+   },
+   "liaison_keys_kept_at_init": [
+    "latent.gate",
+    "latent.norm.weight",
+    "latent.norm.bias",
+    "latent.fc1.weight",
+    "latent.fc1.bias",
+    "latent.fc2.weight",
+    "latent.fc2.bias",
+    "feedback.gate",
+    "feedback.fc1.weight",
+    "feedback.fc1.bias",
+    "feedback.fc2.weight",
+    "feedback.fc2.bias"
+   ],
+   "latent_gate_norm": 0.0,
+   "feedback_gate_norm": 0.0,
+   "logits_max_abs_diff_vs_ref_v6": 0.0,
+   "logits_max_abs_diff_with_signal_feedback": 0.0,
+   "logits_bit_equal_vs_ref_v6": true,
+   "logits_bit_equal_with_signal_feedback": true
+  }
+ ],
+ "distillation": [
+  {
+   "seed": 0,
+   "lr": 0.001,
+   "steps": 1,
+   "weight": 1.0,
+   "n_train": 289,
+   "n_test": 16,
+   "train_mean_nll_before": 4.532835946363561,
+   "train_mean_nll_after": 2.672966568115261,
+   "train_delta_nll": -1.8598693782483005,
+   "test_mean_nll_before": 4.750542849302292,
+   "test_mean_nll_after": 3.900977686047554,
+   "test_delta_nll": -0.8495651632547379,
+   "lessons_improved": 289,
+   "lessons_total": 289,
+   "lesson_delta_mean": -0.3713048500585721,
+   "lesson_delta_min": -0.6355481147766113,
+   "lesson_delta_max": -0.12500715255737305,
+   "gates_after": {
+    "latent_gate_norm": 0.0,
+    "latent_gate_abs_mean": 0.0,
+    "feedback_gate_norm": 0.0,
+    "feedback_gate_abs_mean": 0.0
+   },
+   "distribution_variant": {
+    "mode": "distribution",
+    "available": false,
+    "reason": "AXONE fournit une reponse texte (vocabulaire mots), pas des logits alignes sur le vocabulaire BPE 1024 de P.U.L.S.E. ; aucun fournisseur de logits enseignant n'est defini."
+   },
+   "seconds": 114.37,
+   "rss_go": 0.3768
+  },
+  {
+   "seed": 1,
+   "lr": 0.001,
+   "steps": 1,
+   "weight": 1.0,
+   "n_train": 289,
+   "n_test": 16,
+   "train_mean_nll_before": 4.595390719113466,
+   "train_mean_nll_after": 2.6804254690256086,
+   "train_delta_nll": -1.9149652500878571,
+   "test_mean_nll_before": 4.840915530920029,
+   "test_mean_nll_after": 3.93093578517437,
+   "test_delta_nll": -0.9099797457456589,
+   "lessons_improved": 289,
+   "lessons_total": 289,
+   "lesson_delta_mean": -0.37715390314280367,
+   "lesson_delta_min": -0.6443469524383545,
+   "lesson_delta_max": -0.1197587251663208,
+   "gates_after": {
+    "latent_gate_norm": 0.0,
+    "latent_gate_abs_mean": 0.0,
+    "feedback_gate_norm": 0.0,
+    "feedback_gate_abs_mean": 0.0
+   },
+   "distribution_variant": {
+    "mode": "distribution",
+    "available": false,
+    "reason": "AXONE fournit une reponse texte (vocabulaire mots), pas des logits alignes sur le vocabulaire BPE 1024 de P.U.L.S.E. ; aucun fournisseur de logits enseignant n'est defini."
+   },
+   "seconds": 111.59,
+   "rss_go": 0.3897
+  },
+  {
+   "seed": 2,
+   "lr": 0.001,
+   "steps": 1,
+   "weight": 1.0,
+   "n_train": 289,
+   "n_test": 16,
+   "train_mean_nll_before": 4.489613524770242,
+   "train_mean_nll_after": 2.678040498680722,
+   "train_delta_nll": -1.81157302608952,
+   "test_mean_nll_before": 4.78629444539547,
+   "test_mean_nll_after": 3.9705740660429,
+   "test_delta_nll": -0.8157203793525696,
+   "lessons_improved": 289,
+   "lessons_total": 289,
+   "lesson_delta_mean": -0.3752616596469417,
+   "lesson_delta_min": -0.6828196048736572,
+   "lesson_delta_max": -0.12306690216064453,
+   "gates_after": {
+    "latent_gate_norm": 0.0,
+    "latent_gate_abs_mean": 0.0,
+    "feedback_gate_norm": 0.0,
+    "feedback_gate_abs_mean": 0.0
+   },
+   "distribution_variant": {
+    "mode": "distribution",
+    "available": false,
+    "reason": "AXONE fournit une reponse texte (vocabulaire mots), pas des logits alignes sur le vocabulaire BPE 1024 de P.U.L.S.E. ; aucun fournisseur de logits enseignant n'est defini."
+   },
+   "seconds": 111.77,
+   "rss_go": 0.3911
+  }
+ ],
+ "like_dislike": [
+  {
+   "seed": 0,
+   "like": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.00966383564809803,
+    "prob_after_mean": 0.017492396757006645,
+    "delta_prob_mean": 0.007828561108908616,
+    "delta_prob_min": 0.0031635446939617395,
+    "delta_prob_max": 0.014445338398218155,
+    "nll_before_mean": 4.750542849302292,
+    "nll_after_mean": 4.13738526403904,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.484949588775635,
+      "nll_after": 3.8507277965545654,
+      "prob_before": 0.0112774558365345,
+      "prob_after": 0.021264255046844482,
+      "delta_prob": 0.009986799210309982,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.111138820648193,
+      "nll_after": 4.287879943847656,
+      "prob_before": 0.006029212847352028,
+      "prob_after": 0.013734010979533195,
+      "delta_prob": 0.007704798132181168,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.9459228515625,
+      "nll_after": 3.3879246711730957,
+      "prob_before": 0.019333366304636,
+      "prob_after": 0.033778704702854156,
+      "delta_prob": 0.014445338398218155,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 4.919853687286377,
+      "nll_after": 4.284135818481445,
+      "prob_before": 0.007300199009478092,
+      "prob_after": 0.013785529881715775,
+      "delta_prob": 0.006485330872237682,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.564821720123291,
+      "nll_after": 4.867679119110107,
+      "prob_before": 0.003830263391137123,
+      "prob_after": 0.007691194768995047,
+      "delta_prob": 0.0038609313778579235,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 4.802493572235107,
+      "nll_after": 4.195272445678711,
+      "prob_before": 0.00820925086736679,
+      "prob_after": 0.015066636726260185,
+      "delta_prob": 0.0068573858588933945,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 4.795928478240967,
+      "nll_after": 4.226733207702637,
+      "prob_before": 0.008263323456048965,
+      "prob_after": 0.01460000779479742,
+      "delta_prob": 0.006336684338748455,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.653782367706299,
+      "nll_after": 5.010468006134033,
+      "prob_before": 0.0035042373929172754,
+      "prob_after": 0.006667782086879015,
+      "delta_prob": 0.0031635446939617395,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.512242317199707,
+      "nll_after": 4.861948013305664,
+      "prob_before": 0.004037044942378998,
+      "prob_after": 0.007735400460660458,
+      "delta_prob": 0.00369835551828146,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.248764991760254,
+      "nll_after": 3.7102086544036865,
+      "prob_before": 0.01428186148405075,
+      "prob_after": 0.024472415447235107,
+      "delta_prob": 0.010190553963184357,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5180463790893555,
+      "nll_after": 3.942628860473633,
+      "prob_before": 0.010910317301750183,
+      "prob_after": 0.019397154450416565,
+      "delta_prob": 0.008486837148666382,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.793980121612549,
+      "nll_after": 4.149476528167725,
+      "prob_before": 0.008279439061880112,
+      "prob_after": 0.01577267050743103,
+      "delta_prob": 0.007493231445550919,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.294414043426514,
+      "nll_after": 3.7452690601348877,
+      "prob_before": 0.013644564896821976,
+      "prob_after": 0.023629270493984222,
+      "delta_prob": 0.009984705597162247,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.372621536254883,
+      "nll_after": 3.8538570404052734,
+      "prob_before": 0.012618117965757847,
+      "prob_after": 0.021197818219661713,
+      "delta_prob": 0.008579700253903866,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.756760597229004,
+      "nll_after": 4.144224166870117,
+      "prob_before": 0.008593401871621609,
+      "prob_after": 0.015855733305215836,
+      "delta_prob": 0.007262331433594227,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.232964515686035,
+      "nll_after": 3.6797308921813965,
+      "prob_before": 0.014509313739836216,
+      "prob_after": 0.025229763239622116,
+      "delta_prob": 0.0107204494997859,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.54
+   },
+   "dislike": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.00966383564809803,
+    "prob_after_mean": 0.004978799406671897,
+    "delta_prob_mean": -0.004685036241426133,
+    "delta_prob_min": -0.00991089642047882,
+    "delta_prob_max": -0.001715594669803977,
+    "nll_before_mean": 4.750542849302292,
+    "nll_after_mean": 5.42630922794342,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.484949588775635,
+      "nll_after": 5.21464729309082,
+      "prob_before": 0.0112774558365345,
+      "prob_after": 0.005436350591480732,
+      "delta_prob": -0.005841105245053768,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.111138820648193,
+      "nll_after": 6.000682353973389,
+      "prob_before": 0.006029212847352028,
+      "prob_after": 0.0024770614691078663,
+      "delta_prob": -0.0035521513782441616,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.9459228515625,
+      "nll_after": 4.664658069610596,
+      "prob_before": 0.019333366304636,
+      "prob_after": 0.00942246988415718,
+      "delta_prob": -0.00991089642047882,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 4.919853687286377,
+      "nll_after": 5.605442523956299,
+      "prob_before": 0.007300199009478092,
+      "prob_after": 0.003677792614325881,
+      "delta_prob": -0.003622406395152211,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.564821720123291,
+      "nll_after": 6.303961753845215,
+      "prob_before": 0.003830263391137123,
+      "prob_after": 0.0018290441948920488,
+      "delta_prob": -0.0020012191962450743,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 4.802493572235107,
+      "nll_after": 5.455849647521973,
+      "prob_before": 0.00820925086736679,
+      "prob_after": 0.004271246027201414,
+      "delta_prob": -0.003938004840165377,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 4.795928478240967,
+      "nll_after": 5.4234113693237305,
+      "prob_before": 0.008263323456048965,
+      "prob_after": 0.004412069916725159,
+      "delta_prob": -0.0038512535393238068,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.653782367706299,
+      "nll_after": 6.326298236846924,
+      "prob_before": 0.0035042373929172754,
+      "prob_after": 0.0017886427231132984,
+      "delta_prob": -0.001715594669803977,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.512242317199707,
+      "nll_after": 6.198493003845215,
+      "prob_before": 0.004037044942378998,
+      "prob_after": 0.0020324913784861565,
+      "delta_prob": -0.0020045535638928413,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.248764991760254,
+      "nll_after": 4.856934070587158,
+      "prob_before": 0.01428186148405075,
+      "prob_after": 0.0077742827124893665,
+      "delta_prob": -0.006507578771561384,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5180463790893555,
+      "nll_after": 5.138304710388184,
+      "prob_before": 0.010910317301750183,
+      "prob_after": 0.00586762884631753,
+      "delta_prob": -0.005042688455432653,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.793980121612549,
+      "nll_after": 5.481893062591553,
+      "prob_before": 0.008279439061880112,
+      "prob_after": 0.004161444492638111,
+      "delta_prob": -0.004117994569242001,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.294414043426514,
+      "nll_after": 4.936776161193848,
+      "prob_before": 0.013644564896821976,
+      "prob_after": 0.007177700754255056,
+      "delta_prob": -0.006466864142566919,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.372621536254883,
+      "nll_after": 4.942795276641846,
+      "prob_before": 0.012618117965757847,
+      "prob_after": 0.0071346270851790905,
+      "delta_prob": -0.005483490880578756,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.756760597229004,
+      "nll_after": 5.404446125030518,
+      "prob_before": 0.008593401871621609,
+      "prob_after": 0.004496544133871794,
+      "delta_prob": -0.004096857737749815,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.232964515686035,
+      "nll_after": 4.866353988647461,
+      "prob_before": 0.014509313739836216,
+      "prob_after": 0.007701393682509661,
+      "delta_prob": -0.006807920057326555,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.52
+   },
+   "correction": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.00966383564809803,
+    "prob_after_mean": 0.017492396757006645,
+    "delta_prob_mean": 0.007828561108908616,
+    "delta_prob_min": 0.0031635446939617395,
+    "delta_prob_max": 0.014445338398218155,
+    "nll_before_mean": 4.750542849302292,
+    "nll_after_mean": 4.13738526403904,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.484949588775635,
+      "nll_after": 3.8507277965545654,
+      "prob_before": 0.0112774558365345,
+      "prob_after": 0.021264255046844482,
+      "delta_prob": 0.009986799210309982,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.111138820648193,
+      "nll_after": 4.287879943847656,
+      "prob_before": 0.006029212847352028,
+      "prob_after": 0.013734010979533195,
+      "delta_prob": 0.007704798132181168,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.9459228515625,
+      "nll_after": 3.3879246711730957,
+      "prob_before": 0.019333366304636,
+      "prob_after": 0.033778704702854156,
+      "delta_prob": 0.014445338398218155,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 4.919853687286377,
+      "nll_after": 4.284135818481445,
+      "prob_before": 0.007300199009478092,
+      "prob_after": 0.013785529881715775,
+      "delta_prob": 0.006485330872237682,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.564821720123291,
+      "nll_after": 4.867679119110107,
+      "prob_before": 0.003830263391137123,
+      "prob_after": 0.007691194768995047,
+      "delta_prob": 0.0038609313778579235,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 4.802493572235107,
+      "nll_after": 4.195272445678711,
+      "prob_before": 0.00820925086736679,
+      "prob_after": 0.015066636726260185,
+      "delta_prob": 0.0068573858588933945,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 4.795928478240967,
+      "nll_after": 4.226733207702637,
+      "prob_before": 0.008263323456048965,
+      "prob_after": 0.01460000779479742,
+      "delta_prob": 0.006336684338748455,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.653782367706299,
+      "nll_after": 5.010468006134033,
+      "prob_before": 0.0035042373929172754,
+      "prob_after": 0.006667782086879015,
+      "delta_prob": 0.0031635446939617395,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.512242317199707,
+      "nll_after": 4.861948013305664,
+      "prob_before": 0.004037044942378998,
+      "prob_after": 0.007735400460660458,
+      "delta_prob": 0.00369835551828146,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.248764991760254,
+      "nll_after": 3.7102086544036865,
+      "prob_before": 0.01428186148405075,
+      "prob_after": 0.024472415447235107,
+      "delta_prob": 0.010190553963184357,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5180463790893555,
+      "nll_after": 3.942628860473633,
+      "prob_before": 0.010910317301750183,
+      "prob_after": 0.019397154450416565,
+      "delta_prob": 0.008486837148666382,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.793980121612549,
+      "nll_after": 4.149476528167725,
+      "prob_before": 0.008279439061880112,
+      "prob_after": 0.01577267050743103,
+      "delta_prob": 0.007493231445550919,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.294414043426514,
+      "nll_after": 3.7452690601348877,
+      "prob_before": 0.013644564896821976,
+      "prob_after": 0.023629270493984222,
+      "delta_prob": 0.009984705597162247,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.372621536254883,
+      "nll_after": 3.8538570404052734,
+      "prob_before": 0.012618117965757847,
+      "prob_after": 0.021197818219661713,
+      "delta_prob": 0.008579700253903866,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.756760597229004,
+      "nll_after": 4.144224166870117,
+      "prob_before": 0.008593401871621609,
+      "prob_after": 0.015855733305215836,
+      "delta_prob": 0.007262331433594227,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.232964515686035,
+      "nll_after": 3.6797308921813965,
+      "prob_before": 0.014509313739836216,
+      "prob_after": 0.025229763239622116,
+      "delta_prob": 0.0107204494997859,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.52
+   }
+  },
+  {
+   "seed": 1,
+   "like": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.008940274477936327,
+    "prob_after_mean": 0.016610878170467913,
+    "delta_prob_mean": 0.007670603692531586,
+    "delta_prob_min": 0.0030754050239920616,
+    "delta_prob_max": 0.013845404610037804,
+    "nll_before_mean": 4.840915530920029,
+    "nll_after_mean": 4.196437552571297,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.4560418128967285,
+      "nll_after": 3.8663718700408936,
+      "prob_before": 0.01160821970552206,
+      "prob_after": 0.02093418315052986,
+      "delta_prob": 0.009325963445007801,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.005212306976318,
+      "nll_after": 4.181828022003174,
+      "prob_before": 0.006702918093651533,
+      "prob_after": 0.015270567499101162,
+      "delta_prob": 0.008567649405449629,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.9821877479553223,
+      "nll_after": 3.426816463470459,
+      "prob_before": 0.018644804134964943,
+      "prob_after": 0.03249020874500275,
+      "delta_prob": 0.013845404610037804,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 5.157637119293213,
+      "nll_after": 4.467081069946289,
+      "prob_before": 0.00575528247281909,
+      "prob_after": 0.011480778455734253,
+      "delta_prob": 0.005725495982915163,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.798083782196045,
+      "nll_after": 5.021369934082031,
+      "prob_before": 0.003033361630514264,
+      "prob_after": 0.006595484912395477,
+      "delta_prob": 0.003562123281881213,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 4.945291042327881,
+      "nll_after": 4.290328025817871,
+      "prob_before": 0.007116843014955521,
+      "prob_after": 0.013700430281460285,
+      "delta_prob": 0.0065835872665047646,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 4.945716381072998,
+      "nll_after": 4.3244757652282715,
+      "prob_before": 0.007113816682249308,
+      "prob_after": 0.013240489177405834,
+      "delta_prob": 0.0061266724951565266,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.774501323699951,
+      "nll_after": 5.0862507820129395,
+      "prob_before": 0.003105746116489172,
+      "prob_after": 0.006181151140481234,
+      "delta_prob": 0.0030754050239920616,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.5696210861206055,
+      "nll_after": 4.890928268432617,
+      "prob_before": 0.003811924485489726,
+      "prob_after": 0.007514443714171648,
+      "delta_prob": 0.003702519228681922,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.219366073608398,
+      "nll_after": 3.680704116821289,
+      "prob_before": 0.014707964845001698,
+      "prob_after": 0.02520522102713585,
+      "delta_prob": 0.010497256182134151,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5694732666015625,
+      "nll_after": 3.972719669342041,
+      "prob_before": 0.010363416746258736,
+      "prob_after": 0.01882217265665531,
+      "delta_prob": 0.008458755910396576,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.89213228225708,
+      "nll_after": 4.193620204925537,
+      "prob_before": 0.007505401968955994,
+      "prob_after": 0.015091551467776299,
+      "delta_prob": 0.007586149498820305,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.41958475112915,
+      "nll_after": 3.8519320487976074,
+      "prob_before": 0.012039230205118656,
+      "prob_after": 0.02123866230249405,
+      "delta_prob": 0.009199432097375393,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.689334869384766,
+      "nll_after": 4.1144914627075195,
+      "prob_before": 0.009192798286676407,
+      "prob_after": 0.01633424498140812,
+      "delta_prob": 0.007141446694731712,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.720038890838623,
+      "nll_after": 4.066559791564941,
+      "prob_before": 0.008914832025766373,
+      "prob_after": 0.017136240378022194,
+      "delta_prob": 0.008221408352255821,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.310425758361816,
+      "nll_after": 3.7075233459472656,
+      "prob_before": 0.01342783123254776,
+      "prob_after": 0.024538220837712288,
+      "delta_prob": 0.011110389605164528,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.53
+   },
+   "dislike": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.008940274477936327,
+    "prob_after_mean": 0.00451605338457739,
+    "delta_prob_mean": -0.004424221093358938,
+    "delta_prob_min": -0.009600208140909672,
+    "delta_prob_max": -0.0015548274386674166,
+    "nll_before_mean": 4.840915530920029,
+    "nll_after_mean": 5.538893163204193,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.4560418128967285,
+      "nll_after": 5.14401388168335,
+      "prob_before": 0.01160821970552206,
+      "prob_after": 0.005834224633872509,
+      "delta_prob": -0.005773995071649551,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.005212306976318,
+      "nll_after": 5.9377055168151855,
+      "prob_before": 0.006702918093651533,
+      "prob_after": 0.0026380757335573435,
+      "delta_prob": -0.00406484236009419,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.9821877479553223,
+      "nll_after": 4.705587863922119,
+      "prob_before": 0.018644804134964943,
+      "prob_after": 0.009044595994055271,
+      "delta_prob": -0.009600208140909672,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 5.157637119293213,
+      "nll_after": 5.876095294952393,
+      "prob_before": 0.00575528247281909,
+      "prob_after": 0.0028057193849235773,
+      "delta_prob": -0.0029495630878955126,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.798083782196045,
+      "nll_after": 6.585701942443848,
+      "prob_before": 0.003033361630514264,
+      "prob_after": 0.0013799583539366722,
+      "delta_prob": -0.001653403276577592,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 4.945291042327881,
+      "nll_after": 5.636050224304199,
+      "prob_before": 0.007116843014955521,
+      "prob_after": 0.0035669291391968727,
+      "delta_prob": -0.003549913875758648,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 4.945716381072998,
+      "nll_after": 5.608541965484619,
+      "prob_before": 0.007113816682249308,
+      "prob_after": 0.003666411153972149,
+      "delta_prob": -0.0034474055282771587,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.774501323699951,
+      "nll_after": 6.468907833099365,
+      "prob_before": 0.003105746116489172,
+      "prob_after": 0.0015509186778217554,
+      "delta_prob": -0.0015548274386674166,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.5696210861206055,
+      "nll_after": 6.263115882873535,
+      "prob_before": 0.003811924485489726,
+      "prob_after": 0.0019052998395636678,
+      "delta_prob": -0.0019066246459260583,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.219366073608398,
+      "nll_after": 4.819729328155518,
+      "prob_before": 0.014707964845001698,
+      "prob_after": 0.008068971335887909,
+      "delta_prob": -0.006638993509113789,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5694732666015625,
+      "nll_after": 5.215326309204102,
+      "prob_before": 0.010363416746258736,
+      "prob_after": 0.0054326606914401054,
+      "delta_prob": -0.00493075605481863,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.89213228225708,
+      "nll_after": 5.616794586181641,
+      "prob_before": 0.007505401968955994,
+      "prob_after": 0.003636278212070465,
+      "delta_prob": -0.0038691237568855286,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.41958475112915,
+      "nll_after": 5.055203437805176,
+      "prob_before": 0.012039230205118656,
+      "prob_after": 0.006376069504767656,
+      "delta_prob": -0.005663160700351,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.689334869384766,
+      "nll_after": 5.31687593460083,
+      "prob_before": 0.009192798286676407,
+      "prob_after": 0.004908062983304262,
+      "delta_prob": -0.004284735303372145,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.720038890838623,
+      "nll_after": 5.400522232055664,
+      "prob_before": 0.008914832025766373,
+      "prob_after": 0.004514222964644432,
+      "delta_prob": -0.004400609061121941,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.310425758361816,
+      "nll_after": 4.972118377685547,
+      "prob_before": 0.01342783123254776,
+      "prob_after": 0.006928455550223589,
+      "delta_prob": -0.006499375682324171,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.53
+   },
+   "correction": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.008940274477936327,
+    "prob_after_mean": 0.016610878170467913,
+    "delta_prob_mean": 0.007670603692531586,
+    "delta_prob_min": 0.0030754050239920616,
+    "delta_prob_max": 0.013845404610037804,
+    "nll_before_mean": 4.840915530920029,
+    "nll_after_mean": 4.196437552571297,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.4560418128967285,
+      "nll_after": 3.8663718700408936,
+      "prob_before": 0.01160821970552206,
+      "prob_after": 0.02093418315052986,
+      "delta_prob": 0.009325963445007801,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.005212306976318,
+      "nll_after": 4.181828022003174,
+      "prob_before": 0.006702918093651533,
+      "prob_after": 0.015270567499101162,
+      "delta_prob": 0.008567649405449629,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.9821877479553223,
+      "nll_after": 3.426816463470459,
+      "prob_before": 0.018644804134964943,
+      "prob_after": 0.03249020874500275,
+      "delta_prob": 0.013845404610037804,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 5.157637119293213,
+      "nll_after": 4.467081069946289,
+      "prob_before": 0.00575528247281909,
+      "prob_after": 0.011480778455734253,
+      "delta_prob": 0.005725495982915163,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.798083782196045,
+      "nll_after": 5.021369934082031,
+      "prob_before": 0.003033361630514264,
+      "prob_after": 0.006595484912395477,
+      "delta_prob": 0.003562123281881213,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 4.945291042327881,
+      "nll_after": 4.290328025817871,
+      "prob_before": 0.007116843014955521,
+      "prob_after": 0.013700430281460285,
+      "delta_prob": 0.0065835872665047646,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 4.945716381072998,
+      "nll_after": 4.3244757652282715,
+      "prob_before": 0.007113816682249308,
+      "prob_after": 0.013240489177405834,
+      "delta_prob": 0.0061266724951565266,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.774501323699951,
+      "nll_after": 5.0862507820129395,
+      "prob_before": 0.003105746116489172,
+      "prob_after": 0.006181151140481234,
+      "delta_prob": 0.0030754050239920616,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.5696210861206055,
+      "nll_after": 4.890928268432617,
+      "prob_before": 0.003811924485489726,
+      "prob_after": 0.007514443714171648,
+      "delta_prob": 0.003702519228681922,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.219366073608398,
+      "nll_after": 3.680704116821289,
+      "prob_before": 0.014707964845001698,
+      "prob_after": 0.02520522102713585,
+      "delta_prob": 0.010497256182134151,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5694732666015625,
+      "nll_after": 3.972719669342041,
+      "prob_before": 0.010363416746258736,
+      "prob_after": 0.01882217265665531,
+      "delta_prob": 0.008458755910396576,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.89213228225708,
+      "nll_after": 4.193620204925537,
+      "prob_before": 0.007505401968955994,
+      "prob_after": 0.015091551467776299,
+      "delta_prob": 0.007586149498820305,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.41958475112915,
+      "nll_after": 3.8519320487976074,
+      "prob_before": 0.012039230205118656,
+      "prob_after": 0.02123866230249405,
+      "delta_prob": 0.009199432097375393,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.689334869384766,
+      "nll_after": 4.1144914627075195,
+      "prob_before": 0.009192798286676407,
+      "prob_after": 0.01633424498140812,
+      "delta_prob": 0.007141446694731712,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.720038890838623,
+      "nll_after": 4.066559791564941,
+      "prob_before": 0.008914832025766373,
+      "prob_after": 0.017136240378022194,
+      "delta_prob": 0.008221408352255821,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.310425758361816,
+      "nll_after": 3.7075233459472656,
+      "prob_before": 0.01342783123254776,
+      "prob_after": 0.024538220837712288,
+      "delta_prob": 0.011110389605164528,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.54
+   }
+  },
+  {
+   "seed": 2,
+   "like": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.00931435395614244,
+    "prob_after_mean": 0.017295349069172516,
+    "delta_prob_mean": 0.007980995113030076,
+    "delta_prob_min": 0.0035386409144848585,
+    "delta_prob_max": 0.014769257977604866,
+    "nll_before_mean": 4.78629444539547,
+    "nll_after_mean": 4.14427287876606,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.352005481719971,
+      "nll_after": 3.718534469604492,
+      "prob_before": 0.012880953960120678,
+      "prob_after": 0.024269510060548782,
+      "delta_prob": 0.011388556100428104,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.035708904266357,
+      "nll_after": 4.183311462402344,
+      "prob_before": 0.006501587573438883,
+      "prob_after": 0.015247930772602558,
+      "delta_prob": 0.008746343199163675,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.949284791946411,
+      "nll_after": 3.3802855014801025,
+      "prob_before": 0.019268477335572243,
+      "prob_after": 0.03403773531317711,
+      "delta_prob": 0.014769257977604866,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 4.955200672149658,
+      "nll_after": 4.273900985717773,
+      "prob_before": 0.007046665996313095,
+      "prob_after": 0.013927347026765347,
+      "delta_prob": 0.0068806810304522514,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.775139808654785,
+      "nll_after": 5.014281272888184,
+      "prob_before": 0.0031037635635584593,
+      "prob_after": 0.006642404478043318,
+      "delta_prob": 0.0035386409144848585,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 5.034416675567627,
+      "nll_after": 4.366044521331787,
+      "prob_before": 0.006509994622319937,
+      "prob_after": 0.012701380997896194,
+      "delta_prob": 0.006191386375576258,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 5.003301620483398,
+      "nll_after": 4.402677536010742,
+      "prob_before": 0.006715737748891115,
+      "prob_after": 0.01224451046437025,
+      "delta_prob": 0.0055287727154791355,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.6049370765686035,
+      "nll_after": 4.916914939880371,
+      "prob_before": 0.003679651999846101,
+      "prob_after": 0.007321683689951897,
+      "delta_prob": 0.003642031690105796,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.295976161956787,
+      "nll_after": 4.619258403778076,
+      "prob_before": 0.005011719651520252,
+      "prob_after": 0.009860105812549591,
+      "delta_prob": 0.004848386161029339,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.261849403381348,
+      "nll_after": 3.7238080501556396,
+      "prob_before": 0.014096208848059177,
+      "prob_after": 0.024141859263181686,
+      "delta_prob": 0.010045650415122509,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5128173828125,
+      "nll_after": 3.9196584224700928,
+      "prob_before": 0.010967517271637917,
+      "prob_after": 0.019847873598337173,
+      "delta_prob": 0.008880356326699257,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.781147480010986,
+      "nll_after": 4.098082065582275,
+      "prob_before": 0.008386370725929737,
+      "prob_after": 0.01660449057817459,
+      "delta_prob": 0.008218119852244854,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.3510870933532715,
+      "nll_after": 3.804629325866699,
+      "prob_before": 0.012892789207398891,
+      "prob_after": 0.022267449647188187,
+      "delta_prob": 0.009374660439789295,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.599690914154053,
+      "nll_after": 4.028935432434082,
+      "prob_before": 0.010054943151772022,
+      "prob_after": 0.017793262377381325,
+      "delta_prob": 0.0077383192256093025,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.736071586608887,
+      "nll_after": 4.0870795249938965,
+      "prob_before": 0.00877304282039404,
+      "prob_after": 0.016788192093372345,
+      "delta_prob": 0.008015149272978306,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.332076072692871,
+      "nll_after": 3.7709641456604004,
+      "prob_before": 0.0131402388215065,
+      "prob_after": 0.02302984893321991,
+      "delta_prob": 0.00988961011171341,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.53
+   },
+   "dislike": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.00931435395614244,
+    "prob_after_mean": 0.004664982028771192,
+    "delta_prob_mean": -0.004649371927371249,
+    "delta_prob_min": -0.009998845867812634,
+    "delta_prob_max": -0.0016708720941096544,
+    "nll_before_mean": 4.78629444539547,
+    "nll_after_mean": 5.49155330657959,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.352005481719971,
+      "nll_after": 5.10758638381958,
+      "prob_before": 0.012880953960120678,
+      "prob_after": 0.006050669122487307,
+      "delta_prob": -0.006830284837633371,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.035708904266357,
+      "nll_after": 5.967957496643066,
+      "prob_before": 0.006501587573438883,
+      "prob_after": 0.0025594637263566256,
+      "delta_prob": -0.003942123847082257,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.949284791946411,
+      "nll_after": 4.68101167678833,
+      "prob_before": 0.019268477335572243,
+      "prob_after": 0.00926963146775961,
+      "delta_prob": -0.009998845867812634,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 4.955200672149658,
+      "nll_after": 5.678711891174316,
+      "prob_before": 0.007046665996313095,
+      "prob_after": 0.0034179582726210356,
+      "delta_prob": -0.0036287077236920595,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.775139808654785,
+      "nll_after": 6.548060894012451,
+      "prob_before": 0.0031037635635584593,
+      "prob_after": 0.0014328914694488049,
+      "delta_prob": -0.0016708720941096544,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 5.034416675567627,
+      "nll_after": 5.738116264343262,
+      "prob_before": 0.006509994622319937,
+      "prob_after": 0.0032208296470344067,
+      "delta_prob": -0.00328916497528553,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 5.003301620483398,
+      "nll_after": 5.664858341217041,
+      "prob_before": 0.006715737748891115,
+      "prob_after": 0.003465638728812337,
+      "delta_prob": -0.0032500990200787783,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.6049370765686035,
+      "nll_after": 6.307270050048828,
+      "prob_before": 0.003679651999846101,
+      "prob_after": 0.0018230031710118055,
+      "delta_prob": -0.0018566488288342953,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.295976161956787,
+      "nll_after": 6.012386322021484,
+      "prob_before": 0.005011719651520252,
+      "prob_after": 0.0024482388980686665,
+      "delta_prob": -0.0025634807534515858,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.261849403381348,
+      "nll_after": 4.871591567993164,
+      "prob_before": 0.014096208848059177,
+      "prob_after": 0.007661162409931421,
+      "delta_prob": -0.006435046438127756,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5128173828125,
+      "nll_after": 5.159260272979736,
+      "prob_before": 0.010967517271637917,
+      "prob_after": 0.0057459487579762936,
+      "delta_prob": -0.005221568513661623,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.781147480010986,
+      "nll_after": 5.521656036376953,
+      "prob_before": 0.008386370725929737,
+      "prob_after": 0.0039992197416722775,
+      "delta_prob": -0.00438715098425746,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.3510870933532715,
+      "nll_after": 5.006347179412842,
+      "prob_before": 0.012892789207398891,
+      "prob_after": 0.006695315707474947,
+      "delta_prob": -0.0061974734999239445,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.599690914154053,
+      "nll_after": 5.2020158767700195,
+      "prob_before": 0.010054943151772022,
+      "prob_after": 0.0055054547265172005,
+      "delta_prob": -0.004549488425254822,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.736071586608887,
+      "nll_after": 5.43166446685791,
+      "prob_before": 0.00877304282039404,
+      "prob_after": 0.0043758065439760685,
+      "delta_prob": -0.004397236276417971,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.332076072692871,
+      "nll_after": 4.966358184814453,
+      "prob_before": 0.0131402388215065,
+      "prob_after": 0.006968480069190264,
+      "delta_prob": -0.0061717587523162365,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.54
+   },
+   "correction": {
+    "n": 16,
+    "lr": 0.001,
+    "steps": 1,
+    "weight": 1.0,
+    "prob_before_mean": 0.00931435395614244,
+    "prob_after_mean": 0.017295349069172516,
+    "delta_prob_mean": 0.007980995113030076,
+    "delta_prob_min": 0.0035386409144848585,
+    "delta_prob_max": 0.014769257977604866,
+    "nll_before_mean": 4.78629444539547,
+    "nll_after_mean": 4.14427287876606,
+    "effect_ok_count": 16,
+    "effect_ok_rate": 1.0,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "nll_before": 4.352005481719971,
+      "nll_after": 3.718534469604492,
+      "prob_before": 0.012880953960120678,
+      "prob_after": 0.024269510060548782,
+      "delta_prob": 0.011388556100428104,
+      "effect_ok": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "nll_before": 5.035708904266357,
+      "nll_after": 4.183311462402344,
+      "prob_before": 0.006501587573438883,
+      "prob_after": 0.015247930772602558,
+      "delta_prob": 0.008746343199163675,
+      "effect_ok": true
+     },
+     {
+      "question": "Au revoir.",
+      "nll_before": 3.949284791946411,
+      "nll_after": 3.3802855014801025,
+      "prob_before": 0.019268477335572243,
+      "prob_after": 0.03403773531317711,
+      "delta_prob": 0.014769257977604866,
+      "effect_ok": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "nll_before": 4.955200672149658,
+      "nll_after": 4.273900985717773,
+      "prob_before": 0.007046665996313095,
+      "prob_after": 0.013927347026765347,
+      "delta_prob": 0.0068806810304522514,
+      "effect_ok": true
+     },
+     {
+      "question": "Aide-moi.",
+      "nll_before": 5.775139808654785,
+      "nll_after": 5.014281272888184,
+      "prob_before": 0.0031037635635584593,
+      "prob_after": 0.006642404478043318,
+      "delta_prob": 0.0035386409144848585,
+      "effect_ok": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "nll_before": 5.034416675567627,
+      "nll_after": 4.366044521331787,
+      "prob_before": 0.006509994622319937,
+      "prob_after": 0.012701380997896194,
+      "delta_prob": 0.006191386375576258,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "nll_before": 5.003301620483398,
+      "nll_after": 4.402677536010742,
+      "prob_before": 0.006715737748891115,
+      "prob_after": 0.01224451046437025,
+      "delta_prob": 0.0055287727154791355,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "nll_before": 5.6049370765686035,
+      "nll_after": 4.916914939880371,
+      "prob_before": 0.003679651999846101,
+      "prob_after": 0.007321683689951897,
+      "delta_prob": 0.003642031690105796,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "nll_before": 5.295976161956787,
+      "nll_after": 4.619258403778076,
+      "prob_before": 0.005011719651520252,
+      "prob_after": 0.009860105812549591,
+      "delta_prob": 0.004848386161029339,
+      "effect_ok": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "nll_before": 4.261849403381348,
+      "nll_after": 3.7238080501556396,
+      "prob_before": 0.014096208848059177,
+      "prob_after": 0.024141859263181686,
+      "delta_prob": 0.010045650415122509,
+      "effect_ok": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "nll_before": 4.5128173828125,
+      "nll_after": 3.9196584224700928,
+      "prob_before": 0.010967517271637917,
+      "prob_after": 0.019847873598337173,
+      "delta_prob": 0.008880356326699257,
+      "effect_ok": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "nll_before": 4.781147480010986,
+      "nll_after": 4.098082065582275,
+      "prob_before": 0.008386370725929737,
+      "prob_after": 0.01660449057817459,
+      "delta_prob": 0.008218119852244854,
+      "effect_ok": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "nll_before": 4.3510870933532715,
+      "nll_after": 3.804629325866699,
+      "prob_before": 0.012892789207398891,
+      "prob_after": 0.022267449647188187,
+      "delta_prob": 0.009374660439789295,
+      "effect_ok": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "nll_before": 4.599690914154053,
+      "nll_after": 4.028935432434082,
+      "prob_before": 0.010054943151772022,
+      "prob_after": 0.017793262377381325,
+      "delta_prob": 0.0077383192256093025,
+      "effect_ok": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "nll_before": 4.736071586608887,
+      "nll_after": 4.0870795249938965,
+      "prob_before": 0.00877304282039404,
+      "prob_after": 0.016788192093372345,
+      "delta_prob": 0.008015149272978306,
+      "effect_ok": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "nll_before": 4.332076072692871,
+      "nll_after": 3.7709641456604004,
+      "prob_before": 0.0131402388215065,
+      "prob_after": 0.02302984893321991,
+      "delta_prob": 0.00988961011171341,
+      "effect_ok": true
+     }
+    ],
+    "seconds": 3.56
+   }
+  }
+ ],
+ "verification": [
+  {
+   "seed": 0,
+   "max_new_tokens": 16,
+   "n_test": 16,
+   "verifier_eval": {
+    "n_wrong": 16,
+    "n_right": 0,
+    "detected": 16,
+    "missed": 0,
+    "false_alarms": 0,
+    "detection_rate": 1.0,
+    "false_alarm_rate": null
+   },
+   "rows": [
+    {
+     "question": "Salut, ça va ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Salut ! Tout va bien de mon côté : mes experts sont chargés et ma file de travail est prête. Et vous, sur quoi voulez-vous travailler aujourd'hui ?",
+     "similarity": 0.1142857142857143,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Merci beaucoup.",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Avec plaisir. Si la réponse vous a été utile, signalez-le avec le pouce levé : ce retour renforce réellement les synapses de l'expert qui vous a répondu.",
+     "similarity": 0.17142857142857143,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Au revoir.",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Au revoir, et merci pour cet échange. Vos documents et mes poids restent en mémoire longue, je serai exactement le même à votre retour, en un peu plus entraîné.",
+     "similarity": 0.05263157894736842,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Que sais-tu faire ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Je réponds à des questions, je continue des textes et j'apprends de nouveaux documents. Surtout, vous pouvez voir comment je travaille : quel expert le routeur ",
+     "similarity": 0.16326530612244897,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Aide-moi.",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Volontiers. Dites-moi simplement le sujet, même en quelques mots : mon routeur choisira l'expert le plus adapté parmi mes macro-neurones, puis je générerai la r",
+     "similarity": 0.12000000000000001,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qui es-tu ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Je m'appelle AXONE. Je ne suis pas un grand modèle distant : je suis un réseau de macro-neurones experts qui vit dans cette application, avec ses poids, ses ver",
+     "similarity": 0.14814814814814814,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment fonctionnes-tu ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Votre texte devient d'abord un vecteur de deux cent cinquante-six dimensions. Une couche de sélection choisit une famille de tâche, la couche de reconnaissance ",
+     "similarity": 0.06896551724137931,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qu'est-ce qu'un macro-neurone ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Un macro-neurone est un expert spécialisé, par exemple T-0042 pour le texte ou R-0007 pour le raisonnement. À l'intérieur, un million d'adresses de micro-neuron",
+     "similarity": 0.13559322033898305,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment les paquets de calcul fonctionnent-ils ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Chaque inférence est découpée en unités de travail rangées dans la mémoire longue. L'ordonnanceur mesure la puissance réellement disponible, puis exécute un paq",
+     "similarity": 0.10169491525423728,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Es-tu une vraie intelligence artificielle ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Oui, au sens précis où mes réponses viennent de poids appris par descente de gradient, et non de réponses écrites d'avance. Soyons honnêtes sur l'échelle : je s",
+     "similarity": 0.13559322033898305,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Parce que je suis petit et que mon corpus de départ est modeste. Je prédis le jeton le plus plausible selon ce que j'ai appris, ce qui donne parfois des phrases",
+     "similarity": 0.21052631578947367,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Je suis bloqué, par où commencer ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Commencez par écrire le problème en une seule phrase précise, puis listez ce que vous savez déjà et ce qui vous manque. Cherchez ensuite la plus petite action q",
+     "similarity": 0.16,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment apprend un réseau de neurones ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Il prédit, il mesure son erreur, puis il déplace légèrement chaque poids dans la direction qui aurait réduit cette erreur. Répété sur beaucoup d'exemples, ce ge",
+     "similarity": 0.11320754716981131,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qu'est-ce qu'un mélange d'experts ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "C'est une architecture où plusieurs sous-réseaux spécialisés se partagent le travail, et où un routeur choisit lesquels traiteront chaque entrée. On obtient la ",
+     "similarity": 0.12307692307692307,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Te souviens-tu de ce que je t'apprends ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Oui, durablement. Quand vous validez une session d'entraînement, les nouvelles synapses remplacent les anciennes en base de données et la version de l'expert au",
+     "similarity": 0.19230769230769232,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Que se passe-t-il si je mets un calcul en pause ?",
+     "generated": "c'est ce que je ne sais pas de la fenetre,",
+     "expected_trim": "Rien n'est perdu. Les unités déjà calculées gardent leur résultat en mémoire longue, les autres restent en attente, et l'état du générateur aléatoire est conser",
+     "similarity": 0.11320754716981131,
+     "has_error": true,
+     "really_wrong": true
+    }
+   ],
+   "refine_calls_only_on_detected_error": 16,
+   "refined_count": 16,
+   "refine_gain": {
+    "sim_before_mean": 0.1327457636012216,
+    "sim_after_mean": 0.12477302938690304,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "sim_before": 0.1142857142857143,
+      "sim_after": 0.125,
+      "refined": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "sim_before": 0.17142857142857143,
+      "sim_after": 0.125,
+      "refined": true
+     },
+     {
+      "question": "Au revoir.",
+      "sim_before": 0.05263157894736842,
+      "sim_after": 0.11428571428571428,
+      "refined": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "sim_before": 0.16326530612244897,
+      "sim_after": 0.17391304347826086,
+      "refined": true
+     },
+     {
+      "question": "Aide-moi.",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.12765957446808512,
+      "refined": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "sim_before": 0.14814814814814814,
+      "sim_after": 0.19607843137254904,
+      "refined": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "sim_before": 0.06896551724137931,
+      "sim_after": 0.1090909090909091,
+      "refined": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.07142857142857142,
+      "refined": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.10714285714285714,
+      "refined": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.10714285714285714,
+      "refined": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "sim_before": 0.21052631578947367,
+      "sim_after": 0.11111111111111109,
+      "refined": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "sim_before": 0.16,
+      "sim_after": 0.12765957446808512,
+      "refined": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.08,
+      "refined": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "sim_before": 0.12307692307692307,
+      "sim_after": 0.09677419354838708,
+      "refined": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "sim_before": 0.19230769230769232,
+      "sim_after": 0.20408163265306123,
+      "refined": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.12,
+      "refined": true
+     }
+    ]
+   },
+   "control_correct_answer": {
+    "has_error": false,
+    "refined": false
+   },
+   "control_wrong_answer": {
+    "has_error": true,
+    "refined": true,
+    "regen_calls": 1
+   },
+   "seconds": 5.57,
+   "refine_calls_bank": 16,
+   "regen_calls_total_including_control": 17
+  },
+  {
+   "seed": 1,
+   "max_new_tokens": 16,
+   "n_test": 16,
+   "verifier_eval": {
+    "n_wrong": 16,
+    "n_right": 0,
+    "detected": 16,
+    "missed": 0,
+    "false_alarms": 0,
+    "detection_rate": 1.0,
+    "false_alarm_rate": null
+   },
+   "rows": [
+    {
+     "question": "Salut, ça va ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Salut ! Tout va bien de mon côté : mes experts sont chargés et ma file de travail est prête. Et vous, sur quoi voulez-vous travailler aujourd'hui ?",
+     "similarity": 0.16666666666666666,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Merci beaucoup.",
+     "generated": "le lendemain, et, et il n'y a pas",
+     "expected_trim": "Avec plaisir. Si la réponse vous a été utile, signalez-le avec le pouce levé : ce retour renforce réellement les synapses de l'expert qui vous a répondu.",
+     "similarity": 0.125,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Au revoir.",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Au revoir, et merci pour cet échange. Vos documents et mes poids restent en mémoire longue, je serai exactement le même à votre retour, en un peu plus entraîné.",
+     "similarity": 0.05128205128205128,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Que sais-tu faire ?",
+     "generated": "il est vrai, et, et il n'y a pas de la",
+     "expected_trim": "Je réponds à des questions, je continue des textes et j'apprends de nouveaux documents. Surtout, vous pouvez voir comment je travaille : quel expert le routeur ",
+     "similarity": 0.16666666666666666,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Aide-moi.",
+     "generated": "le lendemain, et, et il n'y a pas",
+     "expected_trim": "Volontiers. Dites-moi simplement le sujet, même en quelques mots : mon routeur choisira l'expert le plus adapté parmi mes macro-neurones, puis je générerai la r",
+     "similarity": 0.0425531914893617,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qui es-tu ?",
+     "generated": "il y a deployer, et, et il n'y",
+     "expected_trim": "Je m'appelle AXONE. Je ne suis pas un grand modèle distant : je suis un réseau de macro-neurones experts qui vit dans cette application, avec ses poids, ses ver",
+     "similarity": 0.04081632653061224,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment fonctionnes-tu ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Votre texte devient d'abord un vecteur de deux cent cinquante-six dimensions. Une couche de sélection choisit une famille de tâche, la couche de reconnaissance ",
+     "similarity": 0.10169491525423728,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qu'est-ce qu'un macro-neurone ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Un macro-neurone est un expert spécialisé, par exemple T-0042 pour le texte ou R-0007 pour le raisonnement. À l'intérieur, un million d'adresses de micro-neuron",
+     "similarity": 0.1,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment les paquets de calcul fonctionnent-ils ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Chaque inférence est découpée en unités de travail rangées dans la mémoire longue. L'ordonnanceur mesure la puissance réellement disponible, puis exécute un paq",
+     "similarity": 0.13333333333333333,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Es-tu une vraie intelligence artificielle ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Oui, au sens précis où mes réponses viennent de poids appris par descente de gradient, et non de réponses écrites d'avance. Soyons honnêtes sur l'échelle : je s",
+     "similarity": 0.06666666666666667,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Parce que je suis petit et que mon corpus de départ est modeste. Je prédis le jeton le plus plausible selon ce que j'ai appris, ce qui donne parfois des phrases",
+     "similarity": 0.13793103448275862,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Je suis bloqué, par où commencer ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Commencez par écrire le problème en une seule phrase précise, puis listez ce que vous savez déjà et ce qui vous manque. Cherchez ensuite la plus petite action q",
+     "similarity": 0.11764705882352941,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment apprend un réseau de neurones ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Il prédit, il mesure son erreur, puis il déplace légèrement chaque poids dans la direction qui aurait réduit cette erreur. Répété sur beaucoup d'exemples, ce ge",
+     "similarity": 0.11111111111111112,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qu'est-ce qu'un mélange d'experts ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "C'est une architecture où plusieurs sous-réseaux spécialisés se partagent le travail, et où un routeur choisit lesquels traiteront chaque entrée. On obtient la ",
+     "similarity": 0.1515151515151515,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Te souviens-tu de ce que je t'apprends ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Oui, durablement. Quand vous validez une session d'entraînement, les nouvelles synapses remplacent les anciennes en base de données et la version de l'expert au",
+     "similarity": 0.15094339622641506,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Que se passe-t-il si je mets un calcul en pause ?",
+     "generated": "c'est vrai, et il n'y a pas de la v",
+     "expected_trim": "Rien n'est perdu. Les unités déjà calculées gardent leur résultat en mémoire longue, les autres restent en attente, et l'état du générateur aléatoire est conser",
+     "similarity": 0.14814814814814814,
+     "has_error": true,
+     "really_wrong": true
+    }
+   ],
+   "refine_calls_only_on_detected_error": 16,
+   "refined_count": 16,
+   "refine_gain": {
+    "sim_before_mean": 0.11324848238729435,
+    "sim_after_mean": 0.10787373497593097,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "sim_before": 0.16666666666666666,
+      "sim_after": 0.12121212121212122,
+      "refined": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "sim_before": 0.125,
+      "sim_after": 0.18181818181818182,
+      "refined": true
+     },
+     {
+      "question": "Au revoir.",
+      "sim_before": 0.05128205128205128,
+      "sim_after": 0.05555555555555555,
+      "refined": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "sim_before": 0.16666666666666666,
+      "sim_after": 0.12765957446808512,
+      "refined": true
+     },
+     {
+      "question": "Aide-moi.",
+      "sim_before": 0.0425531914893617,
+      "sim_after": 0.08333333333333333,
+      "refined": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "sim_before": 0.04081632653061224,
+      "sim_after": 0.11538461538461539,
+      "refined": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.10714285714285714,
+      "refined": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "sim_before": 0.1,
+      "sim_after": 0.07017543859649122,
+      "refined": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "sim_before": 0.13333333333333333,
+      "sim_after": 0.10526315789473684,
+      "refined": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "sim_before": 0.06666666666666667,
+      "sim_after": 0.07017543859649122,
+      "refined": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "sim_before": 0.13793103448275862,
+      "sim_after": 0.07272727272727274,
+      "refined": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "sim_before": 0.11764705882352941,
+      "sim_after": 0.125,
+      "refined": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "sim_before": 0.11111111111111112,
+      "sim_after": 0.11764705882352941,
+      "refined": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "sim_before": 0.1515151515151515,
+      "sim_after": 0.09523809523809525,
+      "refined": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "sim_before": 0.15094339622641506,
+      "sim_after": 0.16,
+      "refined": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "sim_before": 0.14814814814814814,
+      "sim_after": 0.11764705882352941,
+      "refined": true
+     }
+    ]
+   },
+   "control_correct_answer": {
+    "has_error": false,
+    "refined": false
+   },
+   "control_wrong_answer": {
+    "has_error": true,
+    "refined": true,
+    "regen_calls": 1
+   },
+   "seconds": 5.53,
+   "refine_calls_bank": 16,
+   "regen_calls_total_including_control": 17
+  },
+  {
+   "seed": 2,
+   "max_new_tokens": 16,
+   "n_test": 16,
+   "verifier_eval": {
+    "n_wrong": 16,
+    "n_right": 0,
+    "detected": 16,
+    "missed": 0,
+    "false_alarms": 0,
+    "detection_rate": 1.0,
+    "false_alarm_rate": null
+   },
+   "rows": [
+    {
+     "question": "Salut, ça va ?",
+     "generated": "et, je ne sais pas, je ne sais pas, je ne sais",
+     "expected_trim": "Salut ! Tout va bien de mon côté : mes experts sont chargés et ma file de travail est prête. Et vous, sur quoi voulez-vous travailler aujourd'hui ?",
+     "similarity": 0.06896551724137931,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Merci beaucoup.",
+     "generated": "et, je ne sais pas, je ne sais pas, je ne sais",
+     "expected_trim": "Avec plaisir. Si la réponse vous a été utile, signalez-le avec le pouce levé : ce retour renforce réellement les synapses de l'expert qui vous a répondu.",
+     "similarity": 0.0,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Au revoir.",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Au revoir, et merci pour cet échange. Vos documents et mes poids restent en mémoire longue, je serai exactement le même à votre retour, en un peu plus entraîné.",
+     "similarity": 0.06060606060606061,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Que sais-tu faire ?",
+     "generated": "et, je ne sais pas, je ne sais pas, je ne sais",
+     "expected_trim": "Je réponds à des questions, je continue des textes et j'apprends de nouveaux documents. Surtout, vous pouvez voir comment je travaille : quel expert le routeur ",
+     "similarity": 0.09302325581395349,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Aide-moi.",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Volontiers. Dites-moi simplement le sujet, même en quelques mots : mon routeur choisira l'expert le plus adapté parmi mes macro-neurones, puis je générerai la r",
+     "similarity": 0.0,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qui es-tu ?",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Je m'appelle AXONE. Je ne suis pas un grand modèle distant : je suis un réseau de macro-neurones experts qui vit dans cette application, avec ses poids, ses ver",
+     "similarity": 0.08163265306122448,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment fonctionnes-tu ?",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Votre texte devient d'abord un vecteur de deux cent cinquante-six dimensions. Une couche de sélection choisit une famille de tâche, la couche de reconnaissance ",
+     "similarity": 0.03773584905660377,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qu'est-ce qu'un macro-neurone ?",
+     "generated": "et, je ne sais pas, je ne sais pas, je ne sais",
+     "expected_trim": "Un macro-neurone est un expert spécialisé, par exemple T-0042 pour le texte ou R-0007 pour le raisonnement. À l'intérieur, un million d'adresses de micro-neuron",
+     "similarity": 0.0,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment les paquets de calcul fonctionnent-ils ?",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Chaque inférence est découpée en unités de travail rangées dans la mémoire longue. L'ordonnanceur mesure la puissance réellement disponible, puis exécute un paq",
+     "similarity": 0.037037037037037035,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Es-tu une vraie intelligence artificielle ?",
+     "generated": "et, je ne sais pas, je ne sais pas, je ne sais",
+     "expected_trim": "Oui, au sens précis où mes réponses viennent de poids appris par descente de gradient, et non de réponses écrites d'avance. Soyons honnêtes sur l'échelle : je s",
+     "similarity": 0.07547169811320754,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Parce que je suis petit et que mon corpus de départ est modeste. Je prédis le jeton le plus plausible selon ce que j'ai appris, ce qui donne parfois des phrases",
+     "similarity": 0.03846153846153846,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Je suis bloqué, par où commencer ?",
+     "generated": "et, je ne sais pas, je ne sais pas, je ne sais",
+     "expected_trim": "Commencez par écrire le problème en une seule phrase précise, puis listez ce que vous savez déjà et ce qui vous manque. Cherchez ensuite la plus petite action q",
+     "similarity": 0.045454545454545456,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Comment apprend un réseau de neurones ?",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Il prédit, il mesure son erreur, puis il déplace légèrement chaque poids dans la direction qui aurait réduit cette erreur. Répété sur beaucoup d'exemples, ce ge",
+     "similarity": 0.041666666666666664,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Qu'est-ce qu'un mélange d'experts ?",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "C'est une architecture où plusieurs sous-réseaux spécialisés se partagent le travail, et où un routeur choisit lesquels traiteront chaque entrée. On obtient la ",
+     "similarity": 0.03333333333333333,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Te souviens-tu de ce que je t'apprends ?",
+     "generated": "et, je ne sais pas, je ne sais pas, je ne sais",
+     "expected_trim": "Oui, durablement. Quand vous validez une session d'entraînement, les nouvelles synapses remplacent les anciennes en base de données et la version de l'expert au",
+     "similarity": 0.13043478260869565,
+     "has_error": true,
+     "really_wrong": true
+    },
+    {
+     "question": "Que se passe-t-il si je mets un calcul en pause ?",
+     "generated": "et il ne s'ennuyait, et, et, a",
+     "expected_trim": "Rien n'est perdu. Les unités déjà calculées gardent leur résultat en mémoire longue, les autres restent en attente, et l'état du générateur aléatoire est conser",
+     "similarity": 0.125,
+     "has_error": true,
+     "really_wrong": true
+    }
+   ],
+   "refine_calls_only_on_detected_error": 16,
+   "refined_count": 16,
+   "refine_gain": {
+    "sim_before_mean": 0.05430143359089036,
+    "sim_after_mean": 0.06979342055628104,
+    "rows": [
+     {
+      "question": "Salut, ça va ?",
+      "sim_before": 0.06896551724137931,
+      "sim_after": 0.07142857142857142,
+      "refined": true
+     },
+     {
+      "question": "Merci beaucoup.",
+      "sim_before": 0.0,
+      "sim_after": 0.14285714285714285,
+      "refined": true
+     },
+     {
+      "question": "Au revoir.",
+      "sim_before": 0.06060606060606061,
+      "sim_after": 0.06451612903225806,
+      "refined": true
+     },
+     {
+      "question": "Que sais-tu faire ?",
+      "sim_before": 0.09302325581395349,
+      "sim_after": 0.09523809523809525,
+      "refined": true
+     },
+     {
+      "question": "Aide-moi.",
+      "sim_before": 0.0,
+      "sim_after": 0.04651162790697674,
+      "refined": true
+     },
+     {
+      "question": "Qui es-tu ?",
+      "sim_before": 0.08163265306122448,
+      "sim_after": 0.0425531914893617,
+      "refined": true
+     },
+     {
+      "question": "Comment fonctionnes-tu ?",
+      "sim_before": 0.03773584905660377,
+      "sim_after": 0.0784313725490196,
+      "refined": true
+     },
+     {
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "sim_before": 0.0,
+      "sim_after": 0.038461538461538464,
+      "refined": true
+     },
+     {
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "sim_before": 0.037037037037037035,
+      "sim_after": 0.07692307692307693,
+      "refined": true
+     },
+     {
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "sim_before": 0.07547169811320754,
+      "sim_after": 0.038461538461538464,
+      "refined": true
+     },
+     {
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "sim_before": 0.03846153846153846,
+      "sim_after": 0.04,
+      "refined": true
+     },
+     {
+      "question": "Je suis bloqué, par où commencer ?",
+      "sim_before": 0.045454545454545456,
+      "sim_after": 0.09302325581395347,
+      "refined": true
+     },
+     {
+      "question": "Comment apprend un réseau de neurones ?",
+      "sim_before": 0.041666666666666664,
+      "sim_after": 0.04347826086956521,
+      "refined": true
+     },
+     {
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "sim_before": 0.03333333333333333,
+      "sim_after": 0.06896551724137931,
+      "refined": true
+     },
+     {
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "sim_before": 0.13043478260869565,
+      "sim_after": 0.08888888888888888,
+      "refined": true
+     },
+     {
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "sim_before": 0.125,
+      "sim_after": 0.08695652173913042,
+      "refined": true
+     }
+    ]
+   },
+   "control_correct_answer": {
+    "has_error": false,
+    "refined": false
+   },
+   "control_wrong_answer": {
+    "has_error": true,
+    "refined": true,
+    "regen_calls": 1
+   },
+   "seconds": 5.55,
+   "refine_calls_bank": 16,
+   "regen_calls_total_including_control": 17
+  }
+ ],
+ "correction_versions": [
+  {
+   "seed": 0,
+   "question": "Salut, ça va ?",
+   "good_answer_trim": "Salut ! Tout va bien de mon côté : mes experts sont chargés et ma file de travail est prête. Et vous, sur quoi voulez-vous travailler aujourd'hui ?",
+   "bad_answer": "c'est ce que je ne sais pas de la fenetre,",
+   "lr": 0.001,
+   "steps": 1,
+   "prob_good_before": 0.0112774558365345,
+   "prob_good_after": 0.021264255046844482,
+   "prob_bad_before": 0.14830142259597778,
+   "prob_bad_after": 0.14872030913829803,
+   "correction_prob_before": 0.0112774558365345,
+   "correction_prob_after": 0.021264255046844482,
+   "version_before": "94324e7711d90450",
+   "version_after": "b94173753a5abbc6",
+   "version_changed": true,
+   "rollback_bit_exact": true
+  },
+  {
+   "seed": 1,
+   "question": "Salut, ça va ?",
+   "good_answer_trim": "Salut ! Tout va bien de mon côté : mes experts sont chargés et ma file de travail est prête. Et vous, sur quoi voulez-vous travailler aujourd'hui ?",
+   "bad_answer": "c'est vrai, et il n'y a pas de la v",
+   "lr": 0.001,
+   "steps": 1,
+   "prob_good_before": 0.01160821970552206,
+   "prob_good_after": 0.02093418315052986,
+   "prob_bad_before": 0.15288321673870087,
+   "prob_bad_after": 0.1534559279680252,
+   "correction_prob_before": 0.01160821970552206,
+   "correction_prob_after": 0.02093418315052986,
+   "version_before": "ab7018c67ed212ac",
+   "version_after": "d5f95af49d031634",
+   "version_changed": true,
+   "rollback_bit_exact": true
+  },
+  {
+   "seed": 2,
+   "question": "Salut, ça va ?",
+   "good_answer_trim": "Salut ! Tout va bien de mon côté : mes experts sont chargés et ma file de travail est prête. Et vous, sur quoi voulez-vous travailler aujourd'hui ?",
+   "bad_answer": "et, je ne sais pas, je ne sais pas, je ne sais",
+   "lr": 0.001,
+   "steps": 1,
+   "prob_good_before": 0.012880953960120678,
+   "prob_good_after": 0.024269510060548782,
+   "prob_bad_before": 0.09683293849229813,
+   "prob_bad_after": 0.09609351307153702,
+   "correction_prob_before": 0.012880953960120678,
+   "correction_prob_after": 0.024269510060548782,
+   "version_before": "f29b40991379939d",
+   "version_after": "1fc614cc8d6e496d",
+   "version_changed": true,
+   "rollback_bit_exact": true
+  }
+ ],
+ "boucle_e2e": [
+  {
+   "seed": 0,
+   "limit": 5,
+   "lr": 0.001,
+   "steps": 1,
+   "rows": [
+    {
+     "question": "Salut, ça va ?",
+     "feedback": "like",
+     "answer_generated": "c'est ce que je ne sais pas de la fenetre,",
+     "verification_has_error": true,
+     "similarity": 0.1142857142857143,
+     "refined": true,
+     "prob_before": 0.04997609183192253,
+     "prob_after": 0.0888238251209259,
+     "delta_prob": 0.03884773328900337,
+     "effect_ok": true,
+     "eval_nll_before": 4.8053373336792,
+     "eval_nll_after": 4.794423389434814,
+     "eval_delta": -0.010913944244385299,
+     "version_changed": true,
+     "seconds": 0.734
+    },
+    {
+     "question": "Merci beaucoup.",
+     "feedback": "dislike",
+     "answer_generated": "c'est ce que je ne sais pas de la fenetre,",
+     "verification_has_error": true,
+     "similarity": 0.17142857142857143,
+     "refined": true,
+     "prob_before": 0.10572835057973862,
+     "prob_after": 0.057633087038993835,
+     "delta_prob": -0.04809526354074478,
+     "effect_ok": true,
+     "eval_nll_before": 4.794423389434814,
+     "eval_nll_after": 4.805284261703491,
+     "eval_delta": 0.010860872268676935,
+     "version_changed": true,
+     "seconds": 0.694
+    },
+    {
+     "question": "Au revoir.",
+     "feedback": "like",
+     "answer_generated": "c'est ce que je ne me suis pas de la fenetre",
+     "verification_has_error": true,
+     "similarity": 0.05128205128205128,
+     "refined": true,
+     "prob_before": 0.09141818434000015,
+     "prob_after": 0.16890907287597656,
+     "delta_prob": 0.07749088853597641,
+     "effect_ok": true,
+     "eval_nll_before": 4.805284261703491,
+     "eval_nll_after": 4.809941673278809,
+     "eval_delta": 0.004657411575317738,
+     "version_changed": true,
+     "seconds": 0.685
+    },
+    {
+     "question": "Que sais-tu faire ?",
+     "feedback": "dislike",
+     "answer_generated": "c'est ce que je ne me suis pas de la fenetre",
+     "verification_has_error": true,
+     "similarity": 0.16,
+     "refined": true,
+     "prob_before": 0.15779392421245575,
+     "prob_after": 0.08579816669225693,
+     "delta_prob": -0.07199575752019882,
+     "effect_ok": true,
+     "eval_nll_before": 4.809941673278809,
+     "eval_nll_after": 4.803444337844849,
+     "eval_delta": -0.006497335433960139,
+     "version_changed": true,
+     "seconds": 0.721
+    },
+    {
+     "question": "Aide-moi.",
+     "feedback": "like",
+     "answer_generated": "c'est ce que je ne sais pas, dit il, et,",
+     "verification_has_error": true,
+     "similarity": 0.04,
+     "refined": true,
+     "prob_before": 0.04043673351407051,
+     "prob_after": 0.08462289720773697,
+     "delta_prob": 0.04418616369366646,
+     "effect_ok": true,
+     "eval_nll_before": 4.803444337844849,
+     "eval_nll_after": 4.7922547340393065,
+     "eval_delta": -0.011189603805542347,
+     "version_changed": true,
+     "seconds": 0.694
+    }
+   ],
+   "journal_lines": 5,
+   "journal_path": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\axone-boucle-work\\runs\\mesures_reelles\\journal.jsonl",
+   "seconds": 3.55,
+   "rss_go": 0.3797
+  }
+ ],
+ "rss_go_peak": 0.3834,
+ "total_seconds": 391.95
+}

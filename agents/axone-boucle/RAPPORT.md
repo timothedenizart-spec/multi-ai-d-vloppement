@@ -78,3 +78,99 @@ python src/predifinies.py                 # construit la banque etanche (aucun g
 python tests/test_axone_boucle.py         # 8 tests unitaires, calcul leger
 python src/run_axone_boucle.py --seed 0 --limit 5   # boucle reelle (calcul lourd, a lancer seul)
 ```
+
+## 6. Mesures reelles des agents B et C sur le vrai socle v6
+
+Date : 19 decembre 2026. Branche : `freebuff/axone-boucle-mesures` (depuis
+`freebuff/axone-boucle`, commit `9683ae9`). Poids : `ref_v6_s{0,1,2}.pt` (socle v6 +
+pont MLP 384, 684 418 parametres dont 41 440 de liaison), tokenizer BPE 1024
+(`assets/e10_bpe1024.json` + `e10_bpe1024_oov.json`). Banque `predifinies.py` :
+305 lecons, 289 train / 16 test, 8-grammes partages = 0, sha256
+`3fdb452f3189...`. 1 thread, pic RSS 0,38 Go. Aucun autre entrainement lourd touche.
+Reglages (defauts du code et du brief B) : AdamW, lr = 1e-3, steps = 1, weight = 1.0,
+clip 1.0. Script : `src/mesurer_reelles.py`. Resultats bruts par graine :
+`mesures/mesures_reelles.json` (89 Ko, sans poids).
+
+Commande executee :
+
+```bash
+cd agents/axone-boucle
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 \
+  python src/mesurer_reelles.py --seeds 0,1,2 --lr 0.001 --steps 1 --weight 1.0 \
+  --e2e-limit 5      # 391,95 s au total, 1 thread, pic RSS 0,38 Go
+```
+
+### 6.1 Portes a zero (controle d'ecart logits)
+
+Sur les 3 graines : `latent_gate_norm = 0.0`, `feedback_gate_norm = 0.0`. Logits du
+modele envelope (`PulseAxoneBoucle`) identiques au bit a la reference `PulseRefV6` :
+`torch.equal = True`, ecart max = **0.0**. Avec signal AXONE + vecteur de retour :
+ecart max = **0.0**, identiques au bit aussi.
+
+### 6.2 Agent B — distillation texte sur toute la banque (289 lecons train)
+
+| graine | NLL train avant | NLL train apres | delta | NLL test avant | NLL test apres | delta | lecons ameliorees | temps |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 4.5328 | 2.6730 | -1.8599 | 4.7505 | 3.9010 | -0.8496 | 289/289 | 114.4 s |
+| 1 | 4.5954 | 2.6804 | -1.9150 | 4.8409 | 3.9309 | -0.9100 | 289/289 | 111.6 s |
+| 2 | 4.4896 | 2.6780 | -1.8116 | 4.7863 | 3.9706 | -0.8157 | 289/289 | 111.8 s |
+
+- La perte baisse sur les 289 lecons d'entrainement et sur les 16 lecons de test
+  (jamais vues) pour les 3 graines. Moyenne : train -1.862, test -0.858.
+- Variante `distribution` : `distill_answer(..., mode="distribution")` retourne
+  `available: false` (pas de logits enseignant alignes sur le BPE 1024). Non simulee.
+- Les portes de liaison restent a 0.0 apres `distill_text` (aucun signal passe).
+- Limite : la boucle ne cree pas d'optimiseur persistant (AdamW recree a chaque pas) ;
+  c'est le comportement du code mesure, non modifie.
+
+### 6.3 Agent C — like / dislike / correction (16 lecons test, modele remis a l'etat v6 avant chaque essai)
+
+| graine | like prob avant | like prob apres | dislike prob avant | dislike prob apres | correction prob avant | correction prob apres | OK |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.009664 | 0.017492 | 0.009664 | 0.004979 | 0.009664 | 0.017492 | 16/16 chaque |
+| 1 | 0.008940 | 0.016611 | 0.008940 | 0.004516 | 0.008940 | 0.016611 | 16/16 chaque |
+| 2 | 0.009314 | 0.017295 | 0.009314 | 0.004665 | 0.009314 | 0.017295 | 16/16 chaque |
+
+- **Le signe tient** sur les vrais poids : like monte (16/16 par graine), dislike baisse
+  (16/16 par graine), correction monte (16/16 par graine). Pas de code change.
+- **La magnitude differe des faux poids** : like ~0.009 -> ~0.017 (proche du 0,005 -> 0,017
+  sur faux poids) ; dislike ~0.009 -> ~0.0047 (divise par ~2), et non ~0,0002 -> 0,00001.
+  Le dislike n'ecrase pas la probabilite sur les vrais poids.
+- Correction humaine (lecon test 0, mauvaise reponse = sortie gloutonne reelle) :
+  graine 0 bonne reponse 0.011277 -> 0.021264 ; graine 1 0.011608 -> 0.020934 ;
+  graine 2 0.012881 -> 0.024270. La probabilite de la mauvaise reponse ne baisse pas
+  (0.148301 -> 0.148720 ; 0.152883 -> 0.153456 ; 0.096833 -> 0.096094) car la perte
+  de correction ne porte que sur la bonne reponse. Version changee a chaque fois,
+  rollback identique au bit : **True** pour les 3 graines.
+
+### 6.4 Agent C — verification sur reponses generees reelles (16 lecons test, greedy 16 jetons)
+
+- Les 16 reponses generees sont toutes fausses au sens exact (similarite lexicale avec
+  la reponse attendue entre 0.053 et 0.211, toutes < seuil 0.5) : detection **16/16**,
+  erreurs manquees 0, fausses alarmes 0/0 sur ces reponses (il n'y a aucune reponse
+  correcte parmi elles). Temps ~5.6 s par graine.
+- Controles explicites : reponse attendue fournie -> `has_error=False`, `refined=False`
+  (0 fausse alarme, aucun appel de raffinage) ; reponse fausse controlee -> `has_error=True`,
+  `refined=True`. Le raffinage n'est appele que si une erreur est detectee
+  (16 appels sur 16 detections, +1 pour le controle faux).
+- Gain apres raffinage par regeneration du modele : moyenne similarite
+  0.133 -> 0.125 (graine 0), 0.113 -> 0.108 (graine 1), 0.054 -> 0.070 (graine 2).
+  **Pas de gain moyen demontre** : le modele v6 ne repare pas sa reponse via le prompt
+  de correction.
+
+### 6.5 Boucle complete A->B->C sur 5 exemples reels (graine 0)
+
+5 cycles (like/dislike alternes), `eval_rows` = ces 5 lecons, journal 5 lignes :
+`effect_ok=True` pour les 5 ; version changee a chaque cycle ; verification a detecte
+une erreur et raffine sur les 5 ; delta NLL sur le banc fige : -0.01091, +0.01086,
++0.00466, -0.00650, -0.01119 ; temps 0.69-0.73 s par cycle (3.55 s au total).
+
+### 6.6 Ce qui reste non mesure
+
+- Distillation sur distribution avec un vrai enseignant a logits (aucun fournisseur
+  aligne sur le BPE 1024 dans le projet).
+- Retention sur les bancs v6 complets (`retention_report` : val_full, test40, test_large,
+  test_ext) apres distillation/like/dislike : non mesuree ici (cout plus eleve, un seul
+  entrainement lourd deja actif sur le PC).
+- Effet de raffinage avec un oracle ou un re-echantillonnage autre que le prompt actuel.
+- Essai multi-graines de la boucle complete A->B->C (seule la graine 0, 5 exemples).
