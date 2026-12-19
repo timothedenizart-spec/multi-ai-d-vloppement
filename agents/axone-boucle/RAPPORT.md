@@ -253,3 +253,74 @@ raffinage (`sim_before`). Stats appariees, t bilateral approche normale :
   interne) ; reglage de `wrong_weight` et de `steps` pour la correction ; retention
   apres correction sur les bancs v6 complets ; evaluation multi-graines du raffinage
   supervise.
+
+## 8. Raffinage autonome (sans `expected`) — 40 cas faux apparies
+
+Date : 19 decembre 2026. Branche : `freebuff/axone-boucle-mesures`. Memes poids
+`ref_v6_s0.pt`, tokenizer BPE 1024, banque 305 lecons. Protocole identique a la
+section 7 : **40 cas faux apparies** (16 test + 24 train, similarite initiale
+moyenne 0.1439, sortie gloutonne 16 jetons), controle = meme cas sans raffinage
+(`sim_before`), t bilateral approche normale. 1 thread, pic RSS 0,22 Go, 122 s au
+total, palier 2 non touche. Resultats bruts :
+`mesures/mesures_raffinage_autonome.json`.
+
+**Aucun mecanisme de raffinage de cette section n'utilise `expected`** : seuls la
+question, la reponse candidate et le modele servent. `expected` ne sert qu'a calculer
+la similarite apres coup. `src/raffinage.py` ne contient plus aucune fonction qui
+utilise `expected` ; la variante supervisee de la section 7 est isolee dans
+`src/raffinage_supervise.py` (etiquetee non autonome).
+
+Commande executee :
+
+```bash
+cd agents/axone-boucle
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 \
+  python src/mesurer_raffinage_autonome.py --seed 0 --cases 40 --n-candidates 4
+```
+
+| piste / variante | autonome | sim avant | sim apres | delta | SE | t | p | gains / pertes / egalites | exacts | temps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1. decodage contraint (mots question + candidat, sans repetition) | oui | 0.144 | 0.127 | -0.016 | 0.004 | -3.71 | 0.0002 | 9 / 27 / 4 | 0/40 | 6.5 s |
+| 1. amorce question extractive (mots de contenu de la question ajoutes au candidat) | oui | 0.144 | 0.154 | **+0.010** | 0.004 | **+2.53** | **0.0114** | 13 / 27 / 0 | 0/40 | <0.1 s |
+| 2. selection par vraisemblance, N=4 candidats echantillonnes | oui | 0.144 | 0.036 | -0.108 | 0.007 | -14.37 | <0.001 | 1 / 39 / 0 | 0/40 | 44.6 s |
+| 2. meme selection avec la reponse d'origine en candidat | oui | 0.144 | 0.144 | 0.000 | 0.000 | 0.00 | 1.0 | 0 / 0 / 40 | 0/40 | 45.0 s |
+| 3. iteratif 3 cycles (decodage contraint + meilleur par vraisemblance) | oui | 0.144 | 0.144 | 0.000 | 0.000 | 0.00 | 1.0 | 0 / 0 / 40 | 0/40 | 20.8 s |
+
+### 8.1 Ce qui se passe
+
+- **Piste 1, decodage contraint strict** : le masque limite aux mots de la question et
+  du candidat, sans repetition ; le resultat perd en similarite (-0.016, 27 pertes).
+- **Piste 1, amorce tiree de la question** (`refine_question_seed`) : ajoute a la reponse
+  candidate les mots de contenu de la question (hors mots de gabarit : explique, quels,
+  sont, principes, de, du, des, que, sais, tu, sur, donne, moi, conseil, et, la, le,
+  l, d, a, un, une, les, au, aux, en, pour, par, avec). Aucun `expected` n'est lu.
+  Gain moyen **+0.010** (0.144 -> 0.154), **t = 2.53, p = 0.0114**, significatif.
+  Limite honnete : **13 gains contre 27 pertes** ; la moyenne est portee par des gains
+  plus grands quand un mot de la question figure dans la reponse attendue, et de
+  petites pertes quand il n'y figure pas. Aucun resultat exact (0/40).
+- **Piste 2, selection par vraisemblance (N = 4)** : echantillonnage top-k 40 avec le
+  prompt de feedback (temperatures 0.8 a 1.1, 16 jetons), choix par NLL conditionnelle
+  la plus basse sous la question. Sans la reponse d'origine : effondrement
+  (-0.108, 39 pertes / 1 gain). Avec la reponse d'origine : la gloutonne a toujours
+  la NLL la plus basse, donc le choix retourne toujours l'original (0.000, 40 egalites).
+  N = 4 (au lieu de 8) et 16 jetons pour rester sous ~1 min par variante.
+- **Piste 3, iteratif 3 cycles** : cycles de decodage contraint, on garde le meilleur
+  candidat par le meme score interne (NLL). La reponse d'origine reste la plus
+  vraisemblable a chaque cycle : 0.000, 40 egalites.
+
+### 8.2 Verdict et recommandation
+
+- Ce qui ameliore vraiment en autonome : **seulement l'amorce question extractive**
+  (+0.010 de similarite, p = 0.011), effet petit et fragile (27 cas sur 40 perdent un
+  peu). Ce n'est pas une reprise pilotee par le modele : c'est l'ajout des mots de
+  contenu de la question a la reponse candidate.
+- Ce qui echoue : le decodage contraint strict, la selection par vraisemblance du
+  modele (le modele juge toujours meilleure sa phrase generique), et le raffinage
+  iteratif avec ce meme score interne.
+- Recommandation : garder `refine_question_seed` comme raffinage autonome de repli
+  (documente, sans `expected`), mais le vrai levier reste le modele : tant que le v6
+  sort une phrase generique quasi constante, aucun raffinage autonome ne peut produire
+  de reponse exacte. Prochaine etape utile : modele plus grand ou entraine sur les
+  reponses de la banque, et un score interne de qualite qui ne soit pas la seule NLL
+  (par ex. recouvrement avec la question ou un verificateur non supervise), valide sur
+  plusieurs graines et sur plus de 40 cas.

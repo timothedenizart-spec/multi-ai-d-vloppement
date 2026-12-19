@@ -33,7 +33,8 @@ from common import WORK, load_boucle_model, load_json, load_tokenizer, save_json
 from feedback import VersionStore, answer_nll, apply_feedback, state_hash  # noqa: E402
 from predifinies import build_bank  # noqa: E402
 from raffinage import (refine_candidates_confidence, refine_current,  # noqa: E402
-                       refine_gradient_supervise, refine_prompt_feedback)
+                       refine_prompt_feedback)
+from raffinage_supervise import refine_gradient_supervise  # noqa: E402
 from verification import Verifier, normalize_answer, similarity  # noqa: E402
 
 
