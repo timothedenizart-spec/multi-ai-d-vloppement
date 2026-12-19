@@ -1,0 +1,2054 @@
+{
+ "date": "2026-12-19 13:48:31",
+ "threads": 1,
+ "bank": {
+  "n_lessons": 305,
+  "n_train": 289,
+  "n_test": 16,
+  "sha256": "3fdb452f31894eb037b57e97a0def588d96a02c24b033f79129e28b252b96b87"
+ },
+ "correction_contrastive": [
+  {
+   "seed": 0,
+   "lr": 0.001,
+   "steps": 1,
+   "n": 16,
+   "prob_good_before_mean": 0.00966383564809803,
+   "prob_good_after_mean": 0.015389670355943963,
+   "prob_bad_before_mean": 0.14983096439391375,
+   "prob_bad_after_mean": 0.08972477447241545,
+   "good_up_count": 16,
+   "bad_down_count": 16,
+   "gates_after": {
+    "latent_gate_norm": 0.0,
+    "latent_gate_abs_mean": 0.0,
+    "feedback_gate_norm": 0.0,
+    "feedback_gate_abs_mean": 0.0
+   },
+   "rows": [
+    {
+     "question": "Salut, ça va ?",
+     "prob_good_before": 0.0112774558365345,
+     "prob_good_after": 0.01857575960457325,
+     "prob_bad_before": 0.14830142259597778,
+     "prob_bad_after": 0.08943183720111847,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Merci beaucoup.",
+     "prob_good_before": 0.006029212847352028,
+     "prob_good_after": 0.012167630717158318,
+     "prob_bad_before": 0.15531863272190094,
+     "prob_bad_after": 0.09936311841011047,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Au revoir.",
+     "prob_good_before": 0.019333366304636,
+     "prob_good_after": 0.030437758192420006,
+     "prob_bad_before": 0.15664148330688477,
+     "prob_bad_after": 0.0956629142165184,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Que sais-tu faire ?",
+     "prob_good_before": 0.007300199009478092,
+     "prob_good_after": 0.01205433253198862,
+     "prob_bad_before": 0.14849978685379028,
+     "prob_bad_after": 0.08891300112009048,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Aide-moi.",
+     "prob_good_before": 0.003830263391137123,
+     "prob_good_after": 0.006764789577573538,
+     "prob_bad_before": 0.1616544872522354,
+     "prob_bad_after": 0.10106191039085388,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qui es-tu ?",
+     "prob_good_before": 0.00820925086736679,
+     "prob_good_after": 0.013162853196263313,
+     "prob_bad_before": 0.15173465013504028,
+     "prob_bad_after": 0.09091497957706451,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment fonctionnes-tu ?",
+     "prob_good_before": 0.008263323456048965,
+     "prob_good_after": 0.012872425839304924,
+     "prob_bad_before": 0.15140758454799652,
+     "prob_bad_after": 0.08968576043844223,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qu'est-ce qu'un macro-neurone ?",
+     "prob_good_before": 0.0035042373929172754,
+     "prob_good_after": 0.005855258088558912,
+     "prob_bad_before": 0.14810121059417725,
+     "prob_bad_after": 0.08834370225667953,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment les paquets de calcul fonctionnent-ils ?",
+     "prob_good_before": 0.004037044942378998,
+     "prob_good_after": 0.006791434716433287,
+     "prob_bad_before": 0.1455296277999878,
+     "prob_bad_after": 0.0868736132979393,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Es-tu une vraie intelligence artificielle ?",
+     "prob_good_before": 0.01428186148405075,
+     "prob_good_after": 0.021506264805793762,
+     "prob_bad_before": 0.14724712073802948,
+     "prob_bad_after": 0.08622845262289047,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+     "prob_good_before": 0.010910317301750183,
+     "prob_good_after": 0.016747327521443367,
+     "prob_bad_before": 0.14625771343708038,
+     "prob_bad_after": 0.08600869029760361,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Je suis bloqué, par où commencer ?",
+     "prob_good_before": 0.008279439061880112,
+     "prob_good_after": 0.013814154081046581,
+     "prob_bad_before": 0.14732740819454193,
+     "prob_bad_after": 0.08824768662452698,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment apprend un réseau de neurones ?",
+     "prob_good_before": 0.013644564896821976,
+     "prob_good_after": 0.02090100385248661,
+     "prob_bad_before": 0.14732857048511505,
+     "prob_bad_after": 0.08622783422470093,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qu'est-ce qu'un mélange d'experts ?",
+     "prob_good_before": 0.012618117965757847,
+     "prob_good_after": 0.018527226522564888,
+     "prob_bad_before": 0.14702343940734863,
+     "prob_bad_after": 0.08492202311754227,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Te souviens-tu de ce que je t'apprends ?",
+     "prob_good_before": 0.008593401871621609,
+     "prob_good_after": 0.013819101266562939,
+     "prob_bad_before": 0.14802776277065277,
+     "prob_bad_after": 0.08753201365470886,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Que se passe-t-il si je mets un calcul en pause ?",
+     "prob_good_before": 0.014509313739836216,
+     "prob_good_after": 0.02223740518093109,
+     "prob_bad_before": 0.14689452946186066,
+     "prob_bad_after": 0.08617885410785675,
+     "good_up": true,
+     "bad_down": true
+    }
+   ],
+   "seconds": 9.3
+  },
+  {
+   "seed": 1,
+   "lr": 0.001,
+   "steps": 1,
+   "n": 16,
+   "prob_good_before_mean": 0.008940274477936327,
+   "prob_good_after_mean": 0.014662588480859995,
+   "prob_bad_before_mean": 0.153225464746356,
+   "prob_bad_after_mean": 0.09556483873166144,
+   "good_up_count": 16,
+   "bad_down_count": 16,
+   "gates_after": {
+    "latent_gate_norm": 0.0,
+    "latent_gate_abs_mean": 0.0,
+    "feedback_gate_norm": 0.0,
+    "feedback_gate_abs_mean": 0.0
+   },
+   "rows": [
+    {
+     "question": "Salut, ça va ?",
+     "prob_good_before": 0.01160821970552206,
+     "prob_good_after": 0.01840534247457981,
+     "prob_bad_before": 0.15288321673870087,
+     "prob_bad_after": 0.09514649212360382,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Merci beaucoup.",
+     "prob_good_before": 0.006702918093651533,
+     "prob_good_after": 0.013736224733293056,
+     "prob_bad_before": 0.1840336173772812,
+     "prob_bad_after": 0.13031567633152008,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Au revoir.",
+     "prob_good_before": 0.018644804134964943,
+     "prob_good_after": 0.029230162501335144,
+     "prob_bad_before": 0.15361930429935455,
+     "prob_bad_after": 0.09569912403821945,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Que sais-tu faire ?",
+     "prob_good_before": 0.00575528247281909,
+     "prob_good_after": 0.009991420432925224,
+     "prob_bad_before": 0.12352856993675232,
+     "prob_bad_after": 0.07389989495277405,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Aide-moi.",
+     "prob_good_before": 0.003033361630514264,
+     "prob_good_after": 0.005940144415944815,
+     "prob_bad_before": 0.18654561042785645,
+     "prob_bad_after": 0.12874512374401093,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qui es-tu ?",
+     "prob_good_before": 0.007116843014955521,
+     "prob_good_after": 0.011529033072292805,
+     "prob_bad_before": 0.12791050970554352,
+     "prob_bad_after": 0.06148899719119072,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment fonctionnes-tu ?",
+     "prob_good_before": 0.007113816682249308,
+     "prob_good_after": 0.011720683425664902,
+     "prob_bad_before": 0.1521206647157669,
+     "prob_bad_after": 0.09385278820991516,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qu'est-ce qu'un macro-neurone ?",
+     "prob_good_before": 0.003105746116489172,
+     "prob_good_after": 0.005443016532808542,
+     "prob_bad_before": 0.15134845674037933,
+     "prob_bad_after": 0.09502366185188293,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment les paquets de calcul fonctionnent-ils ?",
+     "prob_good_before": 0.003811924485489726,
+     "prob_good_after": 0.00664575956761837,
+     "prob_bad_before": 0.1536201685667038,
+     "prob_bad_after": 0.09638424962759018,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Es-tu une vraie intelligence artificielle ?",
+     "prob_good_before": 0.014707964845001698,
+     "prob_good_after": 0.02228517271578312,
+     "prob_bad_before": 0.15355996787548065,
+     "prob_bad_after": 0.09385131299495697,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+     "prob_good_before": 0.010363416746258736,
+     "prob_good_after": 0.01655305176973343,
+     "prob_bad_before": 0.1525687873363495,
+     "prob_bad_after": 0.09427274018526077,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Je suis bloqué, par où commencer ?",
+     "prob_good_before": 0.007505401968955994,
+     "prob_good_after": 0.013273234479129314,
+     "prob_bad_before": 0.150787353515625,
+     "prob_bad_after": 0.09445803612470627,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment apprend un réseau de neurones ?",
+     "prob_good_before": 0.012039230205118656,
+     "prob_good_after": 0.018797243013978004,
+     "prob_bad_before": 0.1529596447944641,
+     "prob_bad_after": 0.09361964464187622,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qu'est-ce qu'un mélange d'experts ?",
+     "prob_good_before": 0.009192798286676407,
+     "prob_good_after": 0.01438774075359106,
+     "prob_bad_before": 0.1541193276643753,
+     "prob_bad_after": 0.09461130201816559,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Te souviens-tu de ce que je t'apprends ?",
+     "prob_good_before": 0.008914832025766373,
+     "prob_good_after": 0.015029719099402428,
+     "prob_bad_before": 0.1509743481874466,
+     "prob_bad_after": 0.0942021906375885,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Que se passe-t-il si je mets un calcul en pause ?",
+     "prob_good_before": 0.01342783123254776,
+     "prob_good_after": 0.021633466705679893,
+     "prob_bad_before": 0.1510278880596161,
+     "prob_bad_after": 0.09346618503332138,
+     "good_up": true,
+     "bad_down": true
+    }
+   ],
+   "seconds": 6.67
+  },
+  {
+   "seed": 2,
+   "lr": 0.001,
+   "steps": 1,
+   "n": 16,
+   "prob_good_before_mean": 0.00931435395614244,
+   "prob_good_after_mean": 0.014793408190598711,
+   "prob_bad_before_mean": 0.10792577685788274,
+   "prob_bad_after_mean": 0.04938022280111909,
+   "good_up_count": 16,
+   "bad_down_count": 16,
+   "gates_after": {
+    "latent_gate_norm": 0.0,
+    "latent_gate_abs_mean": 0.0,
+    "feedback_gate_norm": 0.0,
+    "feedback_gate_abs_mean": 0.0
+   },
+   "rows": [
+    {
+     "question": "Salut, ça va ?",
+     "prob_good_before": 0.012880953960120678,
+     "prob_good_after": 0.020934583619236946,
+     "prob_bad_before": 0.09683293849229813,
+     "prob_bad_after": 0.04454764351248741,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Merci beaucoup.",
+     "prob_good_before": 0.006501587573438883,
+     "prob_good_after": 0.013049219734966755,
+     "prob_bad_before": 0.098748117685318,
+     "prob_bad_after": 0.047812554985284805,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Au revoir.",
+     "prob_good_before": 0.019268477335572243,
+     "prob_good_after": 0.02979668602347374,
+     "prob_bad_before": 0.11715616285800934,
+     "prob_bad_after": 0.05404099449515343,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Que sais-tu faire ?",
+     "prob_good_before": 0.007046665996313095,
+     "prob_good_after": 0.011761710047721863,
+     "prob_bad_before": 0.09907430410385132,
+     "prob_bad_after": 0.04529394954442978,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Aide-moi.",
+     "prob_good_before": 0.0031037635635584593,
+     "prob_good_after": 0.005603021942079067,
+     "prob_bad_before": 0.11722427606582642,
+     "prob_bad_after": 0.05644194409251213,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qui es-tu ?",
+     "prob_good_before": 0.006509994622319937,
+     "prob_good_after": 0.010701022110879421,
+     "prob_bad_before": 0.11643760651350021,
+     "prob_bad_after": 0.053571950644254684,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment fonctionnes-tu ?",
+     "prob_good_before": 0.006715737748891115,
+     "prob_good_after": 0.010457875207066536,
+     "prob_bad_before": 0.1163938120007515,
+     "prob_bad_after": 0.052389491349458694,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qu'est-ce qu'un macro-neurone ?",
+     "prob_good_before": 0.003679651999846101,
+     "prob_good_after": 0.006257451605051756,
+     "prob_bad_before": 0.09753911942243576,
+     "prob_bad_after": 0.044606830924749374,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment les paquets de calcul fonctionnent-ils ?",
+     "prob_good_before": 0.005011719651520252,
+     "prob_good_after": 0.008304538205265999,
+     "prob_bad_before": 0.11536622047424316,
+     "prob_bad_after": 0.053799886256456375,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Es-tu une vraie intelligence artificielle ?",
+     "prob_good_before": 0.014096208848059177,
+     "prob_good_after": 0.020890457555651665,
+     "prob_bad_before": 0.09656156599521637,
+     "prob_bad_after": 0.042577147483825684,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+     "prob_good_before": 0.010967517271637917,
+     "prob_good_after": 0.016809780150651932,
+     "prob_bad_before": 0.11465413868427277,
+     "prob_bad_after": 0.05157678946852684,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Je suis bloqué, par où commencer ?",
+     "prob_good_before": 0.008386370725929737,
+     "prob_good_after": 0.014125983230769634,
+     "prob_bad_before": 0.09746275097131729,
+     "prob_bad_after": 0.04462292417883873,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Comment apprend un réseau de neurones ?",
+     "prob_good_before": 0.012892789207398891,
+     "prob_good_after": 0.01915897987782955,
+     "prob_bad_before": 0.11520339548587799,
+     "prob_bad_after": 0.051529835909605026,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Qu'est-ce qu'un mélange d'experts ?",
+     "prob_good_before": 0.010054943151772022,
+     "prob_good_after": 0.015068274922668934,
+     "prob_bad_before": 0.11509920656681061,
+     "prob_bad_after": 0.05134175345301628,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Te souviens-tu de ce que je t'apprends ?",
+     "prob_good_before": 0.00877304282039404,
+     "prob_good_after": 0.014255822636187077,
+     "prob_bad_before": 0.09802717715501785,
+     "prob_bad_after": 0.044652167707681656,
+     "good_up": true,
+     "bad_down": true
+    },
+    {
+     "question": "Que se passe-t-il si je mets un calcul en pause ?",
+     "prob_good_before": 0.0131402388215065,
+     "prob_good_after": 0.019519124180078506,
+     "prob_bad_before": 0.1150316372513771,
+     "prob_bad_after": 0.05127770081162453,
+     "good_up": true,
+     "bad_down": true
+    }
+   ],
+   "seconds": 6.52
+  }
+ ],
+ "correction_rollback": {
+  "version_changed": true,
+  "rollback_bit_exact": true,
+  "good_up": true,
+  "bad_down": true
+ },
+ "correction_boucle": {
+  "wrong_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+  "prob_good_before": 0.0112774558365345,
+  "prob_good_after": 0.01857575960457325,
+  "prob_bad_before": 0.14830142259597778,
+  "prob_bad_after": 0.08943183720111847,
+  "good_up": true,
+  "bad_down": true,
+  "version_changed": true,
+  "eval_delta": -0.11509957313537633,
+  "journal_lines": 1
+ },
+ "raffinage": {
+  "seed": 0,
+  "n_cases": 40,
+  "n_test": 16,
+  "n_train": 24,
+  "grad_lr": 0.003,
+  "grad_steps": 10,
+  "generation_seconds": 4.9,
+  "variants": {
+   "baseline_actuel": {
+    "n": 40,
+    "sim_before_mean": 0.14386270649828733,
+    "sim_after_mean": 0.11040611452483318,
+    "delta_mean": -0.03345659197345416,
+    "delta_sd": 0.05109907086375452,
+    "delta_se": 0.008079472512390592,
+    "t": -4.140937656777158,
+    "p_normal": 3.458889698462699e-05,
+    "wins": 15,
+    "losses": 25,
+    "ties": 0,
+    "win_rate": 0.375,
+    "exact_after_count": 0,
+    "seconds": 8.43,
+    "uses_expected": false,
+    "rows": [
+     {
+      "split": "test",
+      "question": "Salut, ça va ?",
+      "sim_before": 0.1142857142857143,
+      "sim_after": 0.125,
+      "delta": 0.010714285714285704,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Merci beaucoup.",
+      "sim_before": 0.17142857142857143,
+      "sim_after": 0.125,
+      "delta": -0.04642857142857143,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Au revoir.",
+      "sim_before": 0.05263157894736842,
+      "sim_after": 0.11428571428571428,
+      "delta": 0.061654135338345864,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Que sais-tu faire ?",
+      "sim_before": 0.16326530612244897,
+      "sim_after": 0.17391304347826086,
+      "delta": 0.010647737355811898,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Aide-moi.",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.12765957446808512,
+      "delta": 0.007659574468085115,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Qui es-tu ?",
+      "sim_before": 0.14814814814814814,
+      "sim_after": 0.19607843137254904,
+      "delta": 0.047930283224400905,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Comment fonctionnes-tu ?",
+      "sim_before": 0.06896551724137931,
+      "sim_after": 0.1090909090909091,
+      "delta": 0.04012539184952979,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.07142857142857142,
+      "delta": -0.06416464891041163,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.10714285714285714,
+      "delta": 0.005447941888619856,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.10714285714285714,
+      "delta": -0.028450363196125913,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "sim_before": 0.21052631578947367,
+      "sim_after": 0.11111111111111109,
+      "delta": -0.09941520467836258,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Je suis bloqué, par où commencer ?",
+      "sim_before": 0.16,
+      "sim_after": 0.12765957446808512,
+      "delta": -0.03234042553191488,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Comment apprend un réseau de neurones ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.08,
+      "delta": -0.03320754716981131,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "sim_before": 0.12307692307692307,
+      "sim_after": 0.09677419354838708,
+      "delta": -0.02630272952853599,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "sim_before": 0.19230769230769232,
+      "sim_after": 0.20408163265306123,
+      "delta": 0.01177394034536891,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "test",
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.12,
+      "delta": 0.006792452830188686,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Explique la conversation.",
+      "sim_before": 0.1518987341772152,
+      "sim_after": 0.07894736842105263,
+      "delta": -0.07295136575616257,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la conversation ?",
+      "sim_before": 0.17857142857142855,
+      "sim_after": 0.07547169811320754,
+      "delta": -0.103099730458221,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur bonjour et salut ?",
+      "sim_before": 0.21276595744680854,
+      "sim_after": 0.0909090909090909,
+      "delta": -0.12185686653771764,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la conversation.",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.09999999999999999,
+      "delta": -0.09047619047619047,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Explique ton fonctionnement.",
+      "sim_before": 0.11111111111111112,
+      "sim_after": 0.06896551724137931,
+      "delta": -0.04214559386973181,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de ton fonctionnement ?",
+      "sim_before": 0.14285714285714285,
+      "sim_after": 0.08955223880597016,
+      "delta": -0.05330490405117269,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur axone et identité ?",
+      "sim_before": 0.16666666666666669,
+      "sim_after": 0.10526315789473682,
+      "delta": -0.06140350877192986,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur ton fonctionnement.",
+      "sim_before": 0.15873015873015872,
+      "sim_after": 0.06666666666666668,
+      "delta": -0.09206349206349204,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Explique la rédaction.",
+      "sim_before": 0.1978021978021978,
+      "sim_after": 0.13636363636363635,
+      "delta": -0.06143856143856144,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la rédaction ?",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.09999999999999999,
+      "delta": -0.09047619047619047,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur écrire et rédiger ?",
+      "sim_before": 0.2142857142857143,
+      "sim_after": 0.11320754716981134,
+      "delta": -0.10107816711590296,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la rédaction.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.10169491525423728,
+      "delta": -0.09185347184253691,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Explique le résumé.",
+      "sim_before": 0.16666666666666663,
+      "sim_after": 0.14814814814814814,
+      "delta": -0.01851851851851849,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du résumé ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.14285714285714285,
+      "delta": 0.04116222760290557,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur résumer et résumé ?",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.1702127659574468,
+      "delta": 0.050212765957446795,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le résumé.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.06896551724137932,
+      "delta": -0.09496890898812886,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Explique le récit.",
+      "sim_before": 0.1,
+      "sim_after": 0.07792207792207792,
+      "delta": -0.022077922077922085,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du récit ?",
+      "sim_before": 0.07142857142857142,
+      "sim_after": 0.07547169811320754,
+      "delta": 0.00404312668463612,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur histoire et récit ?",
+      "sim_before": 0.08333333333333334,
+      "sim_after": 0.08888888888888889,
+      "delta": 0.00555555555555555,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le récit.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.06896551724137932,
+      "delta": -0.09496890898812886,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Explique la poésie.",
+      "sim_before": 0.12658227848101267,
+      "sim_after": 0.10526315789473684,
+      "delta": -0.02131912058627583,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la poésie ?",
+      "sim_before": 0.10526315789473684,
+      "sim_after": 0.11111111111111109,
+      "delta": 0.005847953216374255,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur poème et poésie ?",
+      "sim_before": 0.125,
+      "sim_after": 0.13333333333333333,
+      "delta": 0.008333333333333331,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la poésie.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.10169491525423728,
+      "delta": -0.09185347184253691,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je"
+     }
+    ]
+   },
+   "prompt_feedback_32": {
+    "n": 40,
+    "sim_before_mean": 0.14386270649828733,
+    "sim_after_mean": 0.11040611452483318,
+    "delta_mean": -0.03345659197345416,
+    "delta_sd": 0.05109907086375452,
+    "delta_se": 0.008079472512390592,
+    "t": -4.140937656777158,
+    "p_normal": 3.458889698462699e-05,
+    "wins": 15,
+    "losses": 25,
+    "ties": 0,
+    "win_rate": 0.375,
+    "exact_after_count": 0,
+    "seconds": 23.85,
+    "uses_expected": false,
+    "rows": [
+     {
+      "split": "test",
+      "question": "Salut, ça va ?",
+      "sim_before": 0.1142857142857143,
+      "sim_after": 0.125,
+      "delta": 0.010714285714285704,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Merci beaucoup.",
+      "sim_before": 0.17142857142857143,
+      "sim_after": 0.125,
+      "delta": -0.04642857142857143,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Au revoir.",
+      "sim_before": 0.05263157894736842,
+      "sim_after": 0.11428571428571428,
+      "delta": 0.061654135338345864,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Que sais-tu faire ?",
+      "sim_before": 0.16326530612244897,
+      "sim_after": 0.17391304347826086,
+      "delta": 0.010647737355811898,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Aide-moi.",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.12765957446808512,
+      "delta": 0.007659574468085115,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Qui es-tu ?",
+      "sim_before": 0.14814814814814814,
+      "sim_after": 0.19607843137254904,
+      "delta": 0.047930283224400905,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Comment fonctionnes-tu ?",
+      "sim_before": 0.06896551724137931,
+      "sim_after": 0.1090909090909091,
+      "delta": 0.04012539184952979,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.07142857142857142,
+      "delta": -0.06416464891041163,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.10714285714285714,
+      "delta": 0.005447941888619856,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.10714285714285714,
+      "delta": -0.028450363196125913,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "sim_before": 0.21052631578947367,
+      "sim_after": 0.11111111111111109,
+      "delta": -0.09941520467836258,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Je suis bloqué, par où commencer ?",
+      "sim_before": 0.16,
+      "sim_after": 0.12765957446808512,
+      "delta": -0.03234042553191488,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Comment apprend un réseau de neurones ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.08,
+      "delta": -0.03320754716981131,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "sim_before": 0.12307692307692307,
+      "sim_after": 0.09677419354838708,
+      "delta": -0.02630272952853599,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "sim_before": 0.19230769230769232,
+      "sim_after": 0.20408163265306123,
+      "delta": 0.01177394034536891,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "test",
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.12,
+      "delta": 0.006792452830188686,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Explique la conversation.",
+      "sim_before": 0.1518987341772152,
+      "sim_after": 0.07894736842105263,
+      "delta": -0.07295136575616257,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la conversation ?",
+      "sim_before": 0.17857142857142855,
+      "sim_after": 0.07547169811320754,
+      "delta": -0.103099730458221,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur bonjour et salut ?",
+      "sim_before": 0.21276595744680854,
+      "sim_after": 0.0909090909090909,
+      "delta": -0.12185686653771764,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la conversation.",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.09999999999999999,
+      "delta": -0.09047619047619047,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Explique ton fonctionnement.",
+      "sim_before": 0.11111111111111112,
+      "sim_after": 0.06896551724137931,
+      "delta": -0.04214559386973181,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de ton fonctionnement ?",
+      "sim_before": 0.14285714285714285,
+      "sim_after": 0.08955223880597016,
+      "delta": -0.05330490405117269,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur axone et identité ?",
+      "sim_before": 0.16666666666666669,
+      "sim_after": 0.10526315789473682,
+      "delta": -0.06140350877192986,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur ton fonctionnement.",
+      "sim_before": 0.15873015873015872,
+      "sim_after": 0.06666666666666668,
+      "delta": -0.09206349206349204,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Explique la rédaction.",
+      "sim_before": 0.1978021978021978,
+      "sim_after": 0.13636363636363635,
+      "delta": -0.06143856143856144,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la rédaction ?",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.09999999999999999,
+      "delta": -0.09047619047619047,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur écrire et rédiger ?",
+      "sim_before": 0.2142857142857143,
+      "sim_after": 0.11320754716981134,
+      "delta": -0.10107816711590296,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la rédaction.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.10169491525423728,
+      "delta": -0.09185347184253691,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Explique le résumé.",
+      "sim_before": 0.16666666666666663,
+      "sim_after": 0.14814814814814814,
+      "delta": -0.01851851851851849,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du résumé ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.14285714285714285,
+      "delta": 0.04116222760290557,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur résumer et résumé ?",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.1702127659574468,
+      "delta": 0.050212765957446795,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le résumé.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.06896551724137932,
+      "delta": -0.09496890898812886,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Explique le récit.",
+      "sim_before": 0.1,
+      "sim_after": 0.07792207792207792,
+      "delta": -0.022077922077922085,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du récit ?",
+      "sim_before": 0.07142857142857142,
+      "sim_after": 0.07547169811320754,
+      "delta": 0.00404312668463612,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur histoire et récit ?",
+      "sim_before": 0.08333333333333334,
+      "sim_after": 0.08888888888888889,
+      "delta": 0.00555555555555555,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le récit.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.06896551724137932,
+      "delta": -0.09496890898812886,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Explique la poésie.",
+      "sim_before": 0.12658227848101267,
+      "sim_after": 0.10526315789473684,
+      "delta": -0.02131912058627583,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la poésie ?",
+      "sim_before": 0.10526315789473684,
+      "sim_after": 0.11111111111111109,
+      "delta": 0.005847953216374255,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur poème et poésie ?",
+      "sim_before": 0.125,
+      "sim_after": 0.13333333333333333,
+      "delta": 0.008333333333333331,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la poésie.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.10169491525423728,
+      "delta": -0.09185347184253691,
+      "exact_after": false,
+      "output_trim": ", et je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et je ne sais pas"
+     }
+    ]
+   },
+   "candidats_confiance": {
+    "n": 40,
+    "sim_before_mean": 0.14386270649828733,
+    "sim_after_mean": 0.14386270649828733,
+    "delta_mean": 0.0,
+    "delta_sd": 0.0,
+    "delta_se": 0.0,
+    "t": 0.0,
+    "p_normal": 1.0,
+    "wins": 0,
+    "losses": 0,
+    "ties": 40,
+    "win_rate": 0.0,
+    "exact_after_count": 0,
+    "seconds": 38.53,
+    "uses_expected": false,
+    "rows": [
+     {
+      "split": "test",
+      "question": "Salut, ça va ?",
+      "sim_before": 0.1142857142857143,
+      "sim_after": 0.1142857142857143,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Merci beaucoup.",
+      "sim_before": 0.17142857142857143,
+      "sim_after": 0.17142857142857143,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Au revoir.",
+      "sim_before": 0.05263157894736842,
+      "sim_after": 0.05263157894736842,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Que sais-tu faire ?",
+      "sim_before": 0.16326530612244897,
+      "sim_after": 0.16326530612244897,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Aide-moi.",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.12000000000000001,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Qui es-tu ?",
+      "sim_before": 0.14814814814814814,
+      "sim_after": 0.14814814814814814,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Comment fonctionnes-tu ?",
+      "sim_before": 0.06896551724137931,
+      "sim_after": 0.06896551724137931,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.13559322033898305,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.10169491525423728,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.13559322033898305,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "sim_before": 0.21052631578947367,
+      "sim_after": 0.21052631578947367,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Je suis bloqué, par où commencer ?",
+      "sim_before": 0.16,
+      "sim_after": 0.16,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Comment apprend un réseau de neurones ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.11320754716981131,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "sim_before": 0.12307692307692307,
+      "sim_after": 0.12307692307692307,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "sim_before": 0.19230769230769232,
+      "sim_after": 0.19230769230769232,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "test",
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.11320754716981131,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Explique la conversation.",
+      "sim_before": 0.1518987341772152,
+      "sim_after": 0.1518987341772152,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la conversation ?",
+      "sim_before": 0.17857142857142855,
+      "sim_after": 0.17857142857142855,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur bonjour et salut ?",
+      "sim_before": 0.21276595744680854,
+      "sim_after": 0.21276595744680854,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la conversation.",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.19047619047619047,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Explique ton fonctionnement.",
+      "sim_before": 0.11111111111111112,
+      "sim_after": 0.11111111111111112,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de ton fonctionnement ?",
+      "sim_before": 0.14285714285714285,
+      "sim_after": 0.14285714285714285,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur axone et identité ?",
+      "sim_before": 0.16666666666666669,
+      "sim_after": 0.16666666666666669,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur ton fonctionnement.",
+      "sim_before": 0.15873015873015872,
+      "sim_after": 0.15873015873015872,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Explique la rédaction.",
+      "sim_before": 0.1978021978021978,
+      "sim_after": 0.1978021978021978,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la rédaction ?",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.19047619047619047,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur écrire et rédiger ?",
+      "sim_before": 0.2142857142857143,
+      "sim_after": 0.2142857142857143,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la rédaction.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.1935483870967742,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Explique le résumé.",
+      "sim_before": 0.16666666666666663,
+      "sim_after": 0.16666666666666663,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du résumé ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.10169491525423728,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur résumer et résumé ?",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.12000000000000001,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le résumé.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.16393442622950818,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Explique le récit.",
+      "sim_before": 0.1,
+      "sim_after": 0.1,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du récit ?",
+      "sim_before": 0.07142857142857142,
+      "sim_after": 0.07142857142857142,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur histoire et récit ?",
+      "sim_before": 0.08333333333333334,
+      "sim_after": 0.08333333333333334,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le récit.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.16393442622950818,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Explique la poésie.",
+      "sim_before": 0.12658227848101267,
+      "sim_after": 0.12658227848101267,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la poésie ?",
+      "sim_before": 0.10526315789473684,
+      "sim_after": 0.10526315789473684,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur poème et poésie ?",
+      "sim_before": 0.125,
+      "sim_after": 0.125,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la poésie.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.1935483870967742,
+      "delta": 0.0,
+      "exact_after": false,
+      "output_trim": "c'est ce que je ne sais pas de la fenetre,"
+     }
+    ]
+   },
+   "gradient_supervise_10pas": {
+    "n": 40,
+    "sim_before_mean": 0.14386270649828733,
+    "sim_after_mean": 0.2359100305423171,
+    "delta_mean": 0.09204732404402975,
+    "delta_sd": 0.10765284484516137,
+    "delta_se": 0.017021409315371324,
+    "t": 5.407738121948907,
+    "p_normal": 6.382565513476647e-08,
+    "wins": 33,
+    "losses": 7,
+    "ties": 0,
+    "win_rate": 0.825,
+    "exact_after_count": 0,
+    "seconds": 89.61,
+    "uses_expected": true,
+    "rows": [
+     {
+      "split": "test",
+      "question": "Salut, ça va ?",
+      "sim_before": 0.1142857142857143,
+      "sim_after": 0.5294117647058825,
+      "delta": 0.41512605042016815,
+      "exact_after": false,
+      "output_trim": "salut ! tout va bien de mon cote mes experts sont"
+     },
+     {
+      "split": "test",
+      "question": "Merci beaucoup.",
+      "sim_before": 0.17142857142857143,
+      "sim_after": 0.42424242424242425,
+      "delta": 0.2528138528138528,
+      "exact_after": false,
+      "output_trim": "avec plaisir. si la reponse vous a ete utile,"
+     },
+     {
+      "split": "test",
+      "question": "Au revoir.",
+      "sim_before": 0.05263157894736842,
+      "sim_after": 0.39999999999999997,
+      "delta": 0.34736842105263155,
+      "exact_after": false,
+      "output_trim": "vos documents et mes poids restent en memoire"
+     },
+     {
+      "split": "test",
+      "question": "Que sais-tu faire ?",
+      "sim_before": 0.16326530612244897,
+      "sim_after": 0.13636363636363635,
+      "delta": -0.026901669758812613,
+      "exact_after": false,
+      "output_trim": "je reponds a des questions, je reponds a des quest"
+     },
+     {
+      "split": "test",
+      "question": "Aide-moi.",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.326530612244898,
+      "delta": 0.206530612244898,
+      "exact_after": false,
+      "output_trim": "vous pouvez aussi me donner un texte a apprendre. dit"
+     },
+     {
+      "split": "test",
+      "question": "Qui es-tu ?",
+      "sim_before": 0.14814814814814814,
+      "sim_after": 0.16666666666666666,
+      "delta": 0.018518518518518517,
+      "exact_after": false,
+      "output_trim": "je m'appelle axones experts"
+     },
+     {
+      "split": "test",
+      "question": "Comment fonctionnes-tu ?",
+      "sim_before": 0.06896551724137931,
+      "sim_after": 0.22641509433962262,
+      "delta": 0.1574495770982433,
+      "exact_after": false,
+      "output_trim": "votre texte, puis un vecteur de"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un macro-neurone ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.1509433962264151,
+      "delta": 0.015350175887432038,
+      "exact_after": false,
+      "output_trim": "un routeur apprend l'inter"
+     },
+     {
+      "split": "test",
+      "question": "Comment les paquets de calcul fonctionnent-ils ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.11538461538461539,
+      "delta": 0.01368970013037811,
+      "exact_after": false,
+      "output_trim": "chaque inferenceur mesure la"
+     },
+     {
+      "split": "test",
+      "question": "Es-tu une vraie intelligence artificielle ?",
+      "sim_before": 0.13559322033898305,
+      "sim_after": 0.14285714285714285,
+      "delta": 0.007263922518159799,
+      "exact_after": false,
+      "output_trim": "oui, au sens precis ou mes reponses vien"
+     },
+     {
+      "split": "test",
+      "question": "Pourquoi tes réponses sont-elles parfois étranges ?",
+      "sim_before": 0.21052631578947367,
+      "sim_after": 0.3508771929824562,
+      "delta": 0.1403508771929825,
+      "exact_after": false,
+      "output_trim": "parce que je suis petit et que mon corpus de depart est"
+     },
+     {
+      "split": "test",
+      "question": "Je suis bloqué, par où commencer ?",
+      "sim_before": 0.16,
+      "sim_after": 0.25,
+      "delta": 0.09,
+      "exact_after": false,
+      "output_trim": "commencez par ecrire le probleme en une seule ph"
+     },
+     {
+      "split": "test",
+      "question": "Comment apprend un réseau de neurones ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.20833333333333331,
+      "delta": 0.095125786163522,
+      "exact_after": false,
+      "output_trim": "il predit, il mesure son erreur. la"
+     },
+     {
+      "split": "test",
+      "question": "Qu'est-ce qu'un mélange d'experts ?",
+      "sim_before": 0.12307692307692307,
+      "sim_after": 0.19354838709677416,
+      "delta": 0.07047146401985109,
+      "exact_after": false,
+      "output_trim": "c'est une architecture ou plusieurs sous reseau"
+     },
+     {
+      "split": "test",
+      "question": "Te souviens-tu de ce que je t'apprends ?",
+      "sim_before": 0.19230769230769232,
+      "sim_after": 0.09302325581395349,
+      "delta": -0.09928443649373883,
+      "exact_after": false,
+      "output_trim": "oui, durablement."
+     },
+     {
+      "split": "test",
+      "question": "Que se passe-t-il si je mets un calcul en pause ?",
+      "sim_before": 0.11320754716981131,
+      "sim_after": 0.196078431372549,
+      "delta": 0.08287088420273768,
+      "exact_after": false,
+      "output_trim": "rien n'est perdu. les unites deja calculees g"
+     },
+     {
+      "split": "train",
+      "question": "Explique la conversation.",
+      "sim_before": 0.1518987341772152,
+      "sim_after": 0.1818181818181818,
+      "delta": 0.0299194476409666,
+      "exact_after": false,
+      "output_trim": "une bonne conversation commence par ecouter avant de repondre."
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la conversation ?",
+      "sim_before": 0.17857142857142855,
+      "sim_after": 0.25925925925925924,
+      "delta": 0.0806878306878307,
+      "exact_after": false,
+      "output_trim": "une bonne conversation commence par ecouter avant de repondre."
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur bonjour et salut ?",
+      "sim_before": 0.21276595744680854,
+      "sim_after": 0.3111111111111111,
+      "delta": 0.09834515366430258,
+      "exact_after": false,
+      "output_trim": "une bonne conversation commence par ecouter avant de repondre."
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la conversation.",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.29508196721311475,
+      "delta": 0.10460577673692428,
+      "exact_after": false,
+      "output_trim": "pour avancer sur la conversation, partez de ce que"
+     },
+     {
+      "split": "train",
+      "question": "Explique ton fonctionnement.",
+      "sim_before": 0.11111111111111112,
+      "sim_after": 0.09523809523809523,
+      "delta": -0.015873015873015886,
+      "exact_after": false,
+      "output_trim": "je suis axone, un route"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de ton fonctionnement ?",
+      "sim_before": 0.14285714285714285,
+      "sim_after": 0.12121212121212119,
+      "delta": -0.02164502164502166,
+      "exact_after": false,
+      "output_trim": "je suis axones entraine dans cette appl"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur axone et identité ?",
+      "sim_before": 0.16666666666666669,
+      "sim_after": 0.14285714285714285,
+      "delta": -0.023809523809523836,
+      "exact_after": false,
+      "output_trim": "je suis axones entraine dans cette appl"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur ton fonctionnement.",
+      "sim_before": 0.15873015873015872,
+      "sim_after": 0.17543859649122806,
+      "delta": 0.01670843776106934,
+      "exact_after": false,
+      "output_trim": "les reperes les plus utiles ici"
+     },
+     {
+      "split": "train",
+      "question": "Explique la rédaction.",
+      "sim_before": 0.1978021978021978,
+      "sim_after": 0.11764705882352941,
+      "delta": -0.08015513897866838,
+      "exact_after": false,
+      "output_trim": "un texte pauvre c'est un texte pauvre c'est"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la rédaction ?",
+      "sim_before": 0.19047619047619047,
+      "sim_after": 0.23333333333333334,
+      "delta": 0.04285714285714287,
+      "exact_after": false,
+      "output_trim": "rediger, on met les verbes au centre des"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur écrire et rédiger ?",
+      "sim_before": 0.2142857142857143,
+      "sim_after": 0.26415094339622647,
+      "delta": 0.049865229110512166,
+      "exact_after": false,
+      "output_trim": "rediger, on met les verbes au centre des"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la rédaction.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.17857142857142855,
+      "delta": -0.01497695852534564,
+      "exact_after": false,
+      "output_trim": "les reperes les plus utiles ici"
+     },
+     {
+      "split": "train",
+      "question": "Explique le résumé.",
+      "sim_before": 0.16666666666666663,
+      "sim_after": 0.17073170731707316,
+      "delta": 0.004065040650406526,
+      "exact_after": false,
+      "output_trim": "les idees. un bon resume, partez de ce que"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du résumé ?",
+      "sim_before": 0.10169491525423728,
+      "sim_after": 0.2807017543859649,
+      "delta": 0.1790068391317276,
+      "exact_after": false,
+      "output_trim": "resumer ne consiste pas a supprimer des mots au"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur résumer et résumé ?",
+      "sim_before": 0.12000000000000001,
+      "sim_after": 0.29166666666666663,
+      "delta": 0.17166666666666663,
+      "exact_after": false,
+      "output_trim": "resumer ne consiste pas a supprimer des mots au"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le résumé.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.3,
+      "delta": 0.1360655737704918,
+      "exact_after": false,
+      "output_trim": "pour avancer sur le resume, partez de ce que vous"
+     },
+     {
+      "split": "train",
+      "question": "Explique le récit.",
+      "sim_before": 0.1,
+      "sim_after": 0.22784810126582278,
+      "delta": 0.12784810126582277,
+      "exact_after": false,
+      "output_trim": "un recit, partez de ce que vous voulez faire comprendre"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes du récit ?",
+      "sim_before": 0.07142857142857142,
+      "sim_after": 0.25925925925925924,
+      "delta": 0.18783068783068782,
+      "exact_after": false,
+      "output_trim": "un recit tient par le desir d'un personnage et"
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur histoire et récit ?",
+      "sim_before": 0.08333333333333334,
+      "sim_after": 0.30434782608695654,
+      "delta": 0.2210144927536232,
+      "exact_after": false,
+      "output_trim": "un recit tient par le desir d'un personnage et"
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur le récit.",
+      "sim_before": 0.16393442622950818,
+      "sim_after": 0.3,
+      "delta": 0.1360655737704918,
+      "exact_after": false,
+      "output_trim": "pour avancer sur le recit, partez de ce que vous"
+     },
+     {
+      "split": "train",
+      "question": "Explique la poésie.",
+      "sim_before": 0.12658227848101267,
+      "sim_after": 0.20779220779220778,
+      "delta": 0.08120992931119511,
+      "exact_after": false,
+      "output_trim": "la poesie, partez de ce que vous voulez faire"
+     },
+     {
+      "split": "train",
+      "question": "Quels sont les principes de la poésie ?",
+      "sim_before": 0.10526315789473684,
+      "sim_after": 0.2592592592592593,
+      "delta": 0.15399610136452246,
+      "exact_after": false,
+      "output_trim": "la poesie travaille le son autant que le sens."
+     },
+     {
+      "split": "train",
+      "question": "Que sais-tu sur poème et poésie ?",
+      "sim_before": 0.125,
+      "sim_after": 0.3111111111111111,
+      "delta": 0.18611111111111112,
+      "exact_after": false,
+      "output_trim": "la poesie travaille le son autant que le sens."
+     },
+     {
+      "split": "train",
+      "question": "Donne-moi un conseil sur la poésie.",
+      "sim_before": 0.1935483870967742,
+      "sim_after": 0.23728813559322037,
+      "delta": 0.043739748496446185,
+      "exact_after": false,
+      "output_trim": "pour avancer sur la poesie, partez de ce"
+     }
+    ]
+   }
+  }
+ },
+ "rss_go_peak": 0.3788,
+ "total_seconds": 189.41
+}

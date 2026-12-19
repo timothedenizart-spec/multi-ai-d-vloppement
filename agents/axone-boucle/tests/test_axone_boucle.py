@@ -119,6 +119,21 @@ def test_feedback_and_versions():
         assert r2["kind"] == "like"
 
 
+def test_correction_contrastive_deux_effets():
+    """Correction humaine avec mauvaise reponse : bonne monte ET mauvaise baisse."""
+    tok = ToyTok()
+    model = tiny_model(with_bridge=False)
+    q, good, bad = "question test", "le chat dort", "xyz abc"
+    r = apply_feedback(model, tok, q, "correction", good, lr=5e-3, steps=2,
+                       wrong_answer=bad)
+    assert r["effect_ok"] and r["prob_after"] > r["prob_before"], r
+    assert r["wrong_decreased"] and r["wrong_prob_after"] < r["wrong_prob_before"], r
+    # sans wrong_answer : comportement precedent inchange (pas de cle wrong_decreased)
+    model2 = tiny_model(with_bridge=False)
+    r2 = apply_feedback(model2, tok, q, "correction", good, lr=5e-3, steps=2)
+    assert r2["effect_ok"] and "wrong_decreased" not in r2
+
+
 def test_distillation():
     tok = ToyTok()
     model = tiny_model(with_bridge=False)
@@ -236,7 +251,8 @@ def test_sanitize_et_encodage_reel():
 
 
 TESTS = [test_predefinies_bank, test_router, test_gates_zero_bitexact, test_gates_trainable,
-         test_feedback_and_versions, test_distillation, test_verification, test_boucle_complete,
+         test_feedback_and_versions, test_correction_contrastive_deux_effets,
+         test_distillation, test_verification, test_boucle_complete,
          test_chargement_vrai_v6, test_sanitize_et_encodage_reel]
 
 

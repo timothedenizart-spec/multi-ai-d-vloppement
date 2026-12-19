@@ -91,8 +91,9 @@ def run_boucle(model, tok, store: VersionStore, question: str, expected: str | N
     # 4. retour like / dislike ou correction humaine -> entrainement reel
     fb_result = None
     if correction is not None:
+        wrong_for_penalty = answer if answer.strip() and answer != correction else None
         fb_result = apply_feedback(model, tok, question, "correction", correction,
-                                   lr=lr, steps=steps)
+                                   lr=lr, steps=steps, wrong_answer=wrong_for_penalty)
         fb_result["kind"] = "correction"
         fb_result["corrected_prob_before"] = fb_result["prob_before"]
         fb_result["corrected_prob_after"] = fb_result["prob_after"]

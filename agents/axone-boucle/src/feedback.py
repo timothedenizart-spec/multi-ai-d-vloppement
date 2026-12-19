@@ -103,15 +103,22 @@ def _step(model, tok, question: str, answer: str, direction: int, lr: float) -> 
 
 def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
                    lr: float = 1e-3, steps: int = 1, weight: float = 1.0,
-                   feedback_vec: torch.Tensor | None = None, signal: bool = False) -> dict:
+                   feedback_vec: torch.Tensor | None = None, signal: bool = False,
+                   wrong_answer: str | None = None, wrong_weight: float = 1.0,
+                   wrong_cap: float = 8.0) -> dict:
     """Applique like / dislike / correction et retourne la mesure avant/apres.
 
     kind : "like" (renforce target_answer), "dislike" (penalise target_answer),
            "correction" (entraine sur la bonne reponse target_answer).
+    correction avec wrong_answer : ajoute une penalite contrastive qui pousse
+    aussi la probabilite de la mauvaise reponse vers le bas (NLL poussee vers le
+    haut, plafonnee a wrong_cap pour eviter la divergence).
     """
     if kind not in ("like", "dislike", "correction"):
         raise ValueError(f"retour inconnu : {kind}")
     before = float(answer_nll(model, tok, question, target_answer))
+    use_wrong = kind == "correction" and wrong_answer is not None and wrong_answer.strip() != ""
+    wrong_before = float(answer_nll(model, tok, question, wrong_answer)) if use_wrong else None
     sig = signal_tensor([question]) if signal else None
     fb = feedback_vec.reshape(1, -1) if feedback_vec is not None else None
     direction = -1 if kind == "dislike" else 1
@@ -133,14 +140,19 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
         mask = torch.zeros_like(nll, dtype=torch.bool)
         mask[max(0, start - 1):] = True
         loss = nll[mask].mean()
-        (direction * weight * loss).backward()
+        if use_wrong:
+            wrong_loss = answer_nll(model, tok, question, wrong_answer, grad=True)
+            obj = weight * loss - weight * wrong_weight * torch.clamp(wrong_loss, max=wrong_cap)
+        else:
+            obj = direction * weight * loss
+        obj.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         losses.append(float(loss.detach()))
     after = float(answer_nll(model, tok, question, target_answer))
     prob_before = float(torch.exp(-torch.tensor(before)))
     prob_after = float(torch.exp(-torch.tensor(after)))
-    return {
+    out = {
         "kind": kind, "question": question, "answer": target_answer,
         "nll_before": before, "nll_after": after,
         "prob_before": prob_before, "prob_after": prob_after,
@@ -148,3 +160,16 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
         "losses": losses,
         "effect_ok": (prob_after > prob_before) if kind != "dislike" else (prob_after < prob_before),
     }
+    if wrong_before is not None:
+        wrong_after = float(answer_nll(model, tok, question, wrong_answer))
+        wp_before = float(torch.exp(-torch.tensor(wrong_before)))
+        wp_after = float(torch.exp(-torch.tensor(wrong_after)))
+        out.update({
+            "wrong_answer": wrong_answer,
+            "wrong_nll_before": wrong_before, "wrong_nll_after": wrong_after,
+            "wrong_prob_before": wp_before, "wrong_prob_after": wp_after,
+            "wrong_delta_prob": wp_after - wp_before,
+            "wrong_decreased": bool(wp_after < wp_before),
+            "wrong_weight": wrong_weight, "wrong_cap": wrong_cap,
+        })
+    return out

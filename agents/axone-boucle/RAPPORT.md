@@ -174,3 +174,82 @@ une erreur et raffine sur les 5 ; delta NLL sur le banc fige : -0.01091, +0.0108
   entrainement lourd deja actif sur le PC).
 - Effet de raffinage avec un oracle ou un re-echantillonnage autre que le prompt actuel.
 - Essai multi-graines de la boucle complete A->B->C (seule la graine 0, 5 exemples).
+
+## 7. Corrections agent C apres mesures reelles (correction contrastive, raffinage)
+
+Date : 19 decembre 2026. Branche : `freebuff/axone-boucle-mesures`. Memes poids
+`ref_v6_s{0,1,2}.pt`, tokenizer BPE 1024, banque 305 lecons (289 train / 16 test),
+1 thread, pic RSS 0,38 Go. Aucun autre entrainement lourd touche. Resultats bruts :
+`mesures/mesures_ameliorations.json`.
+
+### 7.1 Correction humaine contrastive (corrige 6.3)
+
+`feedback.apply_feedback` accepte un parametre optionnel `wrong_answer` (API
+compatible : sans lui, comportement inchange). Pour `kind="correction"` avec
+`wrong_answer`, la perte devient :
+`weight * CE(bonne reponse) - weight * wrong_weight * min(CE(mauvaise reponse), 8.0)`
+(AdamW, lr 1e-3, steps 1, clip 1.0, `wrong_weight=1.0`). `boucle.run_boucle` passe
+la reponse generee (`answer`) comme `wrong_answer` si elle differe de la correction.
+Rollback au bit exact et portes a zero inchanges (verifies).
+
+Mesure sur 16 lecons test, poids remis a l'etat v6 avant chaque essai :
+
+| graine | bonne avant | bonne apres | bonne monte | mauvaise avant | mauvaise apres | mauvaise baisse | portes |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.00966 | 0.01539 | 16/16 | 0.14983 | 0.08972 | 16/16 | 0.0 / 0.0 |
+| 1 | 0.00894 | 0.01466 | 16/16 | 0.15323 | 0.09556 | 16/16 | 0.0 / 0.0 |
+| 2 | 0.00931 | 0.01479 | 16/16 | 0.10793 | 0.04938 | 16/16 | 0.0 / 0.0 |
+
+- Avant (section 6.3) la mauvaise reponse restait a ~0.1483 -> 0.1487 ; maintenant elle
+  baisse de ~40 % (0.14983 -> 0.08972) en 1 pas, 16/16 par graine, et la bonne monte
+  aussi (16/16). Le prix : la hausse de la bonne reponse est un peu plus faible
+  (0.00966 -> 0.01539 au lieu de 0.01749).
+- Integration `run_boucle` (lecon test 0, correction) : bonne 0.01128 -> 0.01858,
+  mauvaise 0.14830 -> 0.08943, version changee, journal 1 ligne, `eval_delta=-0.1151`
+  sur les 5 lecons test (la perte du banc baisse, ce qui n'etait pas le cas avant).
+- Rollback apres correction contrastive : identique au bit = **True**.
+- Nouveau test `test_correction_contrastive_deux_effets` : 11/11 tests OK.
+- `check_axone_boucle.py` (branche verif) : verdict `reussi` (10/10).
+- Limite : `wrong_weight=1.0` est le defaut choisi ; un balayage 0.5 / 1.0 / 2.0 a
+  ete fait sur la graine 0 (mauvaise 0.101 / 0.090 / 0.082, bonne 0.0165 / 0.0154 /
+  0.0140) : 1.0 garde un bon compromis.
+
+### 7.2 Raffinage (corrige 6.4) — variantes et controle apparie
+
+Module `src/raffinage.py` (la boucle et `refine_if_error` ne changent pas). Mesure
+sur **40 cas faux apparies** (16 test + 24 train, graine 0, sortie gloutonne 16 jetons,
+similarite initiale < 0.5 ; 0.144 en moyenne). Controle apparie = meme cas sans
+raffinage (`sim_before`). Stats appariees, t bilateral approche normale :
+
+| variante | autonome ? | sim avant | sim apres | delta moyen | SE | t | p | gains / pertes / egalites | exacts |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline actuel (prompt correction, 16 jetons) | oui | 0.144 | 0.110 | -0.033 | 0.008 | -4.14 | <0.001 | 15 / 25 / 0 | 0/40 |
+| prompt feedback explicite + 32 jetons | oui | 0.144 | 0.110 | -0.033 | 0.008 | -4.14 | <0.001 | 15 / 25 / 0 | 0/40 |
+| 3 candidats, choix par confiance du modele | oui | 0.144 | 0.144 | 0.000 | 0.000 | 0.00 | 1.0 | 0 / 0 / 40 | 0/40 |
+| gradient supervise (10 pas, lr 3e-3) | **non (utilise expected)** | 0.144 | 0.236 | +0.092 | 0.017 | +5.41 | <0.001 | 33 / 7 / 0 | 0/40 |
+
+- **Les variantes autonomes echouent** : le prompt de correction actuel degrade la
+  similarite (-0.033, 25 pertes / 15 gains) ; le prompt de retour explicite + 32 jetons
+  donne le meme profil (sorties differentes mais meme score) ; le choix par confiance
+  garde la reponse initiale (le candidat de base a la NLL la plus basse) : aucun effet.
+  Raison : le v6 produit une phrase generique quasi constante, il ne se corrige pas
+  a partir du prompt.
+- **La variante gradient supervisee marche** (33/40 gains, +0.092 en moyenne, p<0.001)
+  mais elle utilise `expected` comme enseignant : ce n'est pas un raffinage autonome,
+  c'est une correction supervisee en 10 pas. Aucun resultat exact (16 jetons sur des
+  reponses longues ; la similarite plafonne autour de 0.5).
+- Temps : 189 s au total pour toute la campagne (correction 3 graines + raffinage 40 cas
+  x 4 variantes), 1 thread, pic RSS 0,38 Go.
+
+### 7.3 Verdict et reste a faire
+
+- Marche : correction humaine contrastive (bonne monte, mauvaise baisse, 16/16 chaque
+  graine, rollback au bit exact, portes a zero) ; raffinage supervise par gradient
+  (gain significatif mais non autonome).
+- Echoue encore : raffinage autonome du v6 (aucune des 3 variantes autonomes n'apporte
+  de gain ; la baseline actuelle degrade meme legerement la similarite).
+- Reste a faire : un vrai mecanisme de raffinage autonome (par ex. modele plus grand,
+  decodeur contraint, verification multi-passages avec selection par similarite
+  interne) ; reglage de `wrong_weight` et de `steps` pour la correction ; retention
+  apres correction sur les bancs v6 complets ; evaluation multi-graines du raffinage
+  supervise.
