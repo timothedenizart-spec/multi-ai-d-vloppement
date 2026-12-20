@@ -80,7 +80,7 @@ DEFAULT_CFG = {
     "lang": "fr",
     "max_new_tokens": 32,
     "threshold": 1.5,
-    "score": "combine",
+    "score": "regle",
     "guard_plan_bytes": None,
 }
 TERMINAL_STATUSES = {"completed", "answered_without_wiki", "blocked_not_enough_pages"}
@@ -228,6 +228,81 @@ def mots_question(question: str) -> list[str]:
     return build_query(normaliser_texte(question)).split()
 
 
+MOTS_TETE = {"le", "la", "les", "l", "un", "une", "des", "du", "de", "d",
+             "the", "a", "an", "of"}
+
+
+def _mots_bruts(question: str) -> list[str]:
+    import re
+    return re.findall(r"[0-9A-Za-zÀ-ÖØ-öø-ÿ]+", question or "")
+
+
+def entite_cle(question: str, question_brute: str | None = None,
+               titres_candidats: list[str] | None = None) -> tuple[str, str]:
+    """Entite cle de la question, sans jamais regarder la reponse attendue.
+
+    1. nom propre : mot capitalise de la question brute (hors premier mot et mots
+       vides), par exemple France, Paris, Soleil, Joconde ;
+    2. sinon groupe nominal principal : mot utile de la question le plus present
+       dans les titres candidats (frequence de titres) ; a egalite, le dernier mot
+       utile de la question.
+    Retourne (entite, methode).
+    """
+    mots = mots_question(question)
+    bruts = _mots_bruts(question_brute) if question_brute else []
+    for i, mot in enumerate(bruts):
+        if i == 0 and len(bruts) > 1:
+            continue
+        if mot[:1].isupper() and mot.lower() not in STOPWORDS_LOCAL and len(mot) > 1:
+            cle = normaliser_texte(mot)
+            if cle in mots:
+                return cle, f"nom propre '{mot}' dans la question brute"
+    if not mots:
+        return "", "aucun mot utile"
+    titres = titres_candidats or []
+    titres_tokens = [set(tokenize_words(normaliser_texte(t))) for t in titres]
+    df = {m: sum(1 for tt in titres_tokens if m in tt) for m in mots}
+    best = max(df.values()) if df else 0
+    if best > 0:
+        exaequo = [m for m in mots if df[m] == best]
+        cle = exaequo[-1]
+        return cle, f"groupe nominal principal : mot utile le plus present dans les titres ({cle} dans {best} titre(s) sur {len(titres)})"
+    cle = mots[-1]
+    return cle, f"dernier mot utile de la question ('{cle}')" 
+
+
+STOPWORDS_LOCAL = {"quel", "quelle", "quels", "quelles", "qui", "que", "quoi", "combien",
+                    "comment", "pourquoi", "quand", "ou", "en", "est", "sont", "a",
+                    "le", "la", "les", "un", "une", "des", "de", "du", "et", "au",
+                    "aux", "dans", "sur", "pour", "par", "avec", "sans", "ce", "cet",
+                    "cette", "ces", "il", "elle", "ils", "elles", "on", "ne", "pas"}
+
+
+def premiere_phrase(text: str) -> str:
+    """Premiere phrase du resume (texte normalise, coupee sur . ! ? ou retour ligne)."""
+    import re
+    norm = normaliser_texte(text or "")
+    parts = [p.strip() for p in re.split(r"[.!?\n]+", norm) if p.strip()]
+    return parts[0] if parts else ""
+
+
+def _tete_titre(title: str) -> str:
+    toks = tokenize_words(normaliser_texte(title))
+    for t in toks:
+        if t in MOTS_TETE:
+            continue
+        return t
+    return toks[0] if toks else ""
+
+
+def _mots_parentheses(title: str) -> list[str]:
+    import re
+    out = []
+    for inner in re.findall(r"\(([^)]*)\)", title or ""):
+        out += tokenize_words(normaliser_texte(inner))
+    return out
+
+
 def correspondance_question_page(question_terms: list[str], title: str, text: str) -> dict:
     """Part des mots de la question retrouves dans le titre ou le resume (normalises)."""
     q = list(dict.fromkeys(question_terms))
@@ -248,10 +323,42 @@ def correspondance_question_page(question_terms: list[str], title: str, text: st
     }
 
 
+def porte_entite(title: str, text: str, cle: str, question_terms: list[str] | None = None) -> dict:
+    """Porte : l'entite cle doit etre dans le titre (comme sujet du titre) ou dans
+    la premiere phrase du resume. Un titre dont la tete est un autre mot (hors mots
+    de la question) ou qui ajoute une qualification hors question est elimine."""
+    qterms = set(question_terms or [])
+    t_tokens = set(tokenize_words(normaliser_texte(title)))
+    p1 = premiere_phrase(text)
+    p_tokens = set(tokenize_words(p1))
+    if not cle:
+        return {"passe_porte": True, "ou": "aucune entite cle (question vide)",
+                "raison": "porte non applicable : pas de mot utile dans la question"}
+    if cle in t_tokens:
+        tete = _tete_titre(title)
+        if tete != cle and tete not in qterms:
+            return {"passe_porte": False, "ou": None,
+                    "raison": f"porte fermee : titre '{title}' parle d'autre chose "
+                              f"(tete '{tete}' differente de l'entite cle '{cle}')"}
+        parens = [w for w in _mots_parentheses(title) if w not in qterms and w not in MOTS_TETE]
+        if parens:
+            return {"passe_porte": False, "ou": None,
+                    "raison": f"porte fermee : titre '{title}' qualifie l'entite par "
+                              f"{sorted(set(parens))} (hors question : autre sujet)"}
+        return {"passe_porte": True, "ou": "titre",
+                "raison": f"porte OK : entite cle '{cle}' en tete du titre '{title}'"}
+    if cle in p_tokens:
+        return {"passe_porte": True, "ou": "premiere_phrase",
+                "raison": f"porte OK : entite cle '{cle}' dans la premiere phrase du resume"}
+    return {"passe_porte": False, "ou": None,
+            "raison": f"porte fermee : entite cle '{cle}' absente du titre '{title}' "
+                      f"et de la premiere phrase '{p1[:120]}'"}
+
+
 @torch.no_grad()
 def classer_pages_modele(model, tok, question: str, search_results: list[dict],
                          client: WikipediaClient, exclude: set[str], seq_len: int,
-                         score: str = "combine") -> dict:
+                         score: str = "combine", question_brute: str | None = None) -> dict:
     """Classe les pages candidates : perte du modele + correspondance question/page.
 
     Les deux termes sont mesures et journalises separement pour chaque page.
@@ -259,6 +366,8 @@ def classer_pages_modele(model, tok, question: str, search_results: list[dict],
     """
     exclude_l = {t.lower() for t in exclude}
     q_terms = mots_question(question)
+    vus = [h.get("title", "") for h in search_results if h.get("title")]
+    cle, methode_cle = entite_cle(question, question_brute, vus)
     ranking = []
     for hit in search_results:
         title = hit.get("title", "")
@@ -273,12 +382,15 @@ def classer_pages_modele(model, tok, question: str, search_results: list[dict],
         passages = passages_from_ids(list(ids), seq_len)
         loss = score_page_modele(model, passages)
         corr = correspondance_question_page(q_terms, title, page.get("text", ""))
+        porte = porte_entite(title, page.get("text", ""), cle, q_terms)
         row = {"title": title, "page_sha256": page.get("sha256"), "url": page.get("url"),
                "chars": page.get("chars"), "tokens": len(ids), "passages": len(passages),
                "perte_modele": round(loss, 6) if loss is not None else None,
                "correspondance": corr["correspondance"],
                "titre_hits": corr["titre_hits"], "resume_hits": corr["resume_hits"],
-               "raison_correspondance": corr["raison"]}
+               "raison_correspondance": corr["raison"],
+               "passe_porte": porte["passe_porte"], "porte_ou": porte["ou"],
+               "raison_porte": porte["raison"]}
         if loss is None:
             row["skipped"] = "page_vide_ou_trop_courte"
             row["score_combine"] = None
@@ -288,16 +400,40 @@ def classer_pages_modele(model, tok, question: str, search_results: list[dict],
 
     usable = [r for r in ranking if r.get("perte_modele") is not None]
     skipped = [r for r in ranking if r.get("perte_modele") is None]
-    # bras de controle : classement par perte seule (plus bas = mieux)
+    # bras de controle 1 : classement par perte seule (plus bas = mieux)
     par_perte = sorted(usable, key=lambda r: (r["perte_modele"], r["title"]))
-    # classement actif : score combine = correspondance - 0.05 * perte (plus haut = mieux)
+    # bras de controle 2 : score combine = correspondance - 0.05 * perte (plus haut = mieux)
     par_combine = sorted(usable, key=lambda r: (-r["score_combine"], r["perte_modele"], r["title"]))
-    classement = par_combine if score == "combine" else par_perte
+    # nouvelle regle : porte (entite cle dans le titre ou la premiere phrase) puis
+    # tri par correspondance decroissante, perte moyenne croissante a egalite.
+    gated = [r for r in usable if r.get("passe_porte")]
+    elimines = [r for r in usable if not r.get("passe_porte")]
+    par_regle = sorted(gated, key=lambda r: (-r["correspondance"], r["perte_modele"], r["title"]))
+    repli_sans_porte = False
+    if not par_regle and usable:
+        par_regle = list(par_combine)
+        repli_sans_porte = True
+    if score == "regle":
+        classement = par_regle + elimines
+    elif score == "combine":
+        classement = par_combine
+    else:
+        classement = par_perte
     selected = classement[0]["title"] if classement else None
     reason = None
     if selected:
-        best = classement[0]
-        if score == "combine":
+        best = next(r for r in classement if r["title"] == selected)
+        if score == "regle":
+            if repli_sans_porte:
+                reason = (f"aucune page ne passe la porte '{cle}' : repli sur le classement "
+                          f"combine ; {best['raison_correspondance']}")
+            else:
+                reason = (f"passe la porte ({best['raison_porte']}) et gagne le tri : correspondance "
+                          f"{best['correspondance']:.3f} ({best['raison_correspondance']}), "
+                          f"departage par perte {best['perte_modele']:.4f} nats/jeton "
+                          f"sur {best['passages']} passage(s) ; {len(gated)} page(s) passent la porte, "
+                          f"{len(elimines)} eliminee(s)")
+        elif score == "combine":
             reason = (f"score combine le plus haut ({best['score_combine']:.4f} = correspondance "
                       f"{best['correspondance']:.3f} - {LOSS_WEIGHT} x perte {best['perte_modele']:.4f}) "
                       f"sur {len(usable)} page(s) candidate(s); {best['raison_correspondance']}")
@@ -306,16 +442,20 @@ def classer_pages_modele(model, tok, question: str, search_results: list[dict],
                       f"{best['passages']} passage(s)) parmi {len(usable)} page(s) candidate(s)")
     return {
         "question": question, "score_utilise": score,
-        "question_mots": q_terms,
+        "question_mots": q_terms, "entite_cle": cle, "methode_entite_cle": methode_cle,
+        "repli_sans_porte": repli_sans_porte,
         "classement": classement + skipped,
         "classement_perte_seule": [r["title"] for r in par_perte],
         "classement_combine": [r["title"] for r in par_combine],
+        "classement_regle": [r["title"] for r in par_regle],
+        "elimines": [{"title": r["title"], "raison": r["raison_porte"]} for r in elimines],
         "selected": selected, "raison": reason,
     }
 
 
 def run_boucle(question: str, model, gate: IgnoranceGate, client: WikipediaClient, cfg: dict,
-               run_dir: Path, seed: int = 0, tok=None, data=None, benches=None) -> dict:
+               run_dir: Path, seed: int = 0, tok=None, data=None, benches=None,
+               question_brute: str | None = None) -> dict:
     ensure_dirs()
     cfg = {**DEFAULT_CFG, **(cfg or {})}
     tok = tok or load_tokenizer()
@@ -419,12 +559,18 @@ def run_boucle(question: str, model, gate: IgnoranceGate, client: WikipediaClien
             if any(p.get("page_no") == page_no for p in result["pages"]):
                 continue
             selection = classer_pages_modele(model, tok, question, search.get("results", []),
-                                             client, seen, cfg["seq_len"], cfg.get("score", "combine"))
+                                             client, seen, cfg["seq_len"], cfg.get("score", "combine"),
+                                             question_brute=question_brute)
             append_jsonl(journal, {"ts": now(), "event": "selection_modele", "page_no": page_no,
                                    "score_utilise": selection["score_utilise"],
+                                   "entite_cle": selection["entite_cle"],
+                                   "methode_entite_cle": selection["methode_entite_cle"],
+                                   "repli_sans_porte": selection["repli_sans_porte"],
                                    "classement": selection["classement"],
                                    "classement_perte_seule": selection["classement_perte_seule"],
                                    "classement_combine": selection["classement_combine"],
+                                   "classement_regle": selection["classement_regle"],
+                                   "elimines": selection["elimines"],
                                    "selected": selection["selected"],
                                    "raison": selection["raison"]})
             title = selection["selected"]
@@ -474,6 +620,10 @@ def run_boucle(question: str, model, gate: IgnoranceGate, client: WikipediaClien
                 "classement": selection["classement"],
                 "classement_perte_seule": selection["classement_perte_seule"],
                 "classement_combine": selection["classement_combine"],
+                "classement_regle": selection["classement_regle"],
+                "entite_cle": selection["entite_cle"],
+                "methode_entite_cle": selection["methode_entite_cle"],
+                "elimines": selection["elimines"],
                 "score_utilise": selection["score_utilise"],
                 "raison_choix": selection["raison"],
                 "perte_modele_au_choix": next((r["perte_modele"] for r in selection["classement"]
@@ -584,7 +734,7 @@ def main() -> int:
     ap.add_argument("--lr", type=float, default=DEFAULT_CFG["lr"])
     ap.add_argument("--lang", default=DEFAULT_CFG["lang"])
     ap.add_argument("--threshold", type=float, default=DEFAULT_CFG["threshold"])
-    ap.add_argument("--score", choices=["combine", "perte"], default=DEFAULT_CFG["score"])
+    ap.add_argument("--score", choices=["regle", "combine", "perte"], default=DEFAULT_CFG["score"])
     ap.add_argument("--guard-plan-bytes", type=int, default=None)
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--dry-run", action="store_true")
@@ -642,16 +792,19 @@ def main() -> int:
         print(f"[boucle] dry-run recherche {query!r} : {len(search['results'])} resultat(s) "
               f"(cache={search.get('from_cache')})", flush=True)
         sel = classer_pages_modele(model, tok, q_norm, search.get("results", []), client,
-                                   set(), cfg["seq_len"], cfg["score"])
+                                   set(), cfg["seq_len"], cfg["score"], question_brute=q)
         print(f"[boucle] dry-run classement {cfg['score']} : {sel['selected']} ({sel['raison']})", flush=True)
-        print(f"[boucle] mots de la question : {sel['question_mots']}", flush=True)
+        print(f"[boucle] mots de la question : {sel['question_mots']} ; entite cle : {sel['entite_cle']} ({sel['methode_entite_cle']})", flush=True)
         print(f"[boucle] classement perte seule : {sel['classement_perte_seule']}", flush=True)
         print(f"[boucle] classement combine    : {sel['classement_combine']}", flush=True)
+        print(f"[boucle] classement regle      : {sel['classement_regle']} (repli={sel['repli_sans_porte']})", flush=True)
+        for e in sel["elimines"]:
+            print(f"  x {e['title']}: {e['raison']}", flush=True)
         for r in sel["classement"]:
             if r.get("perte_modele") is not None:
                 print(f"  - {r['title']}: perte={r['perte_modele']:.4f} "
                       f"correspondance={r['correspondance']:.3f} score={r['score_combine']:.4f} "
-                      f"tokens={r['tokens']} passages={r['passages']}", flush=True)
+                      f"porte={r['passe_porte']} tokens={r['tokens']} passages={r['passages']}", flush=True)
             else:
                 print(f"  - {r.get('title')}: {r.get('skipped')}", flush=True)
         print("[boucle] dry-run termine : aucun entrainement lourd lance", flush=True)
@@ -675,7 +828,7 @@ def main() -> int:
             "guard_info": guard_info,
         })
         res = run_boucle(q_norm, model, gate, client, cfg, run_dir, seed=seed,
-                         tok=tok, data=data, benches=benches)
+                         tok=tok, data=data, benches=benches, question_brute=q)
         print(f"[boucle] statut={res.get('status')} ; temps={res.get('total_seconds')} s ; "
               f"pic_rss={res.get('peak_rss_go')} Go ; guard_bytes={res.get('guard_bytes')}", flush=True)
         if res.get("final"):

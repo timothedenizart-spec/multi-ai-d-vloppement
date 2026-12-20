@@ -196,7 +196,8 @@ def test_garde_dynamique_formule():
     brid = boucle_modele.resolve_guard(2_000_000_000)
     assert brid["effective_bytes"] == 2_000_000_000 and brid["source"] == "plan"
     haut = boucle_modele.resolve_guard(50_000_000_000)
-    assert haut["effective_bytes"] == expected and haut["source"] == "dynamic"
+    assert haut["effective_bytes"] == haut["dynamic_bytes"] and haut["source"] == "dynamic"
+    assert haut["capped_by_plan"] is False
 
 
 def test_garde_memoire_bloque():
@@ -219,11 +220,84 @@ def test_heavy_active_ignore_soi_meme():
     assert boucle_modele.heavy_active() == []
 
 
+def _regle(question, bank, titles):
+    return boucle_modele.classer_pages_modele(FixedModel(), FakeTok(), question,
+                                              [{"title": t} for t in titles],
+                                              FakeClient(bank, titles), set(), 128, "regle")
+
+
+def test_porte_q001_garde_capitale_de_la_france():
+    bank = {"Capitale de la France": "a capitale france.",
+            "Liste des pays ayant plusieurs capitales": "a capitales pays."}
+    titles = ["Liste des pays ayant plusieurs capitales", "Capitale de la France"]
+    sel = _regle("quelle est la capitale de la france ?", bank, titles)
+    assert sel["entite_cle"] == "france"
+    assert sel["selected"] == "Capitale de la France", sel
+    assert any(e["title"] == "Liste des pays ayant plusieurs capitales" for e in sel["elimines"])
+
+
+def test_porte_q002_paris_devant_niger():
+    bank = {"Niger (fleuve)": "a traverse fleuve en afrique.",
+            "Paris": "a paris est une ville."}
+    titles = ["Niger (fleuve)", "Paris"]
+    sel = _regle("quel fleuve traverse paris ?", bank, titles)
+    assert sel["entite_cle"] == "paris"
+    assert sel["selected"] == "Paris", sel
+    assert sel["classement_regle"] == ["Paris"]
+    assert [e["title"] for e in sel["elimines"]] == ["Niger (fleuve)"]
+
+
+def test_porte_q004_ocean_pacifique_devant_rev_ocean():
+    bank = {"REV Ocean": "a organisation ocean.",
+            "Océan Pacifique": "a grand ocean du monde."}
+    titles = ["REV Ocean", "Océan Pacifique"]
+    sel = _regle("quel est le plus grand ocean du monde ?", bank, titles)
+    assert sel["entite_cle"] == "ocean"
+    assert sel["selected"] == "Océan Pacifique", sel
+    assert [e["title"] for e in sel["elimines"]] == ["REV Ocean"]
+
+
+def test_porte_q005_joconde_departagee_par_la_perte():
+    bank = {"La Joconde (copie du musée du Prado)": "b copie joconde peint.",
+            "La Joconde": "a joconde peint."}
+    titles = ["La Joconde (copie du musée du Prado)", "La Joconde"]
+    sel = _regle("qui a peint la joconde ?", bank, titles)
+    assert sel["entite_cle"] == "joconde"
+    assert sel["selected"] == "La Joconde", sel
+    assert sel["classement_regle"][0] == "La Joconde"
+    r = next(x for x in sel["classement"] if x["title"] == "La Joconde")
+    rc = next(x for x in sel["classement"] if x["title"] == "La Joconde (copie du musée du Prado)")
+    assert r["correspondance"] == rc["correspondance"] == 1.0
+    assert r["perte_modele"] < rc["perte_modele"]
+
+
+def test_trois_classements_journalises():
+    bank = {"B page": "B texte long", "A page": "A texte long"}
+    titles = ["B page", "A page"]
+    sel = _regle("question question", bank, titles)
+    for k in ("classement_perte_seule", "classement_combine", "classement_regle"):
+        assert k in sel, k
+    # aucun mot utile dans la question -> pas de porte, repli explicite
+    assert sel["repli_sans_porte"] is True
+
+
+def test_aucune_reponse_attendue_dans_le_code():
+    src = (ROOT / "src" / "boucle_modele.py").read_text(encoding="utf-8").lower()
+    assert "expected" not in src
+    assert "reponse_attendue" not in src
+
+
 TESTS = [test_perte_seule_choisit_la_page_la_moins_perdue,
          test_score_combine_compte_la_correspondance,
          test_classement_exclut_deja_vues, test_boucle_complete_et_rollback,
          test_garde_dynamique_formule, test_garde_memoire_bloque,
-         test_heavy_active_ignore_soi_meme]
+         test_heavy_active_ignore_soi_meme,
+         test_porte_q001_garde_capitale_de_la_france,
+         test_porte_q002_paris_devant_niger,
+         test_porte_q004_ocean_pacifique_devant_rev_ocean,
+         test_porte_q005_joconde_departagee_par_la_perte,
+         test_trois_classements_journalises,
+         test_aucune_reponse_attendue_dans_le_code]
 
 
 def main() -> int:

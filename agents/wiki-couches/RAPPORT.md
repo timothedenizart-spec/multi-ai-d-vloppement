@@ -215,3 +215,75 @@ des pages qui contiennent les mots de la question sans etre la bonne reponse
 La Joconde (copie du Prado) avant La Joconde sur q005). Retention : q001
 s'ameliore, q002 a q005 se degradent legerement. Les 5 reponses generees sont
 fausses.
+
+
+## 9. Nouvelle regle de choix de page (porte + tri) et run `boucle_20261220_regle`
+
+Regle dans `src/boucle_modele.py` (`--score regle`, defaut) :
+
+- **Entite cle** (`entite_cle`) : 1) nom propre = mot capitalise de la question brute
+  hors premier mot et mots vides (France, Paris, Soleil, Joconde...) ; 2) sinon mot
+  utile de la question le plus present dans les titres candidats (groupe nominal
+  principal, ex. `ocean` pour q004) ; a egalite, dernier mot utile. Aucune reponse
+  attendue n'entre dans ce calcul.
+- **Porte** (`porte_entite`) : l'entite cle doit etre en tete du titre (hors article),
+  ou dans la premiere phrase du resume. Sont eliminees : page ou l'entite est absente,
+  titre dont la tete est un autre mot hors question (`REV Ocean`, `Frank Ocean`,
+  `Peine de mort en France`, `Base Joconde`), titre qui qualifie l'entite par une
+  parenthese hors question (`La Joconde (copie du musee du Prado)`). Si aucune page ne
+  passe la porte, repli explicite journalise sur le classement combine
+  (`repli_sans_porte=True`).
+- **Tri** : correspondance decroissante (mots de la question dans titre + resume),
+  puis perte moyenne du modele sur la page (plus basse = mieux) uniquement a
+  correspondance egale.
+- **Journal** : chaque entree de page porte `classement_perte_seule`,
+  `classement_combine`, `classement_regle`, `elimines` (titre + raison),
+  `entite_cle`, `methode_entite_cle`, `repli_sans_porte`, `raison_choix`.
+- **Non-triche** : `grep -in "expected|reponse_attendue" src/boucle_modele.py` = 0
+  occurrence ; test `test_aucune_reponse_attendue_dans_le_code` OK.
+
+### Critere mesurable (dry-run sur cache reel, 2026-12-20)
+
+| q | entite cle | classement regle | elimines notables | critere |
+|---|---|---|---|---|
+| q001 | france (nom propre) | Capitale de la France | Peine de mort en France (tete), Le Capital, 2 listes | OK (1er) |
+| q002 | paris (nom propre) | Paris | Niger (fleuve), Danube, Mississippi (fleuve), Tibre | OK (Paris devant Niger) |
+| q003 | soleil (nom propre) | Mercure (planete), Planete, Venus, Systeme solaire | BepiColombo | OK (1er) |
+| q004 | ocean (groupe nominal, 4 titres/5) | Ocean, Ocean Pacifique, Liste des mers et oceans | REV Ocean (tete 'rev'), Frank Ocean (tete 'frank') | OK (Ocean Pacifique 2e, REV elimine) |
+| q005 | joconde (nom propre) | La Joconde, La Joconde nue | La Joconde (copie du Prado) (parenthese hors question), Base Joconde (tete), Paul Cezanne | OK (1re devant copie) |
+
+Limite franche : sur q004 la page choisie est `Ocean` (perte 4,5855) devant
+`Ocean Pacifique` (4,8068), a correspondance egale 0,333 ; le critere
+« Ocean Pacifique devant REV Ocean » est respecte mais le modele ne choisit pas
+encore la page Pacifique en premier.
+
+Tests : `python tests/test_boucle_modele.py` = 13/13 OK.
+
+### Run `boucle_20261220_regle` (q006 a q024, meme protocole)
+
+Lance en detache le 2026-12-20 17:56 (`wiki-work/logs/boucle_regle_detached.out.log`),
+1 thread, 200 epoques x 5 pages, lr 1e-5, seq 128, garde dynamique, reprise par
+checkpoint. Le lanceur attend qu'aucun autre entrainement lourd ne tourne avant
+chaque question ; il a attendu le `phase1_train.py` de l'autre chantier avant q010.
+
+Questions terminees au moment de ce rapport (resultats reels dans
+`wiki-work/runs/boucle_20261220_regle/seed0/`) :
+
+| q | statut | duree | pic RSS | garde (o) | pages choisies | test_ext bpc apres pages | reponse generee |
+|---|---|---|---|---|---|---|---|
+| q006 | completed | 522 s | 1,136 Go | 7 950 369 024 | Madrid, Port-d'Espagne, Le Capital, Capital, Liste des capitales du monde | 1,8974 -> 1,8945 -> 1,8918 -> 1,8822 -> 1,8797 | « c'est a dire, et je ne sais pas de la fenetre, et la ville... » |
+| q007 | completed | 553 s | 1,121 Go | 7 576 244 480 | Capitale du Japon, Kyoto, Le Capital, Capital, Liste des capitales du monde | 1,8967 -> 1,8908 -> 1,8902 -> 1,8847 -> 1,8842 | « c'est a dire, et je ne sais pas de la ville, et la ville... » |
+| q008 | completed | 695 s | 1,144 Go | 7 590 265 088 | Revolution francaise, Revolution francaise de 1848, Commune de Paris (Revolution francaise), Terreur (Revolution francaise), Revolution permanente (parti politique) | 1,8862 -> 1,8887 -> 1,9000 -> 1,9088 -> 1,9159 | « c'est ce que je ne sais pas de la lettre, et la languee... » |
+| q009 | completed | 796 s | 1,132 Go | 6 472 339 712 | Element chimique, Nom des elements chimiques, Liste des elements chimiques, B, S | 1,8885 -> 1,9058 -> 1,9104 -> 1,9121 -> 1,9145 | « non, et, et, et, et, et, et... » |
+
+Constat franc :
+
+- Toutes les reponses generees sont fausses (le socle v6 de 605 538 parametres
+  repond « je ne sais pas / c'est a dire... » ; la couche ne le corrige pas).
+- La porte ne suffit pas a elle seule : une fois la seule page qui passe la porte
+  deja vue, aucun autre candidat ne passe et le repli combine choisit des pages
+  hors sujet (`Le Capital`, `B`, `S`...). q009 n'a aucune page gagnante : la cle
+  `chimique` est refusee comme tete de `Element chimique`, et la requete de
+  recherche perd le mot `or` (stopword) donc la page `Or` n'est meme pas candidate.
+- Les criteres mesurables q001-q005 sont respectes au dry-run ; le run reel de
+  q006-q024 continue en tache de fond (reprise automatique sur `result.json`).
