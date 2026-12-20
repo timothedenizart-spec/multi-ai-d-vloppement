@@ -50,6 +50,18 @@ Vérification du code avant modification :
 
 ## 3. Ce qui a été changé
 
+### Constantes validées par Timothée le 2026-12-20
+
+Timothée a validé les constantes **telles quelles** : réserve OS **3,0 Go**,
+marge sous la RAM disponible **1,5 Go**, plafond de secours **12,0 Go**.
+
+Formule de la garde (identique dans les trois modules) :
+
+```
+garde_dynamique = min(RAM_totale - 3,0 Go, RAM_disponible - 1,5 Go, 12,0 Go)
+garde_effective = min(garde_dynamique, valeur_plan)   # le plan ne peut que brider
+```
+
 ### Formule commune (les trois modules)
 
 ```
@@ -184,16 +196,27 @@ Les mêmes fichiers ont été appliqués dans les copies réelles du PC :
 `paquets-calcul/agents/paquets-calcul/` (modifications laissées sur place, sans
 commit sur les branches des autres chantiers).
 
-## 6. Ce qu'il faut de Timothée
+## 6. Validation et vérification au prochain run lourd
 
-1. **Valider la politique** : réserve OS 3,0 Go, marge sous la RAM disponible
-   1,5 Go, plafond de secours 12,0 Go. Chaque valeur est une constante unique à
-   changer dans les trois modules si tu veux plus ou moins agressif.
-2. **Confirmer sur un vrai run lourd** (> 6 Go) que la garde ne se déclenche pas
-   avant la fin ; le palier 2 réel plafonne à 1,14 Go de pic, donc la nouvelle
-   garde n'y est jamais atteinte. C'est le seul essai que je n'ai pas pu faire
-   sans risquer la machine.
-3. **Clé de dépôt** : la variable `MULTI_DEPLOY_KEY` n'est pas présente dans
-   l'environnement de ce shell. Si le push HTTPS via le gestionnaire
-   d'identifiants échoue, il faudra fournir la clé de déploiement (ou pousser
-   depuis un shell qui l'a) pour publier `freebuff/moteur-ram`.
+1. **Constantes validées** par Timothée le 2026-12-20 : réserve OS 3,0 Go, marge
+   sous la RAM disponible 1,5 Go, plafond de secours 12,0 Go (voir §3).
+2. **Confirmation sur un vrai run lourd (> 6 Go)** : elle se fera au prochain
+   entraînement lourd, la boucle Wikipedia (5 pages × 200 passes) du chat
+   « Wikipedia — diagnostic et correction de la couche ». Pas d'OOM provoqué ici.
+   Dans le dossier du run, vérifier :
+   - `plan.json` : champ `guard_bytes` = valeur retenue pour le run.
+   - `summary.json` : `guard_bytes`, `guard_info.effective_bytes`,
+     `guard_info.dynamic_bytes`, `guard_info.source` (`dynamic` ou `plan`),
+     `guard_info.system_available_bytes`, `guard_info.os_reserve_bytes`,
+     `guard_info.safety_margin_bytes`, `guard_info.fallback_ceiling_bytes`.
+   - `trace.jsonl`, ligne de l'étape lourde : `guard_bytes`,
+     `guard_dynamic_bytes`, `guard_source`, `guard_system_available_bytes`,
+     `child_peak_rss`, `killed_by_guard` (doit rester `false`), `status` (`ok`).
+   - Attendu : `guard_bytes` > 5,80 Go et proche de
+     `min(system_total_bytes - 3,0e9, system_available_bytes - 1,5e9, 12,0e9)`,
+     et `child_peak_rss` sous `guard_bytes`.
+   - Moteur de paquets : `result.config.measured_cap_bytes`,
+     `result.measured_cap_bytes_effective`, `result.cap_ceiling_bytes`,
+     `result.mem_available_start`, `result.guard_basis`.
+3. **Clé de dépôt** : le push HTTPS via le gestionnaire d'identifiants a
+   fonctionné ; `MULTI_DEPLOY_KEY` n'était pas nécessaire ici.
