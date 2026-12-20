@@ -144,7 +144,9 @@ class SystemeEtendu(nn.Module):
     def _jepa_token_residual(self, h_pre: torch.Tensor, word_index: torch.Tensor,
                              n_words: int) -> tuple[torch.Tensor, dict]:
         s_w, valid, cnt = pool_word_tensor(h_pre, word_index, n_words)
-        z_w = self.jepa_word(s_w)
+        # Le tronc ne recoit pas le gradient de la perte JEPA : seuls les
+        # modules JEPA apprennent sur cette representation detachee.
+        z_w = self.jepa_word(s_w.detach())
         r_w = self.jepa_injector(z_w)  # (B,W,48), exactement 0 si gate=0
         ended = torch.where(word_index >= 0, word_index,
                             torch.full_like(word_index, -1))
@@ -180,7 +182,9 @@ class SystemeEtendu(nn.Module):
         else:
             h = h_pre
 
-        r_key, task_probs, key_task_logits = self.key(h)
+        r_key, task_probs, _ = self.key(h)
+        # Les logits de tache ne doivent pas entrainer le tronc hors porte.
+        _, _, key_task_logits = self.key(h.detach())
         h = h + r_key
         h = h + self.mlp(h)
         ctm = self.base.ctm(h)

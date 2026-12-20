@@ -1,0 +1,107 @@
+{
+  "etape": 3,
+  "verdict": "reussi",
+  "date": "2026-12-20T16:49:21",
+  "commande": "python agents/systeme-deux-phases/src/phase1_train.py --steps 8 --threads 1 --seed 0 --out work/test_resume",
+  "seed": 0,
+  "steps": 8,
+  "steps_executes": 8,
+  "threads": 1,
+  "reprise": true,
+  "corpus": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\corpus2",
+  "poids_depart": {
+    "chemin": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\full\\ref_v6_s0.pt",
+    "sha256": "e60e59ef0271ee7491a6f7200155675aa86f454a5cb5e3eae20eb0979f765e04"
+  },
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\test_resume\\checkpoint.pt",
+  "checkpoint_sha256": "31e6496a56545a240b59725e3e55142c99a491e7cdf363459c70ba781b6f072a",
+  "garde_memoire_debut": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 10046656512,
+    "garde_octets": 8546656512,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 10.047,
+    "garde_go": 8.547,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "garde_memoire_fin": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 9882968064,
+    "garde_octets": 8382968064,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 9.883,
+    "garde_go": 8.383,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "rss_mo": 484.4,
+  "duree_s": 6.765,
+  "pas_par_seconde_moyen": 1.253,
+  "secondes_par_pas_moyenne": 0.7981,
+  "jetons_par_seconde_moyen": 1283.1,
+  "pertes_fin": {
+    "l_lm": 3.718078136444092,
+    "l_rec": 2.261672258377075,
+    "l_jepa": 0.007203378714621067,
+    "total": 3.9449656009674072
+  },
+  "pertes_finies": true,
+  "groupes": {
+    "socle": {
+      "norme_min": 0.48453214,
+      "norme_max": 0.57228863,
+      "non_nuls_min": 571936,
+      "non_nuls_max": 572992,
+      "actif": true
+    },
+    "pont_v6": {
+      "norme_min": 0.0447409,
+      "norme_max": 0.05871964,
+      "non_nuls_min": 37440,
+      "non_nuls_max": 37440,
+      "actif": true
+    },
+    "jepa": {
+      "norme_min": 0.00226358,
+      "norme_max": 0.01072442,
+      "non_nuls_min": 507408,
+      "non_nuls_max": 519744,
+      "actif": true
+    },
+    "reconnaissance": {
+      "norme_min": 0.00477983,
+      "norme_max": 0.00558498,
+      "non_nuls_min": 14834,
+      "non_nuls_max": 17186,
+      "actif": true
+    },
+    "porte_je_ne_sais_pas": {
+      "norme_min": 0.0,
+      "norme_max": 0.0,
+      "non_nuls_min": 0,
+      "non_nuls_max": 0,
+      "actif": false
+    }
+  },
+  "tous_groupes_actifs_ok": true,
+  "portes_fin": {
+    "key_gate": 0.0022339927963912487,
+    "key_gate_numel": 1,
+    "jepa_gate_abs_max": 0.019205676391720772,
+    "jepa_gate_abs_mean": 0.0069719403982162476,
+    "jepa_gate_numel": 48,
+    "unknown_gate": 0.0,
+    "unknown_gate_numel": 1
+  },
+  "parametres": {
+    "reference": 642978,
+    "key_reconnaissance": 17186,
+    "jepa_word_encoder": 78432,
+    "jepa_action_encoder": 48512,
+    "jepa_predictor": 395392,
+    "jepa_injector": 12384,
+    "jepa_layer": 534720,
+    "unknown_gate": 50,
+    "ajouts": 551956,
+    "total": 1194934
+  }
+}

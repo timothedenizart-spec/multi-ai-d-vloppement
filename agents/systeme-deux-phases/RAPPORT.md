@@ -21,6 +21,8 @@ Discipline d'exécution rappelée par Timothée :
 | 0 — Cadre et mesures | réussi | `mesures/mesures_conception.json` |
 | 1 — Harnais bit-exact et portes à zéro | réussi | `mesures/etape1_zero_gate.json` |
 | 2 — Shards, manifeste et tokenisation streaming | réussi | `mesures/etape2_corpus2.json` |
+| 3 — Phase 1 courte : 100 pas sur toutes les couches | réussi | `mesures/etape3_smoke.json` |
+| 4 — Phase 1 de référence 2 800 pas | en attente machine libre | — |
 
 ### Étape 1 — résultat mesuré (20 décembre 2026, 16h33)
 
@@ -35,6 +37,25 @@ Commande exécutée depuis la racine de la branche :
 - Paramètres : référence 642 978 p ; ajouts 551 956 p (reconnaissance 17 186, JEPA 534 720, porte « je ne sais pas » 50) ; total **1 194 934 p**.
 - Durée 0,942 s, pic RSS 390,0 Mo.
 - Verdict : **réussi**.
+
+### Étape 3 — résultat mesuré (20 décembre 2026, 16h52)
+
+Commande exécutée depuis la racine de la branche :
+`python agents/systeme-deux-phases/src/phase1_train.py --steps 100 --threads 1 --seed 0 --out work/phase1_smoke`
+
+- 100 pas exécutés en 83,323 s, soit **0,7922 s/pas** et **1 292,5 jetons/s** (1 thread, lot 8 × 128). La projection de 45 s était calculée sur le socle seul ; l'ajout de JEPA, de la reconnaissance et de la tokenisation des mots explique l'écart, plus la concurrence de l'autre run Wikipédia actif (processus Python 8764, environ 410 Mo).
+- Garde mémoire 8,646 Go au début, 8,507 Go à la fin ; pic RSS 508,1 Mo. Aucune coupure de garde.
+- Pertes finales : `L_LM = 3,5950`, `L_rec = 2,1397`, `L_JEPA = 0,006947`, total 3,8097. Toutes finies.
+- Groupes actifs, gradient non nul à chaque pas :
+  - socle : norme min 0,4638, max 0,5723 ; 570 736 à 573 856 éléments non nuls ;
+  - pont v6 : norme min 0,0255, max 0,0609 ; 37 440 éléments non nuls ;
+  - JEPA : norme min 0,00226, max 0,0956 ; 507 408 à 519 744 éléments non nuls ;
+  - reconnaissance : norme min 0,00478, max 0,00921 ; 14 834 à 17 186 éléments non nuls.
+- Portes après 100 pas : `key.gate = 0,02070`, `jepa_injector.gate` maximal 0,04982 (moyenne 0,01882) ; elles se sont ouvertes par le gradient de `L_LM`. `unknown.gate` reste 0,0 (porte non active à cette étape).
+- Correcteur LSTM non activé à cette étape (étape 8) ; porte « je ne sais pas » non active (étape 10 / dernières lignes Wikipédia).
+- Cible JEPA du smoke : code projeté fixe et non appris du mot suivant (cible symbolique réelle sur le texte, sans fuite du modèle). La cible issue du solveur logique est prévue à l'étape 9 ; ce point est dit explicitement pour ne pas laisser croire que la compréhension logique est déjà entraînée.
+- Reprise testée à part : run 4 pas puis reprise jusqu'à 8 pas, `reprise = True`, 8 pas exécutés, verdict réussi ; checkpoint atomique écrit tous les 25 pas pour le run de 100 pas.
+- Verdict : **réussi** selon les critères de l'étape 3 (groupes actifs non nuls, pertes finies, garde respectée).
 
 ### Étape 2 — résultat mesuré (20 décembre 2026, 16h39)
 
