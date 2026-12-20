@@ -69,3 +69,66 @@ Voir `mesures/tests.json` (resultat de `python tests/test_wiki_couches.py`).
   perte par page, generation avant/apres.
 - Agent C : verification independante a l'aveugle sur une branche `freebuff/wiki-verif`.
 - Push : rien n'a ete pousse.
+
+
+## 6. Diagnostic et correction (20 decembre 2026, branche `freebuff/wiki-couches`)
+
+### 6.1 Cause des 23 `answered_without_wiki` (mesuree)
+
+- Portail d'ignorance : dans `run_20261220_031012`, q002 a q024 ont
+  `mean_neg_logprob` 0,233 a 0,244, sous le seuil 1,5, donc decision `answer`
+  sans recherche (1 seul appel de recherche dans tout le run, pour q001).
+- Modele v6 frais sur les 24 questions normalisees (32 jetons, `src/diag_gate.py`,
+  `mesures/diag_gate_fresh.json`) : 1,956 a 1,965, 24/24 `search`.
+  Cause : le modele etait charge une fois par graine et l'entrainement de q001
+  n'etait jamais defait ; les questions suivantes voyaient un modele surappris
+  et tres confiant.
+- Defaut secondaire : `passages_from_ids` jetait tout passage plus court que 128
+  jetons. Sur q001, 5 resumes recus, 1 retenu, 4 jetes (103, 46, 69, 23 jetons).
+
+### 6.2 Cause de la degradation du bpc sur q001 (mesuree)
+
+Memes donnees (page « Capitale de la France », 488 jetons, 4 passages), graine 0
+(`mesures/arms_q001.json`) :
+
+| bras | perte page | val_bpc_full | test_ext_bpc |
+|---|---|---|---|
+| sans apprentissage | 4,9928 -> 4,9928 | 1,9095 -> 1,9095 | 1,8955 -> 1,8955 |
+| lr 1e-5 | 4,9928 -> 3,0240 | 1,9095 -> 1,8897 | 1,8955 -> 1,8782 |
+| lr 3e-5 | 4,9928 -> 1,3457 | 1,9095 -> 1,9808 | 1,8955 -> 1,9680 |
+| lr 1e-4 | 4,9928 -> 0,1641 | 1,9095 -> 2,3759 | 1,8955 -> 2,3500 |
+
+Cause : lr trop fort (surapprentissage), pas la sequence ni l'encodage
+(le texte decode est identique au texte normalise ; sans apprentissage, aucun
+changement).
+
+### 6.3 Corrections (couche Wikipedia et normalisation seulement)
+
+- `src/loop.py` : lr par defaut 1e-5 ; restauration de l'etat de reference en
+  fin de cycle ; on termine avec les pages trouvees si au moins 1.
+- `src/train_page.py` : dernier passage conserve (au moins 3 jetons).
+- `src/wiki_api.py` : nouvelles tentatives sur 429/5xx et reponse non JSON ;
+  repli sur une requete plus courte si 0 resultat ; pas de cache vide.
+- `src/run_wiki.py` : la garde « autre entrainement lourd » ignore son propre
+  shell (parents) ; `--dry-run` ; normalisation des questions.
+- `src/common.py` : `normaliser_texte` (alphabet du socle : a-z, espace,
+  `'.,!?` + retour ligne, chiffres en mots, accents retires).
+- `tests/test_wiki_couches.py` : test des passages mis a jour.
+
+### 6.4 Relance des 24 questions (`run_20261220_after`, lr 1e-5, 200 epoques, 5 pages)
+
+| indicateur | avant (`run_20261220_031012`) | apres (`run_20261220_after`) |
+|---|---|---|
+| questions `completed` | 1 / 24 | 24 / 24 |
+| `answered_without_wiki` | 23 / 24 | 0 / 24 |
+| pages retenues | 1 (q001), 4 jetees | 120 (5 par question), 0 jetee |
+| val_bpc_full moyen | 1,9095 -> 2,2850 (q001 seul) | 1,9095 -> 1,9118 |
+| test_ext_bpc moyen | 1,8955 -> 2,2610 (q001 seul) | 1,8955 -> 1,8994 |
+| test40_bpc moyen | non mesure hors q001 | 2,1563 -> 2,1461 |
+| test_large_bpc moyen | non mesure hors q001 | 1,9269 -> 1,9238 |
+
+Details par question dans `mesures/run_20261220_after_bilan.json`. Pire cas :
+q003, val +0,0251 et test_ext +0,0310. Verdict : reussi pour la couche
+Wikipedia (24/24 terminees, 5/5 pages retenues), partiel pour la retention
+(bpc moyen legerement degrade). La generation finale reste du texte generique.
+Le socle et ses poids n'ont pas ete modifies.

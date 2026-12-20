@@ -15,7 +15,7 @@ import torch
 import torch.nn.functional as F
 
 from common import (WORK, evaluate_val_batched, ensure_dirs, forward_logits, load_bench_rows,
-                    load_json, load_tokenizer, load_val_corpus, retention_report, save_json)
+                    load_json, load_tokenizer, load_val_corpus, normaliser_texte, retention_report, save_json)
 from ignorance import IgnoranceGate, confidence_features
 from train_page import evaluate_passages, passages_from_ids, restore_state, save_state, train_on_passages
 from wiki_api import WikipediaClient, build_query, rank_and_select, tokenize_words
@@ -23,7 +23,7 @@ from wiki_api import WikipediaClient, build_query, rank_and_select, tokenize_wor
 DEFAULT_CFG = {
     "pages_target": 5,
     "epochs_per_page": 200,
-    "lr": 1e-4,
+    "lr": 1e-5,
     "seq_len": 128,
     "search_limit": 5,
     "lang": "fr",
@@ -46,7 +46,7 @@ def append_jsonl(path: Path, row: dict) -> None:
 def greedy_generate(model, tok, question: str, max_new_tokens: int = 32) -> dict:
     """Generation gloutonne a partir de la question. Retourne texte + confiance."""
     model.eval()
-    ids, _ = tok.encode_with_lengths(question)
+    ids, _ = tok.encode_with_lengths(normaliser_texte(question))
     ids = list(ids)
     if not ids:
         ids = [0]
@@ -145,13 +145,19 @@ def run_cycle(question: str, model, gate: IgnoranceGate, client: WikipediaClient
                                "selected": selection["selected"]})
         title = selection["selected"]
         if not title:
-            result["status"] = "blocked_not_enough_pages"
-            result["error"] = (f"seulement {page_no - 1} page(s) differente(s) trouvee(s) "
-                               f"sur {cfg['pages_target']} demandees (requete={query!r})")
-            result["finished"] = now()
-            append_jsonl(journal, {"ts": now(), "event": "blocked", "error": result["error"]})
-            save_json(summary_path, result)
-            return result
+            trained = sum(1 for p in result["pages"] if not p.get("skipped"))
+            if trained == 0:
+                result["status"] = "blocked_not_enough_pages"
+                result["error"] = (f"0 page differente trouvee sur {cfg['pages_target']} demandees "
+                                   f"(requete={query!r})")
+                result["finished"] = now()
+                append_jsonl(journal, {"ts": now(), "event": "blocked", "error": result["error"]})
+                save_json(summary_path, result)
+                return result
+            # moins de pages que demandees : on garde celles trouvees et on termine
+            append_jsonl(journal, {"ts": now(), "event": "pages_short",
+                                   "trained": trained, "pages_target": cfg["pages_target"]})
+            break
         seen.add(title.lower())
         page = client.summary(title)
         ids, lens = tok.encode_with_lengths(page["text"])
@@ -201,6 +207,9 @@ def run_cycle(question: str, model, gate: IgnoranceGate, client: WikipediaClient
     final = greedy_generate(model, tok, question, cfg["max_new_tokens"])
     result["final"] = {"text": final["text"], "new_tokens": final["new_tokens"],
                        "seconds": round(time.time() - tg, 2)}
+    # chaque question repart du modele de reference : l'apprentissage d'une page
+    # ne doit pas contaminer la question suivante (ni le portail d'ignorance).
+    restore_state(model, before_state)
     result["status"] = "completed"
     result["finished"] = now()
     result["total_seconds"] = round(time.time() - t0, 2)

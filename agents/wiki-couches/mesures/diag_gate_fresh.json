@@ -1,0 +1,170 @@
+[
+ {
+  "q": 1,
+  "question": "Quelle est la capitale de la France ?",
+  "mean_neg_logprob": 1.959761894773692,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 2,
+  "question": "Quel fleuve traverse Paris ?",
+  "mean_neg_logprob": 1.9633620318491012,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 3,
+  "question": "Quelle est la planète la plus proche du Soleil ?",
+  "mean_neg_logprob": 1.963553903857246,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 4,
+  "question": "Quel est le plus grand océan du monde ?",
+  "mean_neg_logprob": 1.962816132698208,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 5,
+  "question": "Qui a peint la Joconde ?",
+  "mean_neg_logprob": 1.9622892043553293,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 6,
+  "question": "Quelle est la capitale de l'Espagne ?",
+  "mean_neg_logprob": 1.9616847126744688,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 7,
+  "question": "Quelle est la capitale du Japon ?",
+  "mean_neg_logprob": 1.9646543036215007,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 8,
+  "question": "En quelle année a eu lieu la Révolution française ?",
+  "mean_neg_logprob": 1.9613321241922677,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 9,
+  "question": "Quel est le symbole chimique de l'or ?",
+  "mean_neg_logprob": 1.9639977964106947,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 10,
+  "question": "Combien de côtés a un hexagone ?",
+  "mean_neg_logprob": 1.9625445229467005,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 11,
+  "question": "Quelle est la plus haute montagne du monde ?",
+  "mean_neg_logprob": 1.9632241833023727,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 12,
+  "question": "Qui a écrit Les Misérables ?",
+  "mean_neg_logprob": 1.9605918840970844,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 13,
+  "question": "Quelle est la capitale de l'Italie ?",
+  "mean_neg_logprob": 1.9607842969708145,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 14,
+  "question": "Quelle est la vitesse de la lumière ?",
+  "mean_neg_logprob": 1.9569717147387564,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 15,
+  "question": "Quel est le plus long fleuve de France ?",
+  "mean_neg_logprob": 1.9591880547814071,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 16,
+  "question": "Qui a inventé l'imprimerie en Europe ?",
+  "mean_neg_logprob": 1.9611254769843072,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 17,
+  "question": "Quelle est la capitale de l'Allemagne ?",
+  "mean_neg_logprob": 1.962884351145476,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 18,
+  "question": "Quelle est la capitale du Royaume-Uni ?",
+  "mean_neg_logprob": 1.9631910813041031,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 19,
+  "question": "Quelle est la capitale de la Russie ?",
+  "mean_neg_logprob": 1.959339749533683,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 20,
+  "question": "Quelle est la monnaie des États-Unis ?",
+  "mean_neg_logprob": 1.9615558458026499,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 21,
+  "question": "Qui a écrit Roméo et Juliette ?",
+  "mean_neg_logprob": 1.9606490624137223,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 22,
+  "question": "Quelle est la plus grande planète du Système solaire ?",
+  "mean_neg_logprob": 1.9613433468621224,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 23,
+  "question": "En quelle année l'homme a-t-il marché sur la Lune ?",
+  "mean_neg_logprob": 1.9559063545893878,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ },
+ {
+  "q": 24,
+  "question": "Quel océan se trouve entre l'Afrique et l'Australie ?",
+  "mean_neg_logprob": 1.9614932576660067,
+  "decision_1.5": "search",
+  "text": "\nc'est ce que je ne sais pas de la fenetre, et, et je ne sais pas de la fenetre, et, et"
+ }
+]

@@ -78,9 +78,12 @@ def test_ignorance():
 def test_passages():
     ids = list(range(1, 130 * 2 + 5))
     p = passages_from_ids(ids, 128)
-    assert len(p) == 2, len(p)
-    assert all(len(x) == 128 and len(y) == 128 for x, y in p)
+    assert len(p) == 3, len(p)
+    assert all(len(x) == len(y) and len(x) >= 3 for x, y in p)
+    assert [len(x) for x, _ in p] == [128, 128, 7], [len(x) for x, _ in p]
     assert passages_from_ids([1, 2, 3], 128) == []
+    short = list(range(1, 24))
+    assert len(passages_from_ids(short, 128)) == 1
 
 
 def test_train_and_rollback():

@@ -22,7 +22,7 @@ from pathlib import Path
 import torch
 
 from common import (AXONE_WORK, WORK, ensure_dirs, load_bench_rows, load_json, load_tokenizer,
-                    load_v6_model, load_val_corpus, save_json)
+                    load_v6_model, load_val_corpus, normaliser_texte, save_json)
 from ignorance import IgnoranceConfig, IgnoranceGate
 from loop import DEFAULT_CFG, run_cycle
 from wiki_api import WikipediaClient
@@ -39,14 +39,24 @@ def heavy_active() -> list[dict]:
     import os
     import psutil
     me = os.getpid()
+    # ignorer aussi les processus parents (leur ligne de commande contient
+    # le texte du shell qui a lance run_wiki.py, et non un autre entrainement)
+    ancestors = {me}
+    try:
+        cur = psutil.Process(me)
+        while cur is not None:
+            ancestors.add(cur.pid)
+            cur = cur.parent()
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        pass
     out = []
     for p in psutil.process_iter(["pid", "name", "cmdline"]):
         try:
-            if p.info["pid"] == me:
+            if p.info["pid"] in ancestors:
                 continue
             name = (p.info.get("name") or "").lower()
             cmd = " ".join(p.info.get("cmdline") or [])
-            if "python" not in name and "python" not in cmd.lower():
+            if "python" not in name:
                 continue
             if any(m in cmd for m in HEAVY_MARKERS):
                 out.append({"pid": p.info["pid"], "cmd": cmd[:200]})
@@ -91,6 +101,7 @@ def main() -> int:
     ap.add_argument("--lang", default=DEFAULT_CFG["lang"])
     ap.add_argument("--threshold", type=float, default=1.5)
     ap.add_argument("--run-id", default=None)
+    ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     ensure_dirs()
     torch.set_num_threads(1)
@@ -98,6 +109,8 @@ def main() -> int:
     seeds = [int(s) for s in args.seeds.replace(",", " ").split()]
     questions = Path(args.questions)
     reasons = preflight(questions, seeds)
+    if args.dry_run:
+        reasons = [r for r in reasons if not r.startswith("autre entrainement lourd actif")]
     if reasons:
         save_json(WORK / "wiki_blocked.json", {"updated": now(), "blocked": True,
                                                "reasons": reasons})
@@ -115,6 +128,27 @@ def main() -> int:
     cfg = {**DEFAULT_CFG, "epochs_per_page": args.epochs, "pages_target": args.pages,
            "lr": args.lr, "lang": args.lang}
     tok = load_tokenizer()
+    # verification de chargement : chaque question doit s'encoder dans l'alphabet du socle
+    bad = []
+    for i, row in enumerate(qrows):
+        q = row["question"].strip()
+        try:
+            ids, _ = tok.encode_with_lengths(normaliser_texte(q))
+            if not ids:
+                bad.append((i + 1, q, "encodage vide"))
+            elif args.dry_run:
+                print(f"[wiki] dry-run q{i + 1:03d} ok ({len(ids)} jetons) : {normaliser_texte(q)}", flush=True)
+        except Exception as exc:
+            bad.append((i + 1, q, f"{type(exc).__name__}: {exc}"))
+    if bad:
+        print(f"[wiki] {len(bad)} question(s) non encodable(s) :", flush=True)
+        for idx, q, err in bad:
+            print(f"  - q{idx:03d} {q[:60]!r} : {err}", flush=True)
+        return 2
+    print(f"[wiki] {len(qrows)}/{len(qrows)} questions encodables", flush=True)
+    if args.dry_run:
+        print("[wiki] dry-run termine, aucun calcul lourd lance", flush=True)
+        return 0
     data = load_val_corpus()
     benches = load_bench_rows()
     gate = IgnoranceGate(IgnoranceConfig(threshold=args.threshold))
@@ -125,9 +159,10 @@ def main() -> int:
         model = load_v6_model(seed=seed, weights="ref_v6")
         for i, row in enumerate(qrows):
             q = row["question"].strip()
+            q_norm = normaliser_texte(q)
             run_dir = WORK / "runs" / run_id / f"seed{seed}" / f"q{i + 1:03d}"
             print(f"[wiki] graine {seed} question {i + 1}/{len(qrows)} : {q[:80]}", flush=True)
-            res = run_cycle(q, model, gate, client, cfg, run_dir, seed=seed, tok=tok,
+            res = run_cycle(q_norm, model, gate, client, cfg, run_dir, seed=seed, tok=tok,
                             data=data, benches=benches)
             print(f"[wiki] statut={res.get('status')} ; {res.get('finished')}", flush=True)
             results.append({"seed": seed, "question_index": i + 1, "question": q,

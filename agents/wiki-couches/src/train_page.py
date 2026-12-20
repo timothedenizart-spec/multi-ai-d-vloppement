@@ -25,13 +25,20 @@ from common import LN2
 
 
 def passages_from_ids(ids: list[int], seq_len: int = SEQ_LEN) -> list[tuple[list[int], list[int]]]:
-    """Decoupe une suite de jetons en passages (x, y) de longueur seq_len."""
+    """Decoupe une suite de jetons en passages (x, y) jusqu'a seq_len jetons.
+
+    Le dernier passage est garde meme s'il est plus court que seq_len (au moins
+    3 jetons), sinon toute page de moins de seq_len+1 jetons etait jetee et la
+    fin de chaque page etait perdue.
+    """
     out = []
-    for s in range(0, max(0, len(ids) - 1), seq_len):
-        x = ids[s:s + seq_len]
-        y = ids[s + 1:s + seq_len + 1]
-        if len(x) < 2 or len(y) != len(x):
+    n = len(ids)
+    for s in range(0, max(0, n - 1), seq_len):
+        L = min(seq_len, n - 1 - s)
+        if L < 3:
             continue
+        x = ids[s:s + L]
+        y = ids[s + 1:s + 1 + L]
         out.append((x, y))
     return out
 

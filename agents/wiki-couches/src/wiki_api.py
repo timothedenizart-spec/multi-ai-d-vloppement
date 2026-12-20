@@ -13,6 +13,7 @@ import datetime
 import hashlib
 import json
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -43,10 +44,29 @@ def build_query(question: str, max_terms: int = 8) -> str:
     return " ".join(out[:max_terms])
 
 
-def _get_json(url: str, timeout: float = 10.0) -> dict:
+def _get_json(url: str, timeout: float = 10.0, retries: int = 4) -> dict:
+    import time
     req = urllib.request.Request(url, headers={"User-Agent": "PULSE-wiki-couches/1.0 (local research)"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    last_exc: Exception | None = None
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504):
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            raise
+        except urllib.error.URLError as exc:
+            last_exc = exc
+            time.sleep(1.0 * (attempt + 1))
+        except json.JSONDecodeError as exc:
+            # reponse vide ou page HTML (limite de debit) : on reessaie
+            last_exc = exc
+            time.sleep(1.5 * (attempt + 1))
+    assert last_exc is not None
+    raise last_exc
 
 
 class WikipediaClient:
@@ -77,13 +97,7 @@ class WikipediaClient:
         tmp.replace(p)
 
     # ---- recherche ----
-    def search(self, query: str, limit: int = 5) -> dict:
-        key = f"{query}|{limit}"
-        cached = self._cache_get("search", key)
-        if cached is not None:
-            cached = dict(cached)
-            cached["from_cache"] = True
-            return cached
+    def _search_once(self, query: str, limit: int) -> dict:
         qs = urllib.parse.urlencode({
             "action": "query", "list": "search", "srsearch": query,
             "srlimit": str(limit), "format": "json", "utf8": "1",
@@ -92,7 +106,7 @@ class WikipediaClient:
         data = _get_json(url, timeout=self.timeout)
         self.network_calls += 1
         hits = data.get("query", {}).get("search", [])
-        obj = {
+        return {
             "url": url,
             "fetched_at": datetime.datetime.now().isoformat(timespec="seconds"),
             "lang": self.lang,
@@ -103,7 +117,26 @@ class WikipediaClient:
                 for h in hits
             ],
         }
-        self._cache_put("search", key, obj)
+
+    def search(self, query: str, limit: int = 5) -> dict:
+        key = f"{query}|{limit}"
+        cached = self._cache_get("search", key)
+        if cached is not None and cached.get("results"):
+            cached = dict(cached)
+            cached["from_cache"] = True
+            return cached
+        # requete complete, puis repli sur des requetes plus courtes si 0 resultat
+        terms = [w for w in query.split() if w]
+        candidates = [query]
+        if len(terms) > 2:
+            candidates += [" ".join(terms[:2]), terms[0], terms[-1]]
+        obj = {"url": "", "results": [], "query": query}
+        for q_try in candidates:
+            obj = self._search_once(q_try, limit)
+            if obj["results"]:
+                break
+        if obj["results"]:
+            self._cache_put("search", key, obj)
         out = dict(obj)
         out["from_cache"] = False
         return out

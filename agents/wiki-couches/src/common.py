@@ -29,6 +29,41 @@ if str(VENDOR) not in sys.path:
 LN2 = math.log(2.0)
 SEQ_LEN = 128
 
+_ALPHABET_TEXTE = set("abcdefghijklmnopqrstuvwxyz '.,!?\n")
+_CHIFFRES = {"0": "zero", "1": "un", "2": "deux", "3": "trois", "4": "quatre",
+             "5": "cinq", "6": "six", "7": "sept", "8": "huit", "9": "neuf"}
+_LIGATURES = {"œ": "oe", "æ": "ae", "ß": "ss"}
+
+
+def normaliser_texte(text: str) -> str:
+    """Ramene un texte (question ou page) dans l'alphabet du socle v6.
+
+    Minuscules, accents retires, chiffres ecrits en mots, tout autre symbole
+    remplace par une espace. Le sens de la phrase est conserve.
+    """
+    import re
+    import unicodedata
+    s = unicodedata.normalize("NFKD", str(text or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    out: list[str] = []
+    for c in s:
+        c = _LIGATURES.get(c, c)
+        for ch in c:
+            if ch in _ALPHABET_TEXTE:
+                out.append(ch)
+            elif ch in _CHIFFRES:
+                out.append(" " + _CHIFFRES[ch] + " ")
+            elif ch in "’‘`":
+                out.append("'")
+            elif ch in "\n":
+                out.append("\n")
+            else:
+                out.append(" ")
+    res = re.sub(r"[ ]+", " ", "".join(out))
+    res = "\n".join(line.strip() for line in res.split("\n"))
+    return res.strip()
+
+
 
 def ensure_dirs() -> None:
     for sub in ("cache", "versions", "runs", "logs"):
