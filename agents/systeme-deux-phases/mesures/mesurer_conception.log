@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-20T16:24:31",
+  "machine": {
+    "ram_total_bytes": 17119600640,
+    "ram_available_bytes": 8868691968,
+    "guard_dynamic_bytes": 7368691968,
+    "disk_total_bytes": 239378362368,
+    "disk_free_bytes": 65097580544,
+    "cpu_logical": 8,
+    "torch_version": "2.15.0+cpu",
+    "torch_threads": 1,
+    "python": "3.12.10"
+  },
+  "modele": {
+    "parametres": 605538,
+    "tenseurs_de_parametres": 46,
+    "groupes": {
+      "aux_scale": 1,
+      "emb": 49152,
+      "memory": 18772,
+      "ctm": 7393,
+      "head_et_ctm_readout_lies": 50176,
+      "refine": 10226,
+      "norm": 96,
+      "adapter": 469722
+    },
+    "noms_tenseurs": [
+      "adapter.inp.bias",
+      "adapter.inp.weight",
+      "adapter.out.bias",
+      "adapter.out.weight",
+      "aux_scale",
+      "ctm.nlm.bias",
+      "ctm.nlm.history_weight",
+      "ctm.nlm.in_proj.bias",
+      "ctm.nlm.in_proj.weight",
+      "ctm.norm.bias",
+      "ctm.norm.weight",
+      "ctm.post_gate.bias",
+      "ctm.post_gate.weight",
+      "ctm.readout.bias",
+      "ctm.readout.weight",
+      "ctm.sync.raw_decay",
+      "ctm.sync_proj.bias",
+      "ctm.sync_proj.weight",
+      "emb.weight",
+      "memory.delta.alpha_gate.bias",
+      "memory.delta.alpha_gate.weight",
+      "memory.delta.beta_gate.bias",
+      "memory.delta.beta_gate.weight",
+      "memory.delta.k_proj.weight",
+      "memory.delta.out_proj.bias",
+      "memory.delta.out_proj.weight",
+      "memory.delta.q_proj.weight",
+      "memory.delta.v_proj.weight",
+      "memory.ngram.gate.bias",
+      "memory.ngram.gate.weight",
+      "memory.ngram.proj.bias",
+      "memory.ngram.proj.weight",
+      "norm.bias",
+      "norm.weight",
+      "refine.aux_gain",
+      "refine.aux_proj.weight",
+      "refine.inp.bias",
+      "refine.inp.weight",
+      "refine.norm.bias",
+      "refine.norm.weight",
+      "refine.out.bias",
+      "refine.out.weight",
+      "refine.state_proj.bias",
+      "refine.state_proj.weight",
+      "refine.step_bias.weight",
+      "refine.step_scale"
+    ],
+    "config": {
+      "d_model": 48,
+      "n_heads": 2,
+      "n_ticks": 1,
+      "n_steps": 1,
+      "adapter_hidden": 4842,
+      "vocab_size": 1024,
+      "seq_len": 128,
+      "batch_size": 8,
+      "tie_output": true
+    },
+    "nb_layers_explicite_dans_le_code": null
+  },
+  "corpus2": {
+    "livres": 33,
+    "caracteres": 14725694,
+    "mots": 2683049,
+    "train_caracteres": 13251160,
+    "val_caracteres": 1474533,
+    "train_jetons_bpe": 4603786,
+    "val_jetons_bpe": 527089,
+    "jetons_par_caractere_train": 0.347425,
+    "jetons_par_mot_train": 1.906363,
+    "octets_shard_uint32_uint16": 27622716,
+    "taille_e10_tok_octets": 82096349
+  },
+  "tokenisation": {
+    "echantillon_caracteres": 200000,
+    "jetons": 73630,
+    "secondes": 0.335,
+    "caracteres_par_seconde": 597523.9,
+    "jetons_par_seconde": 219978.4
+  },
+  "temps_pas": {
+    "batch": 8,
+    "seq_len": 128,
+    "jetons_par_pas": 1024,
+    "threads": 1,
+    "echo_fahrenheit": "2 pas echauffement puis 3 pas chronometres",
+    "secondes_par_pas": [
+      0.4671,
+      0.4404,
+      0.4544
+    ],
+    "moyenne_secondes_par_pas": 0.454,
+    "jetons_par_seconde": 2255.7,
+    "pertes": [
+      6.7472,
+      6.6895,
+      6.4999
+    ],
+    "pic_rss_mo": 501.5
+  },
+  "banc_logique_mots": {
+    "lignes": 524,
+    "taches": {
+      "analogie": 178,
+      "transformation": 182,
+      "temps": 40,
+      "negation": 16,
+      "ordre": 45,
+      "categorie": 63
+    },
+    "gravites": {
+      "genre": 61,
+      "nombre": 61,
+      "antonymie": 64,
+      "synonymie": 64,
+      "categorie": 110,
+      "temps_futur": 20,
+      "temps_imparfait": 20,
+      "negation": 16,
+      "ordre_svo": 45,
+      "categorie_grammaticale": 63
+    }
+  }
+}
