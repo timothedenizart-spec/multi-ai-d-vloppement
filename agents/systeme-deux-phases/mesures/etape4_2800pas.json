@@ -1,0 +1,132 @@
+{
+  "etape": 4,
+  "verdict": "reussi",
+  "date": "2026-12-20T17:36:46",
+  "commande": "python agents/systeme-deux-phases/src/phase1_train.py --steps 2800 --threads 1 --seed 0 --out work/phase1_ref_s0",
+  "seed": 0,
+  "steps": 2800,
+  "steps_executes": 2800,
+  "threads": 1,
+  "reprise": false,
+  "corpus": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\corpus2",
+  "poids_depart": {
+    "chemin": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\full\\ref_v6_s0.pt",
+    "sha256": "e60e59ef0271ee7491a6f7200155675aa86f454a5cb5e3eae20eb0979f765e04"
+  },
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\phase1_ref_s0\\checkpoint.pt",
+  "checkpoint_sha256": "94b7b4f56946a004ac1310d2322367ecdb8f16d9d060a9d95f9394e168d9cc77",
+  "garde_memoire_debut": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 10270289920,
+    "garde_octets": 8770289920,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 10.27,
+    "garde_go": 8.77,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "garde_memoire_fin": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 8110284800,
+    "garde_octets": 6610284800,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 8.11,
+    "garde_go": 6.61,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "rss_mo": 550.4,
+  "duree_s": 2405.738,
+  "pas_par_seconde_moyen": 1.197,
+  "secondes_par_pas_moyenne": 0.8356,
+  "jetons_par_seconde_moyen": 1225.4,
+  "pertes_fin": {
+    "l_lm": 3.3678250312805176,
+    "l_rec": 1.983336091041565,
+    "l_jepa": 0.006421754136681557,
+    "total": 3.566800594329834
+  },
+  "pertes_finies": true,
+  "groupes": {
+    "socle": {
+      "norme_min": 0.40600772,
+      "norme_max": 0.57238444,
+      "non_nuls_min": 570160,
+      "non_nuls_max": 574048,
+      "actif": true
+    },
+    "pont_v6": {
+      "norme_min": 0.01679954,
+      "norme_max": 0.06087311,
+      "non_nuls_min": 37440,
+      "non_nuls_max": 37440,
+      "actif": true
+    },
+    "jepa": {
+      "norme_min": 0.00226358,
+      "norme_max": 0.28532118,
+      "non_nuls_min": 507408,
+      "non_nuls_max": 519744,
+      "actif": true
+    },
+    "reconnaissance": {
+      "norme_min": 0.00477983,
+      "norme_max": 0.02089951,
+      "non_nuls_min": 14834,
+      "non_nuls_max": 17186,
+      "actif": true
+    },
+    "porte_je_ne_sais_pas": {
+      "norme_min": 0.0,
+      "norme_max": 0.0,
+      "non_nuls_min": 0,
+      "non_nuls_max": 0,
+      "actif": false
+    }
+  },
+  "tous_groupes_actifs_ok": true,
+  "portes_fin": {
+    "key_gate": 0.014732930809259415,
+    "key_gate_numel": 1,
+    "jepa_gate_abs_max": 0.09407272934913635,
+    "jepa_gate_abs_mean": 0.045570772141218185,
+    "jepa_gate_numel": 48,
+    "unknown_gate": 0.0,
+    "unknown_gate_numel": 1
+  },
+  "parametres": {
+    "reference": 642978,
+    "key_reconnaissance": 17186,
+    "jepa_word_encoder": 78432,
+    "jepa_action_encoder": 48512,
+    "jepa_predictor": 395392,
+    "jepa_injector": 12384,
+    "jepa_layer": 534720,
+    "unknown_gate": 50,
+    "ajouts": 551956,
+    "total": 1194934
+  },
+  "validation": {
+    "val_loss": 3.6807453655116853,
+    "val_bpc_full": 1.8981155255328566,
+    "val_top1": 0.2733189259485924,
+    "val_tokens": 522880,
+    "val_chars": 1462816,
+    "fenetres": 4085,
+    "duree_s": 80.649
+  },
+  "test40": {
+    "bpc": 2.143001464938463,
+    "nll": 2406.3729858398438,
+    "chars": 1620,
+    "tokens": 550,
+    "phrases": 40,
+    "top1": 0.16,
+    "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\wiki-couches\\agents\\wiki-couches\\assets\\e10_test_phrases.csv"
+  },
+  "criteres_etape4": {
+    "val_bpc_full_attendu_max": 1.9145,
+    "test40_bpc_attendu_max": 2.1663,
+    "val_bpc_full": 1.8981155255328566,
+    "test40_bpc": 2.143001464938463,
+    "ok": true
+  }
+}

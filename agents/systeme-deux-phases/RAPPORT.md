@@ -22,7 +22,8 @@ Discipline d'exécution rappelée par Timothée :
 | 1 — Harnais bit-exact et portes à zéro | réussi | `mesures/etape1_zero_gate.json` |
 | 2 — Shards, manifeste et tokenisation streaming | réussi | `mesures/etape2_corpus2.json` |
 | 3 — Phase 1 courte : 100 pas sur toutes les couches | réussi | `mesures/etape3_smoke.json` |
-| 4 — Phase 1 de référence 2 800 pas | en attente machine libre | code prêt (`--eval-val` et test40) ; run Wikipédia PID 8764 encore actif |
+| 4 — Phase 1 de référence 2 800 pas | réussi | `mesures/etape4_2800pas.json` |
+| 5 — Première tranche massive : 100 M de jetons | arrêt : décision de Timothée | durée réelle projetée 22,67 h > quelques heures |
 
 ### Étape 1 — résultat mesuré (20 décembre 2026, 16h33)
 
@@ -56,7 +57,28 @@ Commande exécutée depuis la racine de la branche :
 - **Avertissement explicite sur la cible JEPA** : la cible utilisée au smoke de l'étape 3 est un **code fixe non appris du mot suivant**, sur le texte. C'est une **cible provisoire de smoke uniquement**. Elle ne mesure pas la compréhension logique et **ne doit jamais être présentée comme la JEPA finale dans un bilan**. Elle est remplacée par la cible issue du solveur logique à l'étape 9. Timothée a accepté ce provisoire le 20 décembre 2026, avec cette réserve écrite.
 - Reprise testée à part : run 4 pas puis reprise jusqu'à 8 pas, `reprise = True`, 8 pas exécutés, verdict réussi ; checkpoint atomique écrit tous les 25 pas pour le run de 100 pas.
 - Verdict : **réussi** selon les critères de l'étape 3 (groupes actifs non nuls, pertes finies, garde respectée).
-- Étape 4 non lancée : le processus Wikipédia `boucle_modele.py` (PID 8764, environ 594 Mo, 347 s de CPU à 16h54) tourne encore. Un seul entraînement lourd à la fois : le run de 2 800 pas (environ 37 min à 0,79 s/pas + validation) attend que la machine soit libre. Le code d'évaluation `val_bpc_full` et `test40` a été ajouté et testé en léger sur le checkpoint du smoke (`test40` sur 40 phrases sans erreur).
+- Étape 4 non lancée le 20/12 à 16h54 : le processus Wikipédia `boucle_modele.py` (PID 8764, environ 594 Mo, 347 s de CPU à 16h54) tournait encore. Le lanceur `lancer_quand_libre.py` a attendu la disparition de `boucle_modele.py` et de `lancer_boucle_5.py` (deux contrôles libres à 16:56:31 et 16:56:36), puis a lancé l'étape 4.
+
+### Étape 4 — résultat mesuré (20 décembre 2026, 17h38)
+
+Commande exécutée depuis la racine de la branche après machine libre :
+`python agents/systeme-deux-phases/src/phase1_train.py --steps 2800 --threads 1 --seed 0 --out work/phase1_ref_s0`
+
+- Machine libre confirmée : plus aucun processus Python lourd ; garde 8,77 Go au début, 6,61 Go à la fin ; pic RSS 550,4 Mo.
+- 2 800 pas exécutés en 2 405,738 s, soit **0,8356 s/pas** et **1 225,4 jetons/s** (1 thread, lot 8 × 128). Durée totale 40,10 min, évaluation comprise.
+- Critères de l'étape 4 :
+  - `val_bpc_full = 1,898116` ≤ 1,9145 (référence `ref_v6` 1,9095) ; validation sur 4 085 fenêtres, 522 880 jetons, 1 462 816 caractères ;
+  - `test40 = 2,143001` bpc ≤ 2,1663 (référence `ref_v6` 2,1563), 40 phrases ;
+  - critères OK, **verdict réussi**.
+- Pertes finales : `L_LM = 3,3678`, `L_rec = 1,9833`, `L_JEPA = 0,006422`, total 3,5668. Toutes finies.
+- Groupes actifs non nuls à chaque pas : socle (norme min 0,4060, 570 160 non nuls min), pont v6 (0,01680, 37 440), JEPA (0,002264, 507 408), reconnaissance (0,004780, 14 834).
+- Portes après 2 800 pas : `key.gate = 0,01473`, `jepa_injector.gate` maximal 0,09407 (moyenne 0,04557) ; `unknown.gate = 0,0` (porte toujours inactive à cette étape).
+- Avertissement maintenu : la cible JEPA de ces runs est la cible **provisoire de smoke** (code fixe du mot suivant), pas la JEPA logique finale de l'étape 9.
+- Verdict : **réussi**.
+
+### Étape 5 — arrêt avant lancement, décision de Timothée
+
+La tranche de 100 000 000 de jetons demande 97 656 pas. Au débit réel mesuré à l'étape 4 (0,8356 s/pas), cela fait **81 601,4 s = 22,67 h** (projection à partir de la mesure), pas 12,31 h. C'est plus que « quelques heures » : l'étape 5 n'est pas lancée sans décision de Timothée. Le corpus de 100 M de jetons n'est pas encore construit (téléchargement du dump Wikipédia 7,10 Go, extraction, tokenisation et shards non lancés). Options à discuter : tranche plus petite (20 000 pas ≈ 4,64 h, 50 000 pas ≈ 11,61 h), accepter un run de 22,67 h qui tourne sans présence, ou découper la tranche en plusieurs runs avec reprise.
 
 ### Étape 2 — résultat mesuré (20 décembre 2026, 16h39)
 
