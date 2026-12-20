@@ -1,0 +1,81 @@
+{
+ "guard_plan_arg": "none",
+ "wall_s": 0.4978921413421631,
+ "summary": {
+  "plan": "ref_ram_moteur",
+  "run_dir": "C:/Users/Camille/AppData/Local/Temp/ram_ref_after",
+  "trace": "C:/Users/Camille/AppData/Local/Temp/ram_ref_after\\trace.jsonl",
+  "stages_total": 1,
+  "stages_ok": 1,
+  "stages_resumed": 0,
+  "failed_stage": null,
+  "wall_total_s": 0.49520444869995117,
+  "guard_bytes": 7850320128,
+  "guard_info": {
+   "effective_bytes": 7850320128,
+   "dynamic_bytes": 7850320128,
+   "plan_bytes": null,
+   "source": "dynamic",
+   "capped_by_plan": false,
+   "system_total_bytes": 17119600640,
+   "system_available_bytes": 9350320128,
+   "os_reserve_bytes": 3000000000,
+   "safety_margin_bytes": 1500000000,
+   "fallback_ceiling_bytes": 12000000000
+  },
+  "fallback_ceiling_bytes": 12000000000,
+  "ceiling_bytes": 6210000000,
+  "oom_observed_bytes": 6040000000,
+  "disk_reserve_bytes": 256000000,
+  "system_total_bytes": 17119600640,
+  "new_rows": 1
+ },
+ "trace_row": {
+  "stage_id": "ref_stage",
+  "index": 0,
+  "label": "reference deterministe",
+  "status": "ok",
+  "timestamp": 1797776632.6549525,
+  "wall_s": 0.4709949493408203,
+  "compute_s": 0.06795430183410645,
+  "peak_rss": 44179456,
+  "rss_start": 31653888,
+  "rss_end": 34729984,
+  "child_peak_rss": 44179456,
+  "live_peak_rss": 44179456,
+  "alloc_bytes": 0,
+  "input_bytes": 0,
+  "outputs": [
+   {
+    "name": "ref.bin",
+    "path": "ckpt\\ref_stage\\ref.bin",
+    "exists": true,
+    "bytes": 1440000
+   }
+  ],
+  "outputs_exist": true,
+  "freed_inputs": [],
+  "freed_bytes": 0,
+  "free_mem_before": 9350311936,
+  "disk_free_before": 65523802112,
+  "disk_free_after": 65522360320,
+  "disk_reserve_bytes": 256000000,
+  "guard_bytes": 7850320128,
+  "guard_dynamic_bytes": 7850320128,
+  "guard_source": "dynamic",
+  "guard_system_available_bytes": 9350320128,
+  "exitcode": 0,
+  "killed_by_guard": false,
+  "metrics": {
+   "sha256": "2690482ef23596f803c640dd303e87fe35bd43729bff81d316210330c1c854b0",
+   "sum": -11315.938687067479,
+   "bytes": 1440000
+  },
+  "guard_tripped": false,
+  "note": "",
+  "resumed": false,
+  "error": null,
+  "stderr_tail": ""
+ },
+ "output_sha256_file": "2690482ef23596f803c640dd303e87fe35bd43729bff81d316210330c1c854b0"
+}

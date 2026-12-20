@@ -1,0 +1,22 @@
+{
+ "timestamp": 1797776392.0875337,
+ "platform": "Windows-11-10.0.26200-SP0",
+ "cpu_logical": 8,
+ "cpu_physical": 4,
+ "ram_total_bytes": 17119600640,
+ "ram_available_bytes": 9906561024,
+ "ram_used_bytes": 7213039616,
+ "ram_percent": 42.1,
+ "swap_total_bytes": 3623878656,
+ "swap_used_bytes": 638976,
+ "self_pid": 9072,
+ "self_rss_bytes": 28033024,
+ "python_processes": [
+  {
+   "pid": 9072,
+   "rss_bytes": 28839936,
+   "private_bytes": 16687104,
+   "cmdline": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\python.exe moteur-ram/agents/moteur-ram/tools/measure_machine.py moteur-ram/agents/moteur-ram/mesures/machine_avant.json"
+  }
+ ]
+}

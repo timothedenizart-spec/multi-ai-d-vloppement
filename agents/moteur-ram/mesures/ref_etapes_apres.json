@@ -1,0 +1,73 @@
+{
+ "summary": {
+  "plan": "ref_ram_etapes",
+  "run_dir": "C:/Users/Camille/AppData/Local/Temp/ram_ref_etapes_after",
+  "trace": "C:/Users/Camille/AppData/Local/Temp/ram_ref_etapes_after\\trace.jsonl",
+  "stages_total": 1,
+  "stages_ok": 1,
+  "failed_stage": null,
+  "wall_total_s": 0.38252806663513184,
+  "guard_bytes": 8295784704,
+  "guard_info": {
+   "effective_bytes": 8295784704,
+   "dynamic_bytes": 8295784704,
+   "plan_bytes": null,
+   "source": "dynamic",
+   "capped_by_plan": false,
+   "system_total_bytes": 17119600640,
+   "system_available_bytes": 9795784704,
+   "os_reserve_bytes": 3000000000,
+   "safety_margin_bytes": 1500000000,
+   "fallback_ceiling_bytes": 12000000000
+  },
+  "fallback_ceiling_bytes": 12000000000,
+  "ceiling_bytes": 6210000000,
+  "system_total_bytes": 17119600640,
+  "new_rows": 1
+ },
+ "trace_row": {
+  "stage_id": "ref_stage",
+  "index": 0,
+  "label": "reference deterministe",
+  "status": "ok",
+  "timestamp": 1797776739.276747,
+  "wall_s": 0.36524057388305664,
+  "compute_s": 0.05403542518615723,
+  "vmhwm": 46764032,
+  "rss_start": 31580160,
+  "rss_end": 37310464,
+  "child_peak_rss": 46764032,
+  "live_peak_rss": 46764032,
+  "alloc_bytes": 0,
+  "input_bytes": 0,
+  "outputs": [
+   {
+    "name": "ref.bin",
+    "path": "ckpt\\ref_stage\\ref.bin",
+    "exists": true,
+    "bytes": 1440000
+   }
+  ],
+  "outputs_exist": true,
+  "freed_inputs": [],
+  "freed_bytes": 0,
+  "free_mem_before": 9795772416,
+  "guard_bytes": 8295784704,
+  "guard_dynamic_bytes": 8295784704,
+  "guard_source": "dynamic",
+  "guard_system_available_bytes": 9795784704,
+  "exitcode": 0,
+  "killed_by_guard": false,
+  "metrics": {
+   "sha256": "148b6063ee95eb7fb13d3c9cfbbaf0064f5f229a0785fc2ae90b6ed9cc83b3bd",
+   "sum": -11315.94167268183,
+   "bytes": 1440000
+  },
+  "guard_tripped": false,
+  "note": "",
+  "resumed": false,
+  "error": null,
+  "stderr_tail": ""
+ },
+ "output_sha256_file": "148b6063ee95eb7fb13d3c9cfbbaf0064f5f229a0785fc2ae90b6ed9cc83b3bd"
+}

@@ -1,0 +1,164 @@
+{
+ "timestamp": 1797776760.237361,
+ "machine_before": {
+  "total": 17119600640,
+  "available": 9795477504,
+  "used": 7324123136,
+  "percent": 42.8,
+  "pythons": [
+   {
+    "pid": 14784,
+    "rss": 33333248,
+    "cmdline": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\python.exe moteur-ram/agents/moteur-ram/tools/measure_guard_margin.py moteur-ram/agents/moteur-ram/mesures/marge_garde.json"
+   }
+  ]
+ },
+ "guard_info": {
+  "effective_bytes": 8290459904,
+  "dynamic_bytes": 8290459904,
+  "plan_bytes": null,
+  "source": "dynamic",
+  "capped_by_plan": false,
+  "system_total_bytes": 17119600640,
+  "system_available_bytes": 9790459904,
+  "os_reserve_bytes": 3000000000,
+  "safety_margin_bytes": 1500000000,
+  "fallback_ceiling_bytes": 12000000000
+ },
+ "dynamic_guard_bytes": 8290459904,
+ "dynamic_guard_Go": 8.29,
+ "alloc_below_guard": {
+  "target_bytes": 7753588992,
+  "target_Go": 7.754,
+  "exitcode": 0,
+  "peak_rss_bytes": 7814565888,
+  "wall_s": 3.0536959171295166,
+  "stdout_tail": "ALLOC_OK target=7753588992 rss=7814561792 wall_s=1.684\n",
+  "stderr_tail": "",
+  "machine_after": {
+   "total": 17119600640,
+   "available": 9998053376,
+   "used": 7121547264,
+   "percent": 41.6,
+   "pythons": [
+    {
+     "pid": 14784,
+     "rss": 33718272,
+     "cmdline": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\python.exe moteur-ram/agents/moteur-ram/tools/measure_guard_margin.py moteur-ram/agents/moteur-ram/mesures/marge_garde.json"
+    }
+   ]
+  }
+ },
+ "guard_cut_dynamic": {
+  "limit_bytes": 8290459904,
+  "overshoot_bytes": 18349824,
+  "overshoot_Mo": 18.3,
+  "exitcode": 42,
+  "peak_rss_bytes": 8308809728,
+  "wall_s": 2.5332419872283936,
+  "stdout_tail": "48 limit=8290459904\nrss=4727627776 limit=8290459904\nrss=4861845504 limit=8290459904\nrss=4996063232 limit=8290459904\nrss=5130280960 limit=8290459904\nrss=5264498688 limit=8290459904\nrss=5398716416 limit=8290459904\nrss=5532934144 limit=8290459904\nrss=5667151872 limit=8290459904\nrss=5801369600 limit=8290459904\nrss=5935591424 limit=8290459904\nrss=6069813248 limit=8290459904\nrss=6204035072 limit=8290459904\nrss=6338252800 limit=8290459904\nrss=6472470528 limit=8290459904\nrss=6606688256 limit=8290459904\n",
+  "stderr_tail": "",
+  "machine_after": {
+   "total": 17119600640,
+   "available": 10022449152,
+   "used": 7097151488,
+   "percent": 41.5,
+   "pythons": [
+    {
+     "pid": 14784,
+     "rss": 33746944,
+     "cmdline": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\python.exe moteur-ram/agents/moteur-ram/tools/measure_guard_margin.py moteur-ram/agents/moteur-ram/mesures/marge_garde.json"
+    }
+   ]
+  }
+ },
+ "engine_guard_cut_plan_bridged": {
+  "summary": {
+   "plan": "test_garde_plan",
+   "run_dir": "C:\\Users\\Camille\\AppData\\Local\\Temp\\ram_hog_run",
+   "trace": "C:\\Users\\Camille\\AppData\\Local\\Temp\\ram_hog_run\\trace.jsonl",
+   "stages_total": 1,
+   "stages_ok": 0,
+   "stages_resumed": 0,
+   "failed_stage": "hog",
+   "wall_total_s": 0.7101171016693115,
+   "guard_bytes": 1500000000,
+   "guard_info": {
+    "effective_bytes": 1500000000,
+    "dynamic_bytes": 8540958976,
+    "plan_bytes": 1500000000,
+    "source": "plan",
+    "capped_by_plan": true,
+    "system_total_bytes": 17119600640,
+    "system_available_bytes": 10040958976,
+    "os_reserve_bytes": 3000000000,
+    "safety_margin_bytes": 1500000000,
+    "fallback_ceiling_bytes": 12000000000
+   },
+   "fallback_ceiling_bytes": 12000000000,
+   "ceiling_bytes": 6210000000,
+   "oom_observed_bytes": 6040000000,
+   "disk_reserve_bytes": 128000000,
+   "system_total_bytes": 17119600640,
+   "new_rows": 1
+  },
+  "trace_row": {
+   "stage_id": "hog",
+   "index": 0,
+   "label": "allocation jusqu'a garde",
+   "status": "guard_killed",
+   "timestamp": 1797776759.9597857,
+   "wall_s": 0.6962215900421143,
+   "compute_s": null,
+   "peak_rss": null,
+   "rss_start": null,
+   "rss_end": null,
+   "child_peak_rss": 1508319232,
+   "live_peak_rss": 1508319232,
+   "alloc_bytes": 0,
+   "input_bytes": 0,
+   "outputs": [],
+   "outputs_exist": true,
+   "freed_inputs": [],
+   "freed_bytes": 0,
+   "free_mem_before": 10041290752,
+   "disk_free_before": 65518260224,
+   "disk_free_after": 65518260224,
+   "disk_reserve_bytes": 128000000,
+   "guard_bytes": 1500000000,
+   "guard_dynamic_bytes": 8540958976,
+   "guard_source": "plan",
+   "guard_system_available_bytes": 10040958976,
+   "exitcode": 1,
+   "killed_by_guard": true,
+   "metrics": {},
+   "guard_tripped": false,
+   "note": "",
+   "resumed": false,
+   "error": null,
+   "stderr_tail": ""
+  },
+  "machine_after": {
+   "total": 17119600640,
+   "available": 10034454528,
+   "used": 7085146112,
+   "percent": 41.4,
+   "pythons": [
+    {
+     "pid": 14784,
+     "rss": 33853440,
+     "cmdline": "C:\\Users\\Camille\\AppData\\Local\\Programs\\Python\\Python312\\python.exe moteur-ram/agents/moteur-ram/tools/measure_guard_margin.py moteur-ram/agents/moteur-ram/mesures/marge_garde.json"
+    }
+   ]
+  }
+ },
+ "checks": {
+  "alloc_ok_no_oom": true,
+  "guard_cut_exit_42": true,
+  "guard_cut_peak_near_limit": true,
+  "engine_guard_killed": true,
+  "engine_guard_logged_plan_value": true,
+  "engine_guard_source_plan": true,
+  "system_kept_margin_after_cut": true
+ }
+}

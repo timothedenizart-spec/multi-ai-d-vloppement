@@ -1,0 +1,73 @@
+{
+ "summary": {
+  "plan": "ref_ram_etapes",
+  "run_dir": "C:/Users/Camille/AppData/Local/Temp/ram_ref_etapes_t1",
+  "trace": "C:/Users/Camille/AppData/Local/Temp/ram_ref_etapes_t1\\trace.jsonl",
+  "stages_total": 1,
+  "stages_ok": 1,
+  "failed_stage": null,
+  "wall_total_s": 0.4399545192718506,
+  "guard_bytes": 8295686400,
+  "guard_info": {
+   "effective_bytes": 8295686400,
+   "dynamic_bytes": 8295686400,
+   "plan_bytes": null,
+   "source": "dynamic",
+   "capped_by_plan": false,
+   "system_total_bytes": 17119600640,
+   "system_available_bytes": 9795686400,
+   "os_reserve_bytes": 3000000000,
+   "safety_margin_bytes": 1500000000,
+   "fallback_ceiling_bytes": 12000000000
+  },
+  "fallback_ceiling_bytes": 12000000000,
+  "ceiling_bytes": 6210000000,
+  "system_total_bytes": 17119600640,
+  "new_rows": 1
+ },
+ "trace_row": {
+  "stage_id": "ref_stage",
+  "index": 0,
+  "label": "reference deterministe",
+  "status": "ok",
+  "timestamp": 1797776787.7918365,
+  "wall_s": 0.41990017890930176,
+  "compute_s": 0.06111478805541992,
+  "vmhwm": 44085248,
+  "rss_start": 31641600,
+  "rss_end": 34615296,
+  "child_peak_rss": 44085248,
+  "live_peak_rss": 44085248,
+  "alloc_bytes": 0,
+  "input_bytes": 0,
+  "outputs": [
+   {
+    "name": "ref.bin",
+    "path": "ckpt\\ref_stage\\ref.bin",
+    "exists": true,
+    "bytes": 1440000
+   }
+  ],
+  "outputs_exist": true,
+  "freed_inputs": [],
+  "freed_bytes": 0,
+  "free_mem_before": 9795538944,
+  "guard_bytes": 8295686400,
+  "guard_dynamic_bytes": 8295686400,
+  "guard_source": "dynamic",
+  "guard_system_available_bytes": 9795686400,
+  "exitcode": 0,
+  "killed_by_guard": false,
+  "metrics": {
+   "sha256": "2690482ef23596f803c640dd303e87fe35bd43729bff81d316210330c1c854b0",
+   "sum": -11315.938687067479,
+   "bytes": 1440000
+  },
+  "guard_tripped": false,
+  "note": "",
+  "resumed": false,
+  "error": null,
+  "stderr_tail": ""
+ },
+ "output_sha256_file": "2690482ef23596f803c640dd303e87fe35bd43729bff81d316210330c1c854b0"
+}

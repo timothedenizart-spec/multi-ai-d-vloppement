@@ -1,0 +1,114 @@
+{
+ "dry_run_ok_reported": true,
+ "environment": {
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "torch": "2.15.0+cpu",
+  "cpu_count_logical": 8,
+  "total_mem_bytes": 17119600640,
+  "free_mem_bytes": 9509388288,
+  "disk_free_bytes": 65434050560,
+  "threads": 1,
+  "note": "PC partage avec 3 autres agents pendant la mesure",
+  "torch_import_s": 2.966780424118042
+ },
+ "staged_summary": {
+  "plan": "etape10-palier2-2-par-2",
+  "run_dir": "C:\\Users\\Camille\\AppData\\Local\\Temp\\ram_dryrun\\staged_main",
+  "trace": "C:\\Users\\Camille\\AppData\\Local\\Temp\\ram_dryrun\\staged_main\\trace.jsonl",
+  "stages_total": 4,
+  "stages_ok": 4,
+  "stages_resumed": 0,
+  "failed_stage": null,
+  "wall_total_s": 26.338006496429443,
+  "guard_bytes": 8320733440,
+  "guard_info": {
+   "effective_bytes": 8320733440,
+   "dynamic_bytes": 8320733440,
+   "plan_bytes": null,
+   "source": "dynamic",
+   "capped_by_plan": false,
+   "system_total_bytes": 17119600640,
+   "system_available_bytes": 9820733440,
+   "os_reserve_bytes": 3000000000,
+   "safety_margin_bytes": 1500000000,
+   "fallback_ceiling_bytes": 12000000000
+  },
+  "fallback_ceiling_bytes": 12000000000,
+  "ceiling_bytes": 6210000000,
+  "oom_observed_bytes": 6040000000,
+  "disk_reserve_bytes": 2000000000,
+  "system_total_bytes": 17119600640,
+  "new_rows": 4
+ },
+ "staged_trace": [
+  {
+   "stage_id": "socle_r1_s0_init",
+   "status": "ok",
+   "wall_s": 3.5786285400390625,
+   "compute_s": 2.847485065460205,
+   "peak_rss": 229429248,
+   "child_peak_rss": 229429248,
+   "rss_end": 224059392,
+   "killed_by_guard": false,
+   "resumed": false
+  },
+  {
+   "stage_id": "socle_r1_s0_frozen",
+   "status": "ok",
+   "wall_s": 7.451498031616211,
+   "compute_s": 6.437941074371338,
+   "peak_rss": 484331520,
+   "child_peak_rss": 484331520,
+   "rss_end": 378032128,
+   "killed_by_guard": false,
+   "resumed": false
+  },
+  {
+   "stage_id": "socle_r1_s0_joint",
+   "status": "ok",
+   "wall_s": 8.243224620819092,
+   "compute_s": 7.2564427852630615,
+   "peak_rss": 526585856,
+   "child_peak_rss": 526585856,
+   "rss_end": 337178624,
+   "killed_by_guard": false,
+   "resumed": false
+  },
+  {
+   "stage_id": "socle_r1_s0_eval",
+   "status": "ok",
+   "wall_s": 7.002899646759033,
+   "compute_s": 6.164665937423706,
+   "peak_rss": 835420160,
+   "child_peak_rss": 835420160,
+   "rss_end": 494002176,
+   "killed_by_guard": false,
+   "resumed": false
+  }
+ ],
+ "equivalent": {
+  "identical": true,
+  "weights_max_abs_diff": 0.0,
+  "ema_max_abs_diff": 0.0,
+  "loss_max_abs_diff": {
+   "ce": 0.0,
+   "kd": 0.0,
+   "aux": 0.0,
+   "loss": 0.0,
+   "grad_norm": 0.0
+  },
+  "staged_state_model_sha256": "4eae28fb15b27dd9ff5b88aa37e9db503217b2cb54583b965d5884a68ed621f6"
+ },
+ "resume": {
+  "stages_total": 4,
+  "stages_resumed": 4,
+  "failed_stage": null,
+  "state_sha256_before": "b527b5f737e116dd9848719761657402f4d0ad92efec6cab08e031d06805832e",
+  "state_sha256_after": "b527b5f737e116dd9848719761657402f4d0ad92efec6cab08e031d06805832e",
+  "state_unchanged": true,
+  "resume_ok": true
+ },
+ "total_wall_s": 44.53889274597168,
+ "max_child_peak_rss": 835420160
+}
