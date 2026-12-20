@@ -117,3 +117,15 @@ Construction (`python agents/systeme-deux-phases/src/construire_corpus_frwiki.py
 - Optimisation de vitesse sans changement de données : `ShardedCorpus._gather` cherche le shard par dichotomie au lieu de parcourir les 91 shards à chaque fenêtre ; lots vérifiés identiques au bit près sur les pas 0, 1, 10, 100 et 199 avant/après (`mesures/etape5_identite_bits.json`).
 
 Tranches : 20 000, 40 000, 60 000, 80 000, 97 656 pas ; lanceur `lancer_tranches.py` (attend la machine libre, reprend le checkpoint, mesure chaque tranche, met à jour ce rapport, commit/push). Tranche 1 lancée le 20/12 à 18h49 après machine libre et garde 6,977 Go ; évaluation initiale mesurée avant le premier pas : `val_loss = 5,531541` nat/jeton, `val_bpc_full = 3,965770`, `test40 = 2,156309`, `test_large = 1,926911`, `test_ext = 1,895477`.
+
+<!-- ETAPE5_AUTO_DEBUT -->
+
+## Étape 5 — tranches de 20 000 pas (section automatique)
+
+Note : la cible JEPA utilisée ici est la cible provisoire de smoke (code projeté fixe du mot suivant), pas la JEPA finale ; elle sera remplacée par la cible solveur logique à l'étape 9.
+
+| tranche | pas cumulés | durée (s) | s/pas | jetons/s | pic RSS (Mo) | garde min (Go) | val_bpc_full | test40 | test_large | test_ext | écart val_loss | verdict |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 20000 | 20000 | 15768.9 | 0.7656 | 1337.5 | 1089.5 | 2.88 | 1.836426 | 2.161799 | 2.053225 | 2.032691 | -2.970054 | reussi |
+
+<!-- ETAPE5_AUTO_FIN -->
