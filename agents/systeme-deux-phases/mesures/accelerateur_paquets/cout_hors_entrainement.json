@@ -1,0 +1,18 @@
+{
+  "source": "work/phase1_100m/resultat_20000.json (tranche 1/5, unite : secondes, mesuré le 2026-12-20)",
+  "duree_totale_s": 15768.901,
+  "duree_pas_s": 15312.265,
+  "part_pas_pct": 97.1,
+  "evaluation_avant_s": 146.778,
+  "evaluation_apres_s": 150.9,
+  "evaluation_totale_s": 297.678,
+  "part_evaluation_pct": 1.89,
+  "evaluation_validation_s": 272.705,
+  "evaluation_phrases_s": 24.973,
+  "hors_pas_hors_eval_s": 158.958,
+  "part_hors_pas_hors_eval_pct": 1.01,
+  "hors_pas_total_s": 456.636,
+  "part_hors_pas_totale_pct": 2.9,
+  "checkpoints_estimes": 800,
+  "note": "hors_pas_hors_eval = checkpoints toutes les 25 pas + fsync du journal par pas + surcout divers ; non decompose sans mesure dediee. Une tranche suivante reutilise l'evaluation deja presente a slice_start : une seule evaluation (~150,9 s) par tranche."
+}

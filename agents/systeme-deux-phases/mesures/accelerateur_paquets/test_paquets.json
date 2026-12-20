@@ -4,13 +4,13 @@
     "delta-ctm",
     "gru-fusion",
     "stats",
-    "paquets"
+    "paquets",
+    "eval-paquets"
   ],
   "parser_tout": [
     "delta-ctm",
     "gru-fusion",
-    "stats",
-    "paquets"
+    "stats"
   ],
   "banc": {
     "checks": {
@@ -46,7 +46,7 @@
   "reprise": {
     "checks": {
       "reprise_effective": true,
-      "step_depart": 27600,
+      "step_depart": 28775,
       "modele_identique": true,
       "optimiseurs_identiques": true,
       "journal_identique": true,
@@ -55,8 +55,8 @@
       "checkpoint_sha_identique": true,
       "verdict_reussi": true
     },
-    "model_sha256": "40ef844db074e88c1d05a77ec030d347ed2b5528fce45604330d93680a402714",
-    "step_depart": 27600
+    "model_sha256": "a30bc3f91b5cea8903f742f261632c28e9fae8157f4a770158d1e4faf68114d2",
+    "step_depart": 28775
   },
   "verdict": "PASS"
 }

@@ -141,12 +141,15 @@ Note : la cible JEPA utilisée ici est la cible provisoire de smoke (code projet
   tenseur, sorties et tampons préalloués écrits via leurs vues, accumulateurs
   de gradient locaux au lieu d'un dictionnaire à clés formatées. Mêmes
   opérateurs ATen, mêmes opérandes, même ordre d'accumulation.
-- `src/optimisations.py` : `LEVIERS = (delta-ctm, gru-fusion, stats, paquets)`.
+- `src/optimisations.py` : `LEVIERS = (delta-ctm, gru-fusion, stats, paquets)`
+  à ce tour ; **mis à jour le 21/12** : `tout` = seuls les leviers prouvés
+  (`delta-ctm, gru-fusion, stats`), `paquets` et `eval-paquets` s'ajoutent
+  explicitement tant que le gain de `paquets` n'est pas prouvé par ABBA.
   `paquets` inclut automatiquement `delta-ctm` et `gru-fusion` (il remplace
   leurs deux nœuds de boucle sans toucher au reste : projections DeltaNet,
   CTM sans copie morte, capture GRUPredictor, stats). `--optimisations
   delta-ctm,gru-fusion,stats` restaure exactement l'ancien chemin ;
-  `--optimisations aucune` le chemin d'origine ; le défaut `tout` active les 4.
+  `--optimisations aucune` le chemin d'origine.
 - `tests/test_optimisations_paquets.py` : test automatique (banc 3 pas,
   run CLI complet de 3 pas, reprise réelle sur checkpoint 2 pas).
 - Mesures brutes : `mesures/accelerateur_paquets/` (`mesures_ab.json`, 5
@@ -219,20 +222,21 @@ Projections explicites à partir de la médiane mesurée (projection, pas mesure
 | 20 000 pas | 11 656 s | 11 104 s | **494 s ≈ 0,14 h** |
 | 97 656 pas | 56 914 s | 54 219 s | **2 412 s ≈ 0,67 h** |
 
-Lecture honnête : c'est un gain réel et bit-exact mais **modeste (~4,5 %,
-×1,045)** ; il ne change pas la durée d'une tranche de plus de ~8 minutes.
-La variance de la machine partagée est du même ordre que le gain sur un run
-isolé (paires 2 et 4 après > avant) ; la médiane appariée sur 5 paires et la
-baisse du self CPU au profileur (−42 %) concordent.
+Lecture honnête : **cette estimation de +4,5 % est RETIRÉE** (voir mise à jour
+21/12) : sur 5 paires de 3 pas sur machine partagée, 2 paires sur 5 sont plus
+lentes après (ratios 0,9787 et 0,9597) et la médiane avant varie de 0,5674 à
+0,6313, soit plus que le gain annoncé. Le gain de `paquets` est **non prouvé**
+à ce stade ; seul le bit-exact est prouvé.
 
 ### Compatibilité
 
 - Les 3 optimisations existantes restent actives par défaut (`tout` =
-  `delta-ctm, gru-fusion, stats, paquets`) ; `paquets` s'insère après elles et
-  remplace seulement les deux classes de nœuds `DeltaLoop` et
-  `GRUPredictorFusion`, restaurées à la fermeture.
-- `paquets` seul active automatiquement `delta-ctm` et `gru-fusion` (ou
-  utiliser `tout`). Test : SHA identiques sur 3 pas et 5 paires.
+  `delta-ctm, gru-fusion, stats`) ; `paquets` s'active explicitement et
+  s'insère après elles en remplaçant seulement les deux classes de nœuds
+  `DeltaLoop` et `GRUPredictorFusion`, restaurées à la fermeture. `paquets`
+  seul active automatiquement `delta-ctm` et `gru-fusion`.
+- `paquets` seul active automatiquement `delta-ctm` et `gru-fusion`. Test :
+  SHA identiques sur 3 pas et 5 paires.
 - La tranche 2/5 en cours et les suivantes ne sont pas modifiées : le code
   livré est sur la branche `freebuff/accelerateur-paquets` ; pour que les
   prochaines tranches en profitent, il faudra le fusionner dans
@@ -253,3 +257,118 @@ python agents/systeme-deux-phases/tools/bench_systeme.py --leveaux "tout" --step
 
 Un run complet de tranche de 20 000 pas avec `tout` reste à faire en conditions
 réelles quand Timothée décidera de la fusion et d'un redémarrage de tranche.
+
+## Suite du chantier — 21 décembre 2026 : banc ABBA, coût hors entraînement, levier `eval-paquets`
+
+### 1. Verdict sur le levier `paquets` : NON PROUVÉ à ce stade
+
+Le gain de +4,5 % annoncé au tour précédent est **retiré**. Le protocole
+(3 pas chronométrés, 5 paires, machine partagée avec la tranche 2/5) est trop
+bruité : 2 paires sur 5 sont plus lentes après (ratios 0,9787 et 0,9597) et la
+médiane avant varie de 0,5674 à 0,6313. Seule l'identité au bit près est
+prouvée (tests PASS, inchangés).
+
+La machine est restée occupée tout ce tour (`lancer_tranches.py` PID 13556 et
+`phase1_train.py` PID 6908 encore actifs à chaque contrôle) : **aucune mesure
+de temps n'a été lancée**, conformément à la consigne. Par prudence, `tout`
+dans `optimisations.py` ne désigne plus que les leviers déjà prouvés
+(`delta-ctm, gru-fusion, stats`) ; `paquets` et `eval-paquets` s'ajoutent
+explicitement.
+
+Banc ABBA prêt et testé sur son garde-fou (il refuse de démarrer tant qu'un
+`lancer_tranches.py` / `phase1_train.py` tourne ; vérifié : refus immédiat,
+code 2, aucun run lancé) : `tools/bench_abba.py`. Quand la machine sera libre :
+
+```bash
+cd accelerateur-paquets
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --steps 20 --warmup 5 \
+  --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+```
+
+Protocole : 10 blocs ABBA (40 runs séparés), 20 pas chronométrés après 5 pas
+d'échauffement, 1 thread, lot 8 × 128 ; comparaison
+`delta-ctm,gru-fusion,stats` contre `delta-ctm,gru-fusion,stats,paquets`, même
+pas de départ 1000 (SHA modèle/optimiseurs/pertes vérifiés identiques à chaque
+bloc). Le script sort la médiane du gain par bloc, l'IC 95 % bootstrap, le
+ratio médian et le nombre de blocs gagnants ; critère de preuve inscrit dans le
+code : IC 95 % du gain entièrement > 0 **et** au moins 8 blocs gagnants sur 10.
+Sinon le levier est rejeté (retiré du code par défaut). Durée estimée à la
+médiane ~0,6 s/pas : 40 × 25 pas ≈ 600 s de calcul + 40 constructions de modèle
+≈ 80–120 s, soit ~12 min.
+
+### 2. Coût hors entraînement d'une tranche de 20 000 pas (relevé, sans nouveau run)
+
+Source mesurée : `work/phase1_100m/resultat_20000.json` (tranche 1/5 du
+20/12, unité s). Détail enregistré dans
+`mesures/accelerateur_paquets/cout_hors_entrainement.json`.
+
+| poste | durée | part de la tranche |
+|---|---:|---:|
+| pas d'entraînement (20 000) | 15 312,265 s (0,7656 s/pas) | 97,10 % |
+| évaluation (avant 146,778 + après 150,900) | 297,678 s | 1,89 % |
+| dont validation (2 × ~136 s) | 272,705 s | 1,73 % |
+| dont phrases test40 + large + ext (2 × ~12,5 s) | 24,973 s | 0,16 % |
+| hors pas hors éval (800 checkpoints toutes les 25 pas + fsync journal par pas + divers) | 158,958 s | 1,01 % |
+| **total hors pas** | **456,636 s** | **2,90 %** |
+
+Une tranche suivante réutilise l'évaluation déjà écrite à `slice_start` dans
+`evaluations.json` : en régime établi il n'y a qu'**une** évaluation par
+tranche (~150,9 s) + le résiduel checkpoints/journal (~159 s), soit ~310 s
+(~2,0 % d'une tranche de ~15,5 k s). Les deux gros postes récupérables sont
+donc faibles en absolu : l'évaluation (~1 %) et les écritures de checkpoint
+(~1 %, non décomposées entre 800 sauvegardes et fsync du journal sans mesure
+dédiée).
+
+### 3. Nouveau levier `eval-paquets` : évaluation par paquets, bit-exacte
+
+`src/paquets_eval.py` prépare les lots d'évaluation **par paquets** bornés par
+la garde mémoire dynamique (enveloppe ≤ 1/8 de la garde et ≤ 256 Mo) et les
+met en cache dans le processus pour les évaluations suivantes : fenêtres de
+validation lues par `_gather` et rassemblées en lots de 16, phrases de test
+encodées, triées et paddées une fois. L'exécution appelle ensuite **exactement
+les mêmes lots, dans le même ordre, avec le même batch 16 et la même
+accumulation** (`total_nll += float(nll)` par lot) que `phase1_train`.
+Sélection : `--optimisations eval-paquets` (ou ajout dans une liste).
+
+Preuve bit à bit exécutée (test léger, machine partagée) :
+`python agents/systeme-deux-phases/tests/test_paquets_eval_bits.py` → **PASS**
+(`mesures/accelerateur_paquets/test_eval_paquets.json`) :
+
+- 64 fenêtres de validation : tous les champs identiques (`val_loss =
+  5,452749252319336`, `val_bpc_full = 3,9040184207256945`) ;
+- test40 complet (40 phrases, `bpc = 2,1563087673541186`) et tranche de 96
+  phrases de test_large (`bpc = 1,9991694678453913`) : tous les champs
+  identiques (`bpc`, `nll`, `chars`, `tokens`, `top1`) ;
+- paquet forcé à 2 lots (plusieurs paquets traversés) et deuxième appel avec
+  cache : identiques au bit près ; seuls `duree_s` diffèrent.
+
+Limite honnête : le gain de temps de `eval-paquets` n'est **pas mesuré** et
+sera faible, car la validation est dominée par le forward du modèle (4085
+fenêtres, ~136 s) et non par la préparation des fenêtres ; le gain réel se
+mesurera avec `test_paquets_eval_bits.py --full` + chronométrage quand la
+machine sera libre. La preuve bit à bit sur la validation complète
+(`--full`, ~2 × 138 s) reste à exécuter machine libre.
+
+### 4. Audit des GEMM restants (dans l'esprit paquets)
+
+- Toutes les projections sur la sequence sont deja un seul appel par tenseur
+  (DeltaNet q/k/v/alpha/beta/out_proj sur `(B,L,48)`, CTM, adaptateur et tete
+  sur `(B*L,48)`, `in_proj` du GRUPredictor sur `(B,W,256)`).
+- Les projections a l'interieur des boucles recurrentes (DeltaNet et cellule
+  GRU) dependent du pas precedent : on ne peut pas les regrouper sur le temps
+  sans changer l'ordre des operations.
+- Test execute sur la projection de sortie par pas du GRUPredictor (empiler
+  les `cur` puis un seul `F.linear` au lieu de T appels) : **resultat different
+  au bit pres** avec les poids reels et la forme `(8, 65, 128) -> 256`
+  (ecart max 1,07e-6 ; identique pour une autre forme M=784, ce qui montre que
+  le noyau MKL change selon la taille M). Ce paquet est donc **rejete** : le
+  bit-exact impose un appel GEMM par pas.
+- Doublon `KeyBridge` (appel complet sur `h` puis sur `h.detach()`) repere :
+  le fusionner changerait l'ordre d'accumulation des gradients des parametres
+  de `key` entre les deux branches ; gain estime ~3 ms, non fait sans preuve
+  d'ordre exact.
+
+Rappel des pistes deja rejetees mesurees (a ne pas refaire) : cache RAM des
+shards (+0,03 %), preparation des lots precalculee (cout marginal ~8 ms/pas
+sur 1 thread), `AdamW foreach=True` (etat d'optimiseur non identique),
+multithread (SHA differents), GEMM empiles ci-dessus (bits differents).

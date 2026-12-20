@@ -31,10 +31,10 @@ TOOLS = AGENT / "tools"
 WORKSPACE = HERE.parents[4]
 sys.path.insert(0, str(SRC))
 
-from optimisations import LEVIERS, parser_leveaux  # noqa: E402
+from optimisations import LEVIERS, LEVIERS_PROUVES, parser_leveaux  # noqa: E402
 
 ANCIEN = "delta-ctm,gru-fusion,stats"
-NOUVEAU = "tout"
+NOUVEAU = "delta-ctm,gru-fusion,stats,paquets"
 
 
 def corpus_frwiki() -> Path:
@@ -141,7 +141,7 @@ def test_cli_court(tmp: Path, corpus: Path) -> dict:
         "journal_identique": a["records"] == b["records"],
         "pertes_fin_identiques": a["resultat"]["pertes_fin"] == b["resultat"]["pertes_fin"],
         "checkpoint_sha_identique": a["resultat"]["checkpoint_sha256"] == b["resultat"]["checkpoint_sha256"],
-        "optimisations_activees": b["resultat"].get("optimisations") == list(LEVIERS),
+        "optimisations_activees": b["resultat"].get("optimisations") == list(parser_leveaux(NOUVEAU)),
         "verdict_reussi": b["resultat"]["verdict"] == "reussi",
     }
     return {"checks": checks, "model_sha256": b["resultat"]["checkpoint_sha256"],
@@ -203,7 +203,8 @@ def main() -> int:
     try:
         result["leviers"] = list(LEVIERS)
         result["parser_tout"] = list(parser_leveaux("tout"))
-        ok &= result["parser_tout"] == list(LEVIERS) and set(LEVIERS) >= {"delta-ctm", "gru-fusion", "stats", "paquets"}
+        ok &= (result["parser_tout"] == list(LEVIERS_PROUVES)
+               and set(LEVIERS) >= {"delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets"})
         result["banc"] = test_banc(tmp)
         result["cli_court"] = test_cli_court(tmp, corpus)
         result["reprise"] = test_reprise(tmp, corpus, ckpt)

@@ -61,6 +61,7 @@ def main() -> int:
     ap.add_argument("--start-step", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--threads", type=int, default=1)
+    ap.add_argument("--corpus", default=None)
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     leveaux = parser_leveaux(args.leveaux)
@@ -72,9 +73,12 @@ def main() -> int:
     labels = torch.tensor(json.loads((ASSETS / "task_labels_v3.json").read_text(encoding="utf-8"))["labels"],
                           dtype=torch.long)
     proj = p1.jepa_projection(args.seed)
-    corpus_root = SRC.parent / "work" / "shards" / "frwiki_livres_100m"
-    if not (corpus_root / "manifest.json").exists():
-        corpus_root = WORKSPACE / "systeme-deux-phases" / "agents" / "systeme-deux-phases" / "work" / "shards" / "frwiki_livres_100m"
+    if args.corpus:
+        corpus_root = Path(args.corpus)
+    else:
+        corpus_root = SRC.parent / "work" / "shards" / "frwiki_livres_100m"
+        if not (corpus_root / "manifest.json").exists():
+            corpus_root = WORKSPACE / "systeme-deux-phases" / "agents" / "systeme-deux-phases" / "work" / "shards" / "frwiki_livres_100m"
     corpus = ShardedCorpus(corpus_root)
     opts, groups = p1.make_optimizers(model, 3e-3, 0.01)
     active = ["socle", "pont_v6", "jepa", "reconnaissance"]

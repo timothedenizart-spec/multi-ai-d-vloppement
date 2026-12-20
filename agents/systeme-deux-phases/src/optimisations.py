@@ -16,18 +16,25 @@ Leviers :
   - paquets : boucles recurrentes de DeltaNet et du GRUPredictor executees par
     paquet de pas (vues pre-decoupees par unbind, sorties preallouees,
     accumulateurs locaux) ; inclut delta-ctm et gru-fusion dont il remplace
-    les deux noeuds de boucle, sans changer aucune operation.
+    les deux noeuds de boucle, sans changer aucune operation ;
+  - eval-paquets : lots d'evaluation (fenetres de validation, phrases de test)
+    prepares par paquets dans la limite de la garde et mis en cache ; memes
+    lots, meme ordre, meme moyenne, pertes identiques au bit pres.
 
 Usage dans phase1_train.py : --optimisations "tout" ou liste separee par des
-virgules ("delta-ctm,gru-fusion,stats,paquets") ou "aucune".  `activer` retourne
-un contexte a refermer (ou utiliser avec `with`).
+virgules ("delta-ctm,gru-fusion,stats,paquets,eval-paquets") ou "aucune".
+`tout` designe les leviers PROUVES (accelerateur #1 : delta-ctm, gru-fusion,
+stats).  `paquets` et `eval-paquets` restent explicites tant que le gain de
+`paquets` n'est pas prouve par le banc ABBA (tools/bench_abba.py).
+`activer` retourne un contexte a refermer (ou utiliser avec `with`).
 """
 from __future__ import annotations
 
 import torch
 
 
-LEVIERS = ("delta-ctm", "gru-fusion", "stats", "paquets")
+LEVIERS = ("delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets")
+LEVIERS_PROUVES = ("delta-ctm", "gru-fusion", "stats")
 
 
 def parser_leveaux(valeur: str | None) -> tuple[str, ...]:
@@ -37,7 +44,7 @@ def parser_leveaux(valeur: str | None) -> tuple[str, ...]:
     if v in ("", "aucune", "none", "off"):
         return ()
     if v in ("tout", "all", "on"):
-        return LEVIERS
+        return LEVIERS_PROUVES
     out = []
     for item in v.split(","):
         item = item.strip().lower()
@@ -78,6 +85,9 @@ class Optimisations:
         if "paquets" in leveaux:
             from paquets import activer_paquets
             self._restaurer.append(activer_paquets(model))
+        if "eval-paquets" in leveaux:
+            from paquets_eval import activer_paquets_eval
+            self._restaurer.append(activer_paquets_eval())
         self.leveaux_effectifs = tuple(leveaux)
         return self
 
