@@ -1,0 +1,89 @@
+{
+  "etape": 2,
+  "verdict": "reussi",
+  "date": "2026-12-20T16:39:32",
+  "commande": "python agents/systeme-deux-phases/src/verifier_corpus.py --shards work/shards/corpus2",
+  "shards": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\corpus2",
+  "manifeste": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\corpus2\\manifest.json",
+  "fichiers_et_sha_ok": true,
+  "comptes": {
+    "attendu": {
+      "train": 4603786,
+      "val": 527089
+    },
+    "obtenu": {
+      "train": 4603786,
+      "val": 527089
+    },
+    "ok": true
+  },
+  "caracteres": {
+    "train": 13251160,
+    "val": 1474533
+  },
+  "egalite_jeton_par_jeton_avec_e10_tok": true,
+  "aller_retour": {
+    "jetons_testes": 10000,
+    "caracteres": 26939,
+    "texte_identique_prefixe_train": true,
+    "re_encodage_identique": true,
+    "ok": true
+  },
+  "lecture_memmap": true,
+  "shards_detail": [
+    {
+      "split": "train",
+      "index": 0,
+      "n_tokens": 1007303,
+      "n_chars": 2918817,
+      "octets": 6043818
+    },
+    {
+      "split": "train",
+      "index": 1,
+      "n_tokens": 1021741,
+      "n_chars": 2907786,
+      "octets": 6130446
+    },
+    {
+      "split": "train",
+      "index": 2,
+      "n_tokens": 1016412,
+      "n_chars": 2906298,
+      "octets": 6098472
+    },
+    {
+      "split": "train",
+      "index": 3,
+      "n_tokens": 1001422,
+      "n_chars": 2926284,
+      "octets": 6008532
+    },
+    {
+      "split": "train",
+      "index": 4,
+      "n_tokens": 556908,
+      "n_chars": 1591975,
+      "octets": 3341448
+    },
+    {
+      "split": "val",
+      "index": 0,
+      "n_tokens": 527089,
+      "n_chars": 1474533,
+      "octets": 3162534
+    }
+  ],
+  "garde_memoire": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 10651254784,
+    "garde_octets": 9151254784,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 10.651,
+    "garde_go": 9.151,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "rss_mo": 289.5,
+  "duree_s": 0.469,
+  "erreurs": []
+}

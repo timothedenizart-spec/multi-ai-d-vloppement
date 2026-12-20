@@ -1,0 +1,35 @@
+{
+  "statut": "reussi",
+  "source": "corpus2",
+  "sortie": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\corpus2",
+  "total_tokens": {
+    "train": 4603786,
+    "val": 527089
+  },
+  "total_chars": {
+    "train": 13251160,
+    "val": 1474533
+  },
+  "shards": 6,
+  "garde_memoire_debut": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 10620260352,
+    "garde_octets": 9120260352,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 10.62,
+    "garde_go": 9.12,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "garde_memoire_fin": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 10537357312,
+    "garde_octets": 9037357312,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 10.537,
+    "garde_go": 9.037,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "rss_mo": 220.4,
+  "duree_s": 18.531,
+  "manifest": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\corpus2\\manifest.json"
+}

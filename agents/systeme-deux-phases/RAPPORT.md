@@ -20,6 +20,7 @@ Discipline d'exécution rappelée par Timothée :
 |---|---|---|
 | 0 — Cadre et mesures | réussi | `mesures/mesures_conception.json` |
 | 1 — Harnais bit-exact et portes à zéro | réussi | `mesures/etape1_zero_gate.json` |
+| 2 — Shards, manifeste et tokenisation streaming | réussi | `mesures/etape2_corpus2.json` |
 
 ### Étape 1 — résultat mesuré (20 décembre 2026, 16h33)
 
@@ -33,4 +34,19 @@ Commande exécutée depuis la racine de la branche :
 - Rollback : sha initial `9dabfe2cdf52ba623d33a7d213c12f74bd898df1e1b900b4992cbe9a06d1fd35`, perturbé `8cc357c837d8aeaf364f0c86a0f6d3b19f389c181f27fd20622fae5c72278cb6`, restauré identique au sha initial ; logits encore égaux à la référence après rollback.
 - Paramètres : référence 642 978 p ; ajouts 551 956 p (reconnaissance 17 186, JEPA 534 720, porte « je ne sais pas » 50) ; total **1 194 934 p**.
 - Durée 0,942 s, pic RSS 390,0 Mo.
+- Verdict : **réussi**.
+
+### Étape 2 — résultat mesuré (20 décembre 2026, 16h39)
+
+Commandes exécutées depuis la racine de la branche :
+`python agents/systeme-deux-phases/src/preparer_corpus.py --source corpus2 --out work/shards/corpus2 --shard-tokens 1000000`
+puis `python agents/systeme-deux-phases/src/verifier_corpus.py --shards work/shards/corpus2`.
+
+- Tokenisation streaming par blocs de lignes, 18,531 s, pic RSS 220,4 Mo ; garde 9,120 Go au début, 9,037 Go à la fin.
+- Comptes exacts : train **4 603 786** jetons (13 251 160 caractères), val **527 089** jetons (1 474 533 caractères).
+- 6 shards : train shards 0 à 4 (1 007 303 / 1 021 741 / 1 016 412 / 1 001 422 / 556 908 jetons), val shard 0 (527 089 jetons). Les shards d'environ 1 M de jetons pèsent 6,0 à 6,13 Mo ; le shard val 3,16 Mo.
+- Égalité jeton par jeton et longueur par longueur avec `e10_tok.pt` : **vraie** sur les 5 130 875 jetons.
+- Aller-retour sur 10 000 jetons (26 939 caractères) : texte identique au préfixe de `train.txt`, ré-encodage identique. **OK**.
+- Lecture en `numpy.memmap` vérifiée ; vérification complète en 0,469 s, pic RSS 289,5 Mo, garde 9,151 Go.
+- Reprise testée : une seconde exécution de `preparer_corpus.py` retourne `deja_complet` sans retokeniser.
 - Verdict : **réussi**.
