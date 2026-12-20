@@ -323,7 +323,7 @@ def main() -> int:
             log(out, f"ERREUR : checkpoint {cur} > cible {next_target} sans resultat valide ; arret")
             return 3
         wait_free(out, args.poll_seconds)
-        log(f"lancement tranche cible={next_target} slice_start={slice_start} checkpoint_actuel={cur}")
+        log(out, f"lancement tranche cible={next_target} slice_start={slice_start} checkpoint_actuel={cur}")
         cmd = [sys.executable, str(SRC / "phase1_train.py"),
                "--corpus", str(corpus), "--out", str(out),
                "--steps", str(next_target), "--slice-start", str(slice_start),
@@ -340,16 +340,16 @@ def main() -> int:
             rc = subprocess.run(cmd, cwd=str(BRANCH), stdout=lf, stderr=subprocess.STDOUT).returncode
         duree = round(time.time() - t0, 3)
         if rc != 0:
-            log(f"tranche {next_target} : phase1_train code={rc} ; voir {log_path}")
+            log(out, f"tranche {next_target} : phase1_train code={rc} ; voir {log_path}")
             # Si le checkpoint a progresse mais que l'echec est apres (ex. evaluation),
             # une relance reprend ; on s'arrete pour ne pas enchainer a l'aveugle.
             return rc
         rp = out / f"resultat_{next_target}.json"
         if not rp.exists():
-            log(f"tranche {next_target} : resultat manquant ; arret")
+            log(out, f"tranche {next_target} : resultat manquant ; arret")
             return 4
         r = json.loads(rp.read_text(encoding="utf-8"))
-        log(f"tranche {next_target} terminee en {duree}s (processus) ; verdict={r.get('verdict')} "
+        log(out, f"tranche {next_target} terminee en {duree}s (processus) ; verdict={r.get('verdict')} "
             f"s/pas={r.get('secondes_par_pas_moyenne')} val_bpc={r.get('val_bpc_full')} "
             f"test40={((r.get('test40') or {}).get('bpc'))} test_ext={((r.get('test_ext') or {}).get('bpc'))}")
         summaries = []
@@ -374,7 +374,7 @@ def main() -> int:
             atomic_write_json(MESURES / "etape5_verdict.json", {**final_verdict,
                                                                  "final_verdict": final_verdict["verdict"]})
             # Copie lisible dans le rapport
-            log(f"VERDICT ETAPE 5 : {final_verdict['verdict']} ; criteres={final_verdict['criteres']}")
+            log(out, f"VERDICT ETAPE 5 : {final_verdict['verdict']} ; criteres={final_verdict['criteres']}")
         if not args.sans_git:
             files = [MESURES / f"etape5_tranche_{next_target}pas.json", MESURES / "etape5_tranches.json", RAPPORT]
             if is_final:
@@ -382,7 +382,7 @@ def main() -> int:
             msg = (f"Etape 5 : tranche {next_target}/{args.final} pas "
                    f"({len(summaries)}/{len(targets)} tranches) ; mesures et verdict={final_verdict['verdict'] if final_verdict else r.get('verdict')}")
             git_commit_push(out, files, msg)
-    log("toutes les tranches sont terminees")
+    log(out, "toutes les tranches sont terminees")
     return 0
 
 
