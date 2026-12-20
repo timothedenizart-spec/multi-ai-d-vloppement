@@ -22,7 +22,7 @@ Discipline d'exécution rappelée par Timothée :
 | 1 — Harnais bit-exact et portes à zéro | réussi | `mesures/etape1_zero_gate.json` |
 | 2 — Shards, manifeste et tokenisation streaming | réussi | `mesures/etape2_corpus2.json` |
 | 3 — Phase 1 courte : 100 pas sur toutes les couches | réussi | `mesures/etape3_smoke.json` |
-| 4 — Phase 1 de référence 2 800 pas | en attente machine libre | — |
+| 4 — Phase 1 de référence 2 800 pas | en attente machine libre | code prêt (`--eval-val` et test40) ; run Wikipédia PID 8764 encore actif |
 
 ### Étape 1 — résultat mesuré (20 décembre 2026, 16h33)
 
@@ -56,6 +56,7 @@ Commande exécutée depuis la racine de la branche :
 - Cible JEPA du smoke : code projeté fixe et non appris du mot suivant (cible symbolique réelle sur le texte, sans fuite du modèle). La cible issue du solveur logique est prévue à l'étape 9 ; ce point est dit explicitement pour ne pas laisser croire que la compréhension logique est déjà entraînée.
 - Reprise testée à part : run 4 pas puis reprise jusqu'à 8 pas, `reprise = True`, 8 pas exécutés, verdict réussi ; checkpoint atomique écrit tous les 25 pas pour le run de 100 pas.
 - Verdict : **réussi** selon les critères de l'étape 3 (groupes actifs non nuls, pertes finies, garde respectée).
+- Étape 4 non lancée : le processus Wikipédia `boucle_modele.py` (PID 8764, environ 594 Mo, 347 s de CPU à 16h54) tourne encore. Un seul entraînement lourd à la fois : le run de 2 800 pas (environ 37 min à 0,79 s/pas + validation) attend que la machine soit libre. Le code d'évaluation `val_bpc_full` et `test40` a été ajouté et testé en léger sur le checkpoint du smoke (`test40` sur 40 phrases sans erreur).
 
 ### Étape 2 — résultat mesuré (20 décembre 2026, 16h39)
 

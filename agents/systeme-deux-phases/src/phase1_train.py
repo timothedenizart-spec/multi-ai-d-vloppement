@@ -17,6 +17,7 @@ ne sont pas actifs a cette etape.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
@@ -32,10 +33,10 @@ SRC = HERE.parent
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from systeme_common import (AGENT, ASSETS, MESURES, VersionStore, atomic_torch_save,
-                            atomic_write_json, build_reference, garde_memoire,
-                            load_ref_payload, load_tokenizer, rss_mo,
-                            state_hash, tensor_sha256)
+from systeme_common import (AGENT, ASSETS, MESURES, WORKSPACE, VersionStore,
+                            atomic_torch_save, atomic_write_json, build_reference,
+                            garde_memoire, load_ref_payload, load_tokenizer, rss_mo,
+                            sha256_file, state_hash, tensor_sha256)
 from actions import D_COND, ID_IDENTITE
 from sgjepa_data import pool_word_tensor, word_index_batch
 from systeme_corpus import ShardedCorpus
@@ -183,6 +184,41 @@ def evaluate_val(model: SystemeEtendu, corpus: ShardedCorpus, max_windows: int |
             "fenetres": len(ws), "duree_s": round(time.time() - t0, 3)}
 
 
+def evaluate_phrases(model: SystemeEtendu, tok, rows: list[dict], batch_size: int = 16) -> dict:
+    model.eval()
+    items = []
+    for row in rows:
+        ids, lens = tok.encode_with_lengths(row["text"])
+        items.append((ids[:-1], ids[1:], lens[1:]))
+    items.sort(key=lambda z: len(z[0]))
+    total_nll = total_chars = total_tokens = correct = 0
+    with torch.no_grad():
+        for i in range(0, len(items), batch_size):
+            chunk = items[i:i + batch_size]
+            maxlen = max(len(x) for x, _, _ in chunk)
+            xs, ys, yls = [], [], []
+            for x, y, yl in chunk:
+                pad = maxlen - len(x)
+                xs.append(x + [0] * pad)
+                ys.append(y + [0] * pad)
+                yls.append(yl + [0] * pad)
+            x = torch.tensor(xs, dtype=torch.long)
+            y = torch.tensor(ys, dtype=torch.long)
+            yl = torch.tensor(yls, dtype=torch.long)
+            logits = model(x, return_internals=False)["logits"]
+            logp = F.log_softmax(logits, dim=-1)
+            nll_tok = -logp.gather(-1, y.unsqueeze(-1)).squeeze(-1)
+            real = yl > 0
+            total_nll += float((nll_tok * real).sum())
+            total_tokens += int(real.sum())
+            total_chars += int(yl.sum())
+            correct += int(((logits.argmax(dim=-1) == y) & real).sum())
+    model.train()
+    return {"bpc": total_nll / (max(total_chars, 1) * LN2),
+            "nll": total_nll, "chars": total_chars, "tokens": total_tokens,
+            "phrases": len(rows), "top1": correct / max(total_tokens, 1)}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=100)
@@ -308,13 +344,13 @@ def main() -> int:
     avg_step = sum(h["duree_s"] for h in history) / max(len(history), 1)
     result = {
         "etape": 3 if args.steps <= 100 else 4,
-        "verdict": "reussi" if (groups_ok and finite_ok and len(history) == args.steps) else "echoue",
+        "verdict": "echoue",
         "date": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "commande": f"python agents/systeme-deux-phases/src/phase1_train.py --steps {args.steps} --threads {args.threads} --seed {args.seed} --out {args.out}",
         "seed": args.seed, "steps": args.steps, "steps_executes": len(history),
         "threads": torch.get_num_threads(), "reprise": resumed,
         "corpus": str(corpus_root),
-        "poids_depart": {"chemin": str(weight_path), "sha256": __import__("systeme_common").sha256_file(weight_path)},
+        "poids_depart": {"chemin": str(weight_path), "sha256": sha256_file(weight_path)},
         "checkpoint": str(ckpt_path), "checkpoint_sha256": state_hash(model),
         "garde_memoire_debut": guard_start, "garde_memoire_fin": guard_end,
         "rss_mo": rss_mo(), "duree_s": round(elapsed, 3),
@@ -327,10 +363,26 @@ def main() -> int:
         "portes_fin": model.gates_info(),
         "parametres": model.param_groups_counts(),
     }
-    if args.eval_val and history:
+    if (args.eval_val or args.steps >= 1000) and history:
         result["validation"] = evaluate_val(model, corpus, None if args.val_windows == 0 else args.val_windows)
-        if args.eval_val and result["validation"]["val_bpc_full"] > 0:
-            pass
+        test40_path = WORKSPACE / "wiki-couches" / "agents" / "wiki-couches" / "assets" / "e10_test_phrases.csv"
+        if test40_path.exists():
+            rows = list(csv.DictReader(test40_path.open(encoding="utf-8")))
+            result["test40"] = evaluate_phrases(model, tok, rows, batch_size=16)
+            result["test40"]["fichier"] = str(test40_path)
+            result["test40"]["phrases"] = len(rows)
+        result["criteres_etape4"] = {
+            "val_bpc_full_attendu_max": 1.9145,
+            "test40_bpc_attendu_max": 2.1663,
+            "val_bpc_full": result["validation"]["val_bpc_full"],
+            "test40_bpc": result.get("test40", {}).get("bpc"),
+        }
+        result["criteres_etape4"]["ok"] = bool(
+            result["criteres_etape4"]["val_bpc_full"] <= 1.9145
+            and result["criteres_etape4"]["test40_bpc"] is not None
+            and result["criteres_etape4"]["test40_bpc"] <= 2.1663)
+    criteres_ok = bool(result.get("criteres_etape4", {}).get("ok", True))
+    result["verdict"] = "reussi" if (groups_ok and finite_ok and len(history) == args.steps and criteres_ok) else "echoue"
     atomic_write_json(result_path, result)
     # Copie de synthese dans mesures/ pour le depot.
     tag = "etape3_smoke" if args.steps <= 100 else f"etape4_{args.steps}pas"
