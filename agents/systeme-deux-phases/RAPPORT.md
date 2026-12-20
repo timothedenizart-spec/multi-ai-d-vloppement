@@ -23,7 +23,7 @@ Discipline d'exécution rappelée par Timothée :
 | 2 — Shards, manifeste et tokenisation streaming | réussi | `mesures/etape2_corpus2.json` |
 | 3 — Phase 1 courte : 100 pas sur toutes les couches | réussi | `mesures/etape3_smoke.json` |
 | 4 — Phase 1 de référence 2 800 pas | réussi | `mesures/etape4_2800pas.json` |
-| 5 — Première tranche massive : 100 M de jetons | arrêt : décision de Timothée | durée réelle projetée 22,67 h > quelques heures |
+| 5 — Première tranche massive : 100 M de jetons | en cours : tranches de 20 000 pas, corpus prêt | décision Timothée ; corpus 100 M vérifié ; tranches à lancer |
 
 ### Étape 1 — résultat mesuré (20 décembre 2026, 16h33)
 
@@ -94,3 +94,26 @@ puis `python agents/systeme-deux-phases/src/verifier_corpus.py --shards work/sha
 - Lecture en `numpy.memmap` vérifiée ; vérification complète en 0,469 s, pic RSS 289,5 Mo, garde 9,151 Go.
 - Reprise testée : une seconde exécution de `preparer_corpus.py` retourne `deja_complet` sans retokeniser.
 - Verdict : **réussi**.
+
+### Étape 5 — décision de Timothée et corpus 100 M construit (20 décembre 2026, 18h31)
+
+Décision de Timothée : tranches de **20 000 pas** (~4,64 h au débit mesuré), enchaînées automatiquement avec reprise par checkpoint jusqu'à **97 656 pas** ; même protocole, mêmes données, même graine ; résultat identique au bit près à un run continu (test dédié).
+
+Téléchargement du dump Wikipédia fr :
+- URL : `https://dumps.wikimedia.org/frwiki/latest/frwiki-latest-pages-articles.xml.bz2` ; taille exacte **7 097 071 679 octets** (attendue identique), du 20/12 17:43:12 à 18:21:07, **2 274,8 s**, débit moyen **3 119 800,8 octets/s (3,12 Mo/s)**, code de sortie 0.
+- sha256 du dump : `91605ff1adeaf965bccc4db74809a40486f255da1a2fb76b0ead32ecbafb6e1a`.
+- Disque libre mesuré : **56,937 Go** au début de la construction (après téléchargement), **56,316 Go** après ; shards 606 000 000 octets.
+
+Construction (`python agents/systeme-deux-phases/src/construire_corpus_frwiki.py --out work/shards/frwiki_livres_100m`) :
+- **594,592 s** (dont sha256 du dump 39,0 s) ; tokenisation 425,244 s ; écriture shards/index 59,403 s ; ingestion corpus2 1,721 s ; pic RSS 249,4 Mo ; garde 6,664 → 6,582 Go.
+- Train : **100 000 000 jetons** exactement, **207 347 808 caractères** = corpus2 livres domaine public 4 603 786 jetons + Wikipédia 95 396 214 jetons.
+- Validation tenue à l'écart : **1 000 000 jetons**, 2 012 380 caractères, 122 pages Wikipédia (`page_id % 50 == 0`), disjointes du train.
+- **92 shards**, **606 000 000 octets** (6 octets/jeton), manifeste et index d'articles sur disque.
+- Pages parcourues : 12 927 ; redirections 1 546 ; hors namespace 250 ; stubs 63 ; **13 pages d'évaluation rencontrées et exclues** (les 24 titres de `questions.csv` sont dans la liste d'exclusion du manifeste, aucune n'est présente dans l'index) ; 97 pages de validation sautées après saturation.
+- Articles retenus : 10 836 train + 122 val.
+- Licences conservées : Wikipédia GFDL + CC BY-SA 4.0, attribution et partage à l'identique, URL par page dans `articles_index.jsonl` (sha256 `6a886def9ada87bd6826d958f83815c65ff66c6b9994dc99c11706596f06afa7`), modifications décrites ; corpus2 domaine public Gutenberg. Manifeste copié dans `mesures/etape5_corpus_frwiki_livres_100m_manifest.json`.
+- Vérification `verifier_corpus_100m.py` : **réussi**, aucune erreur (comptes exacts, sha256/tailles des 92 shards, jetons dans [0,1023], lens > 0, sommes, licences, pages d'évaluation absentes, train/val disjoints, aller-retour de décodage sur 10 000 jetons identique).
+- Test d'identité demandé sur le corpus 100 M (200 pas continus contre 2 × 100 pas avec reprise checkpoint) : **réussi** ; même sha `a38a52b45c8967807dddd9986b7173c2a7947413528bcb9e1701777702ebaf04` pour les deux, tenseurs et états d'optimiseurs identiques, journaux 200 pas identiques, écart absolu maximal des pertes **0,0** ; durée totale du test 355,121 s (preuve `mesures/etape5_identite_bits.json`). Test court complémentaire sur corpus2 (20 pas contre 2 × 10) : même sha `a793e5204c167752190bc2c55ce5776c9d3112cb9cdeb9cf027d27e587ed4019`, écart 0,0.
+- Optimisation de vitesse sans changement de données : `ShardedCorpus._gather` cherche le shard par dichotomie au lieu de parcourir les 91 shards à chaque fenêtre ; lots vérifiés identiques au bit près sur les pas 0, 1, 10, 100 et 199 avant/après (`mesures/etape5_identite_bits.json`).
+
+Tranches : 20 000, 40 000, 60 000, 80 000, 97 656 pas ; lanceur `lancer_tranches.py` (attend la machine libre, reprend le checkpoint, mesure chaque tranche, met à jour ce rapport, commit/push).

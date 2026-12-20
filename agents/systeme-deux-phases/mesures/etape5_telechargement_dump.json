@@ -1,0 +1,14 @@
+{
+  "url": "https://dumps.wikimedia.org/frwiki/latest/frwiki-latest-pages-articles.xml.bz2",
+  "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\corpus\\frwiki-latest-pages-articles.xml.bz2",
+  "octets": 7097071679,
+  "octets_attendus": 7097071679,
+  "taille_exacte": true,
+  "debut": "2026-12-20T17:43:12",
+  "fin": "2026-12-20T18:21:07",
+  "duree_s": 2274.8,
+  "debit_moyen_octets_s": 3119800.8,
+  "debit_moyen_mo_s": 3.12,
+  "code_sortie": 0,
+  "disque_libre_go": 56.935
+}

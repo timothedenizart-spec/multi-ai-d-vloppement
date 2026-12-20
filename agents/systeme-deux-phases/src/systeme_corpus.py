@@ -6,6 +6,7 @@ Pour corpus2, les jetons et longueurs sont identiques a e10_tok.pt (verifie etap
 """
 from __future__ import annotations
 
+import bisect
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +33,7 @@ class ShardedCorpus:
             for r in self.splits[split]:
                 r["offset"] = off
                 off += r["n_tokens"]
+        self._starts = {s: [r["offset"] for r in self.splits[s]] for s in ("train", "val")}
         self.counts = {s: sum(r["n_tokens"] for r in self.splits[s]) for s in ("train", "val")}
         self.chars = {s: sum(int(r["rec"]["n_chars"]) for r in self.splits[s]) for s in ("train", "val")}
 
@@ -39,10 +41,21 @@ class ShardedCorpus:
         toks = np.empty(length, dtype=np.int64)
         lens = np.empty(length, dtype=np.int64)
         pos = 0
-        for r in self.splits[split]:
+        rs_list = self.splits[split]
+        starts = self._starts[split]
+        if not rs_list:
+            raise IndexError(f"split vide : {split}")
+        # Recherche dichotomique du shard contenant le debut (au lieu de
+        # parcourir les 91 shards a chaque fenetre) ; memes donnees, memes bits.
+        i = bisect.bisect_right(starts, start) - 1
+        if i < 0:
+            i = 0
+        for r in rs_list[i:]:
             rs, re = r["offset"], r["offset"] + r["n_tokens"]
-            if re <= start or rs >= start + length:
+            if re <= start:
                 continue
+            if rs >= start + length:
+                break
             lo = max(start, rs)
             hi = min(start + length, re)
             a = lo - rs
@@ -51,6 +64,8 @@ class ShardedCorpus:
             toks[pos:pos + n] = r["tokens"][a:b]
             lens[pos:pos + n] = r["lens"][a:b]
             pos += n
+            if pos == length:
+                break
         if pos != length:
             raise IndexError(f"lecture hors corpus : {start}+{length} > {self.counts[split]}")
         return toks, lens

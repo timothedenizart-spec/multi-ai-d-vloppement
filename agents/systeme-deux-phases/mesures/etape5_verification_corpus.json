@@ -1,0 +1,140 @@
+{
+  "etape": 5,
+  "verdict": "reussi",
+  "corpus": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m",
+  "date": "2026-12-20T18:32:25",
+  "manifest": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m\\manifest.json",
+  "checks": {
+    "train_100m": {
+      "ok": true,
+      "detail": 100000000
+    },
+    "val_1m": {
+      "ok": true,
+      "detail": 1000000
+    },
+    "shards_liste_vide": {
+      "ok": true,
+      "detail": 92
+    },
+    "jetons_0_1023": {
+      "ok": true,
+      "detail": null
+    },
+    "lens_positives": {
+      "ok": true,
+      "detail": null
+    },
+    "somme_train": {
+      "ok": true,
+      "detail": {
+        "somme": 100000000,
+        "manifest": 100000000
+      }
+    },
+    "somme_val": {
+      "ok": true,
+      "detail": {
+        "somme": 1000000,
+        "manifest": 1000000
+      }
+    },
+    "shards_octets": {
+      "ok": true,
+      "detail": 606000000
+    },
+    "shards_go": {
+      "ok": true,
+      "detail": 0.606
+    },
+    "articles_index_sha": {
+      "ok": true,
+      "detail": null
+    },
+    "nb_articles_index": {
+      "ok": true,
+      "detail": 10958
+    },
+    "articles_jetons": {
+      "ok": true,
+      "detail": 96396214
+    },
+    "pages_eval_absentes": {
+      "ok": true,
+      "detail": []
+    },
+    "exclusion_journalisee": {
+      "ok": true,
+      "detail": [
+        "apollo 11",
+        "berlin",
+        "dollar américain",
+        "everest",
+        "hexagone",
+        "johannes gutenberg",
+        "jupiter (planète)",
+        "la joconde",
+        "les misérables",
+        "loire",
+        "londres",
+        "madrid",
+        "mercure (planète)",
+        "moscou",
+        "océan indien",
+        "océan pacifique",
+        "or",
+        "paris",
+        "rome",
+        "roméo et juliette",
+        "révolution française",
+        "seine",
+        "tokyo",
+        "vitesse de la lumière"
+      ]
+    },
+    "train_val_pages_disjoints": {
+      "ok": true,
+      "detail": {
+        "train": 10836,
+        "val": 122
+      }
+    },
+    "licence_wiki": {
+      "ok": true,
+      "detail": "GFDL + CC BY-SA 4.0 (Wikimedia Foundation) - attribution et partage a l'identique"
+    },
+    "url_dump": {
+      "ok": true,
+      "detail": null
+    },
+    "dump_sha": {
+      "ok": true,
+      "detail": null
+    },
+    "tokenizer_sha": {
+      "ok": true,
+      "detail": null
+    },
+    "aller_retour_longueur": {
+      "ok": true,
+      "detail": {
+        "jetons": 10000,
+        "caracteres": 26939
+      }
+    },
+    "aller_retour_prefixe_identique": {
+      "ok": true,
+      "detail": {
+        "compare": 10000
+      }
+    }
+  },
+  "erreurs": [],
+  "train_jetons": 100000000,
+  "val_jetons": 1000000,
+  "train_caracteres": 207347808,
+  "val_caracteres": 2012380,
+  "shards": 92,
+  "shards_octets": 606000000,
+  "dump_sha256": "91605ff1adeaf965bccc4db74809a40486f255da1a2fb76b0ead32ecbafb6e1a"
+}

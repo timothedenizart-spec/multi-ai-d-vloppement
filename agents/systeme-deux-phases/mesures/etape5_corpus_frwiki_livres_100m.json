@@ -1,0 +1,66 @@
+{
+  "etape": 5,
+  "statut": "corpus_pret",
+  "date": "2026-12-20T18:31:17",
+  "commande": "python agents/systeme-deux-phases/src/construire_corpus_frwiki.py --dump C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\corpus\\frwiki-latest-pages-articles.xml.bz2 --out work/shards/frwiki_livres_100m --target-train 100000000 --target-val 1000000 --shard-tokens 1000000",
+  "dump": {
+    "chemin": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\corpus\\frwiki-latest-pages-articles.xml.bz2",
+    "octets": 7097071679,
+    "sha256": "91605ff1adeaf965bccc4db74809a40486f255da1a2fb76b0ead32ecbafb6e1a",
+    "url": "https://dumps.wikimedia.org/frwiki/latest/frwiki-latest-pages-articles.xml.bz2",
+    "taille_attendue": 7097071679
+  },
+  "licences": {
+    "wikipedia": "GFDL + CC BY-SA 4.0 (Wikimedia Foundation) - attribution et partage a l'identique",
+    "corpus2": "domaine public (Project Gutenberg)",
+    "attribution_fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m\\articles_index.jsonl"
+  },
+  "comptes": {
+    "pages_scanned": 12927,
+    "redirects": 1546,
+    "exclus_evaluation": 13,
+    "stubs": 63,
+    "vides": 0,
+    "articles_train": 10836,
+    "articles_val": 122,
+    "sautes_val_pleine": 97,
+    "sautes_train_plein": 0,
+    "corpus2_tokens_train": 4603786,
+    "hors_namespace": 250
+  },
+  "train_jetons": 100000000,
+  "val_jetons": 1000000,
+  "train_caracteres": 207347808,
+  "val_caracteres": 2012380,
+  "shards": 92,
+  "shards_octets": 606000000,
+  "shards_go": 0.606,
+  "disque_libre_avant_go": 56.937,
+  "disque_libre_apres_go": 56.316,
+  "garde_memoire_debut": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 8164495360,
+    "garde_octets": 6664495360,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 8.164,
+    "garde_go": 6.664,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "garde_memoire_fin": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 8082395136,
+    "garde_octets": 6582395136,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 8.082,
+    "garde_go": 6.582,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "rss_mo": 249.4,
+  "duree_s": 594.592,
+  "temps_par_phase": {
+    "tokenisation_s": 425.244,
+    "ecriture_s": 59.403,
+    "corpus2_s": 1.721
+  },
+  "manifest": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m\\manifest.json"
+}

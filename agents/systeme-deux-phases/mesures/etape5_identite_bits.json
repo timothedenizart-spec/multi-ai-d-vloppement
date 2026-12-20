@@ -1,0 +1,53 @@
+{
+  "etape": 5,
+  "test": "identite_bits_continu_vs_tranches",
+  "verdict": "reussi",
+  "date": "2026-12-20T18:47:04",
+  "corpus": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m",
+  "seed": 0,
+  "threads": 1,
+  "protocole": {
+    "continu_pas": 200,
+    "decoupe": [
+      100,
+      100
+    ],
+    "commande": "phase1_train.py --steps N --slice-start ... --threads 1 --seed 0 --pas-de-mesure"
+  },
+  "hash_continu": "a38a52b45c8967807dddd9986b7173c2a7947413528bcb9e1701777702ebaf04",
+  "hash_decoupe": "a38a52b45c8967807dddd9986b7173c2a7947413528bcb9e1701777702ebaf04",
+  "hashes_identiques": true,
+  "modeles_tenseurs_identiques": true,
+  "optimiseurs_identiques": true,
+  "journal_steps_ok": true,
+  "journal_nb_steps": {
+    "continu": 200,
+    "decoupe": 200
+  },
+  "pertes_exactes": true,
+  "perte_ecart_absolu_max": {
+    "l_lm": 0.0,
+    "l_rec": 0.0,
+    "l_jepa": 0.0,
+    "total": 0.0
+  },
+  "resumes": {
+    "continu": {
+      "checkpoint_sha256": "a38a52b45c8967807dddd9986b7173c2a7947413528bcb9e1701777702ebaf04",
+      "secondes_par_pas_moyenne": 0.815,
+      "duree_pas_s_tranche": 162.996,
+      "rss_mo": 536.6
+    },
+    "tranche_1": {
+      "checkpoint_sha256": "1f2685755450ca8286e85ca0be31c38bcaf02a5d2e6c27ee67cddb62cd21d0d8",
+      "secondes_par_pas_moyenne": 0.8143
+    },
+    "tranche_2": {
+      "checkpoint_sha256": "a38a52b45c8967807dddd9986b7173c2a7947413528bcb9e1701777702ebaf04",
+      "reprise": true,
+      "secondes_par_pas_moyenne": 0.7452
+    }
+  },
+  "duree_totale_s": 355.121,
+  "rss_mo_fin": 251.0
+}

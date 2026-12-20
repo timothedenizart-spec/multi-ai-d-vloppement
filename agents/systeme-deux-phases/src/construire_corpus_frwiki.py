@@ -285,7 +285,7 @@ def ingest_corpus2(out: Path, state: dict, tok, source_info: dict, shard_tokens:
     atomic_write_json(state_path(out), state)
 
 
-def build_manifest(out: Path, state: dict, args, source_info: dict) -> dict:
+def build_manifest(out: Path, state: dict, args, source_info: dict, dump_sha256: str) -> dict:
     splits = {}
     for split in ("train", "val"):
         ss = [s for s in state["shards"] if s["split"] == split]
@@ -310,7 +310,7 @@ def build_manifest(out: Path, state: dict, args, source_info: dict) -> dict:
                 "dump_fichier": str(args.dump),
                 "dump_octets_attendus": WIKI_DUMP_EXPECTED,
                 "dump_octets": args.dump.stat().st_size,
-                "dump_sha256": sha256_file(args.dump),
+                "dump_sha256": dump_sha256,
                 "licence": WIKI_LICENCE,
                 "attribution": "Texte adapte de Wikipedia fr, disponible sous GFDL et CC BY-SA 4.0 ; URL des pages dans articles_index.jsonl ; modifications : extraction du wikitext, normalisation (minuscules, accents retires, chiffres en mots), tokenisation BPE 1024.",
                 "articles_index": str(out / "articles_index.jsonl"),
@@ -363,6 +363,9 @@ def main() -> int:
     args.dump = dump
     if dump.stat().st_size != WIKI_DUMP_EXPECTED:
         print(f"AVERTISSEMENT taille dump {dump.stat().st_size} != attendu {WIKI_DUMP_EXPECTED}", flush=True)
+    t_hash = time.time()
+    dump_sha256 = sha256_file(dump)
+    print(f"[corpus] sha256 dump calcule en {time.time()-t_hash:.1f}s : {dump_sha256}", flush=True)
     source_info = {"livres": len(json.loads((CORPUS2 / "meta.json").read_text(encoding="utf-8")).get("books", []))}
     tok = load_tokenizer()
     bpe_sha = sha256_file(ASSETS / "e10_bpe1024.json")
@@ -412,6 +415,7 @@ def main() -> int:
                        "corpus2_tokens_train": 0},
             "excluded_titles": sorted(exclude_raw),
             "articles_bytes": 0,
+            "timers": {"tokenisation_s": 0.0, "ecriture_s": 0.0, "corpus2_s": 0.0},
         }
         atomic_write_json(state_path(out), state)
         (out / "articles_index.jsonl").touch()
@@ -435,8 +439,12 @@ def main() -> int:
         else:
             idxp.touch()
 
+    state.setdefault("timers", {"tokenisation_s": 0.0, "ecriture_s": 0.0, "corpus2_s": 0.0})
     if not state["corpus2_done"]:
+        t_c2 = time.time()
         ingest_corpus2(out, state, tok, source_info, args.shard_tokens)
+        state.setdefault("timers", {})["corpus2_s"] = round(float(state.get("timers", {}).get("corpus2_s", 0.0)) + time.time() - t_c2, 3)
+        atomic_write_json(state_path(out), state)
 
     if state.get("stage") == "done" and manifest_path(out).exists():
         print(json.dumps({"statut": "deja_complet", "manifest": str(manifest_path(out)),
@@ -511,12 +519,15 @@ def main() -> int:
                 elif title.replace("_", " ").lower() in exclude_raw or normaliser_texte(title) in exclude_norm:
                     state["counts"]["exclus_evaluation"] += 1
                 else:
+                    t_tok = time.perf_counter()
                     clean = nettoyer_wikitext(raw_text)
                     norm = normaliser_texte(clean)
                     if len(norm) < int(args.min_chars):
                         state["counts"]["stubs"] += 1
+                        state["timers"]["tokenisation_s"] = round(state["timers"].get("tokenisation_s", 0.0) + time.perf_counter() - t_tok, 3)
                     else:
                         ids, lens = tok.encode_with_lengths(norm)
+                        state["timers"]["tokenisation_s"] = round(state["timers"].get("tokenisation_s", 0.0) + time.perf_counter() - t_tok, 3)
                         if not ids:
                             state["counts"]["vides"] += 1
                         else:
@@ -532,6 +543,7 @@ def main() -> int:
                                 n = len(ids_used)
                                 c = state["cur"][split]
                                 c["source"] = "frwiki"
+                                t_ecr = time.perf_counter()
                                 append_part(*part_paths(out, split, int(c["shard_index"]))[1:], ids_used, lens_used)
                                 c["n_tokens"] += n
                                 c["n_chars"] += int(sum(lens_used))
@@ -545,6 +557,7 @@ def main() -> int:
                                     "truncated": take < len(ids), "licence": WIKI_LICENCE,
                                 }
                                 index_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                                state["timers"]["ecriture_s"] = round(state["timers"].get("ecriture_s", 0.0) + time.perf_counter() - t_ecr, 3)
                 elem.clear()
                 pages_batch += 1
                 # finaliser les shards pleins en fin de lot seulement
@@ -587,7 +600,7 @@ def main() -> int:
         shutil.rmtree(p, ignore_errors=True)
     state["articles_bytes"] = (out / "articles_index.jsonl").stat().st_size
     atomic_write_json(state_path(out), state)
-    manifest = build_manifest(out, state, args, source_info)
+    manifest = build_manifest(out, state, args, source_info, dump_sha256)
     atomic_write_json(manifest_path(out), manifest)
     disk_end = shutil.disk_usage(out)
     shard_bytes = sum(r["octets_tokens"] + r["octets_lens"] for r in state["shards"])
@@ -596,7 +609,7 @@ def main() -> int:
         "statut": "corpus_pret",
         "date": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "commande": f"python agents/systeme-deux-phases/src/construire_corpus_frwiki.py --dump {args.dump} --out {args.out} --target-train {args.target_train} --target-val {args.target_val} --shard-tokens {args.shard_tokens}",
-        "dump": {"chemin": str(dump), "octets": dump.stat().st_size, "sha256": sha256_file(dump),
+        "dump": {"chemin": str(dump), "octets": dump.stat().st_size, "sha256": dump_sha256,
                  "url": WIKI_DUMP_URL, "taille_attendue": WIKI_DUMP_EXPECTED},
         "licences": {"wikipedia": WIKI_LICENCE,
                       "corpus2": "domaine public (Project Gutenberg)",
@@ -615,6 +628,7 @@ def main() -> int:
         "garde_memoire_fin": garde_memoire(),
         "rss_mo": rss_mo(),
         "duree_s": round(time.time() - t0, 3),
+        "temps_par_phase": state.get("timers", {}),
         "manifest": str(manifest_path(out)),
     }
     atomic_write_json(out / "summary.json", summary)
