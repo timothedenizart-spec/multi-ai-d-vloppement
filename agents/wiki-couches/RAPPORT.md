@@ -171,3 +171,47 @@ du modele sur la page (perte seule).
 RSS reels. Mais le choix par la perte seule recompense les pages courtes faciles
 (« Liste des pays… » avant « Capitale de la France ») et la reponse generee reste
 fausse. Un seul essai (q001) a ete mesure.
+
+
+## 8. Score combine perte + correspondance et garde memoire dynamique (20 decembre 2026)
+
+### 8.1 Ce qui change
+
+- Choix de page : `score_combine = correspondance - 0,05 * perte_modele`, ou
+  `perte_modele` est la perte moyenne par jeton du modele sur la page (nats) et
+  `correspondance` la part des mots utiles de la question (normalises, sans mots
+  vides) retrouves dans le titre ou le resume. Les deux termes et les deux
+  classements (perte seule, combine) sont journalises a chaque tour.
+- Garde memoire dynamique (memes constantes que moteur-ram) :
+  `garde = min(RAM totale - 3,0 Go, RAM disponible - 1,5 Go, 12,0 Go)`, bridable
+  par plan. La valeur retenue est ecrite dans `plan.json`, `summary.json`,
+  `result.json` et `trace.jsonl`.
+
+### 8.2 Run `boucle_20261220_combine`, questions q001 a q005, graine 0
+
+Depart commun : val_bpc_full 1,9095, test_ext_bpc 1,8955. 1 thread, 200 epoques
+par page, lr 1e-5. Tous : `completed`, 5 pages distinctes, rollback bit a bit OK.
+
+| q | pages choisies (rang combine / rang perte seule) | temps | pic RSS | guard_bytes | val_bpc_full fin | test_ext_bpc fin | reponse generee |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| q001 | Capitale de la France (1/4), Liste des pays… (1/1), Peine de mort… (1/2), Le Capital (1/1), Liste des capitales… (1/1) | 513 s | 1,135 Go | 10 568 999 168 | 1,8966 | 1,8830 | « c'est ce que je ne sais pas de la ville, et la veille… » |
+| q002 | Niger (fleuve) (1/2), Danube (1/2), Mississippi (fleuve) (1/2), Paris (1/1), Tibre (1/1) | 675 s | 1,135 Go | 8 082 743 552 | 1,9105 | 1,9010 | « non, et il se jeta, et le mississippi… » |
+| q003 | Mercure (planète) (1/2), Planète (1/3), Vénus (planète) (1/1), Système solaire (1/1), BepiColombo (1/1) | 814 s | 1,138 Go | 4 044 128 512 | 1,9348 | 1,9267 | « monsieur, et la masse de laquelle… » |
+| q004 | REV Ocean (1/4), Océan Pacifique (1/1), Océan (1/1), Liste des mers et océans (1/1), Frank Ocean (1/1) | 712 s | 1,141 Go | 9 056 796 928 | 1,9253 | 1,9105 | « monsieur, et il ne s'agit pas de la terre… » |
+| q005 | La Joconde (copie du Prado) (1/1), La Joconde (1/1), Base Joconde (1/1), La Joconde nue (1/1), Paul Cézanne (1/1) | 657 s | 1,139 Go | 8 738 365 696 | 1,9240 | 1,9148 | « cleante / cleliantssentir de la ville… » |
+
+Garde : source `dynamic` pour les 5, aucune coupure par la garde
+(`killed_by_guard` false), pics RSS par page entre 1,116 et 1,223 Go.
+Bras de controle q001 (perte seule, `boucle_20261220_q001`) : 438 s, 0,736 Go,
+val 1,8954, test_ext 1,8827, mais « Capitale de la France » 4e page. Avec le
+score combine elle passe 1ere (val apres p1 1,8897, test_ext 1,8782).
+
+### 8.3 Verdict
+
+**Partiel.** Le score combine atteint le but sur q001 (Capitale de la France
+1ere) et q003 (Mercure 1ere). Il reste naif : la correspondance fait remonter
+des pages qui contiennent les mots de la question sans etre la bonne reponse
+(Niger (fleuve) avant Paris sur q002, REV Ocean avant Ocean Pacifique sur q004,
+La Joconde (copie du Prado) avant La Joconde sur q005). Retention : q001
+s'ameliore, q002 a q005 se degradent legerement. Les 5 reponses generees sont
+fausses.

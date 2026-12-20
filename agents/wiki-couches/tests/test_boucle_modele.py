@@ -46,7 +46,7 @@ class FixedModel(nn.Module):
 
 
 class FakeTok:
-    """Encode un texte en jetons : 'A' -> jeton 2 repete, 'B' -> jeton 5 repete."""
+    """Encode un texte : commence par 'a' -> jeton 2, par 'b' -> jeton 5."""
 
     eos_id = -1
 
@@ -88,18 +88,43 @@ class FakeData:
         self.val_lens = torch.ones(n)
 
 
-def test_modele_choisit_la_page_la_moins_perdue():
+BENCHES = {"test40": [{"text": "A texte"}], "test_large": [{"text": "A texte"}],
+           "test_ext": [{"text": "A texte"}]}
+
+
+def test_perte_seule_choisit_la_page_la_moins_perdue():
     model = FixedModel()
     tok = FakeTok()
     bank = {"B page": "B texte long", "A page": "A texte long"}
     client = FakeClient(bank, ["B page", "A page"])
     sel = boucle_modele.classer_pages_modele(model, tok, "question", [{"title": "B page"},
                                                                       {"title": "A page"}],
-                                             client, set(), 128)
+                                             client, set(), 128, "perte")
     assert sel["selected"] == "A page", sel
-    assert sel["ranking"][0]["title"] == "A page"
-    assert sel["ranking"][0]["perte_modele"] < sel["ranking"][1]["perte_modele"]
+    assert sel["classement_perte_seule"][0] == "A page"
+    assert sel["classement"][0]["perte_modele"] < sel["classement"][1]["perte_modele"]
     assert "raison" in sel and sel["raison"]
+
+
+def test_score_combine_compte_la_correspondance():
+    """La perte seule choisit B ; le score combine choisit A qui repond a la question."""
+    model = FixedModel()
+    tok = FakeTok()
+    bank = {"Autre page": "a texte long", "Alpha beta": "b texte long"}
+    client = FakeClient(bank, ["Autre page", "Alpha beta"])
+    hits = [{"title": "Autre page"}, {"title": "Alpha beta"}]
+    sel_perte = boucle_modele.classer_pages_modele(model, tok, "alpha beta", hits, client,
+                                                   set(), 128, "perte")
+    sel_comb = boucle_modele.classer_pages_modele(model, tok, "alpha beta", hits, client,
+                                                  set(), 128, "combine")
+    assert sel_perte["selected"] == "Autre page", sel_perte
+    assert sel_comb["selected"] == "Alpha beta", sel_comb
+    assert sel_comb["classement_combine"][0] == "Alpha beta"
+    assert sel_comb["classement_perte_seule"][0] == "Autre page"
+    row = sel_comb["classement"][0]
+    assert row["correspondance"] == 1.0
+    assert row["titre_hits"] == ["alpha", "beta"]
+    assert abs(row["score_combine"] - (1.0 - 0.05 * row["perte_modele"])) < 1e-5
 
 
 def test_classement_exclut_deja_vues():
@@ -109,9 +134,9 @@ def test_classement_exclut_deja_vues():
     client = FakeClient(bank, ["A page", "B page"])
     sel = boucle_modele.classer_pages_modele(model, tok, "q", [{"title": "A page"},
                                                                {"title": "B page"}],
-                                             client, {"a page"}, 128)
+                                             client, {"a page"}, 128, "combine")
     assert sel["selected"] == "B page", sel
-    skipped = [r for r in sel["ranking"] if r.get("skipped") == "deja_vue"]
+    skipped = [r for r in sel["classement"] if r.get("skipped") == "deja_vue"]
     assert len(skipped) == 1 and skipped[0]["title"] == "A page"
 
 
@@ -125,30 +150,53 @@ def test_boucle_complete_et_rollback():
     gate = IgnoranceGate(IgnoranceConfig(threshold=0.0))  # force search
     cfg = {"pages_target": 5, "epochs_per_page": 3, "lr": 1e-2, "seq_len": 128,
            "search_limit": 5, "lang": "fr", "max_new_tokens": 4, "threshold": 0.0,
-           "guard_memoire_go": 1000.0}
+           "score": "combine", "guard_plan_bytes": 2_000_000_000}
     with tempfile.TemporaryDirectory() as td:
         run_dir = Path(td)
         res = boucle_modele.run_boucle("question", model, gate, client, cfg, run_dir,
-                                       seed=0, tok=tok, data=FakeData(),
-                                       benches={"test40": [{"text": "A texte"}],
-                                                "test_large": [{"text": "A texte"}],
-                                                "test_ext": [{"text": "A texte"}]})
+                                       seed=0, tok=tok, data=FakeData(), benches=BENCHES)
         assert res["status"] == "completed", res
         pages = [p for p in res["pages"] if "title" in p]
         assert len(pages) == 5, pages
         assert len({p["title"] for p in pages}) == 5
         for p in pages:
-            assert p["ranking"] and p["raison_choix"]
+            assert p["classement"] and p["raison_choix"]
+            assert "classement_perte_seule" in p and "classement_combine" in p
             assert p["passages"] >= 1 and p["epochs"] == 3
             assert "val_bpc_full" in p["retention_apres"]
             assert "test_ext_bpc" in p["retention_apres"]
             assert p["loss_before"] is not None and p["loss_after"] is not None
         assert res["rollback"]["ok"] is True
         assert res["final"]["text"]
+        # fichiers de garde memoire
+        plan = json.loads((run_dir / "plan.json").read_text(encoding="utf-8"))
+        assert plan["guard_bytes"] == 2_000_000_000
+        assert plan["guard_info"]["source"] == "plan"
+        summ = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+        assert summ["guard_bytes"] == 2_000_000_000
+        rows = [json.loads(x) for x in (run_dir / "trace.jsonl").read_text(encoding="utf-8").splitlines() if x]
+        page_rows = [r for r in rows if str(r.get("stage_id", "")).startswith("page_")]
+        assert len(page_rows) == 5
+        assert all(r["guard_bytes"] == 2_000_000_000 and r["killed_by_guard"] is False for r in page_rows)
         # un resultat final n'est jamais rejoue
         res2 = boucle_modele.run_boucle("question", model, gate, client, cfg, run_dir,
                                         seed=0, tok=tok, data=FakeData(), benches={})
         assert res2["total_seconds"] == res["total_seconds"]
+
+
+def test_garde_dynamique_formule():
+    info = boucle_modele.resolve_guard(None)
+    total, avail = info["system_total_bytes"], info["system_available_bytes"]
+    expected = max(boucle_modele.MIN_GUARD_BYTES,
+                   min(total - boucle_modele.OS_RESERVE_BYTES,
+                       avail - boucle_modele.SAFETY_MARGIN_BYTES,
+                       boucle_modele.FALLBACK_CEILING_BYTES))
+    assert info["dynamic_bytes"] == expected
+    assert info["effective_bytes"] == expected and info["source"] == "dynamic"
+    brid = boucle_modele.resolve_guard(2_000_000_000)
+    assert brid["effective_bytes"] == 2_000_000_000 and brid["source"] == "plan"
+    haut = boucle_modele.resolve_guard(50_000_000_000)
+    assert haut["effective_bytes"] == expected and haut["source"] == "dynamic"
 
 
 def test_garde_memoire_bloque():
@@ -159,11 +207,10 @@ def test_garde_memoire_bloque():
     gate = IgnoranceGate(IgnoranceConfig(threshold=0.0))
     cfg = {"pages_target": 5, "epochs_per_page": 1, "lr": 1e-2, "seq_len": 128,
            "search_limit": 5, "lang": "fr", "max_new_tokens": 4, "threshold": 0.0,
-           "guard_memoire_go": 1e-9}
+           "score": "combine", "guard_plan_bytes": 1}
     with tempfile.TemporaryDirectory() as td:
         res = boucle_modele.run_boucle("question", model, gate, client, cfg, Path(td),
-                                       seed=0, tok=tok, data=FakeData(),
-                                       benches={"test40": [{"text": "A texte"}]})
+                                       seed=0, tok=tok, data=FakeData(), benches=BENCHES)
         assert res["status"] == "blocked_memoire", res
         assert "RSS" in res["error"]
 
@@ -172,8 +219,10 @@ def test_heavy_active_ignore_soi_meme():
     assert boucle_modele.heavy_active() == []
 
 
-TESTS = [test_modele_choisit_la_page_la_moins_perdue, test_classement_exclut_deja_vues,
-         test_boucle_complete_et_rollback, test_garde_memoire_bloque,
+TESTS = [test_perte_seule_choisit_la_page_la_moins_perdue,
+         test_score_combine_compte_la_correspondance,
+         test_classement_exclut_deja_vues, test_boucle_complete_et_rollback,
+         test_garde_dynamique_formule, test_garde_memoire_bloque,
          test_heavy_active_ignore_soi_meme]
 
 
