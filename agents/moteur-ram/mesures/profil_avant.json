@@ -1,0 +1,43 @@
+{
+  "steps": 5,
+  "warmup": 2,
+  "threads": 1,
+  "secondes_par_pas": 0.8315,
+  "jetons_par_seconde": 1231.5,
+  "rss_mo": 469.0,
+  "step_times_s": [
+    0.7983,
+    0.8584,
+    0.8228,
+    0.8517,
+    0.8265
+  ],
+  "sections_ms_moyenne": {
+    "batch": 0.6,
+    "zero_grad": 3.68,
+    "forward": 182.37,
+    "losses": 97.57,
+    "backward": 497.55,
+    "grad_stats": 13.09,
+    "clip": 3.06,
+    "opt_step": 17.14
+  },
+  "sections_part_pct": {
+    "batch": 0.1,
+    "zero_grad": 0.4,
+    "forward": 21.9,
+    "losses": 11.7,
+    "backward": 59.8,
+    "grad_stats": 1.6,
+    "clip": 0.4,
+    "opt_step": 2.1
+  },
+  "losses": [
+    4.786200046539307,
+    4.382284641265869,
+    4.3162078857421875,
+    4.250824451446533,
+    4.240787506103516
+  ],
+  "profiler_top": ""
+}

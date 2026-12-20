@@ -1,0 +1,35 @@
+{
+  "steps": 1,
+  "warmup": 1,
+  "threads": 1,
+  "secondes_par_pas": 0.8204,
+  "jetons_par_seconde": 1248.2,
+  "rss_mo": 716.4,
+  "step_times_s": [
+    0.8204
+  ],
+  "sections_ms_moyenne": {
+    "batch": 1.37,
+    "zero_grad": 0.51,
+    "forward": 222.01,
+    "losses": 97.02,
+    "backward": 452.44,
+    "grad_stats": 18.24,
+    "clip": 4.21,
+    "opt_step": 23.25
+  },
+  "sections_part_pct": {
+    "batch": 0.2,
+    "zero_grad": 0.1,
+    "forward": 27.1,
+    "losses": 11.8,
+    "backward": 55.1,
+    "grad_stats": 2.2,
+    "clip": 0.5,
+    "opt_step": 2.8
+  },
+  "losses": [
+    5.484227657318115
+  ],
+  "profiler_top": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                               aten::mm        17.72%     140.085ms        17.78%     140.555ms     158.640us           886  \n                                            aten::addmm         8.16%      64.519ms         9.93%      78.528ms     181.778us           432  \n                                              aten::mul         6.04%      47.734ms         6.06%      47.943ms      23.285us          2059  \n                                              aten::sum         5.77%      45.587ms         6.75%      53.340ms      46.181us          1155  \n                             GRUPredictorFusionBackward         5.59%      44.222ms        16.72%     132.213ms     132.213ms             1  \n                                      DeltaLoopBackward         5.15%      40.696ms        13.46%     106.370ms     106.370ms             1  \n                                            aten::copy_         3.83%      30.248ms         3.83%      30.248ms      10.420us          2903  \n                                              DeltaLoop         3.47%      27.446ms        10.40%      82.222ms      82.222ms             1  \n                                             aten::add_         2.81%      22.252ms         3.12%      24.641ms      15.546us          1585  \n                                           aten::select         2.80%      22.108ms         3.49%      27.582ms       7.194us          3834  \n                                             aten::gelu         2.57%      20.308ms         2.57%      20.308ms       6.769ms             3  \n                                              aten::bmm         2.51%      19.848ms         2.87%      22.693ms      43.893us           517  \n                                    aten::gelu_backward         2.49%      19.666ms         2.49%      19.666ms       6.555ms             3  \n                                     GRUPredictorFusion         2.24%      17.674ms        10.58%      83.674ms      83.674ms             1  \n                                              aten::div         2.17%      17.146ms         2.32%      18.374ms      98.259us           187  \n                                       aten::as_strided         1.68%      13.292ms         1.68%      13.292ms       1.423us          9339  \n                                              aten::add         1.61%      12.704ms         1.62%      12.832ms      11.805us          1087  \n                                           aten::matmul         1.04%       8.256ms         9.68%      76.502ms      70.901us          1079  \n                                            aten::fill_         1.02%       8.032ms         1.02%       8.032ms       6.819us          1178  \n                                              aten::cat         0.98%       7.749ms         1.36%      10.739ms      29.830us           360  \n                              Optimizer.step#AdamW.step         0.89%       6.996ms         2.92%      23.108ms       7.703ms             3  \n                                          aten::reshape         0.70%       5.548ms         2.37%      18.696ms      12.422us          1505  \n                                             aten::mul_         0.70%       5.521ms         0.91%       7.230ms      13.984us           517  \n                                                aten::t         0.68%       5.397ms         1.42%      11.232ms      11.628us           966  \n                                        aten::transpose         0.65%       5.111ms         0.92%       7.269ms       5.881us          1236  \n                                            aten::slice         0.62%       4.912ms         0.85%       6.724ms       4.729us          1422  \n                       aten::_log_softmax_backward_data         0.59%       4.667ms         0.59%       4.667ms       2.334ms             2  \n                                             aten::view         0.55%       4.315ms         0.55%       4.315ms       3.602us          1198  \n                                               aten::ne         0.54%       4.307ms         0.67%       5.295ms      60.167us            88  \n                                            aten::clone         0.52%       4.145ms         1.49%      11.802ms      23.794us           496  \n                                           aten::expand         0.51%       4.027ms         0.66%       5.205ms       5.389us           966  \n                                     aten::_log_softmax         0.50%       3.989ms         0.50%       3.989ms       1.995ms             2  \n                               aten::linalg_vector_norm         0.50%       3.916ms         0.51%       4.014ms      37.514us           107  \n                                           aten::narrow         0.49%       3.886ms         1.00%       7.935ms       7.478us          1061  \n                                         aten::_to_copy         0.48%       3.769ms         1.12%       8.828ms      12.887us           685  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 790.516ms\n"
+}

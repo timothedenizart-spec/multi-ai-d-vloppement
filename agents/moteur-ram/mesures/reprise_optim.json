@@ -1,0 +1,62 @@
+{
+ "checkpoint_step": 2775,
+ "steps": 3,
+ "leveaux": [
+  "delta-ctm",
+  "gru-fusion",
+  "stats"
+ ],
+ "model_sha256_avant": "a1d6459b8c0124c4a93307e13d1fd8c64a61708ff1a5fd8266421abdd0ccfdf9",
+ "model_sha256_apres": "a1d6459b8c0124c4a93307e13d1fd8c64a61708ff1a5fd8266421abdd0ccfdf9",
+ "optimizers_sha256_avant": "040ed052b8340f2cc5ad0f87d36c4a11134adfc72770f8918978d93a571d81ef",
+ "optimizers_sha256_apres": "040ed052b8340f2cc5ad0f87d36c4a11134adfc72770f8918978d93a571d81ef",
+ "pertes_identiques": true,
+ "modele_identique": true,
+ "optimiseurs_identiques": true,
+ "records_base": [
+  {
+   "step": 2775,
+   "l_lm": 2.8681528568267822,
+   "l_rec": 1.8608458042144775,
+   "l_jepa": 0.006158727686852217,
+   "total": 3.0548532009124756
+  },
+  {
+   "step": 2776,
+   "l_lm": 2.9867167472839355,
+   "l_rec": 1.889335036277771,
+   "l_jepa": 0.006450957618653774,
+   "total": 3.176295518875122
+  },
+  {
+   "step": 2777,
+   "l_lm": 2.8540079593658447,
+   "l_rec": 1.8747020959854126,
+   "l_jepa": 0.006136017385870218,
+   "total": 3.0420918464660645
+  }
+ ],
+ "records_opt": [
+  {
+   "step": 2775,
+   "l_lm": 2.8681528568267822,
+   "l_rec": 1.8608458042144775,
+   "l_jepa": 0.006158727686852217,
+   "total": 3.0548532009124756
+  },
+  {
+   "step": 2776,
+   "l_lm": 2.9867167472839355,
+   "l_rec": 1.889335036277771,
+   "l_jepa": 0.006450957618653774,
+   "total": 3.176295518875122
+  },
+  {
+   "step": 2777,
+   "l_lm": 2.8540079593658447,
+   "l_rec": 1.8747020959854126,
+   "l_jepa": 0.006136017385870218,
+   "total": 3.0420918464660645
+  }
+ ]
+}

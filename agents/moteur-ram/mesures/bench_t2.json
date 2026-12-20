@@ -1,0 +1,100 @@
+{
+ "leveaux": [],
+ "steps": 2,
+ "warmup": 1,
+ "start_step": 1000,
+ "seed": 0,
+ "threads": 2,
+ "model_sha256": "3fae50b860b07a8b1bc692ea6a0dd2fcaff2b4ff83137ce56a0d8999842c0b91",
+ "optimizers_sha256": "29550221204eb2fdcc75f414c5cbcbd5452e2b6d1defff0050d552c935b91da6",
+ "pertes_sha256": "b6ee84df684d569591c93e44429786c0028df78657b658febfec1a4df88ff2d6",
+ "secondes_par_pas_median": 0.6132,
+ "secondes_par_pas_moyenne": 0.6132,
+ "secondes_par_pas_min": 0.6022,
+ "jetons_par_seconde": 1670.0,
+ "step_times_s": [
+  0.6022,
+  0.6242
+ ],
+ "rss_mo": 460.9,
+ "records": [
+  {
+   "step": 1001,
+   "l_lm": 5.254532814025879,
+   "l_rec": 2.2897355556488037,
+   "l_jepa": 0.007209461182355881,
+   "total": 5.484227180480957,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 564304,
+     "norme": 1.280147475761655
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.12430909212001205
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.006457255210297161
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.007400087985388483
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1002,
+   "l_lm": 4.557033061981201,
+   "l_rec": 2.2846126556396484,
+   "l_jepa": 0.007058206479996443,
+   "total": 4.786200046539307,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 565312,
+     "norme": 1.0719040371080142
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.10936339360814235
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.008103131672123204
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.006407584419308274
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  }
+ ]
+}

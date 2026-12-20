@@ -1,0 +1,8 @@
+{
+  "chargement_s": 2.953,
+  "rss_apres_Mo": 784.6,
+  "batch_memmap_ms": 0.373,
+  "batch_ram_ms": 0.23,
+  "gain_ms_par_pas": 0.142,
+  "lots_identiques": true
+}

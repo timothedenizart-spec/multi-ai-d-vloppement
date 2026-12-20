@@ -1,0 +1,35 @@
+{
+  "steps": 1,
+  "warmup": 1,
+  "threads": 1,
+  "secondes_par_pas": 1.2012,
+  "jetons_par_seconde": 852.5,
+  "rss_mo": 840.0,
+  "step_times_s": [
+    1.2012
+  ],
+  "sections_ms_moyenne": {
+    "batch": 8.85,
+    "zero_grad": 1.1,
+    "forward": 215.61,
+    "losses": 119.73,
+    "backward": 777.37,
+    "grad_stats": 19.34,
+    "clip": 5.53,
+    "opt_step": 31.09
+  },
+  "sections_part_pct": {
+    "batch": 0.7,
+    "zero_grad": 0.1,
+    "forward": 17.9,
+    "losses": 10.0,
+    "backward": 64.7,
+    "grad_stats": 1.6,
+    "clip": 0.5,
+    "opt_step": 2.6
+  },
+  "losses": [
+    5.484227657318115
+  ],
+  "profiler_top": "-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  \n                                               aten::mm        17.23%     166.851ms        17.28%     167.273ms     189.223us           884  \n                                            aten::addmm         6.04%      58.435ms         7.26%      70.281ms     162.688us           432  \n                                              aten::mul         5.21%      50.416ms         5.23%      50.660ms      29.626us          1710  \n                                             aten::add_         5.06%      48.945ms         5.30%      51.290ms      17.877us          2869  \n                                              aten::sum         4.37%      42.269ms         5.10%      49.410ms      42.779us          1155  \n                                    aten::gelu_backward         3.56%      34.484ms         3.56%      34.484ms      11.495ms             3  \n                                              aten::bmm         3.15%      30.546ms         3.48%      33.689ms      43.638us           772  \n                                            aten::copy_         2.68%      25.902ms         2.68%      25.902ms       9.661us          2681  \n                                              aten::div         2.17%      21.043ms         2.43%      23.497ms     125.652us           187  \n                                          aten::permute         1.98%      19.208ms         2.41%      23.360ms       7.555us          3092  \n                                             aten::gelu         1.85%      17.871ms         1.85%      17.871ms       5.957ms             3  \n                                            aten::fill_         1.82%      17.646ms         1.82%      17.646ms      10.165us          1736  \n                                       aten::as_strided         1.78%      17.206ms         1.78%      17.206ms       1.420us         12118  \n    autograd::engine::evaluate_function: AddmmBackward0         1.64%      15.916ms        21.69%     209.995ms     488.360us           430  \n                                              aten::cat         1.39%      13.460ms         1.63%      15.797ms      19.171us           824  \n                                           aten::select         1.38%      13.407ms         1.76%      17.084ms       7.415us          2304  \n      autograd::engine::evaluate_function: MulBackward0         1.29%      12.497ms         6.31%      61.100ms      96.070us           636  \n                                              aten::add         1.26%      12.230ms         1.28%      12.378ms      18.783us           659  \n                                           aten::einsum         1.24%      11.982ms         6.03%      58.422ms     151.354us           386  \n                                             aten::view         1.23%      11.891ms         1.23%      11.891ms       3.894us          3054  \nautograd::engine::evaluate_function: PermuteBackward...         1.17%      11.289ms         3.32%      32.118ms      20.802us          1544  \n                                                aten::t         1.15%      11.169ms         2.08%      20.186ms       9.251us          2182  \nautograd::engine::evaluate_function: SelectBackward0...         1.04%      10.072ms         7.50%      72.575ms      88.939us           816  \n                                          aten::reshape         1.01%       9.767ms         2.75%      26.623ms      12.564us          2119  \n                              Optimizer.step#AdamW.step         1.00%       9.682ms         3.19%      30.929ms      10.310ms             3  \n                                        aten::transpose         0.93%       9.005ms         1.33%      12.900ms       4.766us          2707  \n                                  aten::select_backward         0.85%       8.185ms         3.90%      37.798ms      46.321us           816  \n                                         AddmmBackward0         0.76%       7.334ms        18.04%     174.619ms     406.092us           430  \n                                              aten::gru         0.69%       6.706ms         6.04%      58.492ms     504.240us           116  \n     autograd::engine::evaluate_function: ViewBackward0         0.65%       6.324ms         2.26%      21.838ms      20.719us          1054  \n                                         aten::_to_copy         0.64%       6.201ms         1.28%      12.417ms      18.127us           685  \n                                        aten::unsqueeze         0.63%       6.123ms         0.77%       7.473ms       7.618us           981  \n                                       PermuteBackward0         0.63%       6.093ms         1.79%      17.295ms      11.202us          1544  \n                                             aten::mul_         0.61%       5.954ms         1.32%      12.812ms      25.988us           493  \n      autograd::engine::evaluate_function: BmmBackward0         0.58%       5.588ms         3.68%      35.634ms     138.116us           258  \n-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  \nSelf CPU time total: 968.214ms\n"
+}

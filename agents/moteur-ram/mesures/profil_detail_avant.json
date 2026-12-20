@@ -1,0 +1,28 @@
+{
+  "steps": 3,
+  "threads": 1,
+  "rss_mo": 521.5,
+  "total_ms": 778.2,
+  "forward_ms": 169.5,
+  "losses_ms": 100.9,
+  "backward_ms": 477.0,
+  "forward_modules_ms": {
+    "jepa_predictor": 66.1,
+    "delta": 41.4,
+    "jepa_gru_layer0": 29.4,
+    "jepa_gru_layer1": 28.0,
+    "adapter": 22.6,
+    "ctm": 13.4,
+    "ngram": 5.9,
+    "key": 5.6,
+    "mlp": 2.5,
+    "head": 2.1,
+    "jepa_action": 2.0,
+    "refine": 1.6
+  },
+  "backward_separe_ms": {
+    "l_lm": 303.3,
+    "l_rec": 3.8,
+    "l_jepa": 193.9
+  }
+}

@@ -1,0 +1,344 @@
+{
+ "leveaux": [
+  "delta-ctm",
+  "gru-fusion",
+  "stats"
+ ],
+ "steps": 8,
+ "warmup": 2,
+ "start_step": 1000,
+ "seed": 0,
+ "threads": 1,
+ "model_sha256": "800d44dfaad8daba977e97242c0693328c6d6689f6ed246f1b9d61efc3db60f5",
+ "optimizers_sha256": "9ae5f31a277b2259ae3ed28bfa50d56a9c6d5a50bfb30e4e78e214d7106ce5b0",
+ "pertes_sha256": "b8ac6b7941aabe52bfc9523d9623488c8aa9b87e50733168bebb94d219de55c0",
+ "secondes_par_pas_median": 0.5562,
+ "secondes_par_pas_moyenne": 0.5647,
+ "secondes_par_pas_min": 0.541,
+ "jetons_par_seconde": 1841.1,
+ "step_times_s": [
+  0.5526,
+  0.5972,
+  0.5884,
+  0.5807,
+  0.5589,
+  0.5455,
+  0.5535,
+  0.541
+ ],
+ "rss_mo": 468.0,
+ "records": [
+  {
+   "step": 1002,
+   "l_lm": 4.557033061981201,
+   "l_rec": 2.2846126556396484,
+   "l_jepa": 0.007058206479996443,
+   "total": 4.786200046539307,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 565312,
+     "norme": 1.0719040652457317
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.10936338951654107
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.00810313031199052
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.00640758441154713
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1003,
+   "l_lm": 4.153993606567383,
+   "l_rec": 2.2757787704467773,
+   "l_jepa": 0.007131821941584349,
+   "total": 4.382284641265869,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 568720,
+     "norme": 0.8164517174327999
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08886994142935357
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.009235626243628224
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.006375028682792446
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1004,
+   "l_lm": 4.088726997375488,
+   "l_rec": 2.2678070068359375,
+   "l_jepa": 0.007000187877565622,
+   "total": 4.3162078857421875,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 567136,
+     "norme": 0.8053351207777577
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08128374914550801
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.01826177946199843
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.006555166675503226
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1005,
+   "l_lm": 4.0257954597473145,
+   "l_rec": 2.243581771850586,
+   "l_jepa": 0.006710027810186148,
+   "total": 4.250824451446533,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 565744,
+     "norme": 0.8225526593870436
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.09117533291634256
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.01932528396217988
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.007988932545601426
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1006,
+   "l_lm": 4.015003681182861,
+   "l_rec": 2.2509849071502686,
+   "l_jepa": 0.006853167898952961,
+   "total": 4.240787506103516,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 567952,
+     "norme": 0.8025705283719041
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08846085049815829
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.01879818554844373
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.006872056903620688
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1007,
+   "l_lm": 3.8981173038482666,
+   "l_rec": 2.2018532752990723,
+   "l_jepa": 0.006650953087955713,
+   "total": 4.1189680099487305,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 564400,
+     "norme": 0.850305699503117
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08144725823429529
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.02343545593373498
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.00961913500033372
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1008,
+   "l_lm": 3.970773458480835,
+   "l_rec": 2.2116730213165283,
+   "l_jepa": 0.006796551402658224,
+   "total": 4.192620277404785,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 566128,
+     "norme": 0.787565970658271
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08704439539632668
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.022123043545934962
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.008229949363345578
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1009,
+   "l_lm": 3.896599531173706,
+   "l_rec": 2.187999725341797,
+   "l_jepa": 0.006576957646757364,
+   "total": 4.1160569190979,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 564496,
+     "norme": 0.8312965947188151
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.07807393850100328
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.027690342410915593
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.008929742891844391
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  }
+ ]
+}

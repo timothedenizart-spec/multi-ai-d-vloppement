@@ -1,0 +1,264 @@
+{
+ "leveaux": [
+  "delta-ctm",
+  "gru-fusion",
+  "stats"
+ ],
+ "steps": 6,
+ "warmup": 2,
+ "start_step": 1000,
+ "seed": 0,
+ "threads": 1,
+ "model_sha256": "5e6a3d956a235ce49fa5bccf0229cd8a1384a8e0c64d0cd2dd8b026e7b9d6e77",
+ "optimizers_sha256": "f00f3fd67718781e1f03caf04c6a33768c9e18569b47c6cecdfc2e81fca56853",
+ "pertes_sha256": "b3473422c42dfddde44d16d630efc942bc04f191d731969f14df6429a9e43935",
+ "secondes_par_pas_median": 0.5745,
+ "secondes_par_pas_moyenne": 0.5755,
+ "secondes_par_pas_min": 0.5507,
+ "jetons_par_seconde": 1782.3,
+ "step_times_s": [
+  0.5726,
+  0.5954,
+  0.5745,
+  0.5852,
+  0.5746,
+  0.5507
+ ],
+ "rss_mo": 467.9,
+ "records": [
+  {
+   "step": 1002,
+   "l_lm": 4.557033061981201,
+   "l_rec": 2.2846126556396484,
+   "l_jepa": 0.007058206479996443,
+   "total": 4.786200046539307,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 565312,
+     "norme": 1.0719040652457317
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.10936338951654107
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.00810313031199052
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.00640758441154713
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1003,
+   "l_lm": 4.153993606567383,
+   "l_rec": 2.2757787704467773,
+   "l_jepa": 0.007131821941584349,
+   "total": 4.382284641265869,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 568720,
+     "norme": 0.8164517174327999
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08886994142935357
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.009235626243628224
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.006375028682792446
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1004,
+   "l_lm": 4.088726997375488,
+   "l_rec": 2.2678070068359375,
+   "l_jepa": 0.007000187877565622,
+   "total": 4.3162078857421875,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 567136,
+     "norme": 0.8053351207777577
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08128374914550801
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.01826177946199843
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.006555166675503226
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1005,
+   "l_lm": 4.0257954597473145,
+   "l_rec": 2.243581771850586,
+   "l_jepa": 0.006710027810186148,
+   "total": 4.250824451446533,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 565744,
+     "norme": 0.8225526593870436
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.09117533291634256
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.01932528396217988
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.007988932545601426
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1006,
+   "l_lm": 4.015003681182861,
+   "l_rec": 2.2509849071502686,
+   "l_jepa": 0.006853167898952961,
+   "total": 4.240787506103516,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 567952,
+     "norme": 0.8025705283719041
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08846085049815829
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.01879818554844373
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.006872056903620688
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  },
+  {
+   "step": 1007,
+   "l_lm": 3.8981173038482666,
+   "l_rec": 2.2018532752990723,
+   "l_jepa": 0.006650953087955713,
+   "total": 4.1189680099487305,
+   "gardiens": {
+    "socle": {
+     "numel": 605538,
+     "tenseurs_avec_grad": 44,
+     "elements_non_nuls": 564400,
+     "norme": 0.850305699503117
+    },
+    "pont_v6": {
+     "numel": 37440,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 37440,
+     "norme": 0.08144725823429529
+    },
+    "jepa": {
+     "numel": 534720,
+     "tenseurs_avec_grad": 29,
+     "elements_non_nuls": 519744,
+     "norme": 0.02343545593373498
+    },
+    "reconnaissance": {
+     "numel": 17186,
+     "tenseurs_avec_grad": 7,
+     "elements_non_nuls": 17186,
+     "norme": 0.00961913500033372
+    },
+    "porte_je_ne_sais_pas": {
+     "numel": 50,
+     "tenseurs_avec_grad": 0,
+     "elements_non_nuls": 0,
+     "norme": 0.0
+    }
+   }
+  }
+ ]
+}
