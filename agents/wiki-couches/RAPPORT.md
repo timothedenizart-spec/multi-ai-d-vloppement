@@ -132,3 +132,42 @@ q003, val +0,0251 et test_ext +0,0310. Verdict : reussi pour la couche
 Wikipedia (24/24 terminees, 5/5 pages retenues), partiel pour la retention
 (bpc moyen legerement degrade). La generation finale reste du texte generique.
 Le socle et ses poids n'ont pas ete modifies.
+
+
+## 7. Vraie boucle : le modele choisit la page (20 decembre 2026)
+
+Fichiers : `src/boucle_modele.py`, `tests/test_boucle_modele.py` (5/5 tests OK).
+Run reel `boucle_20261220_q001`, question 1 (« Quelle est la capitale de la
+France ? »), graine 0, 1 thread. Regle : 5 pages differentes, chacune apprise
+200 epoques sur ses passages (seq 128, lr 1e-5), mesure d'oubli apres chaque
+page, etat sauvegarde avant la boucle, rollback verifie bit a bit, generation a
+la fin. Le classement de page utilise pour ce run la perte moyenne par jeton
+du modele sur la page (perte seule).
+
+### 7.1 Resultats mesures
+
+- statut `completed`, 438 s au total, pic RSS 0,736 Go, rollback bit a bit OK.
+- 5 pages distinctes choisies par le modele, dans l'ordre : Liste des pays ayant
+  plusieurs capitales, Le Capital, Peine de mort en France, Capitale de la
+  France, Liste des capitales du monde.
+
+| page | passages | epochs | pas | temps page | perte page avant -> apres | val_bpc_full apres | test_ext_bpc apres |
+|---|---:|---:|---:|---:|---|---:|---:|
+| 1 Liste des pays ayant plusieurs capitales | 1 | 200 | 200 | 68,0 s | 3,8425 -> 2,5201 | 1,9116 | 1,8966 |
+| 2 Le Capital | 1 | 200 | 200 | 70,1 s | 4,5397 -> 3,0269 | 1,9085 | 1,8928 |
+| 3 Peine de mort en France | 1 | 200 | 200 | 76,3 s | 4,7175 -> 3,4758 | 1,9014 | 1,8862 |
+| 4 Capitale de la France | 4 | 200 | 800 | 161,5 s | 4,7205 -> 2,8184 | 1,8949 | 1,8827 |
+| 5 Liste des capitales du monde | 1 | 200 | 200 | 61,0 s | 5,0000 -> 2,4305 | 1,8954 | 1,8827 |
+
+- Depart : val_bpc_full 1,9095, test40 2,1563, test_large 1,9269, test_ext 1,8955.
+- Fin de boucle (apres la 5e page) : val_bpc_full 1,8954, test40 2,1223,
+  test_large 1,9064, test_ext 1,8827.
+- Reponse generee : `"\nc'est ce que je ne sais pas de la ville, et la veille, et la veille, et la veille"`.
+
+### 7.2 Verdict
+
+**Partiel.** La mecanique reussit : 5/5 pages distinctes choisies par le modele,
+200 epoques par page, rollback verifie, oubli mesure apres chaque page, temps et
+RSS reels. Mais le choix par la perte seule recompense les pages courtes faciles
+(« Liste des pays… » avant « Capitale de la France ») et la reponse generee reste
+fausse. Un seul essai (q001) a ete mesure.
