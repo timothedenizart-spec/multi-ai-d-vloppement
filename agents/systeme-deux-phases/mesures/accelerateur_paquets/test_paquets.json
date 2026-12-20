@@ -1,0 +1,62 @@
+{
+  "test": "optimisations_paquets",
+  "leviers": [
+    "delta-ctm",
+    "gru-fusion",
+    "stats",
+    "paquets"
+  ],
+  "parser_tout": [
+    "delta-ctm",
+    "gru-fusion",
+    "stats",
+    "paquets"
+  ],
+  "banc": {
+    "checks": {
+      "modele_identique": true,
+      "optimiseurs_identiques": true,
+      "pertes_identiques": true,
+      "records_identiques": true,
+      "ecart_max_pertes": 0.0,
+      "ecart_zero": true
+    },
+    "model_sha256": "8d3fa66e67a557189b72222cbd474ba690abf43ed3cb416ac368f5139ca124dc",
+    "optimizers_sha256": "01474f076c1cb35f582112bf3f7a7be7db04f2d619fb47f54cda6125e0d154d5",
+    "pertes_sha256": "6f8ab204c3db6cd5c8790ff1bccd17e0853c3d8f2d323a33ec2193b57d5e89ba"
+  },
+  "cli_court": {
+    "checks": {
+      "modele_identique": true,
+      "optimiseurs_identiques": true,
+      "journal_identique": true,
+      "pertes_fin_identiques": true,
+      "checkpoint_sha_identique": true,
+      "optimisations_activees": true,
+      "verdict_reussi": true
+    },
+    "model_sha256": "907d066fcd2b0089a73587572933bc5ddc41b1be1a0562ad99d67ed8bf76d15c",
+    "optimisations": [
+      "delta-ctm",
+      "gru-fusion",
+      "stats",
+      "paquets"
+    ]
+  },
+  "reprise": {
+    "checks": {
+      "reprise_effective": true,
+      "step_depart": 27600,
+      "modele_identique": true,
+      "optimiseurs_identiques": true,
+      "journal_identique": true,
+      "ecart_max_pertes": 0.0,
+      "ecart_zero": true,
+      "checkpoint_sha_identique": true,
+      "verdict_reussi": true
+    },
+    "model_sha256": "40ef844db074e88c1d05a77ec030d347ed2b5528fce45604330d93680a402714",
+    "step_depart": 27600
+  },
+  "verdict": "PASS"
+}

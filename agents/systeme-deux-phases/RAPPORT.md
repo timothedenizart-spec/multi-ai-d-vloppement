@@ -129,3 +129,127 @@ Note : la cible JEPA utilisée ici est la cible provisoire de smoke (code projet
 | 20000 | 20000 | 15768.9 | 0.7656 | 1337.5 | 1089.5 | 2.88 | 1.836426 | 2.161799 | 2.053225 | 2.032691 | -2.970054 | reussi |
 
 <!-- ETAPE5_AUTO_FIN -->
+
+## Accélérateur #2 — levier `paquets` (branche `freebuff/accelerateur-paquets`, 21 décembre 2026)
+
+### Ce qui est fait
+
+- Nouveau levier bit-exact `paquets` (`src/paquets.py`) : les deux boucles
+  récurrentes fusionnées (DeltaNet `DeltaLoop`, `GRUPredictorFusion`) sont
+  exécutées **par paquet de pas** d'un seul tenant : vues par pas découpées
+  une seule fois par `torch.unbind` au lieu d'une tranche ATen par pas et par
+  tenseur, sorties et tampons préalloués écrits via leurs vues, accumulateurs
+  de gradient locaux au lieu d'un dictionnaire à clés formatées. Mêmes
+  opérateurs ATen, mêmes opérandes, même ordre d'accumulation.
+- `src/optimisations.py` : `LEVIERS = (delta-ctm, gru-fusion, stats, paquets)`.
+  `paquets` inclut automatiquement `delta-ctm` et `gru-fusion` (il remplace
+  leurs deux nœuds de boucle sans toucher au reste : projections DeltaNet,
+  CTM sans copie morte, capture GRUPredictor, stats). `--optimisations
+  delta-ctm,gru-fusion,stats` restaure exactement l'ancien chemin ;
+  `--optimisations aucune` le chemin d'origine ; le défaut `tout` active les 4.
+- `tests/test_optimisations_paquets.py` : test automatique (banc 3 pas,
+  run CLI complet de 3 pas, reprise réelle sur checkpoint 2 pas).
+- Mesures brutes : `mesures/accelerateur_paquets/` (`mesures_ab.json`, 5
+  paires appariées `ab/`, `test_paquets.json`, `profil_avant.json`,
+  `profil_apres.json`).
+
+### Pourquoi ce design (mesuré, pas supposé)
+
+Profil réel (lot 8 × 128, 1 thread, outil `tools/profil_etape.py --profiler`,
+2 pas) avant `paquets` : le temps CPU « self » des deux nœuds de boucle
+Python était de **125,3 ms/pas** (DeltaLoop 44,2 + 90,3 ms, GRUPredictorFusion
+33,3 + 82,8 ms, sur 2 pas), soit ~16–17 % du pas, devant les GEMM qui restent
+incompressibles au bit près (adaptateur 48→4842→48, MLP, têtes). Les mesures
+« par paquets de lots » proposées en exemple ont été chiffrées : lecture des
+lots 0,6 ms/pas, cache RAM des shards déjà testé (+0,03 %), préparation
+`word_index` 4,3 ms/pas et cible JEPA 3,3 ms/pas (précalculer un paquet de
+lots ne supprime pas ce calcul sur un seul thread). Le poste réellement
+récupérable est donc la boucle Python des paquets de pas. Après `paquets`,
+le même profil donne **73,0 ms/pas** de self CPU (DeltaLoopPaquet 24,3 +
+37,0 ms, GRUPredictorPaquet 25,2 + 59,5 ms : **−42 %**).
+
+Pistes testées et rejetées : `AdamW foreach=True` (mêmes poids et pertes
+après 2 pas mais empreinte d'état d'optimiseur différente → refusée, la règle
+exige les optimiseurs identiques au bit près) ; parallélisme threads déjà
+mesuré comme non bit-exact.
+
+### Identité au bit près (relevée, exécutée)
+
+Test automatique `python agents/systeme-deux-phases/tests/test_optimisations_paquets.py` :
+**PASS**, verdict consigné dans `mesures/accelerateur_paquets/test_paquets.json`.
+
+- **Banc 3 pas** (départ pas 1234) avant `delta-ctm,gru-fusion,stats` contre
+  `tout` : `model_sha256` `8d3fa66e67a557189b72222cbd474ba690abf43ed3cb416ac368f5139ca124dc`
+  identique ; `optimizers_sha256`
+  `01474f076c1cb35f582112bf3f7a7be7db04f2d619fb47f54cda6125e0d154d5` identique ;
+  `pertes_sha256` `6f8ab204c3db6cd5c8790ff1bccd17e0853c3d8f2d323a33ec2193b57d5e89ba`
+  identique ; records complets égaux ; écart max des pertes **0,0**. Les 5
+  paires A/B de `mesures_ab.json` ont aussi des SHA modèle/optimiseurs/pertes
+  et des records identiques.
+- **Run CLI complet `phase1_train.py` de 3 pas** (--fresh, corpus 100 M, seed 0) :
+  checkpoint identique (`checkpoint_sha256`
+  `907d066fcd2b0089a73587572933bc5ddc41b1be1a0562ad99d67ed8bf76d15c`), états
+  d'optimiseurs identiques, journal identique, pertes finales identiques,
+  `optimisations = [delta-ctm, gru-fusion, stats, paquets]`, verdict `reussi`.
+- **Reprise sur checkpoint réel** (snapshot de `work/phase1_100m/checkpoint.pt`
+  au pas 27 600, 2 pas) : modèle identique, optimiseurs identiques, journal
+  identique, écart max des pertes **0,0**, `checkpoint_sha256`
+  `40ef844db074e88c1d05a77ec030d347ed2b5528fce45604330d93680a402714` identique,
+  reprise effective (`pas_faits_dans_processus = 2`), verdict `reussi`.
+
+### Mesure avant/après (même protocole apparié)
+
+Protocole : banc réel `tools/bench_systeme.py`, lot 8 × 128, 1 thread, 3 pas
+chronométrés après 2 pas d'échauffement, médiane par run, **5 paires
+alternées avant/après** (`--leveaux delta-ctm,gru-fusion,stats` contre `tout`),
+machine partagée avec la tranche 2/5 en cours (aucun run lourd lancé, processus
+`lancer_tranches.py` et `phase1_train.py` laissés intacts).
+
+| grandeur | avant (`delta-ctm,gru-fusion,stats`) | après (`tout`, avec `paquets`) |
+|---|---:|---:|
+| temps par pas (médiane des 5 paires) | **0,5828 s/pas** | **0,5552 s/pas** |
+| gain médian apparié | — | **0,0247 s/pas** (moyenne 0,0259), ratio médian **1,0445** |
+| débit | 1 757,0 jetons/s | 1 844,4 jetons/s |
+| pic RSS (max des runs) | 464,6 Mo | 463,4 Mo |
+
+Projections explicites à partir de la médiane mesurée (projection, pas mesure) :
+
+| tranche | avant | après | gain |
+|---|---:|---:|---:|
+| 20 000 pas | 11 656 s | 11 104 s | **494 s ≈ 0,14 h** |
+| 97 656 pas | 56 914 s | 54 219 s | **2 412 s ≈ 0,67 h** |
+
+Lecture honnête : c'est un gain réel et bit-exact mais **modeste (~4,5 %,
+×1,045)** ; il ne change pas la durée d'une tranche de plus de ~8 minutes.
+La variance de la machine partagée est du même ordre que le gain sur un run
+isolé (paires 2 et 4 après > avant) ; la médiane appariée sur 5 paires et la
+baisse du self CPU au profileur (−42 %) concordent.
+
+### Compatibilité
+
+- Les 3 optimisations existantes restent actives par défaut (`tout` =
+  `delta-ctm, gru-fusion, stats, paquets`) ; `paquets` s'insère après elles et
+  remplace seulement les deux classes de nœuds `DeltaLoop` et
+  `GRUPredictorFusion`, restaurées à la fermeture.
+- `paquets` seul active automatiquement `delta-ctm` et `gru-fusion` (ou
+  utiliser `tout`). Test : SHA identiques sur 3 pas et 5 paires.
+- La tranche 2/5 en cours et les suivantes ne sont pas modifiées : le code
+  livré est sur la branche `freebuff/accelerateur-paquets` ; pour que les
+  prochaines tranches en profitent, il faudra le fusionner dans
+  `freebuff/systeme-deux-phases` (décision de Timothée), puis le défaut `tout`
+  s'applique sans changer la commande.
+
+### Ce qui reste à faire / commande de confirmation lourde
+
+Vérifier d'abord qu'aucun `lancer_tranches.py` / `phase1_train.py` ne tourne
+(`powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.Name -like '*python*' } | Select-Object ProcessId,CommandLine"`).
+Quand la machine est libre, pour confirmer sur 10 pas avec 2 paires :
+
+```bash
+cd systeme-deux-phases
+python agents/systeme-deux-phases/tools/bench_systeme.py --leveaux "delta-ctm,gru-fusion,stats" --steps 10 --warmup 2 --out mesures/bench_avant.json
+python agents/systeme-deux-phases/tools/bench_systeme.py --leveaux "tout" --steps 10 --warmup 2 --out mesures/bench_apres.json
+```
+
+Un run complet de tranche de 20 000 pas avec `tout` reste à faire en conditions
+réelles quand Timothée décidera de la fusion et d'un redémarrage de tranche.

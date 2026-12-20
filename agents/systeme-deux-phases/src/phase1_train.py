@@ -52,6 +52,7 @@ from actions import D_COND, ID_IDENTITE
 from sgjepa_data import pool_word_tensor, word_index_batch
 from systeme_corpus import ShardedCorpus
 from systeme_model import SystemeEtendu
+from optimisations import Optimisations, parser_leveaux
 
 LN2 = 0.6931471805599453
 TEST40_PATH = WORKSPACE / "wiki-couches" / "agents" / "wiki-couches" / "assets" / "e10_test_phrases.csv"
@@ -341,6 +342,8 @@ def main() -> int:
     ap.add_argument("--val-windows", type=int, default=0, help="0 = toutes les fenetres val")
     ap.add_argument("--mesures-tag", default=None)
     ap.add_argument("--pas-de-mesure", action="store_true", help="ne pas ecrire dans mesures/ (tests)")
+    ap.add_argument("--optimisations", default="tout",
+                    help="leviers bit-exacts : tout, aucune, ou liste (delta-ctm,gru-fusion,stats,paquets)")
     args = ap.parse_args()
 
     if args.threads != 1:
@@ -372,6 +375,8 @@ def main() -> int:
     opts, groups = make_optimizers(model, args.lr, args.weight_decay)
     active = ["socle", "pont_v6", "jepa", "reconnaissance"]
     inactive = ["porte_je_ne_sais_pas"]
+    leveaux = parser_leveaux(args.optimisations)
+    optims = Optimisations(leveaux).activer(model, groups)
 
     start_step = 0
     resumed = False
@@ -464,6 +469,7 @@ def main() -> int:
                 print(f"pas {step+1}/{args.steps} l_lm={float(l_lm.detach()):.4f} l_rec={float(l_rec.detach()):.4f} "
                       f"l_jepa={float(l_jepa.detach()):.4f} dt={dt:.3f}s", flush=True)
 
+    optims.fermer()
     slice_records = [h for h in history if slice_start <= int(h["step"]) < args.steps]
     pas_tranche = args.steps - slice_start
     active_stats = {}
@@ -503,6 +509,7 @@ def main() -> int:
         "date": time.strftime("%Y-%m-%dT%H:%M:%S"),
         "commande": f"python agents/systeme-deux-phases/src/phase1_train.py --steps {args.steps} --threads {args.threads} --seed {args.seed} --out {args.out} --corpus {args.corpus}",
         "seed": args.seed, "steps": args.steps, "steps_executes": len(history),
+        "optimisations": list(leveaux),
         "slice_start": slice_start, "pas_tranche": pas_tranche,
         "pas_faits_dans_processus": args.steps - start_step if resumed else args.steps,
         "threads": torch.get_num_threads(), "reprise": resumed,
