@@ -88,7 +88,7 @@ class Optimisations:
         if "eval-paquets" in leveaux:
             from paquets_eval import activer_paquets_eval
             self._restaurer.append(activer_paquets_eval())
-        self.leveaux_effectifs = tuple(leveaux)
+        self.leveaux_effectifs = list(leveaux)
         return self
 
     def fermer(self):

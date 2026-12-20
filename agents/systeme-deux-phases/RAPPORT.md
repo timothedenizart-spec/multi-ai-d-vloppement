@@ -215,9 +215,11 @@ machine partagée avec la tranche 2/5 en cours (aucun run lourd lancé, processu
 | débit | 1 757,0 jetons/s | 1 844,4 jetons/s |
 | pic RSS (max des runs) | 464,6 Mo | 463,4 Mo |
 
-Projections explicites à partir de la médiane mesurée (projection, pas mesure) :
+Projections explicites (projection, pas mesure ; le gain est n × le gain médian
+apparié 0,0247 s/pas, il diffère donc de la simple différence des médianes,
+552 s et 2 695 s) :
 
-| tranche | avant | après | gain |
+| tranche | avant (médiane × n) | après (médiane × n) | gain n × gain apparié |
 |---|---:|---:|---:|
 | 20 000 pas | 11 656 s | 11 104 s | **494 s ≈ 0,14 h** |
 | 97 656 pas | 56 914 s | 54 219 s | **2 412 s ≈ 0,67 h** |
@@ -367,6 +369,20 @@ machine sera libre. La preuve bit à bit sur la validation complète
   le fusionner changerait l'ordre d'accumulation des gradients des parametres
   de `key` entre les deux branches ; gain estime ~3 ms, non fait sans preuve
   d'ordre exact.
+
+### 5. Verification independante (21/12)
+
+Le script `tests/verification_independante_paquets.py` (fourni dans le dossier)
+rejoue N = 1, 5 et 20 pas depuis un instantane du checkpoint reel avec
+`aucune`, `tout` (3 leviers prouves), `delta-ctm,gru-fusion,stats`, `paquets`
+seul et `paquets` brut sans dependances, compare modele, optimiseurs, pertes et
+gradients a chaque pas, teste l'activation/desactivation et la reprise CLI.
+Premier passage : toutes les identites arithmetiques vraies, mais un controle
+d'activation echouait car `Optimisations.leveaux_effectifs` etait un tuple au
+lieu d'une liste. Corrige (`list(leveaux)`), relance :
+`verdict_identite = PASS`, `activation ok = true`, `reprise_cli ok = true`,
+`tout_identique = true` sur N = 1, 5, 20 et les trois variantes de l'option
+(resultat dans `mesures/accelerateur_paquets/verification_independante.json`).
 
 Rappel des pistes deja rejetees mesurees (a ne pas refaire) : cache RAM des
 shards (+0,03 %), preparation des lots precalculee (cout marginal ~8 ms/pas
