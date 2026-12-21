@@ -7,6 +7,7 @@ from versions_lib import gated_by_precision, make_versions
 from layer_sep import _conf_signals, collect_sep, mlp_version_acc, model_params
 from run_followup5 import DIRS, make_versions_dir, mlp_head_acc
 from run_followup6 import _fit_head
+from run_followup7 import ORDERS
 
 
 def _trained(seed=0):
@@ -165,6 +166,12 @@ def test_multi_dir_versions_have_distinct_directions():
     vs = make_versions_dir(tasks, 0, bench="normal", n_versions=3, mode="multi_dir")
     assert len(vs) == 3
     assert not torch.equal(vs[1].train_x, vs[2].train_x)
+
+
+def test_orders_are_permutations():
+    assert len(ORDERS) >= 2
+    for o in ORDERS.values():
+        assert sorted(o) == list(range(6))
 
 
 def test_fit_head_range():

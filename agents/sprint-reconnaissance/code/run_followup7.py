@@ -17,13 +17,21 @@ def _tasks(bench, seed):
     return build_tasks(seed) if bench == "normal" else build_hard_tasks(seed)
 
 
-def exp_cross_rep(seeds, bench, ws=32):
+ORDERS = {
+    "natural": [0, 1, 2, 3, 4, 5],
+    "perm1": [2, 0, 4, 1, 5, 3],
+    "reverse": [5, 4, 3, 2, 1, 0],
+}
+
+
+def exp_cross_rep(seeds, bench, ws=32, order="natural"):
     out = {}
     h = 8 * ws
     n_ver = 10
     for seed in seeds:
         tasks = _tasks(bench, seed)
-        model = train_all_h(tasks, "align_act", seed, h=h, workspace=ws)
+        ordered = [tasks[i] for i in ORDERS[order]]
+        model = train_all_h(ordered, "align_act", seed, h=h, workspace=ws)
         versions = make_versions_dir(tasks, seed, bench=bench,
                                      n_versions=n_ver, mode="multi_dir")
         snaps = collect_snapshots(model, versions, seed, n_tr=128, n_te=96)
@@ -58,7 +66,8 @@ def exp_cross_rep(seeds, bench, ws=32):
         res["ws"] = ws
         res["params"] = model_params(h)
         out[str(seed)] = res
-        print(f"[cross_rep:{bench}] seed={seed} multi_dir base={res['baseline_mlp']:.3f} "
+        res["order"] = order
+        print(f"[cross_rep:{bench}:{order}] seed={seed} multi_dir base={res['baseline_mlp']:.3f} "
               f"chan_log={res['version_channels_logits']:.3f} "
               f"chan_prob={res['version_channels_probs']:.3f} "
               f"task={res['task_acc_mean']:.3f} key={res['key_global']:.3f}")
@@ -70,11 +79,12 @@ def main():
     ap.add_argument("--bench", default="normal", choices=["normal", "hard"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--tag", default="")
+    ap.add_argument("--order", default="natural", choices=list(ORDERS))
     ap.add_argument("--out", default="../mesures")
     args = ap.parse_args()
     torch.set_num_threads(1)
     os.makedirs(args.out, exist_ok=True)
-    res = exp_cross_rep(args.seeds, args.bench)
+    res = exp_cross_rep(args.seeds, args.bench, order=args.order)
     suffix = f"_{args.tag}" if args.tag else ""
     path = os.path.join(args.out, f"cross_rep_{args.bench}{suffix}.json")
     with open(path, "w", encoding="utf-8") as f:
