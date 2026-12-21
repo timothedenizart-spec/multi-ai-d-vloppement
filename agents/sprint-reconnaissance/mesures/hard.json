@@ -1,0 +1,112 @@
+{
+  "experiment": "hard",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": {
+    "0": {
+      "arms": {
+        "router_only": {
+          "global_acc": 0.3157552182674408,
+          "pair01_acc": 0.40625
+        },
+        "key_only": {
+          "global_acc": 0.6686198115348816,
+          "pair01_acc": 0.67578125
+        },
+        "naive_sum": {
+          "global_acc": 0.376953125,
+          "pair01_acc": 0.462890625
+        }
+      },
+      "marking": {
+        "all8": {
+          "router_global": 0.3157552083333333,
+          "purity_argmax": 0.3040364583333333,
+          "task_acc": 0.6920572916666666
+        },
+        "top4": {
+          "router_global": 0.3313802083333333,
+          "purity_argmax": 0.3020833333333333,
+          "task_acc": 0.51953125
+        },
+        "contrast4": {
+          "router_global": 0.3313802083333333,
+          "purity_argmax": 0.2552083333333333,
+          "task_acc": 0.5123697916666666
+        }
+      },
+      "task_acc": 0.6920572916666666
+    },
+    "1": {
+      "arms": {
+        "router_only": {
+          "global_acc": 0.263671875,
+          "pair01_acc": 0.4609375
+        },
+        "key_only": {
+          "global_acc": 0.669921875,
+          "pair01_acc": 0.6171875
+        },
+        "naive_sum": {
+          "global_acc": 0.3274739682674408,
+          "pair01_acc": 0.486328125
+        }
+      },
+      "marking": {
+        "all8": {
+          "router_global": 0.263671875,
+          "purity_argmax": 0.3580729166666667,
+          "task_acc": 0.708984375
+        },
+        "top4": {
+          "router_global": 0.24869791666666666,
+          "purity_argmax": 0.3098958333333333,
+          "task_acc": 0.560546875
+        },
+        "contrast4": {
+          "router_global": 0.287109375,
+          "purity_argmax": 0.2734375,
+          "task_acc": 0.46484375
+        }
+      },
+      "task_acc": 0.708984375
+    },
+    "2": {
+      "arms": {
+        "router_only": {
+          "global_acc": 0.2141927033662796,
+          "pair01_acc": 0.337890625
+        },
+        "key_only": {
+          "global_acc": 0.6692708134651184,
+          "pair01_acc": 0.67578125
+        },
+        "naive_sum": {
+          "global_acc": 0.2473958283662796,
+          "pair01_acc": 0.37109375
+        }
+      },
+      "marking": {
+        "all8": {
+          "router_global": 0.21419270833333334,
+          "purity_argmax": 0.2838541666666667,
+          "task_acc": 0.6751302083333334
+        },
+        "top4": {
+          "router_global": 0.22395833333333334,
+          "purity_argmax": 0.2838541666666667,
+          "task_acc": 0.544921875
+        },
+        "contrast4": {
+          "router_global": 0.2766927083333333,
+          "purity_argmax": 0.24869791666666666,
+          "task_acc": 0.5416666666666666
+        }
+      },
+      "task_acc": 0.6751302083333334
+    }
+  }
+}

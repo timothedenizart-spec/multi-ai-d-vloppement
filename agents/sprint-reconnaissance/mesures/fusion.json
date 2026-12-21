@@ -1,0 +1,142 @@
+{
+  "experiment": "fusion",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "results": {
+    "0": {
+      "router_only": {
+        "global_acc": 0.3326822817325592,
+        "pair01_acc": 0.37890625
+      },
+      "key_only": {
+        "global_acc": 0.8326823115348816,
+        "pair01_acc": 0.568359375
+      },
+      "naive_sum": {
+        "global_acc": 0.44140625,
+        "pair01_acc": 0.40625
+      },
+      "learned_scalar": {
+        "global_acc": 0.7506510615348816,
+        "pair01_acc": 0.521484375
+      },
+      "learned_linear": {
+        "global_acc": 0.802734375,
+        "pair01_acc": 0.5078125
+      },
+      "scalar_params": [
+        0.14508101344108582,
+        2.929575204849243
+      ]
+    },
+    "1": {
+      "router_only": {
+        "global_acc": 0.3697916567325592,
+        "pair01_acc": 0.48828125
+      },
+      "key_only": {
+        "global_acc": 0.81640625,
+        "pair01_acc": 0.53125
+      },
+      "naive_sum": {
+        "global_acc": 0.40625,
+        "pair01_acc": 0.51171875
+      },
+      "learned_scalar": {
+        "global_acc": 0.7747395634651184,
+        "pair01_acc": 0.505859375
+      },
+      "learned_linear": {
+        "global_acc": 0.8033854365348816,
+        "pair01_acc": 0.51953125
+      },
+      "scalar_params": [
+        0.11838876456022263,
+        2.9014103412628174
+      ]
+    },
+    "2": {
+      "router_only": {
+        "global_acc": 0.41015625,
+        "pair01_acc": 0.482421875
+      },
+      "key_only": {
+        "global_acc": 0.814453125,
+        "pair01_acc": 0.533203125
+      },
+      "naive_sum": {
+        "global_acc": 0.486328125,
+        "pair01_acc": 0.4921875
+      },
+      "learned_scalar": {
+        "global_acc": 0.775390625,
+        "pair01_acc": 0.515625
+      },
+      "learned_linear": {
+        "global_acc": 0.787109375,
+        "pair01_acc": 0.5078125
+      },
+      "scalar_params": [
+        0.10770926624536514,
+        2.950131893157959
+      ]
+    },
+    "3": {
+      "router_only": {
+        "global_acc": 0.3430989682674408,
+        "pair01_acc": 0.404296875
+      },
+      "key_only": {
+        "global_acc": 0.798828125,
+        "pair01_acc": 0.5078125
+      },
+      "naive_sum": {
+        "global_acc": 0.4153645932674408,
+        "pair01_acc": 0.42578125
+      },
+      "learned_scalar": {
+        "global_acc": 0.7526041865348816,
+        "pair01_acc": 0.494140625
+      },
+      "learned_linear": {
+        "global_acc": 0.8072916865348816,
+        "pair01_acc": 0.5546875
+      },
+      "scalar_params": [
+        0.01648472063243389,
+        2.8949339389801025
+      ]
+    },
+    "4": {
+      "router_only": {
+        "global_acc": 0.3483072817325592,
+        "pair01_acc": 0.46484375
+      },
+      "key_only": {
+        "global_acc": 0.8157551884651184,
+        "pair01_acc": 0.541015625
+      },
+      "naive_sum": {
+        "global_acc": 0.3782552182674408,
+        "pair01_acc": 0.470703125
+      },
+      "learned_scalar": {
+        "global_acc": 0.7467448115348816,
+        "pair01_acc": 0.50390625
+      },
+      "learned_linear": {
+        "global_acc": 0.8111979365348816,
+        "pair01_acc": 0.546875
+      },
+      "scalar_params": [
+        0.10661929845809937,
+        2.9767065048217773
+      ]
+    }
+  }
+}

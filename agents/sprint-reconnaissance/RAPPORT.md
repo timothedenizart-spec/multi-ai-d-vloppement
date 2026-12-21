@@ -232,3 +232,148 @@ python aggregate.py
 
 Les JSON de mesures sont dans `mesures/` (`first_neuron.json`, `routing_layer.json`,
 `neighbors.json`, `keys.json`, `synthese.json`). Aucun poids n'est versionné.
+
+## 7. Suivi — marquage affiné, fusion apprise, chiffre cumulatif, banc dur
+
+Code ajouté : `code/followup_lib.py`, `code/run_followup.py`,
+`code/aggregate_followup.py`, banc dur dans `code/bench.py`. Mesures :
+`mesures/marking.json`, `fusion.json`, `keys10.json`, `hard.json`,
+`synthese_followup.json`. 5 graines (0 à 4) pour le marquage et la fusion,
+3 graines (0 à 2) pour les 10 versions et le banc dur. Aucun temps machine n'est
+rapporté : une tranche d'entraînement lourde tournait sur le PC en parallèle.
+Tout reste 1 thread, 1 processus, sans entraînement lourd.
+
+### 7.1 Marquage plus fin (5 graines, `mesures/marking.json`)
+
+Formes testées : `all8` (référence, 8 neurones marqués), `top4` / `top2` (seuls les
+k neurones les plus activés sur la tâche), `contrast4` (top 4 selon activation sur
+la tâche moins activation moyenne sur les autres tâches), `weighted8` (8 marqués,
+poids = activation moyenne normalisée), `contrast_weight8` (8 marqués, poids =
+contraste tâche / autres tâches).
+
+| stratégie | routeur global | paire 01 | vote marqué seul | pureté (argmax) | exactitude tâches | écart routeur vs `all8` | graines meilleures |
+|---|---|---|---|---|---|---|---|
+| `all8` | 0,361 ± 0,031 | 0,444 | 0,369 | 0,430 ± 0,034 | 0,768 | — | — |
+| `top4` | 0,359 ± 0,042 | 0,445 | 0,356 | 0,406 ± 0,013 | 0,620 | -0,002 | 2/5 |
+| `top2` | 0,340 ± 0,035 | 0,425 | 0,340 | 0,357 ± 0,051 | 0,429 | -0,021 | 3/5 |
+| `contrast4` | 0,349 ± 0,058 | 0,429 | 0,339 | 0,380 ± 0,019 | 0,567 | -0,012 | 2/5 |
+| `weighted8` | **0,381 ± 0,031** | 0,446 | **0,381** | 0,430 ± 0,034 | 0,735 | **+0,021** | **5/5** |
+| `contrast_weight8` | **0,386 ± 0,063** | 0,452 | 0,387 | 0,430 ± 0,034 | 0,638 | +0,025 | 3/5 |
+
+- **La pureté ne s'améliore pas** : elle baisse même en réduisant le nombre de
+  marqués (`top2` 0,357, `contrast4` 0,380 contre 0,430 pour `all8`). Filtrer les
+  neurones ou choisir les plus contrastés ne rend pas les marques propres.
+- **Seul le marquage pondéré (`weighted8`) donne un petit gain régulier** sur le
+  routeur : +0,021, sur 5 graines sur 5, sans changer la pureté (mêmes marques).
+  Mais l'exactitude des tâches baisse (0,735 contre 0,768) et le gain reste petit
+  devant l'écart clé seule (0,816). `contrast_weight8` gagne pareil en moyenne
+  mais seulement 3/5 graines et avec un écart entre graines 2 fois plus grand.
+- **Verdict : le marquage plus fin ne corrige pas la faiblesse (~0,43).** Accepter
+  au mieux `weighted8` (poids d'activation) pour un gain de routage marginal.
+
+### 7.2 Fusion apprise routeur + clé (5 graines, `mesures/fusion.json`)
+
+Fusion calibrée sur le jeu d'entraînement des tâches (séparé du jeu de test),
+évaluée sur le test : `learned_scalar` = `a × score routeur + b × score clé`
+(scores standardisés, a et b appris par descente de gradient), `learned_linear`
+= petite couche linéaire 12 → 6 sur les deux scores concaténés.
+
+| bras | global | paire 01 |
+|---|---|---|
+| routeur seul | 0,361 ± 0,031 | 0,444 ± 0,049 |
+| **clé seule** | **0,816 ± 0,012** | **0,536 ± 0,022** |
+| somme naïve | 0,426 ± 0,041 | 0,461 ± 0,044 |
+| fusion scalaire apprise | 0,760 ± 0,014 | 0,508 ± 0,011 |
+| fusion linéaire apprise | 0,802 ± 0,009 | 0,527 ± 0,022 |
+
+- **Aucune fusion apprise ne bat la clé seule** : -0,056 (scalaire) et -0,013
+  (linéaire) en global, -0,028 et -0,009 sur la paire proche.
+- La raison est visible dans les poids appris : `a = 0,099`, `b = 2,93` en moyenne
+  (moyenne sur 5 graines). La calibration donne presque tout le poids à la clé et
+  garde toujours un peu de routeur bruité, ce qui coûte quelques points. La fusion
+  linéaire s'en approche (0,802) mais ne dépasse jamais la clé.
+- **Verdict : écarter aussi la fusion apprise ; la clé seule reste le meilleur
+  signal.** Un rejet ou une porte sur la confiance de la clé serait à tester.
+
+### 7.3 Chiffre cumulatif sur 10 versions (3 graines, `mesures/keys10.json`)
+
+La tâche `T1` est ré-entraînée 9 fois (versions v1 à v9, translations croissantes
+0,25 à 2,25) après la version v0. Clé de la première version contre clé de la
+version k : `session` = nombre de neurones modifiés dans la session, `cumulative`
+= total des modifications, `neuron` = compteur du neurone.
+
+| règle de chiffre | clés distinctes sur 10 | collisions | reconnaissance de version (snapshots) | sonde finale | tâche dernière version | tâche v0 |
+|---|---|---|---|---|---|---|
+| `session` | **1,0 / 10** | **9,0** | 0,100 ± 0,000 | 0,124 | 0,878 | 0,879 |
+| `cumulative` | **10,0 / 10** | **0,0** | 0,332 ± 0,038 | 0,124 | 0,878 | 0,879 |
+| `neuron` | **10,0 / 10** | **0,0** | 0,336 ± 0,037 | 0,124 | 0,878 | 0,879 |
+
+Exemple de clés (graine 0, `T1`) : `session` = `T1-10` pour les 10 versions ;
+`cumulative` = `T1-1500`, `T1-10200`, …, `T1-19800` ; `neuron` = `T1-150`,
+`T1-270`, …, `T1-1230`.
+
+- **Le chiffre cumulatif (et le compteur par neurone) valide la propriété
+  attendue : 10 clés distinctes sur 10 versions, 0 collision**, contre 1 seule
+  clé et 9 collisions pour le chiffre de session.
+- **Mais la clé distincte ne suffit pas à reconnaître la version** : la tête de
+  reconnaissance entraînée sur les activations cachées de chaque version
+  n'identifie la bonne version qu'à 0,33 (10 versions, hasard = 0,10), et la
+  sonde avec les poids finaux tombe à 0,12. Les versions translatées restent
+  trop proches dans l'étage caché, et les poids dérivent à chaque session.
+- L'exactitude de la tâche reste stable : 0,878 sur la dernière version, 0,879
+  sur la version d'origine (peu d'oubli).
+- **Verdict : garder le chiffre cumulatif pour l'unicité des clés ; ne pas
+  compter sur la couche de reconnaissance pour distinguer 10 versions proches
+  d'un même symbole.**
+
+### 7.4 Banc dur et graines supplémentaires (3 graines, `mesures/hard.json`)
+
+Banc dur (`build_hard_tasks`) : symboles plus proches (`h_sym4_close`), paire
+proche à translation 0,35 (`h_sym4_shift`), parité sur 6 bits (`h_parity6`),
+suites cycliques sur 8 symboles (`h_cycle8`), somme de deux symboles sur 8
+(`h_sum8`), correspondance sur 8 symboles (`h_match8`).
+
+| bras | global | paire 01 |
+|---|---|---|
+| routeur seul | 0,265 ± 0,051 | 0,402 |
+| **clé seule** | **0,669 ± 0,001** | **0,656** |
+| somme naïve | 0,317 ± 0,065 | 0,440 |
+
+- Sur les tâches dures, la clé seule reste très supérieure au routeur
+  (0,669 contre 0,265) et à la somme naïve (0,317). Les chiffres baissent par
+  rapport au banc standard (0,816 → 0,669), comme attendu.
+- Marquage sur le banc dur : `all8` routeur 0,265 / pureté 0,315 / tâches 0,692 ;
+  `top4` 0,268 / 0,299 / 0,542 ; `contrast4` 0,298 / 0,259 / 0,506. Le marquage
+  plus fin ne gagne pas non plus ici (pureté et exactitude des tâches en baisse).
+- Les graines 3 et 4 confirment les conclusions du banc standard sur le marquage
+  et la fusion.
+
+### 7.5 Fiche de décision mise à jour
+
+| brique | décision après suivi | preuve |
+|---|---|---|
+| Clé `symbole + chiffre` + tête de reconnaissance | **gardée, seul signal de routage retenu** | 0,816 global / 0,669 banc dur, bat routeur et toute fusion |
+| Marquage plus fin (`top4`, `top2`, `contrast4`) | **écarté** | pureté 0,36-0,41 < 0,43 ; exactitude tâches en baisse |
+| Marquage pondéré `weighted8` | **option mineure** | +0,021 routeur (5/5 graines), -0,033 exactitude tâches |
+| Fusion apprise routeur + clé | **écartée** | -0,056 / -0,013 contre clé seule ; poids appris ≈ 97 % clé |
+| Chiffre cumulatif | **retenu** | 10/10 clés distinctes, 0 collision contre 9/10 collisions |
+| Reconnaissance fine de versions (>2) | **ne tient pas** | 0,33 sur 10 versions (hasard 0,10) |
+
+### 7.6 Reproduire le suivi
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_followup.py --exp marking --seeds 0 1 2 3 4
+python run_followup.py --exp fusion --seeds 0 1 2 3 4
+python run_followup.py --exp keys10 --seeds 0 1 2
+python run_followup.py --exp hard --seeds 0 1 2
+python aggregate_followup.py
+```
+
+Limites du suivi : la calibration de la fusion utilise le jeu d'entraînement des
+tâches (même jeu que l'entraînement du modèle, mais séparé du test) ; la
+reconnaissance de version utilise des instantanés des activations cachées de
+chaque version (pas un vrai flux en ligne) ; toujours aucun chiffre du vrai
+P.U.L.S.E. et un seul étage caché de 64 neurones.

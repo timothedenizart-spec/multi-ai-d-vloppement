@@ -1,0 +1,214 @@
+{
+  "experiment": "keys10",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": {
+    "0": {
+      "session": {
+        "keys": [
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10"
+        ],
+        "distinct_keys": 1,
+        "collisions": 9,
+        "unique_share": 0.1,
+        "version_acc_snapshot": 0.1,
+        "version_acc_final_probe": 0.115625,
+        "global_latest": 0.91015625,
+        "global_old": 0.859375
+      },
+      "cumulative": {
+        "keys": [
+          "T1-1500",
+          "T1-10200",
+          "T1-11400",
+          "T1-12600",
+          "T1-13800",
+          "T1-15000",
+          "T1-16200",
+          "T1-17400",
+          "T1-18600",
+          "T1-19800"
+        ],
+        "distinct_keys": 10,
+        "collisions": 0,
+        "unique_share": 1.0,
+        "version_acc_snapshot": 0.32083333333333336,
+        "version_acc_final_probe": 0.115625,
+        "global_latest": 0.91015625,
+        "global_old": 0.859375
+      },
+      "neuron": {
+        "keys": [
+          "T1-150",
+          "T1-270",
+          "T1-390",
+          "T1-510",
+          "T1-630",
+          "T1-750",
+          "T1-870",
+          "T1-990",
+          "T1-1110",
+          "T1-1230"
+        ],
+        "distinct_keys": 10,
+        "collisions": 0,
+        "unique_share": 1.0,
+        "version_acc_snapshot": 0.3229166666666667,
+        "version_acc_final_probe": 0.115625,
+        "global_latest": 0.91015625,
+        "global_old": 0.859375
+      },
+      "n_versions": 10,
+      "total_mods": 19800,
+      "mods_increase": 1080
+    },
+    "1": {
+      "session": {
+        "keys": [
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10"
+        ],
+        "distinct_keys": 1,
+        "collisions": 9,
+        "unique_share": 0.1,
+        "version_acc_snapshot": 0.1,
+        "version_acc_final_probe": 0.129296875,
+        "global_latest": 0.84765625,
+        "global_old": 0.875
+      },
+      "cumulative": {
+        "keys": [
+          "T1-1500",
+          "T1-10050",
+          "T1-11250",
+          "T1-12450",
+          "T1-13650",
+          "T1-14850",
+          "T1-16050",
+          "T1-17250",
+          "T1-18450",
+          "T1-19650"
+        ],
+        "distinct_keys": 10,
+        "collisions": 0,
+        "unique_share": 1.0,
+        "version_acc_snapshot": 0.30104166666666665,
+        "version_acc_final_probe": 0.129296875,
+        "global_latest": 0.84765625,
+        "global_old": 0.875
+      },
+      "neuron": {
+        "keys": [
+          "T1-150",
+          "T1-270",
+          "T1-390",
+          "T1-510",
+          "T1-630",
+          "T1-750",
+          "T1-870",
+          "T1-990",
+          "T1-1110",
+          "T1-1230"
+        ],
+        "distinct_keys": 10,
+        "collisions": 0,
+        "unique_share": 1.0,
+        "version_acc_snapshot": 0.3072916666666667,
+        "version_acc_final_probe": 0.129296875,
+        "global_latest": 0.84765625,
+        "global_old": 0.875
+      },
+      "n_versions": 10,
+      "total_mods": 19650,
+      "mods_increase": 1080
+    },
+    "2": {
+      "session": {
+        "keys": [
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10",
+          "T1-10"
+        ],
+        "distinct_keys": 1,
+        "collisions": 9,
+        "unique_share": 0.1,
+        "version_acc_snapshot": 0.1,
+        "version_acc_final_probe": 0.128515625,
+        "global_latest": 0.875,
+        "global_old": 0.90234375
+      },
+      "cumulative": {
+        "keys": [
+          "T1-1500",
+          "T1-10200",
+          "T1-11400",
+          "T1-12600",
+          "T1-13800",
+          "T1-15000",
+          "T1-16200",
+          "T1-17400",
+          "T1-18600",
+          "T1-19800"
+        ],
+        "distinct_keys": 10,
+        "collisions": 0,
+        "unique_share": 1.0,
+        "version_acc_snapshot": 0.375,
+        "version_acc_final_probe": 0.128515625,
+        "global_latest": 0.875,
+        "global_old": 0.90234375
+      },
+      "neuron": {
+        "keys": [
+          "T1-150",
+          "T1-270",
+          "T1-390",
+          "T1-510",
+          "T1-630",
+          "T1-750",
+          "T1-870",
+          "T1-990",
+          "T1-1110",
+          "T1-1230"
+        ],
+        "distinct_keys": 10,
+        "collisions": 0,
+        "unique_share": 1.0,
+        "version_acc_snapshot": 0.378125,
+        "version_acc_final_probe": 0.128515625,
+        "global_latest": 0.875,
+        "global_old": 0.90234375
+      },
+      "n_versions": 10,
+      "total_mods": 19800,
+      "mods_increase": 1080
+    }
+  }
+}

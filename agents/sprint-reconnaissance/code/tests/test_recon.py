@@ -1,6 +1,7 @@
 import torch
 
-from bench import N_OUT, N_TASKS, build_tasks, shifted_variant
+from bench import N_OUT, N_TASKS, build_hard_tasks, build_tasks, shifted_variant
+from followup_lib import eval_marking, marking_groups
 from recon import ReconNet, tag_purity, train_key_head
 
 
@@ -74,3 +75,27 @@ def test_tag_purity_range():
     m, tasks = _trained()
     p = tag_purity(m, tasks[:3])
     assert all(0.0 <= v <= 1.0 for v in p.values())
+
+
+def test_marking_strategies_restrict_and_weight():
+    m, tasks = _trained()
+    g4 = marking_groups(m, tasks[:3], "top4")
+    for k, g in g4.items():
+        assert 1 <= len(g["marked"]) <= 4
+        assert all(w > 0 for w in g["marked"].values())
+        assert all(0 < w <= 0.25 for w in g["neighbors"].values())
+    gw = marking_groups(m, tasks[:3], "weighted8")
+    for k, g in gw.items():
+        assert len(g["marked"]) == len(m.marked_ids(k))
+        assert all(w > 0 for w in g["marked"].values())
+    r = eval_marking(m, tasks[:3], "weighted8")
+    assert 0.0 <= r["router_global"] <= 1.0
+    assert 0.0 <= r["purity_argmax"] <= 1.0
+
+
+def test_hard_bench_shapes_and_classes():
+    hard = build_hard_tasks(0)
+    assert len(hard) == N_TASKS
+    for t in hard:
+        assert t.train_x.shape == (512, 16) and t.test_x.shape == (256, 16)
+        assert int(t.train_y.max()) < 4 and int(t.test_y.max()) < 4
