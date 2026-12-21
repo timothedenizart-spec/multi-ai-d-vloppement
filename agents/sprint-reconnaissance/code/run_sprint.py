@@ -278,7 +278,8 @@ def exp_keys(seeds):
                 n_keys = 1
             else:
                 kidx = {k: j for j, k in enumerate(uniq)}
-                samples = [old_test_x[:128], new_task.test_x[:128]]
+                # strict split: fit on train inputs only, evaluate on test inputs only
+                samples = [tasks[0].train_x[:256], new_task.train_x[:256]]
                 labels = [kidx[old_key], kidx[new_key]]
                 head = train_key_head(model, samples, labels, 2, seed=seed, steps=250)
                 with torch.no_grad():

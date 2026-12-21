@@ -235,6 +235,11 @@ def global_metrics(model, tasks, seed, n_ver=10):
 
 
 # ---------- 3. capacite ----------
+def model_params(h, d_in=16, n_out=24):
+    """Parameters of one hidden layer: W_in, b_in, W_out, b_out."""
+    return h * d_in + h + n_out * h + n_out
+
+
 def train_all_h(tasks, rule, seed, h=256, workspace=32):
     model = ReconNet(h=h, seed=seed)
     for task in tasks:

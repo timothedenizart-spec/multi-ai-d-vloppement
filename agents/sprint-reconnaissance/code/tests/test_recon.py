@@ -4,7 +4,7 @@ from bench import N_OUT, N_TASKS, build_hard_tasks, build_tasks, shifted_variant
 from followup_lib import eval_marking, marking_groups
 from recon import ReconNet, tag_purity, train_key_head
 from versions_lib import gated_by_precision, make_versions
-from layer_sep import _conf_signals, collect_sep, mlp_version_acc
+from layer_sep import _conf_signals, collect_sep, mlp_version_acc, model_params
 
 
 def _trained(seed=0):
@@ -135,6 +135,20 @@ def test_conf_signals_shapes():
         assert conf.shape == (3,) and pred.shape == (3,)
     assert float(sig["margin_logit"][0][0]) == 1.0
     assert float(sig["max_logit"][0][2]) == 5.0
+
+
+def test_model_params_formula():
+    assert model_params(64) == 64 * 16 + 64 + 24 * 64 + 24
+    assert model_params(512) == 512 * 16 + 512 + 24 * 512 + 24
+
+
+def test_continuous_train_and_test_rows_are_disjoint():
+    # continuous tasks get fresh random noise per sample; discrete tasks (parity,
+    # cycle) naturally repeat rows because their support is finite.
+    tasks = build_tasks(0)
+    for t in [tasks[0], tasks[1], tasks[3]]:
+        overlap = (t.train_x[:, None, :] == t.test_x[None, :, :]).all(-1).any()
+        assert not bool(overlap)
 
 
 def test_collect_sep_aux_and_version_acc():

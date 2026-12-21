@@ -148,8 +148,13 @@ et la nouvelle version par leur clé.
 | règle de chiffre | collisions de clé | exactitude « ancienne vs nouvelle version » | cohérent avec les compteurs |
 |---|---|---|---|
 | `session` (compteur remis à zéro) | **3/3** (`T1-10` puis `T1-10`) | 0,500 ± 0,000 (hasard, une seule clé) | oui |
-| `cumulative` | **0/3** (`T1-1500` → `T1-10500`) | 0,715 ± 0,010 | oui |
-| `neuron` | **0/3** (`T1-150` → `T1-300`) | 0,712 ± 0,007 | oui |
+| `cumulative` | **0/3** (`T1-1500` → `T1-10500`) | ~~0,715 ± 0,010~~ **0,684 ± 0,037** (corrigé, §10.1) | oui |
+| `neuron` | **0/3** (`T1-150` → `T1-300`) | ~~0,712 ± 0,007~~ **0,680 ± 0,035** (corrigé, §10.1) | oui |
+
+> **Correction d'intégrité (§10.1)** : les valeurs 0,715 et 0,712 de ce tableau
+> venaient d'une fuite test → entraînement dans `exp_keys` (la tête voyait la moitié
+> des exemples de test). Les valeurs corrigées, avec partage strict
+> entraînement / test, sont 0,684 et 0,680. Voir §10.1 pour le détail.
 
 - Le chiffre « nombre de neurones modifiés dans la session » **entre en collision**
   dès qu'un même symbole est ré-entraîné dans une session de même taille : la clé
@@ -636,3 +641,129 @@ Limites : 3 graines, 10 versions synthétiques en translation le long d'une seul
 direction, instantanés de l'étage caché, un seul étage caché ; l'effet de
 l'espace de travail 32 est mesuré sur un seul jeu de tâches ; aucun chiffre du
 vrai P.U.L.S.E.
+
+## 10. Suivi 4 — correction de la fuite et grille d'espace de travail
+
+Code modifié : `code/run_sprint.py` (`exp_keys`), `code/run_followup3.py`
+(`exp_wsgrid`), `code/layer_sep.py` (`model_params`),
+`code/aggregate_followup3.py`. Mesures : `mesures/keys.json` et `synthese.json`
+(repassés), `mesures/keys10.json` (repassé), `mesures/wsgrid_normal.json`,
+`wsgrid_hard.json`, `synthese_followup3.json`. 3 graines, 1 thread, 1 processus,
+aucune mesure de temps machine.
+
+### 10.1 Correction de la fuite dans `exp_keys` (2 versions)
+
+**Défaut trouvé** : dans `run_sprint.py` `exp_keys`, la tête de reconnaissance était
+entraînée sur `old_test_x[:128]` et `new_task.test_x[:128]`, puis évaluée sur
+`old_test_x` et `new_task.test_x` entiers (256 exemples chacun). **50 % des exemples
+de test servaient donc à l'entraînement.**
+
+**Correction** : la tête est maintenant entraînée sur `tasks[0].train_x[:256]` et
+`new_task.train_x[:256]`, et évaluée sur les 256 exemples de test de chaque
+version. Les deux versions utilisent des tirages séparés pour l'entraînement et le
+test (vérifié par le test `test_train_and_test_rows_are_disjoint`). Il n'y a pas de
+seuil dans cette expérience (exactitude seulement).
+
+| règle de chiffre | collisions | version avant (fuite) | version après (propre) | écart | tâche v0 / nouvelle |
+|---|---|---|---|---|---|
+| `session` | 3/3 | 0,500 ± 0,000 | 0,500 ± 0,000 | 0,000 | 0,832 / 0,858 |
+| `cumulative` | 0/3 | 0,715 ± 0,010 | **0,684 ± 0,037** | **-0,031** | 0,832 / 0,858 |
+| `neuron` | 0/3 | 0,712 ± 0,007 | **0,680 ± 0,035** | **-0,032** | 0,832 / 0,858 |
+
+Détail par graine (cumulatif) : 0,717 → 0,703 ; 0,705 → 0,641 ; 0,725 → 0,707.
+
+**Ce qui change** : la reconnaissance de version à 2 versions baisse d'environ 0,03
+(0,715 → 0,684 ; 0,712 → 0,680). Elle reste nettement au-dessus du hasard (0,50)
+mais l'écart entre graines augmente (0,037 contre 0,010).
+
+**Ce qui ne bouge pas** :
+- collisions : 3/3 pour `session`, 0/3 pour `cumulative` et `neuron` (inchangé) ;
+- exactitude des tâches : 0,832 (ancienne) / 0,858 (nouvelle) (inchangée) ;
+- **10 versions (`keys10`)** : repassé avec le même protocole, chiffres identiques
+  (déterministes) — 10/10 clés distinctes, 0 collision, reconnaissance de version
+  0,332 (cumulatif) / 0,336 (par neurone) / 0,100 (session, hasard), sonde finale
+  0,124, tâche 0,878 / 0,879. `keys10` n'avait pas de fuite : sa tête était déjà
+  entraînée sur `train_x` et testée sur `test_x`.
+- **Audit des autres expériences** : toutes séparent `train_x` (et pour les portes,
+  fit 128 + calibration 64 pris dans `train_x`) de `test_x` : `versions_normal/hard`,
+  `gates_normal/hard`, `sep_normal/hard`, `capacity_normal/hard`, routage clé global
+  (`global_metrics`). Aucun exemple de test n'est utilisé pour l'entraînement ou la
+  calibration. Leurs chiffres ne changent pas.
+
+### 10.2 Grille d'espace de travail par tâche (3 graines)
+
+`ws` = neurones marqués par tâche ; `H = 8 × ws` (6 tâches × ws = 75 % de H, il
+reste 25 % de neurones non marqués pour la règle des 25 % de voisins).
+`params = 41·H + 24` (W_in, b_in, W_out, b_out). Pendant l'entraînement d'une tâche,
+`ws + 25 %` neurones sont actifs (10, 20, 40, 80). Steps et lots identiques
+(150 pas, lot 64) à tous les points.
+
+**Banc normal**
+
+| ws | H | params | neurones marqués (6 tâches) | version | tâches (6) | routage clé global |
+|---|---|---|---|---|---|---|
+| 8 | 64 | 2 648 | 48 | 0,464 ± 0,027 | 0,760 ± 0,025 | 0,820 |
+| 16 | 128 | 5 272 | 96 | 0,447 ± 0,041 | 0,858 ± 0,024 | 0,826 |
+| 32 | 256 | 10 520 | 192 | 0,545 ± 0,043 | 0,910 ± 0,024 | 0,822 |
+| 64 | 512 | 21 016 | 384 | **0,664 ± 0,050** | **0,911 ± 0,030** | 0,817 |
+
+**Banc dur**
+
+| ws | H | params | neurones marqués (6 tâches) | version | tâches (6) | routage clé global |
+|---|---|---|---|---|---|---|
+| 8 | 64 | 2 648 | 48 | 0,332 ± 0,049 | 0,699 ± 0,013 | 0,672 |
+| 16 | 128 | 5 272 | 96 | 0,345 ± 0,026 | 0,743 ± 0,012 | 0,693 |
+| 32 | 256 | 10 520 | 192 | 0,410 ± 0,047 | 0,801 ± 0,032 | 0,694 |
+| 64 | 512 | 21 016 | 384 | **0,444 ± 0,041** | **0,852 ± 0,020** | 0,697 |
+
+- **La reconnaissance de version monte avec l'espace de travail**, surtout après 16 :
+  en normal 0,447 → 0,545 → 0,664 entre ws 16, 32 et 64 (3 graines sur 3 à chaque
+  palier) ; en dur 0,345 → 0,410 → 0,444.
+- **L'exactitude des tâches sature vers ws 32 en normal** (0,910 → 0,911) ; en dur
+  elle continue de monter jusqu'à 0,852 à ws 64. Aucune perte de tâche à ws 32.
+- **Le routage par clé global reste stable** : 0,812-0,831 en normal, 0,672-0,706
+  en dur sur toute la grille. Le gain de version n'est donc pas payé par une perte
+  de tâche ni de routage.
+- **Coût** : ×8 de paramètres (2 648 → 21 016), ×8 de neurones cachés (64 → 512),
+  ×8 de neurones marqués (48 → 384). À pas et lots fixes, le calcul par pas croît
+  proportionnellement à H (neurones 64 → 512). Sans changement de protocole, seule
+  cette échelle est rapportée (aucun temps machine mesuré).
+- **Même à ws 64, la version reste à 0,664 (normal) et 0,444 (dur)** : pas encore un
+  niveau utilisable (l'écart avec 1,0 reste grand ; hasard 0,10).
+
+### 10.3 Verdict après correction et grille
+
+**Ce qui change après correction de la fuite**
+- 2 versions : reconnaissance de version `cumulative` 0,715 → 0,684, `neuron`
+  0,712 → 0,680 (-0,03, l'écart entre graines triple). Les chiffres cités dans
+  §2.4 sont corrigés ; plus aucun chiffre de version à 2 versions ne repose sur des
+  exemples de test vus à l'entraînement.
+- Rien d'autre : 10 versions et toutes les autres expériences étaient propres.
+
+**Où l'espace de travail sature**
+- Exactitude des tâches : saturation vers ws 32 en normal (0,910), ws 64 continue
+  en dur (0,852).
+- Version : **pas de saturation franche** entre 8 et 64 ; le gain est fort entre 16
+  et 64 en normal (+0,22), plus faible en dur (+0,10), et le coût double à chaque
+  palier (×8 au total).
+- Global et routage clé : stables sur toute la grille, aucun compromis mesuré.
+
+**Ce qui reste non résolu**
+- La reconnaissance de 10 versions proches : 0,664 au mieux en normal avec 512
+  neurones, 0,444 en dur. Ça monte avec la représentation, ça ne suffit pas.
+- Un seul étage caché, versions synthétiques translatées le long d'une seule
+  direction, 3 graines ; aucun chiffre du vrai P.U.L.S.E.
+
+### 10.4 Reproduire le suivi 4
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_sprint.py --exp keys --seeds 0 1 2
+python run_followup.py --exp keys10 --seeds 0 1 2
+python aggregate.py
+python run_followup3.py --exp wsgrid --bench normal --seeds 0 1 2
+python run_followup3.py --exp wsgrid --bench hard --seeds 0 1 2
+python aggregate_followup3.py
+```

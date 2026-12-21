@@ -9,7 +9,7 @@ from bench import build_hard_tasks, build_tasks
 from run_sprint import train_all
 from versions_lib import collect_snapshots, make_versions
 from layer_sep import (collect_sep, eval_gates, mlp_version_acc, global_metrics,
-                       train_all_h)
+                       train_all_h, model_params)
 
 
 def _tasks(bench, seed):
@@ -79,6 +79,31 @@ def exp_capacity(seeds, bench):
     return out
 
 
+def exp_wsgrid(seeds, bench):
+    """Workspace per task grid 8/16/32/64; H = 8 * workspace so 6 tasks x ws = 75 % of H
+    and 25 % of unmarked neurons remain for the 25 % neighbour rule."""
+    out = {}
+    grid = [(64, 8), (128, 16), (256, 32), (512, 64)]
+    for seed in seeds:
+        tasks = _tasks(bench, seed)
+        versions = make_versions(tasks, seed, bench=bench)
+        res = {}
+        for h, ws in grid:
+            model = train_all_h(tasks, "align_act", seed, h=h, workspace=ws)
+            snaps = collect_sep(model, versions, seed, mode="base")
+            va = mlp_version_acc(snaps, seed)
+            gm = global_metrics(model, tasks, seed)
+            key = f"ws{ws}"
+            res[key] = dict(h=h, ws=ws, params=model_params(h),
+                            active_core=6 * ws,
+                            version_acc=va, **gm)
+            print(f"[wsgrid:{bench}] seed={seed} ws={ws} h={h} params={model_params(h)} "
+                  f"ver={va:.3f} task_acc={gm['task_acc_mean']:.3f} "
+                  f"key_global={gm['key_global']:.3f}")
+        out[str(seed)] = res
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp", default="all")
@@ -92,6 +117,7 @@ def main():
         "gates": exp_gates,
         "sep": exp_sep,
         "capacity": exp_capacity,
+        "wsgrid": exp_wsgrid,
     }
     names = list(exps) if args.exp == "all" else [args.exp]
     for name in names:
