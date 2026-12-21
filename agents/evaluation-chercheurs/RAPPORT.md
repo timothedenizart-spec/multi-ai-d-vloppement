@@ -3,7 +3,7 @@
 - Date : 21 décembre 2026.
 - Branche : `freebuff/evaluation-chercheurs` (créée depuis `freebuff/assemblage-v7-propre`, `0b6a833`).
 - Dossier : `agents/evaluation-chercheurs/`.
-- Statut : **grille prête ; §8 sprint reconnaissance ; §9 veille couches expérimentales (1re proposition) ; 2e proposition en attente**.
+- Statut : **grille prête ; §8 sprint reconnaissance ; §9 veille couches expérimentales (1re proposition) ; §10 veille couches de raisonnement (2e proposition) ; classement global et tests prioritaires au §10.4**.
 - Aucun entraînement ni calcul lourd lancé pour ce rapport ; la tranche lourde en cours sur le PC n'a pas été touchée.
 
 Ce rapport fixe la grille, les chiffres de référence et le protocole minimal de test.
@@ -346,14 +346,15 @@ connus) ont été recoupés avec les RAPPORT ci-dessus ; l'écart 14,2 M / 15,66
 
 ## 7. Statut
 
-- Grille : **prête** ; évaluation du sprint reconnaissance : **§8** ; veille couches expérimentales : **§9**.
-- Propositions des deux chercheurs : **1 reçue et notée (§9)** ; 1 en attente.
-- Calculs lancés : **aucun calcul lourd** ; seuls des recalculs statistiques sur JSON (sans torch, 1 thread)
-  ont été exécutés pour les §8 et §9. Tranche lourde en cours non touchée ; aucune branche d'un autre agent modifiée.
+- Grille : **prête** ; évaluation du sprint reconnaissance : **§8** ; veille couches expérimentales : **§9** ; veille couches de raisonnement : **§10**.
+- Propositions des deux chercheurs : **2 reçues et notées (§9 et §10)** ; classement global et tests prioritaires : **§10.4**.
+- Calculs lancés : **aucun calcul lourd** pour ce rapport ; seuls des recalculs statistiques sur JSON et
+  la lecture des journaux locaux (sans torch, 1 thread) ont été exécutés pour les §8 à §10. Tranche
+  lourde en cours non touchée ; aucune branche d'un autre agent modifiée.
 - Commit : seul `agents/evaluation-chercheurs/RAPPORT.md` est modifié ; aucun poids, aucun `__pycache__`.
-- J'attends les propositions des chercheurs. Pour chacune : notation avec la grille, ce qui tient et
-  ce qui ne tient pas, classement `G/C`, et au maximum 2 ou 3 recommandations de test avec la
-  commande exacte.
+- Les deux propositions sont évaluées. Pour chacune : notation avec la grille, ce qui tient et ce qui
+  ne tient pas, classement, et au maximum 2 ou 3 recommandations de test avec la commande exacte.
+  Aucune intégration n'est autorisée : les trois tests restants sont des tests de clarification.
 
 ---
 
@@ -868,3 +869,343 @@ chiffre 0,997/0,759 ; le nom FAAST comme preuve (c'est ridge + ReLU aléatoires)
 - Références externes : celles du RAPPORT évalué (§3, §4, §5, §6, §8) ; non rouvertes ici. Les
   liens et le statut du code (officiel / absent) y sont détaillés ; ils ne remplacent pas les
   mesures internes ci-dessus.
+
+---
+
+## 10. Évaluation — veille « couches de raisonnement » (`freebuff/veille-couches-raisonnement` @ `744d980`)
+
+### 10.0 Périmètre et méthode
+
+- Objet : commit `744d980`, dossier `agents/veille-couches-raisonnement/` : `RAPPORT.md`
+  (421 lignes), `src/proto_attn.py`, `src/proto_distill.py`, `src/couts.py`, `src/profile_temps.py`,
+  `src/aggregate_proto.py`, `mesures/couts.json`, `profile_temps.json`,
+  `proto_attn_attn_s{0,1}.json`, `proto_attn_loopmem_s0.json`, `proto_distill_s0.json`,
+  `synthese_proto_attn.json`, `synthese_proto_loopmem.json`. Worktree propre à `744d980` ;
+  aucune branche d'un autre agent modifiée.
+- Recalcul apparié sur les JSON avec scipy 1.18.1 (t bilatéral, ddof = n−1), 1 thread, sans torch ;
+  aucun réentraînement, aucun calcul lourd. Les contrôles sont les JSON commités
+  `sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s{0,1,2}.json` ; les journaux locaux
+  `sprint-ponts/.../work/logs/` (non versionnés) servent uniquement à vérifier les premières pertes
+  et les pertes finales.
+- Références externes : celles du RAPPORT évalué (§8) ; non rouvertes ici. Les chiffres internes
+  sont vérifiés dans le code et les JSON.
+- **Aucune fuite train/test ni causalité cassée n'est trouvée dans les trois prototypes** : le
+  masque d'attention est causal (`tril`, `proto_attn.py` 98–101), l'entraînement utilise seulement
+  `data.train_ids` (`tokenizer.py` 485–497), et les bancs propres sont évalués séparément. En
+  revanche, sept annonces chiffrées ou étiquetages sont faux ou imprécis (§10.1 D).
+
+### 10.1 Vérification chiffrée (découpage, contrôle, causalité, coûts, MACs)
+
+**A. Découpage, contrôle et validité**
+
+| Point | Vérification (code + JSON) | Verdict |
+|---|---|---|
+| Découpage entraînement/test | 400 pas, lots 2801..3200, `token_batch(data, 8, 128, 2800+step, seed=seed)` ; `token_batch` lit `data.train_ids` / `train_lens` uniquement (`vendor/socle_e1/pulse/tokenizer.py` 474–497). Évaluation sur `work/clean/test_large_v3_clean.csv` (116 phrases, 4 207 jetons) et `test_ext_v6_clean.csv` (232 phrases, 10 818 jetons) et `val_sub256` (256 fenêtres). Aucun jeton de test dans les lots | **propre** |
+| Contrôle apparié | `arm_base384_s{0,1,2}.json` : même `base_s{seed}.pt` (2 800 pas), même protocole (pont 384 seul, 400 pas, lots 2801..3200, lr 3e-3, AdamW wd 0,01, clip 1,0, 1 thread), mêmes bancs. Valeurs contrôle retrouvées : s0 1,8960998799 / 2,0544981849 / 1,9268931842 ; s1 1,8998236086 / 2,0573755896 / 1,9284670838 | **valide** |
+| Init du pont | Dans le contrôle, `build_model(cfg)` appelle `torch.manual_seed(cfg.seed)` (`pulse/langue.py` 161–163), puis `PulseSprint` construit `DenseBridgeMLP`. Dans `PulseAttn`, le MLP est construit avant `torch.manual_seed(seed*7919+13)` réservé à l'attention (`proto_attn.py` 119–125) : même chemin RNG, même init MLP. Première perte contrôle s0 **3,5885513** (log local non versionné), attention s0 **3,5890596** (+0,000508, cohérent avec une porte d'attention à 0,1) ; s1 contrôle **3,6542630**, attention **3,6548374** (+0,000574) | **identique à la porte près** |
+| Distillation | Enseignant = `sprint_base384_s0.pt` (contrôle s0, même init, mêmes 400 lots) ; élève = pont neuf, même init que le contrôle. Première perte totale 3,6297345 = CE ≈ 3,5885 + KL 0,0412 ; le gradient KL est bien actif (`if not kl.requires_grad: raise`, `proto_distill.py` 110–112). 1 graine | **contrôle valide ; test born-again seulement** |
+| 2e passe DeltaNet | `DeltaNetMemory.forward` crée un état `zeros` à chaque appel (`vendor/socle_e1/pulse/memory.py` 70) : la 2e passe est une passe fraîche, pas un état persistant caché. Causalité OK | **proxy valide, pas la boucle entraînée** |
+| Porte à 0 / causalité | Attention : masque causal et RoPE vérifiés dans le code ; mais porte initialisée à **0,1** (pas 0), aucun test unitaire de perturbation future dans le dossier. Loopmem : porte 0,1. MoE/SDM : non implémentés | **B = WARN** (pas de PASS bit-exact) |
+
+**B. Résultats recalculés**
+
+| Bras | n | Δ clean_large (moyenne ; graines gagnantes ; SE ; p) | Δ clean_ext (moyenne ; gagnantes ; SE ; p) | Δ val_sub256 (moyenne ; gagnantes ; SE ; p) | Entraînement vs contrôle | Total ; RSS |
+|---|---:|---|---|---|---|---|
+| Attention causale | 2 | **+0,000755** ; 0/2 ; SE 0,000421 ; p = 0,324 | **−0,000238** ; 1/2 ; SE 0,000290 ; p = 0,563 | **−0,000565** ; 2/2 ; SE 0,000119 ; p = 0,132 | 270,608 s contre 271,485 s (×0,997) | 147,002 + 149,525 s ; 0,591–0,592 GiB |
+| 2e passe DeltaNet | 1 | **−0,000083** | **−0,000142** | **+0,000008** | 223,083 s contre 146,856 s (**+51,9 %**, ×1,519) | 239,485 s ; 0,601 GiB |
+| Distillation born-again | 1 | **+0,000225** | **+0,000084** | **−0,000314** | 218,445 s contre 146,856 s (**+48,7 %**, ×1,487) | 231,529 s ; 0,607 GiB |
+
+- Attention, deltas par graine (recalculés depuis les JSON) : clean_large s0 **+0,0003343**, s1
+  **+0,0011764** ; clean_ext s0 **−0,0005284**, s1 **+0,0000521** ; val s0 **−0,0006843**, s1
+  **−0,0004457**. Tous les chiffres du RAPPORT §4.1 sont retrouvés.
+- Portes après 400 pas : attention |g| moyen 0,0551 (s0) et 0,0502 (s1), init 0,1 ; loopmem |g|
+  moyen 0,01914, init 0,1 → l'optimiseur réduit la contribution de la greffe. Chiffres vérifiés.
+- Loopmem et distillation : les deltas du RAPPORT §4.2–4.3 sont retrouvés au chiffre près ; le CE
+  final de l'élève est 3,459422 (`proto_distill_s0.json`).
+- Puissance : le contrôle sur 3 graines a un écart-type inter-graines de **0,004215** (clean_large),
+  **0,005577** (clean_ext) et **0,002482** (val_sub256) ; l'écart seeds 0–1 est 0,003725 / 0,002877 /
+  0,001574. Le RAPPORT écrit « ±0,002–0,003 » : c'est optimiste d'un facteur ~2 sur clean_ext. Avec
+  n = 2 (attention) et n = 1 (loopmem, distillation), les p avec df = 1 sont descriptifs et ne
+  prouvent rien ; tous les deltas mesurés (< 0,001 bpc) sont 3 à 6 fois sous l'écart-type du
+  contrôle. « Nul » signifie ici **non détecté**, pas « prouvé nul ». L'auteur l'écrit lui-même
+  (§4.4) : c'est correct.
+
+**C. Coûts, paramètres et MACs**
+
+| Annonce | Recalcul | Statut |
+|---|---|---|
+| Socle 605 538 p ; adaptateur 469 722 p = 77,57 % ; pont 384 = 37 440 p ; v7 = 642 978 p | Identique dans `couts.json` et les JSON d'armes ; part adaptateur MACs 77,74 % | **tient** |
+| Attention +9 312 p, total 652 290 p | 3×48×48 (6 912) + 48×48 (2 304) + biais sortie 48 + porte 48 = **9 312** ; 605 538 + 37 440 + 9 312 = **652 290** | **tient** |
+| Attention +21 552 MACs/jeton = +3,4 % de v7 | 6 912 + 12 288 (QK/AV à L=128) + 2 304 + 48 = **21 552** ; v7 = 597 955,5 + 36 864 = **634 819,5** ; 21 552/634 819,5 = **+3,395 %** (×1,034) ; +3,604 % sur le socle | **tient** |
+| Attention : +8,6 ms et ×1,13 sur le forward | `profile_temps.json` : full_v7 **171,510 ms**, full_v7_attn **193,476 ms** → **×1,128** et **+21,966 ms**. Les 8,622 ms sont le coût isolé de `attn_bridge` (`stage_ms`), pas le surcoût du forward complet | **×1,13 tient ; « +8,6 ms » est faux comme surcoût complet** |
+| Loopmem : forward ×1,46 « 2e passe DeltaNet après le pont » | `profile_temps.py` 108–117 : `full_v7_loop_mem2` fait `base.memory(h)` **deux fois avant le MLP** (donc DeltaNet + n-gramme), alors que `proto_attn.py` 145 fait `memory.delta(h)` **après le MLP**. 251,158/171,510 = ×1,464 : le chiffre est juste pour le profil, mais ce n'est pas le bras testé ni « après le pont ». Le coût forward du vrai `loopmem` n'est pas isolé. Le +51,9 % d'entraînement, lui, est mesuré sur le vrai bras | **chiffre mal étiqueté** |
+| Loopmem +48 p, total 643 026 p ; gate 0,01914 | 48 p ; total vérifié ; 223,083 s / 146,856 s = ×1,519 | **tient** |
+| Distillation : 0 p inférence, +1 forward enseignant, +49 % entraînement | 642 978 p ; 218,445/146,856 = ×1,487 (+48,7 %) ; KL finale 0,001734 ; premier total 3,6297 = CE 3,5885 + KL 0,0412 | **tient** |
+| MoE : +56 836 p (94 276 p), +57 k, total 699 814 p (+8,8 %) | 5 × 18 816 + routeur 196 = **94 276** p ; 94 276 − 37 440 = **56 836** ; 56 836/642 978 = **+8,84 %** ; 642 978 + 56 836 = **699 814** p. Mais 18 816 = `97h + 192` inclut LayerNorm 96 + porte 48 **par expert** ; avec 5 MLP simples (97h + 48 = 18 672) + une LN 96 + une porte 48 + routeur 196 = **93 700 p** (delta 56 260, total 699 238). L'écart de 576 p vient de la structure ; `sum(p.numel())` obligatoire à l'implémentation | **ordre de grandeur OK ; comptage à fixer** |
+| MoE top-1 : FLOPs constants, +196 MACs/jeton | experts partagé + top-1 = 2 × 18 432 = 36 864 MACs = pont dense ; routeur 48×4 = **192** MACs (196 p avec biais) ; total 37 056, soit +192 MACs/jeton = **+0,03 %** de v7 | **tient** |
+| MoE top-2 : +18 432 MACs (+2,9 %), **+131 k params (+20 %)** | +18 432 MACs = +2,9 % de v7 : **tient**. Avec E = 4, top-2 ne change **aucun** paramètre (seuls les MACs changent) ; +131 k correspond à **E = 8** (8×18 816 + partagé + routeur). L'annonce top-2 est fausse pour E = 4 | **MACs OK ; +131 k p faux** |
+| SDM/PKM : état 49 152 valeurs (×85,3), 0,19 Mo, ~+8 900 p, ~9–10 k MACs | 4×1 024×12 = **49 152** valeurs = 196 608 o = 0,1875 Mio fp32 ; 49 152/576 = **85,33** ; params 1 536 + 2 304 + 2 304 + 392 + 2 352 + 48 = **8 936** p (+1,39 % de 642 978) ; MACs 1 536 (scores) + 384 (lecture/écriture) + 4 608 (q/v) + 2 304 (sortie) + 392 (α/β) + 48 (porte) = **9 272** (+1,46 % de v7) ; ×2 pour le backward non compté ; wall ×1,05–1,2 **estimé**, non mesuré | **arithmétique OK ; temps non mesuré** |
+| Distillation : CE finale contrôle 3,4597 | Le log local du contrôle s0 donne **3,459428** ; l'élève 3,459422. Le 3,4597 du RAPPORT §4.3 est une coquille (aucune source ne le donne) | **coquille** |
+| Temps d'entraînement attention « identique » 270,6 vs 271,5 s | Sommes exactes : 134,069 + 136,539 = 270,608 s ; 146,856 + 124,629 = 271,485 s. Mais le contrôle varie de 118,309 (s2) à 146,856 s (s0), soit +24 % selon la charge machine : l'égalité des sommes n'est pas une preuve d'absence de surcoût ; le ×1,13 du forward est la mesure fiable | **arithmétique OK ; conclusion fragile** |
+
+**D. Erreurs, faux chiffres et étiquetages à corriger**
+
+1. **« E1 : 0/200 suites exactes »** : faux. E1 est la tâche de copie (longueur fixe 33,
+   tête de copie) ; sans mécanisme dédié elle plafonne à **0,833** de génération libre, et avec la
+   tête de copie positionnelle elle atteint **1,000** (`socle-e1` @ `5278dd3`, `RAPPORT.md` 38–39,
+   `docs/RESULTS.md`). Le **0/200** appartient au banc de suites exactes de 4 jetons BPE
+   (E14–E18 : 200 segments de validation, continuation exacte de 4 jetons) ; le top-1 position 1 de
+   2,5–6,0 % et les 0/200 sont dans `docs/LANGUE14.md` à `LANGUE18.md`. La faiblesse de contenu est
+   réelle, mais la cible et le futur « banc identique à E1 » sont mal nommés : le banc sensible est
+   celui des 200 segments de E14–E18, pas E1.
+2. **« +8,6 ms » pour l'attention** : c'est le coût isolé du module ; le forward complet augmente
+   de **+21,966 ms** (×1,128). Le ×1,13 est correct, le +8,6 ms ne l'est pas comme surcoût total.
+3. **Loopmem « 2e passe DeltaNet après le pont = ×1,46 »** : le profil mesure **deux passes de
+   `base.memory` complètes avant le MLP** (DeltaNet + n-gramme), pas la 2e passe DeltaNet après le
+   pont. Le bras testé ajoute `memory.delta` après le MLP ; son coût forward propre n'a pas été
+   mesuré. Seul le +51,9 % d'entraînement est mesuré sur le bras réel.
+4. **« première perte sans attention identique au contrôle commité (3,588551) »** : la valeur est
+   exacte dans le log local `work/logs/sprint_base384_s0.jsonl` (3,5885513) mais **absente des JSON
+   commités** (`arm_base384_s0.json` n'a pas de `first_step_loss`). À dire : « log local non
+   versionné », pas « contrôle commité ».
+5. **MoE top-2 : +131 k p** : faux pour E = 4 ; top-2 ne change pas les paramètres. +131 k
+   correspond à E = 8. Le total 94 276 p suppose une LayerNorm et une porte par expert ; compter
+   exactement à l'implémentation.
+6. **CE contrôle 3,4597** : le log local donne 3,459428 ; coquille sans impact sur le résultat.
+7. **« bruit inter-graines ±0,002–0,003 »** : les écarts-types 3 graines du contrôle sont
+   0,00248 (val), 0,00422 (clean_large), 0,00558 (clean_ext). Corriger à ±0,0025–0,0056 ; cela ne
+   change pas la conclusion (deltas < 0,001 non interprétables), mais évite de sous-estimer le bruit.
+
+### 10.2 Notation des cinq propositions avec la grille
+
+| # | Proposition | G | C | M | F | B | I | R | S | Manque | P = G/C | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Pont d'attention causale multi-tête | 2 | 2 | 1 | 2 | WARN | 2 | 4 | 2 | Partiel | 1,0 | **Rejeter en l'état** ; test de clarification n°3 sur le bon banc |
+| 2 | Sparse Delta Memory / PKM | 2 | 2 | 1 | 2 | WARN | 4 | 4 | 2 | Insuffisant | 1,0 | **Rejeter en l'état** ; pas de code CPU, pas de calcul PULSE |
+| 3 | Boucle du mixer + profondeur adaptative | 2 | 3 | 1 | 2 | WARN | 4 | 4 | 2 | Partiel | 0,67 | **Rejeter en l'état** ; proxy nul, coût ×1,5, adaptatif non testé |
+| 4 | MoE fin sur le pont | 2 | 2 | 1 | 1 | WARN | 3 | 4 | 2 | Partiel | 1,0 | **Rejeter en l'état** ; test de clarification n°1 |
+| 5 | Auto-distillation progressive / EMA | 2 | 1 inf. / 3 entr. | 1 | 2 | WARN | 2 | 4 | 2 | Partiel | 2,0 inf. / 0,67 entr. | **Rejeter en l'état** ; born-again nul, progressif/EMA non testé |
+
+Notes communes : G = 2 partout car aucun gain cible mesuré sur PULSE (au mieux un proxy, souvent nul) ;
+C = 2 pour l'attention (forward ×1,13 mesuré ; pas de médiane 3 lots), pour SDM (wall ×1,05–1,2
+estimé) et pour MoE (+192 MACs top-1 mais dispatch ×1,05–1,2 estimé) ; C = 3 pour la boucle
+(entraînement ×1,519 mesuré) ; C = 1 à l'inférence pour la distillation mais 3 à l'entraînement
+(×1,487 mesuré). M = 1 partout (poids et état négligeables ; RSS mesuré seulement pour les trois
+prototypes, 0,59–0,61 GiB). F = 2 pour un test complet 2–12 h (attention conjointe 3 graines ≈
+4,3 h ; SDM et boucle ; distillation progressive/EMA), F = 1 pour le test court MoE 3 graines
+< 20 min. S = 2 (arXiv + code officiel ; les références externes ne sont pas rouvertes ici).
+**Aucune des cinq ne passe les portes dures comme couche à intégrer** : G ≤ 2 sans mesure cible,
+R = 4 partout, et SDM a Manque Insuffisant. Ce sont des tests de clarification, pas des feux verts.
+
+**Bilan en une phrase** : aucune des cinq n'est invalide par une fuite ou une non-causalité ; P1
+(attention) est **fragile** (nul non concluant, justification E1 fausse), P4 (MoE) est **fragile
+mais testable** (non testé, arithmétique top-2 fausse), P2 (SDM) est **incomplète** (pas de code
+CPU, pas de mesure), P3 (boucle) et P5 (distillation) sont **rejetées en l'état** (proxy nul, coût,
+version réelle non testée). Les seules annonces **invalides** sont les sept points du §10.1 D.
+
+**P1 — Pont d'attention causale multi-tête (9 312 p).**
+
+- **Tient** : arithmétique des paramètres et des MACs (21 552 MACs, +3,4 % de v7) ; masque causal
+  et RoPE dans le code ; protocole et contrôle appariés valides ; aucune fuite test ; vitesse
+  forward ×1,128 mesurée ; les six valeurs par graine et les agrégats du RAPPORT sont exacts ;
+  l'auteur reconnaît n = 2 et « rien n'est prouvé ».
+- **Ne tient pas** : aucun gain sur le critère principal (clean_ext −0,000238, p = 0,56, 1/2),
+  dégradation sur clean_large (+0,000755, 0/2), val −0,000565 (2/2, p = 0,13) : les trois
+  directions se contredisent et tout est sous le bruit du contrôle. p avec df = 1 non
+  interprétable. Porte initialisée à 0,1 (pas de bit-exact), pas de test de causalité exécuté.
+  La justification « E1 : 0/200 » est fausse (§10.1 D1), la cible de copie doit être le banc
+  4 jetons E14–E18 ou un banc neuf. Le +8,6 ms est faux comme surcoût complet. Le test court
+  (2 graines, 400 pas gelés) ne teste ni la copie ni l'apprentissage conjoint : il ne condamne
+  pas l'idée, mais il ne la soutient pas non plus.
+- **Sur PULSE** : le seul test sensible est conjoint, avec le bon banc : 3 graines × ≥ 4 000 pas
+  × 0,5755 s/pas × 1,13 ≈ **2,2 h par bras** ; deux bras ≈ **4,3 h** (hors évals). C'est un
+  investissement lourd pour G = 2 sans aucun signal BPC ; à ne faire que si un objectif copie/
+  rappel est explicitement prioritaire. Coût : voir §10.4.
+
+**P2 — Sparse Delta Memory / PKM (état 49 152, ~8 936 p).**
+
+- **Tient** : le diagnostic de la mémoire (576 valeurs) et le calcul d'état (49 152, ×85,3,
+  0,19 Mo fp32) ; les paramètres ~8 936 et les MACs ~9 272 (+1,46 % de v7) sont cohérents ;
+  les risques sont honnêtement listés (avantage long contexte hors 128, code CUDA-only, licence
+  CC-BY-NC 4.0, cases mortes, effets mixtes publiés).
+- **Ne tient pas** : ce n'est **pas testable en l'état** sur ce PC (pas de code CPU, pas de JSON,
+  pas de porte 0, pas de test causal, pas de temps mesuré) ; le ×1,05–1,2 est une estimation ;
+  le test PULSE proposé à 2 graines × 400 pas coûte en réalité ~5,5–6,5 min avec le surcoût
+  d'adressage (les contrôles seuls prennent déjà 4,5 min d'entraînement pour 2 graines, 5,3 min
+  avec leurs évals), donc dépasse 5 min et reste très sous-puissant ; le protocole gelé 400 pas est structurellement inadapté (les clés
+  n'ont pas le temps de se répartir, l'auteur le reconnaît). « ×1,01–1,02 » en FLOPs est juste,
+  mais le coût réel CPU de `topk`/`gather`/`scatter` sur 1 024 cases n'est pas mesuré.
+- **Ce qu'il faudrait / coût** : voir §10.3 (implémentation CPU + test synthétique, puis test
+  PULSE) ; aucun calcul PULSE n'est justifié avant un test synthétique positif.
+
+**P3 — Boucle du mixer + profondeur adaptative.**
+
+- **Tient** : DeltaNet réinitialise son état à chaque appel, donc la 2e passe est une vraie passe
+  fraîche ; +48 p ; entraînement mesuré ×1,519 (+51,9 %) ; porte apprise 0,019 ; l'auteur écrit
+  lui-même que le test ne valide pas la version entraînée avec porte d'arrêt et supervision.
+- **Ne tient pas** : le bras testé n'est **pas** la proposition (pas de bloc partagé entraîné, pas
+  de `step_emb`, pas de porte d'arrêt, pas de supervision profonde, pas de BPTT) ; c'est un proxy
+  à 1 graine, effet nul (|Δ| ≤ 0,00015) ; le ×1,46 du profil est mal étiqueté et porte sur un
+  graphe différent (§10.1 D3) ; l'optimiseur réduit la porte à 0,019 ; l'échec du raffineur de
+  profondeur E1/E4 (+1,6 point pour une cible de +5, boucle retirée) reste un antécédent proche ;
+  le coût mural ×1,5 même avec un seul passage DeltaNet gelé rend la boucle coûteuse avant même
+  l'optimisation chunkwise.
+- **Sur PULSE** : un test réel exige un bloc partagé entraîné, 3 graines, ≥ 4 000 pas, BPTT
+  complet : 3 × 4 000 × 0,5755 × ~1,5 ≈ **2,9 h par bras** (hors contrôle), soit ~5,8 h pour
+  deux bras ; à ne pas lancer avant d'avoir chunké DeltaNet et montré un gain sur un proxy plus
+  fidèle. Rejet en l'état.
+
+**P4 — MoE fin sur le pont (94 276 p revendiqués, ~93 700–94 276 p selon structure).**
+
+- **Tient** : top-1 à FLOPs quasi constants (36 864 + 192 MACs, +0,03 % de v7) ; +18 432 MACs
+  (+2,9 %) pour top-2 ; paramètres +8,8 % (56 836 p sur 642 978, total 699 814 p) ; insertion
+  simple à la place de `self.mlp` ; perte d'équilibrage λ_lb = 0,01 ; risque de routage et
+  d'échelle à 600 k correctement signalé ; c'est la proposition la plus simple à tester.
+- **Ne tient pas** : aucun code ni JSON ; `+131 k p` en top-2 est faux pour E = 4 (§10.1 C) ;
+  le comptage 94 276 p suppose LN + porte par expert ; pas de porte 0 ni de test causal ;
+  le test proposé à 2 graines × 400 pas est ~5–6,5 min avec le dispatch (pas garanti ≤ 5 min) et
+  n = 2 ne peut rien conclure ; 400 pas gelés laissent peu de temps au routeur pour se spécialiser ;
+  AXONE a déjà montré qu'un pont épars coûteux ne bat pas un MLP dense 384 (ici le MoE est bien
+  plus petit, mais le risque de coût de dispatch est réel).
+- **Ce qu'il faudrait / coût** : voir §10.3 ; c'est le test de clarification n°1.
+
+**P5 — Auto-distillation progressive / EMA.**
+
+- **Tient** : zéro paramètre et zéro coût à l'inférence ; enseignant = contrôle s0, élève de même
+  init ; gradient KL actif et vérifié dans le code ; +48,7 % d'entraînement mesuré ; résultat
+  born-again nul sur les bancs propres (clean_large +0,000225, clean_ext +0,000084,
+  val −0,000314) ; correction du bug `no_grad` documentée.
+- **Ne tient pas** : seul le born-again 400 pas a été testé, à 1 graine ; ce n'est ni le
+  progressif ni l'EMA de la proposition ; l'enseignant est un pont de même taille entraîné sur
+  les **mêmes 400 lots** que l'élève, donc très corrélé ; aucun test long ; la variante EMA
+  exige un run dédié 2 × 4 000 pas, 3 graines, que le RAPPORT renvoie après le run lourd ;
+  G = 2 sans cible PULSE. Le zéro coût d'inférence ne compense pas +49 % d'entraînement sans gain.
+- **Sur PULSE** : test EMA 3 graines × 4 000 pas × 0,5755 × ~1,35 ≈ **2,6 h par bras** ;
+  progressif 2 passes ≈ **3,8 h par bras** ; à rouvrir seulement si un budget long existe et que
+  le run 100 M jetons montre une limite de signal. Rejet en l'état.
+
+### 10.3 Ce qu'il faudrait pour tester les deux non testées (coût projeté sur le socle v6)
+
+Base de projection : 1 thread, 0,5755 s/pas pour le modèle complet (`systeme-deux-phases` @
+`9bfb92c`), contrôle `base384` 400 pas mesuré à 146,856 / 124,629 / 118,309 s selon la graine
+(§10.1), soit ~2,0–2,5 min par graine ; évaluations et installation en plus (~8–20 s par bras).
+Les coûts sont des projections, marquées comme telles ; aucun de ces runs n'a été lancé ici.
+
+| Prop. | Étape | Ce qu'il faut / protocole exact | Coût projeté |
+|---|---|---|---|
+| **MoE pont** | Palier 0 | Écrire `MoEBridge` : expert partagé 48→192→48 + 4 experts 48→192→48, routeur `Linear(48,4)` top-1, `λ_lb = 0,01`, LN + porte 48 init 0,1 (comme `base384`), `sum(p.numel())` affiché, test porte 0 vs PULSE de base (`torch.equal`), causalité `x[t+1]` → aucun logit à `t` ne change, gradient non nul, 2 + 8 pas chronométrés ; 1 thread | ~1–2 min (hors écriture du module) |
+| **MoE pont** | Pré-filtre 3 graines | Contrôle `arm_base384_s{0,1,2}.json` ; bras `MoEBridge` vs `base384`, socle `base_s{seed}.pt` gelé, 400 pas, lots 2801..3200, batch 8, seq 128, lr 3e-3, AdamW wd 0,01, clip 1,0 ; bancs clean_large, clean_ext, val_sub256. **Seuil go pré-enregistré** : Δ clean_ext ≤ −0,001 bpc, ≥ 2/3 graines meilleures, tous les experts utilisés (pas d'effondrement du routeur) ; sinon stop | **7–10 min** (3 graines ; 2 graines ~5–6,5 min, sous-puissant) |
+| **MoE pont** | Confirmation | Si go : 10 graines × 400 pas, même protocole ; revendication seulement si Δ ≤ −0,001 bpc, ≥ 8/10 graines meilleures, cohérent sur clean_large et val_sub256 | **~23–28 min** |
+| **MoE pont** | Test complet (si confirmation) | Protocole v7 : 600 pas conjoints + 800 pas pont seul, 3 graines, 1 400 pas ; contrôle `d_mlp384` déjà mesuré avec ce protocole (`assemblage-v7-propre` @ `0b6a833`) ; multiplier par le surcoût dispatch mesuré (1,05–1,2 supposé) | **42–48 min par bras** (3 graines) ; 10 graines ≈ **2,4–2,7 h par bras** |
+| **SDM/PKM** | 0. Implémentation CPU | Écrire `SDMBridge` (4 têtes, `d_k = d_v = 12`, N = 1 024 cases, k = 4, clés-produit 2×32×6, lecture softmax, écriture delta gated, sortie + porte 48 init 0,1) ~80–120 lignes PyTorch ; test d'équivalence numérique sur N = 16 ; vérifier déterminisme 1 thread, `topk`/`gather`/`scatter`, porte 0 et causalité. Le code officiel est CUDA/Triton/Linux, licence CC-BY-NC 4.0 : inutilisable ici | Développement non budgété en calcul ; **pas de run PULSE avant ce palier** |
+| **SDM/PKM** | 1. Test synthétique de rappel | 8 paires clé→valeur dans 128 jetons, prédire la valeur quand la clé réapparaît ; comparer `DeltaNetMemory` (état 576) à `SDMBridge` (état 49 152), même `d_model = 48` ; 3 graines, 200 pas ; accuracy top-1 aux positions requête ; seuil pré-enregistré : ≥ +5 points et ≥ 2/3 graines (proposition) | **~2–3 min** (estimation de l'auteur, non mesurée) |
+| **SDM/PKM** | 2. Pré-filtre PULSE | Seulement si le synthétique est positif : `SDMBridge` résiduel après `memory` (avant le pont dense) vs `base384`, 3 graines × 400 pas, même protocole que ci-dessus ; le surcoût `topk`/`gather` CPU n'est pas mesuré (×1,05–1,2 supposé) ; 2 graines = ~5,5–6,5 min, donc **hors budget 5 min** et sous-puissant | **~7,5–9,5 min** (3 graines) |
+| **SDM/PKM** | 3. Test complet | Si go : 3 graines × 1 400 pas, protocole v7, bras SDM vs `d_mlp384` ; remplacer `memory.delta` dans le socle exigerait un réentraînement complet du socle (2 800 pas ou plus, non budgété) et n'est pas justifié à L = 128 avant un signal synthétique | **42–48 min par bras** (3 graines) ; 10 graines ≈ **2,4–2,7 h par bras** ; remplacement mémoire = non budgété |
+
+- Les deux tests à 2 graines (MoE ~5–6,5 min, SDM ~5,5–6,5 min) dépassent ou frisent les 5 min une
+  fois le dispatch/`topk` et les évaluations ajoutés ; aucun ne peut conclure avec n = 2. Le
+  protocole §3 plafonne à 60 pas ; ces runs à 400 pas sont donc des pré-filtres, pas des tests
+  complets.
+- MoE est le seul des deux à ne demander ni nouveau banc ni nouvelle donnée : même contrôle, même
+  protocole, un module à écrire. SDM demande d'abord une implémentation CPU et un test synthétique.
+
+### 10.4 Classement global des deux chercheurs réunis et tests prioritaires
+
+Tableau global (C1 = `veille-couches-plasticite` @ `6f16e59`, §9 ; C2 =
+`veille-couches-raisonnement` @ `744d980`, §10). Le classement ordonne la **valeur du prochain test**
+(réponse falsifiable sur PULSE, coût, mécanisme neuf), pas le seul ratio P : plusieurs idées à
+P = 2,0 sont déjà mesurées nulles ou sans cible.
+
+| Rang | Idée | G/C/P | Établi / manquant | Décision |
+|---:|---|---|---|---|
+| 1 | **C2-P4 MoE fin sur le pont** | 2/2/**1,0** | Non testé ; module simple, FLOPs constants, contrôle existant ; comptage à corriger | **Test de clarification n°1** — 3 graines ~7–10 min |
+| 2 | **C1-P2 PKM/MoE à la place de l'adaptateur** | 2/1/**2,0** | Hypothèse ; 77,6 % des paramètres ; test 5 min invalide ; B = FAIL en remplacement | **Test de clarification n°2** si budget 2–3 h ; contrôle dense h = 64/128 obligatoire |
+| 3 | **C2-P1 Attention causale** | 2/2/**1,0** | n = 2 nul sur BPC ; cible copie réelle mais banc E1 mal cité ; forward ×1,13 | **Test de clarification n°3** seulement sur le bon banc (E14–E18) et en conjoint (~4,3 h deux bras) |
+| 4 | **C2-P2 SDM/PKM** | 2/2/**1,0** | Non testé ; pas de code CPU ; avantage long contexte hors L = 128 | **Rejeter en l'état** ; test synthétique après implémentation CPU uniquement |
+| 5 | **C1-P1 Tête à poids rapides** | 2/1/**2,0** | 0,997 invalide (fuite) ; tâche 0,802 < Adam 0,816 ; coût faible | **Diagnostic optionnel** (10 versions propres, < 5 min) ; pas un gain d'intelligence |
+| 6 | **C1-P3 SAE TopK** | 2/1/**2,0** | Pureté p = 0,427/0,065 ; aucun gain de clé ; sous Adam | **Rejeter comme gain de reconnaissance** ; interprétabilité seulement |
+| 7 | **C2-P5 Auto-distillation** | 2/1 inf./3 entr. | Born-again n = 1 nul ; progressif/EMA non testés ; +49 % entraînement | **Rejeter en l'état** ; rouvrir avec budget long seulement |
+| 8 | **C2-P3 Boucle du mixer** | 2/3/**0,67** | Proxy n = 1 nul ; ×1,52 entraînement ; adaptatif non testé ; échec E1/E4 proche | **Rejeter en l'état** ; chunkwise DeltaNet d'abord |
+| 9 | **C1-P5 SNR + AdaLin** | 2/1/**2,0** | SNR nul sur 6 tâches ; AdaLin non testé ; pas de flux long | **Rejeter en l'état** |
+| 10 | **C1-P4 Calibration post-hoc** | 1/1/**1,0** | Aucun gain top-1 par construction ; S = 1 ; ECE/NLL non mesurés | **Rejeter comme gain** ; outil de confiance seulement |
+
+**Liste finale — 2 à 3 tests à faire en priorité (tous des tests de clarification, aucune intégration) :**
+
+1. **C2-P4 — MoE fin sur le pont (priorité 1, le moins cher).**
+   - **Protocole** : §10.3 ligne « MoE pont » ; `MoEBridge` (partagé + 4 experts 48→192→48,
+     routeur 48→4 top-1, λ_lb = 0,01, porte 48 init 0,1), comptage exact, porte 0 bit-exacte vs
+     PULSE de base, causalité, déterminisme 1 thread ; contrôle `arm_base384_s{0,1,2}.json` ;
+     socle gelé, 400 pas, lots 2801..3200, lr 3e-3, wd 0,01, clip 1,0 ; 3 graines ; bancs
+     clean_large et clean_ext et val_sub256. **Critère d'arrêt** : Δ clean_ext ≤ −0,001 bpc avec
+     ≥ 2/3 graines meilleures et experts tous utilisés ; sinon rejet du MoE pont (ou renvoi avec
+     la charge du routeur comme diagnostic). Si go : 10 graines (~25 min) ; puis test complet
+     1 400 pas (42–48 min/bras).
+   - **Coût** : palier 0 ~1–2 min ; pré-filtre 3 graines **7–10 min** ; 10 graines **23–28 min** ;
+     test complet **42–48 min/bras** (3 graines). Commande prévue : script à écrire sur le harnais
+     de `proto_attn.py`, `python src/proto_moe.py --seed {0,1,2} --steps 400`.
+   - **Ce que ce n'est pas** : ni un test top-2 (commencer top-1), ni une preuve à 3 graines ;
+     le +131 k p top-2 doit disparaître du rapport du chercheur.
+
+2. **C1-P2 — PKM/MoE à la place de l'adaptateur (priorité 2, si budget 2–3 h).**
+   - **Pourquoi** : l'adaptateur reste **77,57 % des paramètres** et **77,74 % des MACs**
+     (469 722 p, 464 832 MACs) ; c'est le seul levier de coût structurel proposé par les deux
+     chercheurs. Mais c'est une compression de 3,6–4,0×, pas un budget réinvesti.
+   - **Protocole** (§9.4, complété) : palier 0 ≈ 30 s (paramètres exacts, porte 0, déterminisme,
+     8 pas chronométrés) ; puis A/B complet, même point de départ déclaré pour tous les bras,
+     contrôles denses réduits **h = 64** (MLP 6 256 p / 6 144 MACs) et **h = 128** (12 464 p /
+     12 288 MACs), MoE ~32 300 p, PKM ~16 200 p ; protocole v7 (600 pas conjoints + 800 pas
+     couche seule), 3 graines, bancs propres large/ext et val_full. **Critère pré-enregistré** :
+     bpc ≤ +0,005 vs `d_mlp384` avec temps/pas ≤ 0,7×, ou bpc meilleur à temps égal ; sinon arrêt.
+     Ne pas lancer le test « pont gelé » de 5 min du chercheur : il ne remplace pas l'adaptateur et
+     ses bras ne sont pas appariés.
+   - **Coût** : 3 graines × 3–4 nouveaux bras × 1 400 pas × 0,5755 s/pas ≈ **2,0–2,7 h** ;
+     10 graines ≈ **6,7–8,9 h** (hors évals, multiplier par le ratio de temps mesuré).
+     Si le budget est plus petit : commencer par le seul contrôle dense **h = 64** sur 3 graines
+     (~40 min) ; s'il égale MoE/PKM, la sparsité n'apporte rien.
+
+3. **C2-P1 — Attention causale sur le bon banc (priorité 3, conditionnelle).**
+   - **Pourquoi** : c'est le seul mécanisme qui attaque le rappel par contenu ; le test BPC à
+     n = 2 était aveugle (socle gelé, 400 pas, sous-puissant) et ne doit pas servir de verdict.
+   - **Protocole exact** : corriger la cible — banc de **200 segments de validation** avec
+     continuation exacte de 4 jetons BPE (E14–E18, `socle-e1` @ `5278dd3`, 0/200), plus bancs
+     propres large/ext ; **pas E1** (tâche de copie séparée : 0,833 sans mécanisme, 1,000 avec
+     tête de copie positionnelle). Si des poids attention sont disponibles, les évaluer d'abord
+     sur ce banc (minutes) ; sinon entraîner conjointement socle + pont 384 + attention
+     (porte 48 à 0 pour l'identité bit-exacte, ou déclarer 0,1), 3 graines × ≥ 4 000 pas, même
+     protocole pour le contrôle apparié sans attention ; mesurer suites exactes, top-1 p1 et
+     clean_large/clean_ext. **Critère** : gain de suites exactes ≥ 5 points et/ou top-1 p1
+     ≥ +5 points, avec bpc non dégradé ; sinon rejet.
+   - **Coût** : 3 graines × 4 000 pas × 0,5755 × 1,13 ≈ **2,2 h par bras** ; deux bras ≈ **4,3 h**
+     (hors évals). C'est le test le plus cher des trois pour le signal le plus incertain ; ne le
+     lancer qu'après 1 (et 2 si possible), ou si l'objectif copie devient prioritaire.
+
+**Ce qu'on ne refait pas maintenant** : le test attention 2 graines × 400 pas sur BPC ; le test
+SDM/PKM sur PULSE sans code CPU ni synthétique ; la boucle `loopmem` comme si elle testait la
+profondeur adaptative ; la distillation born-again comme si elle testait le progressif/EMA ; le
+test « pont gelé » de remplacement d'adaptateur ; le chiffre 0,997 de la tête rapide ; le 0/200
+attribué à E1 ; le +8,6 ms de l'attention ; le ×1,46 « après le pont » ; le +131 k p top-2 ;
+le « contrôle commité » 3,588551 (c'est un log local).
+
+### 10.5 Sources du §10
+
+- `freebuff/veille-couches-raisonnement` @ `744d980` : `agents/veille-couches-raisonnement/RAPPORT.md`
+  (421 lignes), `src/{proto_attn,proto_distill,couts,profile_temps,aggregate_proto}.py`,
+  `mesures/{couts,profile_temps,proto_attn_attn_s0,proto_attn_attn_s1,proto_attn_loopmem_s0,proto_distill_s0,synthese_proto_attn,synthese_proto_loopmem}.json`.
+- Contrôles et code du socle : `sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s{0,1,2}.json` ;
+  `src/train_sprint.py` (37–100), `src/common.py` (84–103), `vendor/socle_e1/pulse/langue.py`
+  (161–163), `vendor/socle_e1/pulse/tokenizer.py` (474–497), `vendor/socle_e1/pulse/memory.py`
+  (35–90) ; journaux locaux non versionnés `work/logs/sprint_base384_s{0,1,2}.jsonl` (première
+  perte et CE finale). Enseignant de distillation déclaré : `work/full/sprint_base384_s0.pt`.
+- Recalcul apparié (moyenne, SD, SE, t de Student bilatéral df = n−1, p descriptif, graines
+  gagnantes) sur ces JSON avec scipy 1.18.1, 1 thread, sans torch ; script temporaire supprimé
+  après usage. Aucun réentraînement.
+- Correction E1 / 0/200 : `freebuff/socle-e1` @ `5278dd3`, `agents/socle-e1/RAPPORT.md` (37–50),
+  `docs/RESULTS.md` (E1), `docs/LANGUE14.md` à `docs/LANGUE18.md` (banc de 200 segments,
+  0/200 suites exactes de 4 jetons).
+- Coûts et références : `freebuff/systeme-deux-phases` @ `9bfb92c` (0,5755 s/pas ; 0,454 s/pas
+  socle ; 605 538 p ; adaptateur 469 722 p = 77,57 %) ; `freebuff/assemblage-v7-propre` @
+  `0b6a833` (`d_mlp384` 642 978 p, bancs propres, protocole v7) ; `freebuff/accelerateur-integration`
+  @ `30bb6c2` (évaluation 4 085 fenêtres) ; `freebuff/moteur-ram` @ `4548dec` (machine).
+- Références externes : celles du RAPPORT évalué (§8) ; non rouvertes ici. Les liens et le statut
+  du code officiel (CUDA-only pour SDM, pas de code pour MixerLoop/MoD) y sont détaillés ; ils ne
+  remplacent pas les mesures internes ci-dessus.
