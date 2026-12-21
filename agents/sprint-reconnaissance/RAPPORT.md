@@ -767,3 +767,145 @@ python run_followup3.py --exp wsgrid --bench normal --seeds 0 1 2
 python run_followup3.py --exp wsgrid --bench hard --seeds 0 1 2
 python aggregate_followup3.py
 ```
+
+## 11. Suivi 5 — matrice versions × espace de travail, multi-directions, tête à deux étages
+
+Code : `code/run_followup5.py`, `code/aggregate_followup5.py`. Mesures :
+`mesures/matrix_normal_ws{16,32,64}.json`, `matrix_hard_ws{16,32,64}.json`,
+`variants_normal.json`, `variants_hard.json`, `head2_normal.json`,
+`head2_hard.json`, `synthese_followup5.json`. 3 graines (0 à 2), 1 thread,
+1 processus, aucun temps machine rapporté.
+
+### 11.1 Matrice nombre de versions × espace de travail (3 graines)
+
+`ws` = neurones marqués par tâche, `H = 8 × ws`. Exactitude de version de la tête
+MLP à un étage caché (128 exemples d'entraînement par version, 96 de test).
+Entre parenthèses : excédent au-dessus du hasard (`1/n`).
+
+**Banc normal**
+
+| ws | 3 versions (hasard 0,33) | 5 versions (hasard 0,20) | 10 versions (hasard 0,10) |
+|---|---|---|---|
+| 16 | 0,742 ± 0,025 (+0,41) | 0,610 ± 0,056 (+0,41) | 0,447 ± 0,041 (+0,35) |
+| 32 | 0,713 ± 0,039 (+0,38) | 0,638 ± 0,008 (+0,44) | 0,545 ± 0,043 (+0,44) |
+| 64 | 0,696 ± 0,218 (+0,36) | 0,705 ± 0,011 (+0,50) | 0,664 ± 0,050 (+0,56) |
+
+**Banc dur**
+
+| ws | 3 versions (hasard 0,33) | 5 versions (hasard 0,20) | 10 versions (hasard 0,10) |
+|---|---|---|---|
+| 16 | 0,509 ± 0,123 (+0,18) | 0,438 ± 0,034 (+0,24) | 0,345 ± 0,026 (+0,25) |
+| 32 | 0,586 ± 0,094 (+0,25) | 0,486 ± 0,072 (+0,29) | 0,410 ± 0,047 (+0,31) |
+| 64 | 0,620 ± 0,094 (+0,29) | 0,550 ± 0,038 (+0,35) | 0,444 ± 0,041 (+0,34) |
+
+- **L'exactitude absolue baisse avec le nombre de versions** à espace de travail fixé
+  (normal ws 32 : 0,713 → 0,638 → 0,545 ; dur ws 32 : 0,586 → 0,486 → 0,410).
+  Mais **l'excédent au-dessus du hasard reste à peu près constant ou monte**
+  (normal ws 32 : +0,38 → +0,44 → +0,44 ; ws 64 : +0,36 → +0,50 → +0,56 ; dur
+  ws 64 : +0,29 → +0,35 → +0,34). La baisse vient donc surtout du plancher du
+  hasard qui monte, pas d'une perte de signal.
+- **L'espace de travail augmente le signal**, surtout en dur : à 10 versions,
+  +0,25 (ws 16) → +0,31 (ws 32) → +0,34 (ws 64) ; en normal +0,35 → +0,44 → +0,56.
+- **Tâches et routage clé stables** sur toute la matrice (à 10 versions : normal
+  tâches 0,858 / 0,910 / 0,911, clé 0,826 / 0,822 / 0,817 ; dur tâches 0,743 /
+  0,801 / 0,852, clé 0,693 / 0,694 / 0,697). Les valeurs à 3 et 5 versions sont
+  dans les mêmes marges (tâches 0,82-0,89 normal, 0,73-0,78 dur à ws 16 ; 0,89-0,95
+  et 0,77-0,88 aux ws plus larges).
+- **Plafond** : même à 3 versions, l'exactitude ne dépasse pas 0,74 ; à 10 versions
+  le plafond est 0,664 (normal) et 0,444 (dur). Ce n'est donc pas seulement le
+  nombre de versions qui bloque.
+
+### 11.2 Changer un bloc de poids différent / plusieurs directions (ws 32, 3 graines)
+
+`single_shift` = traduction le long d'une seule direction (référence) ;
+`multi_dir` = chaque version translate le long d'une direction distincte (banque de
+16 directions unitaires de même norme 0,45) ; `block` = traduction simple mais
+ré-entraînement d'un bloc tournant de neurones marqués différent à chaque version
+(3 blocs).
+
+| banc / variante | exactitude version | écart vs `single_shift` | graines meilleures | tâches (6) | routage clé |
+|---|---|---|---|---|---|
+| normal `single_shift` | 0,545 ± 0,043 | — | — | 0,910 | 0,822 |
+| normal `multi_dir` | **0,631 ± 0,009** | **+0,086** | **3/3** | 0,909 | 0,820 |
+| normal `block` | 0,576 ± 0,064 | +0,031 | 3/3 | 0,911 | 0,817 |
+| dur `single_shift` | 0,410 ± 0,047 | — | — | 0,801 | 0,694 |
+| dur `multi_dir` | **0,502 ± 0,044** | **+0,092** | **3/3** | 0,798 | 0,692 |
+| dur `block` | 0,408 ± 0,081 | -0,001 | 2/3 | 0,806 | 0,692 |
+
+- **Plusieurs directions de changement aident nettement** : +0,086 en normal et
+  +0,092 en dur, sur 3 graines sur 3, sans perte de tâche ni de routage clé.
+- **Changer un bloc de poids différent seul n'aide presque pas** : +0,031 en normal
+  (3/3 mais faible), -0,001 en dur (2/3, forte variance).
+- Même dans le meilleur cas (`multi_dir`, ws 32), la version reste à 0,63 / 0,50 :
+  toujours loin d'être utilisable.
+
+### 11.3 Tête à deux étages cachés à ws 32 (3 graines)
+
+| banc | `mlp1_64` (référence) | `mlp2_128_64` (2 étages cachés) | écart | graines meilleures |
+|---|---|---|---|---|
+| normal | 0,545 ± 0,043 | 0,578 ± 0,029 | +0,033 | 2/3 |
+| dur | 0,410 ± 0,047 | 0,381 ± 0,028 | -0,029 | 1/3 |
+
+Gain léger en normal, perte en dur : **non retenu**. La tête n'est pas le facteur
+limitant.
+
+### 11.4 Verdict final du sprint
+
+**Facteur limitant de la reconnaissance de version**
+- **Ce n'est pas la tête** : deux étages cachés ne donnent pas de gain stable
+  (+0,033 normal, -0,029 dur).
+- **Ce n'est pas la capacité brute** : déjà mesuré au §9 (256 neurones sans plus
+  d'espace de travail : -0,091).
+- **Ce n'est pas d'abord le nombre de versions** : l'exactitude absolue baisse avec
+  n, mais l'excédent au-dessus du hasard reste stable ou monte ; à 3 versions le
+  plafond n'est déjà que 0,74.
+- **C'est la représentation de la version dans la couche** : combien de neurones
+  portent la tâche (ws : +0,13 d'excédent en dur de ws 16 à 64 à 10 versions) et
+  surtout **si les changements vont dans des directions différentes**
+  (`multi_dir` : +0,09 sur les deux bancs, 3/3 graines). Quand tout est une
+  translation le long d'une seule direction, les versions se superposent dans
+  l'étage caché.
+- **Reste non résolu** : même au meilleur réglage testé séparément (ws 64 ou
+  `multi_dir` ws 32), la reconnaissance de version atteint 0,66 (normal) / 0,50
+  (dur) au maximum ; le croisement ws 64 × multi_dir n'a pas été mesuré.
+
+**Ce que je recommande de tester ensuite sur le vrai socle v6**
+1. Mesurer la reconnaissance de version sur v6 avec le partage strict
+   entraînement / calibration / test, sur des modifications réelles du socle
+   (plusieurs blocs/directions de changement, pas une seule translation) et avec
+   la clé cumulée.
+2. Tester une représentation dédiée à la version : canaux de version, empreintes
+   par version pour une recherche du plus proche voisin (nos kNN sur empreintes
+   moyennes étaient au hasard, mais sur v6 avec des changements multi-directions
+   les empreintes seront plus séparées), ou normalisation par version.
+3. Garder le chiffre cumulatif pour l'unicité des clés (propriété vérifiée) et
+   **ne pas investir** dans : têtes plus profondes, portes softmax/marge/énergie,
+   perte contrastive, normalisation L2/z-score, capacité brute seule, fusion
+   apprise.
+4. Mesurer le compromis coût/bénéfice de ws 32 et ws 64 sur le vrai P14 (×8 de
+   paramètres entre 64 et 512 neurones) et refaire `aux_ce` (léger gain en normal)
+   avec plus de 3 graines.
+
+### 11.5 Reproduire le suivi 5
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_followup5.py --exp variants --bench normal --seeds 0 1 2
+python run_followup5.py --exp variants --bench hard --seeds 0 1 2
+python run_followup5.py --exp head2 --bench normal --seeds 0 1 2
+python run_followup5.py --exp head2 --bench hard --seeds 0 1 2
+# matrice : un appel par ws pour rester sous 5 min
+python run_followup5.py --exp matrix --bench normal --ws 16 --seeds 0 1 2
+python run_followup5.py --exp matrix --bench normal --ws 32 --seeds 0 1 2
+python run_followup5.py --exp matrix --bench normal --ws 64 --seeds 0 1 2
+python run_followup5.py --exp matrix --bench hard --ws 16 --seeds 0 1 2
+python run_followup5.py --exp matrix --bench hard --ws 32 --seeds 0 1 2
+python run_followup5.py --exp matrix --bench hard --ws 64 --seeds 0 1 2
+python aggregate_followup5.py
+```
+
+Limites : 3 graines, versions synthétiques, un seul étage caché, la variante
+`multi_dir` n'a été testée qu'à ws 32, le croisement ws 64 × `multi_dir` reste à
+faire, aucun chiffre du vrai socle v6.
