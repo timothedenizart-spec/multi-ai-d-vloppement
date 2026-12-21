@@ -1,0 +1,124 @@
+{
+  "cross_normal": {
+    "seeds": 3,
+    "kinds": {
+      "single_shift": {
+        "version_mean": 0.6642361084620158,
+        "version_sd": 0.04974252476852791,
+        "task_mean": 0.9108072916666666,
+        "key_mean": 0.816623263888889,
+        "h": 512,
+        "params": 21016
+      },
+      "multi_dir": {
+        "version_mean": 0.6815972129503886,
+        "version_sd": 0.015601844672701785,
+        "task_mean": 0.9134114583333334,
+        "key_mean": 0.81640625,
+        "h": 512,
+        "params": 21016
+      }
+    },
+    "delta_version": 0.017361104488372803,
+    "seeds_better": 2
+  },
+  "rep_normal": {
+    "seeds": 3,
+    "methods": {
+      "baseline_mlp": {
+        "mean": 0.5447916587193807,
+        "sd": 0.04333885024979424
+      },
+      "version_channels_logits": {
+        "mean": 0.6489583452542623,
+        "sd": 0.008267981858493029,
+        "delta_vs_baseline": 0.10416668653488159,
+        "seeds_better": 3
+      },
+      "version_channels_probs": {
+        "mean": 0.6256944537162781,
+        "sd": 0.013107360660757354,
+        "delta_vs_baseline": 0.08090279499689738,
+        "seeds_better": 3
+      },
+      "fingerprint_sim": {
+        "mean": 0.5628472367922465,
+        "sd": 0.047121266207484074,
+        "delta_vs_baseline": 0.018055578072865803,
+        "seeds_better": 2
+      },
+      "fingerprint_sim_only": {
+        "mean": 0.09652778009573619,
+        "sd": 0.01693576101758706,
+        "delta_vs_baseline": -0.44826387862364453,
+        "seeds_better": 0
+      }
+    },
+    "task_mean": 0.910373263888889,
+    "key_mean": 0.8216145833333334,
+    "h": 256,
+    "ws": 32,
+    "params": 10520
+  },
+  "cross_hard": {
+    "seeds": 3,
+    "kinds": {
+      "single_shift": {
+        "version_mean": 0.44409722089767456,
+        "version_sd": 0.04101487094280218,
+        "task_mean": 0.8517795138888888,
+        "key_mean": 0.6970486111111112,
+        "h": 512,
+        "params": 21016
+      },
+      "multi_dir": {
+        "version_mean": 0.5652777751286825,
+        "version_sd": 0.030375479154086234,
+        "task_mean": 0.8478732638888888,
+        "key_mean": 0.6987847222222222,
+        "h": 512,
+        "params": 21016
+      }
+    },
+    "delta_version": 0.12118055423100789,
+    "seeds_better": 3
+  },
+  "rep_hard": {
+    "seeds": 3,
+    "methods": {
+      "baseline_mlp": {
+        "mean": 0.4097222189108531,
+        "sd": 0.046658459481098834
+      },
+      "version_channels_logits": {
+        "mean": 0.5034722089767456,
+        "sd": 0.037735550912717235,
+        "delta_vs_baseline": 0.09374999006589253,
+        "seeds_better": 3
+      },
+      "version_channels_probs": {
+        "mean": 0.44548611839612323,
+        "sd": 0.06626126528620772,
+        "delta_vs_baseline": 0.03576389948527018,
+        "seeds_better": 2
+      },
+      "fingerprint_sim": {
+        "mean": 0.40590277314186096,
+        "sd": 0.05056466861443489,
+        "delta_vs_baseline": -0.003819445768992106,
+        "seeds_better": 1
+      },
+      "fingerprint_sim_only": {
+        "mean": 0.11736111094554265,
+        "sd": 0.0052429429813927375,
+        "delta_vs_baseline": -0.2923611079653104,
+        "seeds_better": 0
+      }
+    },
+    "task_mean": 0.8014322916666666,
+    "key_mean": 0.6942274305555556,
+    "h": 256,
+    "ws": 32,
+    "params": 10520
+  }
+}

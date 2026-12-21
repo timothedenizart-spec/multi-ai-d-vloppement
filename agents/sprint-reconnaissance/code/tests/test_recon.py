@@ -6,6 +6,7 @@ from recon import ReconNet, tag_purity, train_key_head
 from versions_lib import gated_by_precision, make_versions
 from layer_sep import _conf_signals, collect_sep, mlp_version_acc, model_params
 from run_followup5 import DIRS, make_versions_dir, mlp_head_acc
+from run_followup6 import _fit_head
 
 
 def _trained(seed=0):
@@ -164,6 +165,13 @@ def test_multi_dir_versions_have_distinct_directions():
     vs = make_versions_dir(tasks, 0, bench="normal", n_versions=3, mode="multi_dir")
     assert len(vs) == 3
     assert not torch.equal(vs[1].train_x, vs[2].train_x)
+
+
+def test_fit_head_range():
+    Xtr, Ytr = torch.randn(32, 8), torch.randint(0, 3, (32,))
+    Xte, Yte = torch.randn(12, 8), torch.randint(0, 3, (12,))
+    acc = _fit_head(Xtr, Ytr, Xte, Yte, seed=0, n_ver=3, layers=(4,), steps=5)
+    assert 0.0 <= acc <= 1.0
 
 
 def test_mlp_head_acc_two_layers_range():

@@ -1,0 +1,71 @@
+{
+  "experiment": "rep",
+  "bench": "normal",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": {
+    "0": {
+      "baseline_mlp": 0.5562499761581421,
+      "version_channels_logits": 0.6458333134651184,
+      "version_channels_probs": 0.6239583492279053,
+      "fingerprint_sim": 0.612500011920929,
+      "fingerprint_sim_only": 0.11562500149011612,
+      "task_acc_mean": 0.9016927083333334,
+      "task_per_task": {
+        "T1": 0.9765625,
+        "T2": 0.890625,
+        "T3": 0.5859375,
+        "T4": 0.95703125,
+        "T5": 1.0,
+        "T6": 1.0
+      },
+      "key_global": 0.8216145833333334,
+      "h": 256,
+      "ws": 32,
+      "params": 10520
+    },
+    "1": {
+      "baseline_mlp": 0.581250011920929,
+      "version_channels_logits": 0.6583333611488342,
+      "version_channels_probs": 0.6135416626930237,
+      "fingerprint_sim": 0.5572916865348816,
+      "fingerprint_sim_only": 0.09062500298023224,
+      "task_acc_mean": 0.8919270833333334,
+      "task_per_task": {
+        "T1": 0.98828125,
+        "T2": 0.984375,
+        "T3": 0.45703125,
+        "T4": 0.921875,
+        "T5": 1.0,
+        "T6": 1.0
+      },
+      "key_global": 0.818359375,
+      "h": 256,
+      "ws": 32,
+      "params": 10520
+    },
+    "2": {
+      "baseline_mlp": 0.49687498807907104,
+      "version_channels_logits": 0.6427083611488342,
+      "version_channels_probs": 0.6395833492279053,
+      "fingerprint_sim": 0.518750011920929,
+      "fingerprint_sim_only": 0.0833333358168602,
+      "task_acc_mean": 0.9375,
+      "task_per_task": {
+        "T1": 0.98046875,
+        "T2": 0.98046875,
+        "T3": 0.71875,
+        "T4": 0.9453125,
+        "T5": 1.0,
+        "T6": 1.0
+      },
+      "key_global": 0.8248697916666666,
+      "h": 256,
+      "ws": 32,
+      "params": 10520
+    }
+  }
+}
