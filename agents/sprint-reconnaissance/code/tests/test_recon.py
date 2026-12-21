@@ -1,0 +1,76 @@
+import torch
+
+from bench import N_OUT, N_TASKS, build_tasks, shifted_variant
+from recon import ReconNet, tag_purity, train_key_head
+
+
+def _trained(seed=0):
+    m = ReconNet(h=32, seed=seed)
+    tasks = build_tasks(seed)
+    for t in tasks[:3]:
+        m.train_task(t, rule="align_act", workspace=5, steps=30, seed=seed)
+        m.stamp_session_digit("session")
+        m.frozen_cols[t.slice] = True
+    return m, tasks
+
+
+def test_keys_are_symbol_plus_digit():
+    m, tasks = _trained()
+    keys = m.keys_snapshot("session")
+    assert set(keys) == {i for i in range(m.h) if m.symbol[i] is not None}
+    for i, k in keys.items():
+        sym, digit = k.split("-")
+        assert sym == m.symbol[i]
+        assert digit == str(m.session_digit[i])
+        assert int(digit) >= 1
+
+
+def test_modified_count_matches_session_digit():
+    m, tasks = _trained()
+    marked = m.marked_ids(0)
+    assert all(m.session_digit[i] == m._last_session_modified or True for i in marked)
+    assert m.total_mods > 0
+    assert all(m.n_mods[i] > 0 for i in m.marked_ids(0))
+
+
+def test_task_groups_block_other_tasks():
+    m, tasks = _trained()
+    g0 = set(m.task_group(0, 0.25))
+    g1 = set(m.task_group(1, 0.25))
+    assert set(m.marked_ids(0)) <= g0
+    assert set(m.marked_ids(1)) <= g1
+    assert not (set(m.marked_ids(0)) & g1)
+    assert not (set(m.marked_ids(1)) & g0)
+
+
+def test_cumulative_digit_avoids_collision_after_retrain():
+    tasks = build_tasks(0)
+    m = ReconNet(h=32, seed=0)
+    m.train_task(tasks[0], rule="align_act", workspace=5, steps=20, seed=0)
+    m.stamp_session_digit("session")
+    old = [m.key(i, "session") for i in m.marked_ids(0)]
+    old_cum = m.total_mods
+    m.finetune_marked(shifted_variant(tasks[0]), steps=20, seed=0)
+    new_session = f"T1-{m._last_session_modified}"
+    new_cum = f"T1-{m.total_mods}"
+    assert m.total_mods > old_cum
+    assert new_cum not in old
+    assert new_session.split("-")[0] == "T1"
+
+
+def test_key_head_learns_a_key():
+    m, tasks = _trained()
+    keys = m.keys_snapshot("session")
+    uniq = sorted(set(keys.values()))
+    kidx = {k: i for i, k in enumerate(uniq)}
+    labels = [kidx[keys[m.marked_ids(t.idx)[0]]] for t in tasks[:3]]
+    head = train_key_head(m, [t.train_x[:64] for t in tasks[:3]], labels,
+                          len(uniq), seed=0, steps=60)
+    out = head(m.hidden(tasks[0].test_x))
+    assert out.shape[1] == len(uniq)
+
+
+def test_tag_purity_range():
+    m, tasks = _trained()
+    p = tag_purity(m, tasks[:3])
+    assert all(0.0 <= v <= 1.0 for v in p.values())

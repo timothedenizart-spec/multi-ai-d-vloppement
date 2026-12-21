@@ -1,0 +1,108 @@
+{
+  "experiment": "keys",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "wall_sec": 29.527637699997285,
+  "rss_mb": 0.0,
+  "results": {
+    "0": {
+      "session": {
+        "old_key": "T1-10",
+        "new_key": "T1-10",
+        "collision": true,
+        "version_acc": 0.5,
+        "n_keys": 1,
+        "consistent": true,
+        "old_test_acc": 0.83203125,
+        "new_test_acc": 0.90234375
+      },
+      "cumulative": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10500",
+        "collision": false,
+        "version_acc": 0.716796875,
+        "n_keys": 2,
+        "consistent": true,
+        "old_test_acc": 0.83203125,
+        "new_test_acc": 0.90234375
+      },
+      "neuron": {
+        "old_key": "T1-150",
+        "new_key": "T1-300",
+        "collision": false,
+        "version_acc": 0.705078125,
+        "n_keys": 2,
+        "consistent": true,
+        "old_test_acc": 0.83203125,
+        "new_test_acc": 0.90234375
+      }
+    },
+    "1": {
+      "session": {
+        "old_key": "T1-10",
+        "new_key": "T1-10",
+        "collision": true,
+        "version_acc": 0.5,
+        "n_keys": 1,
+        "consistent": true,
+        "old_test_acc": 0.796875,
+        "new_test_acc": 0.82421875
+      },
+      "cumulative": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10350",
+        "collision": false,
+        "version_acc": 0.705078125,
+        "n_keys": 2,
+        "consistent": true,
+        "old_test_acc": 0.796875,
+        "new_test_acc": 0.82421875
+      },
+      "neuron": {
+        "old_key": "T1-150",
+        "new_key": "T1-300",
+        "collision": false,
+        "version_acc": 0.712890625,
+        "n_keys": 2,
+        "consistent": true,
+        "old_test_acc": 0.796875,
+        "new_test_acc": 0.82421875
+      }
+    },
+    "2": {
+      "session": {
+        "old_key": "T1-10",
+        "new_key": "T1-10",
+        "collision": true,
+        "version_acc": 0.5,
+        "n_keys": 1,
+        "consistent": true,
+        "old_test_acc": 0.8671875,
+        "new_test_acc": 0.84765625
+      },
+      "cumulative": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10500",
+        "collision": false,
+        "version_acc": 0.724609375,
+        "n_keys": 2,
+        "consistent": true,
+        "old_test_acc": 0.8671875,
+        "new_test_acc": 0.84765625
+      },
+      "neuron": {
+        "old_key": "T1-150",
+        "new_key": "T1-300",
+        "collision": false,
+        "version_acc": 0.71875,
+        "n_keys": 2,
+        "consistent": true,
+        "old_test_acc": 0.8671875,
+        "new_test_acc": 0.84765625
+      }
+    }
+  }
+}

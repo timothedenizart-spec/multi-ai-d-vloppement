@@ -1,0 +1,234 @@
+# Sprint P.U.L.S.E. — couche de reconnaissance et routage (21/12/2026)
+
+Branche : `freebuff/sprint-reconnaissance`. Dossier : `agents/sprint-reconnaissance/`.
+Tous les chiffres viennent de commandes exécutées sur DESKTOP-K9A2S55, 1 thread
+(`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0`), 1 processus à la fois,
+Python 3.12 + PyTorch 2.15.0+cpu. Aucun entraînement lourd : 6 tâches synthétiques,
+un réseau caché de 64 neurones, 3 graines (0, 1, 2).
+
+## 0. Ce qui existait déjà (non refait)
+
+Lus dans les branches du dépôt (pas de dossier `plans/` dans le dépôt) :
+
+- `freebuff/neurones-routeur` (code + `RAPPORT.md`, `RESULTS*.md`) :
+  - croissance par blocs + étiquettes dures `T<k>-<id>` + halo 0 % = meilleure config v1
+    (rétention 0,958 ; halo 25 % = 0,886) ;
+  - phase 2 : « neurones neufs seuls » rétention 0,964 contre 0,866 (tout entraîner),
+    mais 1,7× plus lent et +101 neurones ;
+  - routeur sur descripteur statistique : 0,907 global mais **0,542 sur la paire proche
+    T11/T12** ; il faut 256 à 1024 exemples non étiquetés, le descripteur riche (97
+    valeurs) n'apporte rien à nombre d'exemples égal ;
+  - la communication latérale n'a aucun effet mesurable ; le halo 25 % dégrade.
+- `freebuff/reseau-350-couches` (`RAPPORT.md`) :
+  - P14 = 350 couches × 350 dimensions ; N retenu 4096 neurones/couche (RSS 2,90 Go) ;
+  - phase 1 très faible (exactitude moyenne 0,29 après 30 cycles) ; routeur par
+    identités 1,0 sur 3 tâches ; 2e phase sélective et régles de vote mesurées ;
+    routeur « nouvelle tâche » ne détecte que 5,8 % des entrées inconnues au seuil 99,5.
+
+Le sprint reprend donc l'idée de Timothée (clé symbole + chiffre, neurones marqués +
+25 % de voisins, réseau voisin qui ajuste les probabilités d'envoi) à petite échelle,
+sans refaire ces campagnes.
+
+## 1. Prototype mesuré
+
+`code/bench.py` : 6 tâches synthétiques à 4 classes, entrée 16 dim, 512 entraînement /
+256 test : `sym4`, `sym4_shift` (paire proche : même tâche translatée), `parity4`,
+`argmax4`, `cycle4` (suites cycliques), `sum4`. Une variante `shifted_variant` de
+`sym4` sert à la gestion du chiffre de session.
+
+`code/recon.py` :
+- couche cachée de 64 neurones (`ReLU`), 24 sorties (6 tâches × 4 classes) ;
+- entraînement séquentiel des 6 tâches, 8 neurones d'espace de travail par tâche +
+  halo 25 % de cet espace ; les 8 neurones de travail reçoivent le symbole `T<k>` ;
+- **clé de reconnaissance** : `symbole-chiffre` ;
+- **couche de reconnaissance** : tête linéaire entraînée sur les activations cachées
+  avec la clé comme cible (300 pas Adam) ;
+- **routeur** : score par tâche = neurones marqués de la tâche (poids 1) + 25 % des
+  voisins 2D les plus proches non marqués (poids 0,25), tous les autres bloqués ;
+- **réseau voisin** : fenêtre de `w` × 64 neurones autour du premier neurone
+  (premier = plus forte activation), poids `u[tâche, neurone]` ajustés après chaque
+  requête avec retour de la bonne tâche (`+alpha` si juste, `-alpha` sur la tâche
+  prédite et `+alpha` sur la vraie tâche sinon).
+
+Trois améliorations légères testées :
+
+1. **Règle de choix du premier neurone** : `id` (référence, premiers libres),
+   `random`, `align_mean` (cosinus avec la moyenne d'entrée de la tâche),
+   `align_act` (plus forte activation moyenne sur la tâche).
+2. **Mise à jour des probabilités des voisins** : fenêtre 12,5 / 25 / 50 % (≈ 8, 16,
+   32 neurones sur 64, soit l'échelle de « ~50 neurones » sur un réseau plus grand)
+   × force `alpha` 0,05 / 0,2 / 0,5 contre `off` (aucune mise à jour), flux de 300
+   requêtes test avec retour.
+3. **Gestion du chiffre de session** : `session` (nombre de neurones modifiés dans
+   la session, remis à zéro), `cumulative` (total des modifications depuis le début),
+   `neuron` (compteur par neurone), après ré-entraînement de `T1` sur sa variante
+   translatée (nouvelle session, mêmes neurones marqués).
+
+Mesure appariée : mêmes données, même graine, même modèle de base; chaque graine
+donne un écart. Les tests unitaires (`code/tests/test_recon.py`, 6 tests) passent.
+
+## 2. Résultats
+
+### 2.1 Choix du premier neurone (3 graines, `mesures/first_neuron.json`)
+
+| règle | exactitude tâches (moy ± écart) | routeur global | paire proche 01 | pureté des marques | écart vs `id` | graines meilleures |
+|---|---|---|---|---|---|---|
+| `id` (référence) | **0,855 ± 0,065** | 0,322 | 0,408 | 0,401 | — | — |
+| `random` | 0,799 ± 0,037 | 0,332 | 0,427 | 0,375 | -0,056 | 1/3 |
+| `align_mean` | 0,803 ± 0,043 | 0,356 | 0,425 | 0,410 | -0,052 | 1/3 |
+| `align_act` | 0,753 ± 0,032 | **0,371** | **0,450** | **0,424** | -0,102 | 0/3 |
+
+- Aucune des nouvelles règles ne bat `id` sur l'exactitude des tâches (0/3 graines
+  pour `align_act`, 1/3 pour les deux autres). L'écart de -0,05 à -0,10 est plus grand
+  que l'écart entre graines.
+- `align_act` améliore légèrement le routeur (0,371 contre 0,322) et la pureté
+  (0,424 contre 0,401), mais l'effet est dans le bruit (3 graines).
+- **Verdict : changement non retenu.** Le choix du premier neurone ne règle pas le
+  problème principal.
+
+### 2.2 Couche de reconnaissance contre routeur seul (3 graines, `mesures/routing_layer.json`)
+
+Règle de choix fixée à `align_act` pour ce test (meilleur routeur au-dessus).
+
+| bras | global (moy ± écart) | paire proche 01 | écart vs routeur seul |
+|---|---|---|---|
+| routeur seul (neurones marqués + 25 % voisins) | 0,371 ± 0,039 | 0,450 ± 0,062 | — |
+| **couche de reconnaissance seule (clé)** | **0,821 ± 0,010** | **0,544 ± 0,021** | **+0,450** |
+| routeur + reconnaissance (somme des logits) | 0,445 ± 0,039 | 0,470 ± 0,056 | +0,074 |
+
+- La couche de reconnaissance entraînée sur la clé est **nettement meilleure** que le
+  routeur par neurones marqués : +0,450 global (0,821 contre 0,371), stable sur les
+  3 graines (écart 0,010). Exactitude de la clé elle-même : 0,821.
+- La paire proche reste dure : 0,544 contre 0,450, gain +0,094 seulement, proche du
+  hasard (0,50).
+- **La somme naïve des deux logits dégrade la reconnaissance** (0,445 contre 0,821) :
+  le score du routeur a une échelle et un bruit qui écrasent la tête de clé. Ne pas
+  combiner sans calibration.
+- **Vérification des marques** : la pureté (part des entrées test dont le neurone
+  marqué le plus activé porte bien le symbole de la tâche) est de **0,40 à 0,42**
+  (contre 1/6 = 0,167 au hasard). Les neurones marqués sont donc liés aux tâches
+  **mais pas propres** : 8 neurones marqués par tâche sur 64 ne suffisent pas, et
+  c'est cohérent avec le routeur faible (0,37).
+
+### 2.3 Mise à jour des probabilités des voisins (3 graines, `mesures/neighbors.json`)
+
+Flux de 300 requêtes test avec retour ; `all` = exactitude sur tout le flux,
+`last` = dernier tiers (après adaptation).
+
+| réglage | fenêtre | all (moy ± écart) | last | écart vs `off` | graines meilleures |
+|---|---|---|---|---|---|
+| `off` | 0 | 0,382 ± 0,039 | 0,413 | — | — |
+| `w12_a0.05` | 8 | 0,382 ± 0,034 | 0,400 | 0,000 | 1/3 |
+| `w12_a0.2` | 8 | 0,388 ± 0,037 | 0,390 | +0,006 | 1/3 |
+| `w12_a0.5` | 8 | 0,382 ± 0,026 | 0,393 | 0,000 | 1/3 |
+| `w25_a0.05` | 16 | 0,382 ± 0,034 | 0,393 | 0,000 | 1/3 |
+| `w25_a0.2` | 16 | 0,382 ± 0,025 | 0,407 | 0,000 | 1/3 |
+| `w25_a0.5` | 16 | 0,353 ± 0,032 | 0,360 | -0,029 | 0/3 |
+| `w50_a0.05` | 32 | **0,398 ± 0,013** | **0,417** | +0,016 | 2/3 |
+| `w50_a0.2` | 32 | 0,376 ± 0,063 | 0,413 | -0,007 | 1/3 |
+| `w50_a0.5` | 32 | 0,362 ± 0,020 | 0,397 | -0,020 | 1/3 |
+
+- **Aucun réglage n'apporte de gain robuste.** Le meilleur (`w50_a0.05`) fait +0,016
+  en moyenne mais seulement sur 2 graines sur 3, avec un seul run promotionnel
+  (graine 0 : 0,53 au dernier tiers contre 0,46 pour `off`). Les graines 1 et 2 ne
+  suivent pas.
+- Une force forte (`alpha = 0,5`) **dégrade** systématiquement (-0,020 à -0,029) :
+  le retour en ligne renforce les erreurs et sur-apprend le flux.
+- Fenêtre 12,5-25 % : effet nul (0,000 à +0,006).
+- **Verdict : garder le réseau voisin désactivé (force 0) ou, au mieux, `alpha = 0,05`
+  en fenêtre large, à revalider sur plus de graines.** Rien ne justifie 25 % × force
+  moyenne ou forte.
+
+### 2.4 Chiffre de session et reconnaissance de version (3 graines, `mesures/keys.json`)
+
+Après la session 1 (6 tâches), la tâche `T1` est ré-entraînée sur sa variante
+translatée dans une session 2. La couche de reconnaissance doit distinguer l'ancienne
+et la nouvelle version par leur clé.
+
+| règle de chiffre | collisions de clé | exactitude « ancienne vs nouvelle version » | cohérent avec les compteurs |
+|---|---|---|---|
+| `session` (compteur remis à zéro) | **3/3** (`T1-10` puis `T1-10`) | 0,500 ± 0,000 (hasard, une seule clé) | oui |
+| `cumulative` | **0/3** (`T1-1500` → `T1-10500`) | 0,715 ± 0,010 | oui |
+| `neuron` | **0/3** (`T1-150` → `T1-300`) | 0,712 ± 0,007 | oui |
+
+- Le chiffre « nombre de neurones modifiés dans la session » **entre en collision**
+  dès qu'un même symbole est ré-entraîné dans une session de même taille : la clé
+  `T1-10` désigne alors deux versions différentes. La reconnaissance de version
+  tombe au hasard (0,500) par construction.
+- Un chiffre **cumulatif** ou **par neurone** rend la clé unique (0 collision sur 3
+  graines) et la reconnaissance de version atteint 0,71. Le reste de l'erreur (0,29)
+  vient de la dérive des poids cachés après ré-entraînement, pas de la clé.
+- L'exactitude de la tâche `T1` reste correcte dans les deux cas (0,832 ancienne
+  version, 0,858 nouvelle version) : la collision ne casse pas la tâche, elle casse
+  la traçabilité de version.
+- **Verdict : remplacer le chiffre de session par un chiffre croissant (cumulatif)
+  ou par le compteur par neurone.**
+
+## 3. Coût mesuré
+
+| expérience | durée (3 graines) | mémoire |
+|---|---|---|
+| `first_neuron` (4 règles) | 81,8 s | non mesurée (0 Mo : `/proc/self/status` absent sous Windows) |
+| `routing_layer` (3 bras) | 19,4 s | non mesurée |
+| `neighbors` (10 réglages) | 70,2 s | non mesurée |
+| `keys` (3 règles) | 29,5 s | non mesurée |
+| **total** | **201,0 s** | — |
+
+Chaque run est sous 5 min (le plus long : 81,8 s pour 3 graines × 4 règles), 1 thread,
+1 processus. Le garde mémoire n'a pas pu être lu sous Windows (fichier
+`/proc/self/status` absent) ; les tailles de tenseurs sont triviales (64 neurones).
+
+## 4. Fiche d'intégration
+
+| brique | réglage mesuré | effet | prix | décision |
+|---|---|---|---|---|
+| Couche de reconnaissance sur clé | tête linéaire sur activations cachées | +0,450 global contre routeur marqué (0,821 vs 0,371) | 1 entraînement supervisé léger | **retenu comme signal de routage** |
+| Routeur marqués + 25 % voisins | tel quel | 0,371 global, 0,450 paire proche, pureté 0,42 | — | **insuffisant seul** |
+| Combinaison naïve routeur + clé | somme des logits | 0,445 < 0,821 | — | **écarté** ; calibrer ou pondérer avant |
+| Choix du premier neurone | `align_act` / `align_mean` | aucune règle ne bat `id` (-0,05 à -0,10 exactitude) | — | **garder `id`** |
+| Réseau voisin probabiliste | `alpha=0`, fenêtre 25 % | aucun gain robuste ; `alpha=0.5` dégrade | — | **désactivé** (au mieux `alpha=0.05` fenêtre 50 % à revalider) |
+| Chiffre de session | cumulatif ou par neurone | 0 collision contre 3/3 ; version 0,71 contre 0,50 | 1 entier par neurone | **retenu** |
+
+## 5. Ce qui tient, ce qui casse, ce qui reste à faire
+
+**Ce qui tient**
+- La couche de reconnaissance entraînée sur la clé `symbole + chiffre` est un signal
+  de routage très supérieur au routage par neurones marqués + voisins (+0,45 global,
+  stable sur 3 graines).
+- Un chiffre cumulatif (ou par neurone) évite la collision de clés lors d'une
+  ré-modification d'un même symbole.
+
+**Ce qui casse**
+- Les neurones marqués ne correspondent pas proprement aux tâches (pureté 0,40-0,42
+  sur 6 tâches) : le marquage actuel et le blocage des non-marqués perdent trop
+  d'information.
+- La paire proche (`sym4` / `sym4_shift`) reste à 0,54 : même la couche de
+  reconnaissance ne sépare pas deux distributions translatées.
+- Le chiffre « nombre de neurones modifiés dans la session » entre en collision.
+- La mise à jour des probabilités des voisins n'apporte rien et nuit à force élevée.
+- La combinaison routeur + reconnaissance sans calibration dégrade le signal.
+
+**Ce qui reste à faire**
+- Tester un marquage plus fin (top-K d'activation, ou neurone marqué seulement si son
+  activation moyenne sur la tâche dépasse les autres tâches) — non mesuré ici.
+- Calibrer la fusion routeur + clé (poids, température, seuil de confiance) et
+  mesurer sur plus de graines (≥ 10) et plus de tâches.
+- Porter le prototype dans le réseau P14 (350 couches × 350 dimensions) : ici un seul
+  étage caché de 64 neurones ; l'effet d'échelle n'est pas mesuré.
+- Mesurer la mémoire sous Windows (compteur absent) et avec le vrai P.U.L.S.E.
+
+## 6. Reproduire
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_sprint.py --exp first_neuron --seeds 0 1 2
+python run_sprint.py --exp routing_layer --seeds 0 1 2
+python run_sprint.py --exp neighbors --seeds 0 1 2
+python run_sprint.py --exp keys --seeds 0 1 2
+python aggregate.py
+```
+
+Les JSON de mesures sont dans `mesures/` (`first_neuron.json`, `routing_layer.json`,
+`neighbors.json`, `keys.json`, `synthese.json`). Aucun poids n'est versionné.

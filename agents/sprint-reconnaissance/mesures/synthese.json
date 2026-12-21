@@ -1,0 +1,208 @@
+{
+  "first_neuron": {
+    "id": {
+      "task_acc_mean": 0.8550347222222222,
+      "task_acc_sd": 0.06456263494202222,
+      "router_mean": 0.3220486111111111,
+      "router_sd": 0.04212362008245816,
+      "pair01_mean": 0.408203125,
+      "pair01_sd": 0.06902576971512614,
+      "purity_mean": 0.4012586805555555,
+      "purity_sd": 0.03934540207475569,
+      "delta_vs_id_mean": 0.0,
+      "seeds_better_task_acc": 0
+    },
+    "random": {
+      "task_acc_mean": 0.798828125,
+      "task_acc_sd": 0.03661494450687208,
+      "router_mean": 0.3318142361111111,
+      "router_sd": 0.017928289541946956,
+      "pair01_mean": 0.4270833333333333,
+      "pair01_sd": 0.07391832012519094,
+      "purity_mean": 0.375,
+      "purity_sd": 0.012421083351783163,
+      "delta_vs_id_mean": -0.056206597222222245,
+      "seeds_better_task_acc": 1
+    },
+    "align_mean": {
+      "task_acc_mean": 0.8031684027777778,
+      "task_acc_sd": 0.04310826728940777,
+      "router_mean": 0.3559027777777778,
+      "router_sd": 0.0454534023154012,
+      "pair01_mean": 0.4251302083333333,
+      "pair01_sd": 0.02651746335210456,
+      "purity_mean": 0.4095052083333333,
+      "purity_sd": 0.012971913310658383,
+      "delta_vs_id_mean": -0.051866319444444454,
+      "seeds_better_task_acc": 1
+    },
+    "align_act": {
+      "task_acc_mean": 0.7528211805555556,
+      "task_acc_sd": 0.03242379233509658,
+      "router_mean": 0.3708767361111111,
+      "router_sd": 0.03874837527862577,
+      "pair01_mean": 0.4498697916666667,
+      "pair01_sd": 0.06152602094443625,
+      "purity_mean": 0.423828125,
+      "purity_sd": 0.03842249135333203,
+      "delta_vs_id_mean": -0.1022135416666667,
+      "seeds_better_task_acc": 0
+    }
+  },
+  "routing_layer": {
+    "router_only": {
+      "global_mean": 0.3708767361111111,
+      "global_sd": 0.03874837527862577,
+      "pair01_mean": 0.4498697916666667,
+      "pair01_sd": 0.06152602094443625
+    },
+    "recon_only": {
+      "global_mean": 0.8211805555555556,
+      "global_sd": 0.010008552567361268,
+      "pair01_mean": 0.5442708333333334,
+      "pair01_sd": 0.020884134026491457
+    },
+    "router_plus_recon": {
+      "global_mean": 0.4446614583333333,
+      "global_sd": 0.04013818396301654,
+      "pair01_mean": 0.4700520833333333,
+      "pair01_sd": 0.056110576631289696
+    },
+    "recon_key_acc_mean": 0.8211805555555556,
+    "delta_recon_minus_router": 0.4503038194444444,
+    "delta_recon_minus_router_pair01": 0.09440104166666667
+  },
+  "neighbors": {
+    "off": {
+      "all_mean": 0.38222222222222224,
+      "all_sd": 0.03906310184721545,
+      "last_mean": 0.41333333333333333,
+      "last_sd": 0.06429100507328636,
+      "delta_vs_off_mean": 0.0,
+      "seeds_better": 0,
+      "k_win": 0
+    },
+    "w12_a0.05": {
+      "all_mean": 0.38222222222222224,
+      "all_sd": 0.0340478965467657,
+      "last_mean": 0.39999999999999997,
+      "last_sd": 0.1053565375285274,
+      "delta_vs_off_mean": 0.0,
+      "seeds_better": 1,
+      "k_win": 8
+    },
+    "w12_a0.2": {
+      "all_mean": 0.3877777777777778,
+      "all_sd": 0.03746603400019413,
+      "last_mean": 0.39,
+      "last_sd": 0.09643650760992954,
+      "delta_vs_off_mean": 0.005555555555555554,
+      "seeds_better": 1,
+      "k_win": 8
+    },
+    "w12_a0.5": {
+      "all_mean": 0.38222222222222224,
+      "all_sd": 0.02589151155051343,
+      "last_mean": 0.39333333333333337,
+      "last_sd": 0.06027713773341708,
+      "delta_vs_off_mean": 0.0,
+      "seeds_better": 1,
+      "k_win": 8
+    },
+    "w25_a0.05": {
+      "all_mean": 0.38222222222222224,
+      "all_sd": 0.0337199797899856,
+      "last_mean": 0.39333333333333337,
+      "last_sd": 0.13051181300301262,
+      "delta_vs_off_mean": 0.0,
+      "seeds_better": 1,
+      "k_win": 16
+    },
+    "w25_a0.2": {
+      "all_mean": 0.38222222222222224,
+      "all_sd": 0.02523959264800122,
+      "last_mean": 0.4066666666666667,
+      "last_sd": 0.08736894948054104,
+      "delta_vs_off_mean": 0.0,
+      "seeds_better": 1,
+      "k_win": 16
+    },
+    "w25_a0.5": {
+      "all_mean": 0.35333333333333333,
+      "all_sd": 0.03214550253664318,
+      "last_mean": 0.36,
+      "last_sd": 0.06999999999999998,
+      "delta_vs_off_mean": -0.02888888888888891,
+      "seeds_better": 0,
+      "k_win": 16
+    },
+    "w50_a0.05": {
+      "all_mean": 0.3977777777777778,
+      "all_sd": 0.012619796324000595,
+      "last_mean": 0.4166666666666667,
+      "last_sd": 0.06429100507328636,
+      "delta_vs_off_mean": 0.015555555555555564,
+      "seeds_better": 2,
+      "k_win": 32
+    },
+    "w50_a0.2": {
+      "all_mean": 0.37555555555555553,
+      "all_sd": 0.06256848100133815,
+      "last_mean": 0.41333333333333333,
+      "last_sd": 0.10066445913694333,
+      "delta_vs_off_mean": -0.006666666666666672,
+      "seeds_better": 1,
+      "k_win": 32
+    },
+    "w50_a0.5": {
+      "all_mean": 0.3622222222222222,
+      "all_sd": 0.020367003088692607,
+      "last_mean": 0.39666666666666667,
+      "last_sd": 0.05686240703077329,
+      "delta_vs_off_mean": -0.02,
+      "seeds_better": 1,
+      "k_win": 32
+    }
+  },
+  "keys": {
+    "session": {
+      "collisions": 3,
+      "version_acc_mean": 0.5,
+      "version_acc_sd": 0.0,
+      "old_test_acc_mean": 0.83203125,
+      "new_test_acc_mean": 0.8580729166666666,
+      "consistent_all": true
+    },
+    "cumulative": {
+      "collisions": 0,
+      "version_acc_mean": 0.7154947916666666,
+      "version_acc_sd": 0.009830513587592122,
+      "old_test_acc_mean": 0.83203125,
+      "new_test_acc_mean": 0.8580729166666666,
+      "consistent_all": true
+    },
+    "neuron": {
+      "collisions": 0,
+      "version_acc_mean": 0.7122395833333334,
+      "version_acc_sd": 0.006859149578680168,
+      "old_test_acc_mean": 0.83203125,
+      "new_test_acc_mean": 0.8580729166666666,
+      "consistent_all": true
+    }
+  },
+  "cost": {
+    "wall_sec": {
+      "first_neuron": 81.84046160000435,
+      "routing_layer": 19.406157099991105,
+      "neighbors": 70.20155639998848,
+      "keys": 29.527637699997285
+    },
+    "rss_mb": {
+      "first_neuron": 0.0,
+      "routing_layer": 0.0,
+      "neighbors": 0.0,
+      "keys": 0.0
+    },
+    "total_wall_sec": 200.9758127999812
+  }
+}
