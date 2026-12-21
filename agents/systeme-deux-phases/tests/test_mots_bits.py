@@ -99,7 +99,8 @@ def preparer(seed: int = 0):
 
 
 def executer(leveaux: tuple[str, ...], n_pas: int, corpus: ShardedCorpus,
-             labels: torch.Tensor, proj: torch.Tensor, seed: int = 0) -> dict:
+             labels: torch.Tensor, proj: torch.Tensor, seed: int = 0,
+             start_step: int = 1000) -> dict:
     model, tok, opts, groups = preparer(seed)
     active = ["socle", "pont_v6", "jepa", "reconnaissance"]
     opt = Optimisations(leveaux).activer(model, groups)
@@ -107,7 +108,7 @@ def executer(leveaux: tuple[str, ...], n_pas: int, corpus: ShardedCorpus,
     grad_shas = {}
     try:
         for k in range(n_pas):
-            step = 1000 + k
+            step = start_step + k
             x, y, _ = corpus.batch(step, seed, 8, 128)
             for o in opts.values():
                 o.zero_grad(set_to_none=True)
@@ -199,11 +200,33 @@ def main() -> int:
             "gradients_sha256": new["gradients_sha256"],
         }
 
+    # Pas supplementaire isole (pas 1020, hors de la plage 1000..1019).
+    ref_sup = executer((), 1, corpus, labels, proj, seed=0, start_step=1020)
+    new_sup = executer(("mots",), 1, corpus, labels, proj, seed=0, start_step=1020)
+    sup_ecart = max(abs(a[k] - b[k]) for a, b in zip(ref_sup["records"], new_sup["records"])
+                    for k in ("l_lm", "l_rec", "l_jepa", "total"))
+    sup_checks = {
+        "step": 1020,
+        "modele_sha_egal": ref_sup["model_sha256"] == new_sup["model_sha256"],
+        "optimiseurs_sha_egal": ref_sup["optimizers_sha256"] == new_sup["optimizers_sha256"],
+        "pertes_sha_egal": ref_sup["pertes_sha256"] == new_sup["pertes_sha256"],
+        "gradients_sha_egal": ref_sup["gradients_sha256"] == new_sup["gradients_sha256"],
+        "gradients_par_pas_egaux": ref_sup["grad_shas_par_pas"] == new_sup["grad_shas_par_pas"],
+        "ecart_max_pertes": sup_ecart,
+        "records_egaux": ref_sup["records"] == new_sup["records"],
+        "model_sha256": new_sup["model_sha256"],
+        "optimizers_sha256": new_sup["optimizers_sha256"],
+        "pertes_sha256": new_sup["pertes_sha256"],
+        "gradients_sha256": new_sup["gradients_sha256"],
+    }
+
     garde_apres = garde_memoire()
     ok = (all(v for c in wi_checks.values() for v in c.values())
           and all(raced) and restaure_apres
           and all(v for c in steps_checks.values() for k, v in c.items()
-                  if isinstance(v, bool)) and parser_leveaux("tout") == LEVIERS_PROUVES
+                  if isinstance(v, bool))
+          and all(v for k, v in sup_checks.items() if isinstance(v, bool))
+          and parser_leveaux("tout") == LEVIERS_PROUVES
           and "mots" in LEVIERS and parser_leveaux("mots") == ("mots",))
     res = {
         "test": "mots_bits",
@@ -213,6 +236,7 @@ def main() -> int:
         "activation": {"patch_ok": all(raced), "restauration_ok": bool(restaure_apres)},
         "word_index": wi_checks,
         "steps": steps_checks,
+        "pas_supplementaire": sup_checks,
         "garde_avant_go": round(garde_avant["garde_go"], 3),
         "garde_apres_go": round(garde_apres["garde_go"], 3),
         "verdict": "PASS" if ok else "FAIL",
@@ -223,6 +247,9 @@ def main() -> int:
         print(n, {k: c[k] for k in ("modele_sha_egal", "optimiseurs_sha_egal",
                                     "pertes_sha_egal", "gradients_sha_egal",
                                     "gradients_par_pas_egaux", "ecart_max_pertes")})
+    print("pas 1020", {k: sup_checks[k] for k in ("modele_sha_egal", "optimiseurs_sha_egal",
+                                                "pertes_sha_egal", "gradients_sha_egal",
+                                                "gradients_par_pas_egaux", "ecart_max_pertes")})
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")

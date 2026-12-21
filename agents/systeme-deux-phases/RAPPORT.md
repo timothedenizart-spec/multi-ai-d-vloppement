@@ -733,3 +733,82 @@ Sortie : durées A et B, gain médian apparié, ratio médian A/B et min–max,
 la validation complète (4085 fenêtres), à découper pour rester sous 10 min par
 commande. Ne garder `eval-paquets` que si son gain est mesuré positif et que
 l'identité bits reste vraie.
+
+---
+
+## Suite du sprint du 21 décembre 2026 (16h20) — sources de la tranche 3 figées, script unique de mesures, pas supplémentaire `mots`
+
+### 1. Sources réellement utilisées par la tranche 3/5 figées (branche dédiée)
+
+Branche dédiée `freebuff/accelerateur-dans-tranches` (poussée, commit
+`9ec8cd3a9eb43c750fe6ee8ff6bcda8432b893d7`), dossier
+`agents/systeme-deux-phases/sources_figees/tranche_60000/` :
+
+- 5 fichiers copiés octet pour octet depuis le worktree
+  `freebuff/systeme-deux-phases` (commit `9bfb92c`, branche locale et distante)
+  sans aucune modification, renommage ni suppression dans ce worktree :
+  `phase1_train.py`, `accelerateur.py`, `gru_fusion.py`, `optimisations.py`,
+  `stats_fusion.py` ;
+- `SHA256SUMS.txt` et `README.md` court indiquant le commit de tranche
+  (`9bfb92c`), la tranche 3/5 (`--slice-start 40000 --slice-tag 60000`,
+  PID 4264 lancé le 21/12 à 14h30:39 par PID 13556, sans `--optimisations`,
+  défaut `tout` = `delta-ctm, gru-fusion, stats`) et les empreintes ;
+- SHA256 source avant copie = SHA256 copie = SHA256 source après copie :
+  `phase1_train.py` `cddc773c1b3ff651d7a66ba708fa64f69abd77a4afeb87c0deecc71b2b8e97b6`,
+  `accelerateur.py` `a784d0b171bb240a1fdb68dae77cf96fb6329a9d97da8583039dada66b6f7281`,
+  `gru_fusion.py` `eb9c3a4c57184db1861a447d587bcdcf78e70ae09492e7d50977db8919702b35`,
+  `optimisations.py` `4655aa2211cbda01c5688a9f2b51a01e4a7c69700d13a21462789e668efc82e6`,
+  `stats_fusion.py` `da777e6d53b90556d625a0d3f7dbc509135de6b0a4f443b93fda620b707a476f`
+  (`sha256sum -c SHA256SUMS.txt` OK dans le dossier figé).
+- Rappel : ces 5 fichiers n'étaient pas commités sur
+  `freebuff/systeme-deux-phases` (`phase1_train.py` modifié non commité + 4
+  fichiers non suivis au moment de la copie) ; ils le sont maintenant sur la
+  branche dédiée, pas sur la branche d'entraînement.
+
+### 2. Script unique pour lancer toutes les mesures machine libre
+
+`tools/lancer_mesures_sprint.py` (1 thread `OMP_NUM_THREADS=1`,
+`MKL_NUM_THREADS=1`) enchaîne :
+
+1. contrôle des processus (`lancer_tranches.py` / `phase1_train.py`) et garde
+   mémoire (refus code 2, aucun fichier écrit, si l'un tourne ou si la garde
+   est < 1,5 Go) — testé pendant la tranche : refus code 2, aucun fichier de
+   décision créé ;
+2. banc ABBA en deux moitiés de 5 blocs (`--blocs 10 --debut 1 --fin 5` puis
+   `--debut 6 --fin 10`, 20 pas + 5 d'échauffement) puis assembleur ;
+3. chrono `bench_eval_ab.py --passes 3 --windows 512` ;
+4. `mesures/accelerateur_paquets/sprint_mesures/decision.json` et
+   `decision.txt` selon le critère fixe : **IC 95 % du gain par bloc
+   strictement > 0 ET au moins 8 blocs gagnants sur 10**. Si prouvé :
+   `verdict = PROUVE`, décision « ajouter `paquets` aux leviers prouvés
+   (`LEVIERS_PROUVES`/`tout`) et annoncer le gain mesuré » ; sinon
+   `verdict = REJETE_NON_PROUVE`, décision « retirer `paquets` de `LEVIERS`
+   (et de `tout`), le garder hors des leviers prouvés ». La logique
+   `decider_paquets` a été testée hors mesure sur trois cas synthétiques
+   (IC>0 + 8/10 → PROUVE ; IC bas ≤ 0 → REJETE ; 7/10 → REJETE).
+
+Commande exacte à lancer quand la machine est libre (fin de tranche 3) :
+
+```bash
+cd accelerateur-paquets
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/systeme-deux-phases/tools/lancer_mesures_sprint.py
+```
+
+Sorties : `abba/resume_abba.json`, `eval_ab/resume_eval_ab.json`,
+`sprint_mesures/decision.json` et `decision.txt`. Les commandes détaillées
+moitié par moitié restent disponibles dans la section précédente.
+
+### 3. Vérification `mots` sur un pas supplémentaire (pas 1020)
+
+`tests/test_mots_bits.py` relancé avec le pas isolé 1020 (hors de la plage
+1000..1019) : **PASS** (`mesures/accelerateur_paquets/test_mots.json`,
+section `pas_supplementaire`). Poids, 3 optimiseurs, pertes et gradients
+identiques au bit près, écart max des pertes 0,0 :
+- poids `8d6e23f734046898f209e114885420a08fc8979a2ce61265f85b79d7047d3c2e`
+- 3 optimiseurs `bdf5fae7f4aba7d67210ac3a3b513b8487a2c9c653b7f835b17b12223abb602e`
+- pertes `67b6697aac8662765e37e1940bbca4e8d236e2634bf936ebebbd087af829099f`
+- gradients `6000e1bf87b7806b90c39a6700f916c7926e26992c06c7521e9f3c7c638427da`
+
+Aucun ratio de vitesse ni durée n'est mesuré ou annoncé ce tour ; `mots` et
+`eval-paquets` restent hors de `tout`, `paquets` reste non prouvé en attente
+du script ci-dessus.

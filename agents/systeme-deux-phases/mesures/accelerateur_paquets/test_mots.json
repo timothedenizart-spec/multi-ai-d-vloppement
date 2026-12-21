@@ -73,7 +73,21 @@
       "gradients_sha256": "93b4a455f538c5fef4cbb136cdacd8ab130ca84f76d2226e6374b318eb429eaf"
     }
   },
-  "garde_avant_go": 6.492,
-  "garde_apres_go": 6.747,
+  "pas_supplementaire": {
+    "step": 1020,
+    "modele_sha_egal": true,
+    "optimiseurs_sha_egal": true,
+    "pertes_sha_egal": true,
+    "gradients_sha_egal": true,
+    "gradients_par_pas_egaux": true,
+    "ecart_max_pertes": 0.0,
+    "records_egaux": true,
+    "model_sha256": "8d6e23f734046898f209e114885420a08fc8979a2ce61265f85b79d7047d3c2e",
+    "optimizers_sha256": "bdf5fae7f4aba7d67210ac3a3b513b8487a2c9c653b7f835b17b12223abb602e",
+    "pertes_sha256": "67b6697aac8662765e37e1940bbca4e8d236e2634bf936ebebbd087af829099f",
+    "gradients_sha256": "6000e1bf87b7806b90c39a6700f916c7926e26992c06c7521e9f3c7c638427da"
+  },
+  "garde_avant_go": 6.888,
+  "garde_apres_go": 6.654,
   "verdict": "PASS"
 }
