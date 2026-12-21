@@ -37,7 +37,7 @@ def test_variant_causal(variant: str) -> None:
 
 
 def main() -> int:
-    for v in ("base384", "dynamic_gate", "postnorm", "silu", "dual"):
+    for v in ("base384", "dynamic_gate", "postnorm", "silu", "dual", "dual_postnorm"):
         test_variant_causal(v)
     return 0
 

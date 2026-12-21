@@ -1,0 +1,39 @@
+{
+  "arm": "dual",
+  "seed": 1,
+  "variant": "dual",
+  "params": {
+    "base": 605538,
+    "mlp": 46944,
+    "total": 652482
+  },
+  "protocol": "ordre B v7 complet : joint 600 (3601..4200) puis gelé 800 (2801..3600), socle base_s1, CE_LM, lr socle 1.5e-3 / ponts 3e-3, 1 thread",
+  "stages": {
+    "joint": {
+      "seconds": 379.82236886024475
+    },
+    "frozen": {
+      "seconds": 260.5328719615936
+    }
+  },
+  "final": {
+    "val_bpc_full": 1.9151030851186392,
+    "val_bpc_sub256": 1.8861728130661377,
+    "test_bpc_e10": 2.152348624343697,
+    "test_bpc_large": 1.9369064122258917,
+    "test_bpc_ext": 1.9025757619185943,
+    "clean_bpc_large": 1.8597650494367404,
+    "clean_bpc_ext": 2.0226682070014377,
+    "gates": {
+      "variant": "dual",
+      "mlp_gate_abs_mean": 0.1313316375017166,
+      "mlp_gate_norm": 0.927448570728302
+    }
+  },
+  "eval_seconds": 98.95538377761841,
+  "totals": {
+    "seconds": 744.1217150688171,
+    "peak_rss_gib": 1.07196044921875,
+    "peak_rss_gib_proc": 1.11236572265625
+  }
+}

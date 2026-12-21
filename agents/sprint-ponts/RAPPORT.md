@@ -1,10 +1,58 @@
 # Rapport sprint-ponts — idées légères sur le pont MLP dense (P.U.L.S.E., 21/12)
 
 Branche `freebuff/sprint-ponts`, créée depuis `freebuff/assemblage-v7-propre` (`0b6a833`,
-qui contient v7 et v7-propre). Tous les chiffres viennent des 24 JSON commités dans `mesures/`
-et de `mesures/resume_sprint.json`, produits par `src/train_sprint.py` et
-`src/aggregate_sprint.py` exécutés sur cette machine (Windows, torch 2.15.0+cpu, 1 thread,
-un seul processus à la fois, `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0`).
+qui contient v7 et v7-propre). Tous les chiffres viennent des JSON commités dans `mesures/`
+(`resume_sprint.json`, `resume_full.json`, 24 + 6 + 3 runs), produits par `src/train_sprint.py`,
+`src/train_full.py`, `src/aggregate_sprint.py` et `src/aggregate_full.py` exécutés sur cette
+machine (Windows, torch 2.15.0+cpu, 1 thread, un seul processus à la fois,
+`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0`).
+
+## Dernière heure (suite) — combinaison et protocole complet
+
+- **`dual + postnorm` combinés : échoue (non additif, sous-additif).** 6 graines 0–5, 400 pas,
+même contrôle `base384` : `dual_postnorm − base384` sur le critère = **−0,000225**
+(SE 0,000244 ; 4/6 ; t = −0,92 ; p = 0,3996) ; propre large +0,000040 (3/6 ; p = 0,896) ;
+ancien externe −0,000293 (5/6 ; p = 0,081) ; ancien élargi −0,000221 (4/6 ; p = 0,310) ;
+`val_sub256` −0,000258 (5/6 ; p = 0,161). L'attendu additif était −0,000867 sur le critère
+(dual −0,000435 + postnorm −0,000432) ; l'observé est −0,000225. L'interaction
+`observé − attendu` est positive et significative sur les 5 métriques : critère **+0,000642**
+(SE 0,000065 ; 0/6 ; p = 0,0002), large +0,000454 (p = 0,021), ancien externe +0,000534
+(p = 0,0032), ancien élargi +0,000473 (p = 0,0011), `val_sub256` +0,000459 (p = 0,0005).
+Les deux améliorations se recouvrent (redondance) ; les combiner n'apporte rien de plus et
+perd même le gain individuel. Le bras combiné ajoute 9 600 p de pont (47 136 ; 652 674 p
+totales).
+- **`dual` sur le protocole v7 complet (600 pas conjoints puis 800 pas gelés, 3 graines 0–2)
+contre `d_mlp384` v7/v7-propre : direction favorable sur les 7 métriques, mais non
+significatif à n = 3.** Les références sont les JSON v7 (`arm_d_mlp384_s0..2.json`) et
+v7-propre (`clean_eval_v7_d_mlp384_s0..2.json`), mêmes socles `base_s0..2`, mêmes lots,
+mêmes pas, même lr ; aucun réentraînement du contrôle. Écarts appariés `dual − d_mlp384` :
+
+| métrique | `dual` | `d_mlp384` | delta | SE | gagnantes | t | p |
+|---|---|---|---|---|---|---|---|
+| banc propre externe (critère) | 2,011020 | 2,011557 | **−0,000537** | 0,000217 | 3/3 | −2,47 | 0,1320 |
+| banc propre large | 1,856494 | 1,856749 | −0,000255 | 0,000287 | 2/3 | −0,89 | 0,4676 |
+| ancien externe v6 | 1,898044 | 1,898433 | −0,000389 | 0,000114 | 3/3 | −3,40 | 0,0765 |
+| ancien élargi v3 | 1,929614 | 1,929897 | −0,000282 | 0,000169 | 3/3 | −1,67 | 0,2369 |
+| `val_full` | 1,910376 | 1,910766 | −0,000389 | 0,000111 | 3/3 | −3,50 | 0,0728 |
+| `val_sub256` | 1,882323 | 1,882645 | −0,000322 | 0,000134 | 3/3 | −2,40 | 0,1381 |
+| test40 (e10) | 2,146925 | 2,147630 | −0,000705 | 0,000617 | 2/3 | −1,14 | 0,3713 |
+
+Par graine (critère) : s0 −0,000127 ; s1 −0,000866 ; s2 −0,000617. Par graine (`val_full`) :
+s0 −0,000387 ; s1 −0,000583 ; s2 −0,000198. Le gain moyen (−0,0004 à −0,0005 bpc) est du
+même ordre que sur le protocole réduit à 400 pas ; il n'est donc pas dilué par le volet
+conjoint, mais la puissance à n = 3 est faible (5 métriques sur 7 à 3/3, p = 0,07–0,24).
+Les 3 runs ont duré 11,1 à 12,4 min chacun (665–744 s), au-delà des 10 min : une tranche
+d'entraînement lourde tournait sur le PC jusqu'à ~18h05, aucun chiffre de temps machine
+n'est donc interprété ici. Pic RSS max 1,176 GiB, garde 5,80 Gio non déclenchée.
+- **Recommandation** : faire entrer **`dual`** (ponts 48→384→48 + 48→96→48 en parallèle,
+46 944 p de pont, +9 504 p vs `d_mlp384`, 652 482 p totales) comme variante légère du pont,
+avec un effet attendu de **−0,0004 à −0,0005 bpc** (~0,02 % relatif). À vérifier avant
+généralisation : confirmer sur 6–10 graines en protocole complet (n = 3 ici, p = 0,13 sur le
+critère), vérifier la tenue après prolongation gelée 4 000 pas, et vérifier si le gain vient
+de la capacité (+9 504 p) plutôt que du petit pont 96. `postnorm` (+96 p seulement, effet
+similaire sur 4/5 métriques du protocole réduit, nul sur le banc propre large) reste une
+alternative quasi gratuite mais non validée en protocole complet. `dual + postnorm` est
+écarté (sous-additif).
 
 ## Verdict honnête
 
@@ -37,12 +85,11 @@ le gain est ~25 fois plus petit que l'apport du pont MLP lui-même (~0,011 bpc v
    (0/3 ; p = 0,0050) ; `val_sub256` +0,002242 (0/3 ; p = 0,0009). GELU est supérieur ici.
 
 **Ce qu'on retient** : `d_mlp384` reste la référence ; `dual` est le meilleur candidat testé
-(petit gain cohérent 6/6 sur les 5 métriques) et `postnorm` un second candidat (même taille
+(petit gain cohérent 6/6 sur les 5 métriques en protocole réduit, et direction favorable
+7/7 métriques en protocole complet v7 à n = 3) et `postnorm` un second candidat (même taille
 d'effet, moins cohérent, presque gratuit en paramètres). **Ce qu'on écarte** : `silu` (dégradé
-net), `dynamic_gate` (neutre). **Suite utile** : combiner `dual + postnorm` (les deux effets
-pourraient s'additionner, ~0,0008 bpc), puis valider sur le protocole complet v7
-(600 pas conjoints + 800 pas gelés) sur 3 graines et le banc propre, et vérifier si le gain
-tient après prolongation gelée à 4 000 pas.
+net), `dynamic_gate` (neutre), `dual + postnorm` (sous-additif, interaction +0,000642,
+p = 0,0002). Voir la section « Dernière heure » pour ces deux derniers résultats.
 
 ## Protocole
 

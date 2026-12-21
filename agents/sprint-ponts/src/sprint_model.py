@@ -10,6 +10,7 @@ Variantes (toutes sans clé ni mémoire, CE_LM seule, même socle que v7) :
 - silu         : même MLP, activation SiLU au lieu de GELU (aucun paramètre ajouté).
 - dual         : deux ponts MLP en parallèle de tailles différentes (384 puis 96),
                  sorties sommées : gate_l*delta_l + gate_s*delta_s. Coût : +9 504 paramètres.
+- dual_postnorm: combinaison dual + postnorm (LayerNorm de sortie sur les deux ponts).
 """
 from __future__ import annotations
 
@@ -73,10 +74,11 @@ class PulseSprint(nn.Module):
         self.variant = variant
         self.base = base
         self.d_model = base.d_model
-        if variant == "dual":
+        if variant in ("dual", "dual_postnorm"):
             # grand pont d'abord (init identique à base384), petit pont 96 ensuite
-            self.mlp = DenseBridgeMLP(self.d_model, hidden=hidden, variant="base384")
-            self.mlp_small = DenseBridgeMLP(self.d_model, hidden=96, variant="base384")
+            sub = "postnorm" if variant == "dual_postnorm" else "base384"
+            self.mlp = DenseBridgeMLP(self.d_model, hidden=hidden, variant=sub)
+            self.mlp_small = DenseBridgeMLP(self.d_model, hidden=96, variant=sub)
         else:
             self.mlp = DenseBridgeMLP(self.d_model, hidden=hidden, variant=variant)
             self.mlp_small = None

@@ -1,0 +1,59 @@
+{
+  "arm": "dual_postnorm",
+  "seed": 5,
+  "variant": "dual_postnorm",
+  "hidden": 384,
+  "protocol": {
+    "base": "base_s5.pt (2800 pas)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "criterion": "banc propre externe (232 phrases, 10 818 jetons)"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 47136,
+    "total": 652674
+  },
+  "train_seconds": 122.54095768928528,
+  "val_sub256_bpc": 1.9302293288009709,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.8830959313160474,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0460337508497095,
+      "tokens": 10818,
+      "phrases": 232
+    },
+    "old_large": {
+      "bpc": 1.9755054265341077,
+      "tokens": 24827,
+      "phrases": 275
+    },
+    "old_ext": {
+      "bpc": 1.9403727271254745,
+      "tokens": 40620,
+      "phrases": 462
+    }
+  },
+  "gates": {
+    "variant": "dual_postnorm",
+    "mlp_gate_abs_mean": 0.1782550811767578,
+    "mlp_gate_norm": 1.2474676370620728
+  },
+  "eval_seconds": 20.44656777381897,
+  "totals": {
+    "seconds": 147.487797498703,
+    "peak_rss_gib": 1.05224609375,
+    "peak_rss_gib_proc": 1.1088752746582031
+  }
+}

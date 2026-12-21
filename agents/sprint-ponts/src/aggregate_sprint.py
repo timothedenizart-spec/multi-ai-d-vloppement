@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ARMS = ("base384", "dynamic_gate", "postnorm", "silu", "dual")
+ARMS = ("base384", "dynamic_gate", "postnorm", "silu", "dual", "dual_postnorm")
 SEEDS = (0, 1, 2, 3, 4, 5)
 METRICS = ("clean_ext", "clean_large", "old_ext", "old_large", "val_sub256")
 LABELS = {
@@ -125,7 +125,7 @@ def main() -> int:
                      "t = moyenne/SE ; p bilatéral Student df=n-1 ; gagnante = delta < 0",
             "criterion": "banc propre externe (232 phrases, 10 818 jetons, sha256 c56cb312...)",
         },
-        "arms": {}, "comparisons": {},
+        "arms": {},         "comparisons": {}, "additivity": {},
     }
     for arm in ARMS:
         arm_rows = [rows[(arm, s)] for s in SEEDS if (arm, s) in rows]
@@ -155,6 +155,29 @@ def main() -> int:
             if ds:
                 comp[m] = paired_stats(ds, ss)
         res["comparisons"][f"{arm}_minus_base384"] = comp
+    # Additivite dual_postnorm : delta(combo) - (delta(dual) + delta(postnorm))
+    add = {}
+    for m in METRICS:
+        terms = {}
+        ok = True
+        for s in SEEDS:
+            if not all((a, s) in rows for a in ("dual_postnorm", "dual", "postnorm", "base384")):
+                ok = False
+                break
+            d_combo = get_metric(rows[("dual_postnorm", s)], m) - get_metric(rows[("base384", s)], m)
+            d_dual = get_metric(rows[("dual", s)], m) - get_metric(rows[("base384", s)], m)
+            d_post = get_metric(rows[("postnorm", s)], m) - get_metric(rows[("base384", s)], m)
+            terms[s] = {"combo": d_combo, "dual": d_dual, "postnorm": d_post,
+                        "interaction": d_combo - (d_dual + d_post)}
+        if ok:
+            seeds_ok = [s for s in SEEDS if s in terms]
+            add[m] = {
+                "per_seed": [{"seed": s, **terms[s]} for s in seeds_ok],
+                "expected_sum": float(np.mean([terms[s]["dual"] + terms[s]["postnorm"] for s in seeds_ok])),
+                "observed_combo": float(np.mean([terms[s]["combo"] for s in seeds_ok])),
+                "interaction": paired_stats([terms[s]["interaction"] for s in seeds_ok], seeds_ok),
+            }
+    res["additivity"] = add
     out = ROOT / "mesures" / "resume_sprint.json"
     out.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -181,6 +204,16 @@ def main() -> int:
             per = " ".join(f"s{p['seed']}:{p['delta']:+.6f}" for p in v["per_seed"])
             print(f"  {LABELS[m]:30s} {v['mean']:+.6f} | SE {v['se']:.6f} | {v['wins']}/{v['n']} | "
                   f"t={ts} p={ps} | {per}")
+    if res.get("additivity"):
+        print("\n=== ADDITIVITE dual_postnorm (observe - attendu = interaction) ===")
+        for m in METRICS:
+            a = res["additivity"].get(m)
+            if not a:
+                continue
+            it = a["interaction"]
+            ps = "n/a" if it["p_value_two_sided"] is None else f"{it['p_value_two_sided']:.4f}"
+            print(f"  {LABELS[m]:30s} attendu {a['expected_sum']:+.6f} | observe {a['observed_combo']:+.6f} | "
+                  f"interaction {it['mean']:+.6f} (SE {it['se']:.6f}, {it['wins']}/{it['n']}, p={ps})")
     return 0
 
 
