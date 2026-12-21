@@ -1,0 +1,34 @@
+{
+  "setup": "batch=8, L=128, d_model=48, 1 thread CPU, torch.no_grad, 12 répétitions après 3 échauffements",
+  "stage_ms": {
+    "emb": 0.068,
+    "memory_delta": 58.044,
+    "memory_ngram": 9.804,
+    "memory_total": 68.27,
+    "bridge_mlp384": 4.706,
+    "attn_bridge": 8.622,
+    "ctm": 20.962,
+    "refine": 2.552,
+    "adapter": 46.976,
+    "head": 3.204
+  },
+  "full_forward_ms": {
+    "full_base_d48": 181.184,
+    "full_v7": 171.51,
+    "full_v7_attn": 193.476,
+    "full_v7_loop_mem2": 251.158
+  },
+  "ratio_vs_base": {
+    "full_base_d48": 1.0,
+    "full_v7": 0.947,
+    "full_v7_attn": 1.068,
+    "full_v7_loop_mem2": 1.386
+  },
+  "ratio_vs_v7": {
+    "full_base_d48": 1.056,
+    "full_v7": 1.0,
+    "full_v7_attn": 1.128,
+    "full_v7_loop_mem2": 1.464
+  },
+  "note": "forward seul, sans backward ; la part des étages dans le pas d'entraînement suit à peu près le forward pour les Linears, mais la boucle Python de DeltaNet pèse plus lourd au mur qu'en MACs."
+}

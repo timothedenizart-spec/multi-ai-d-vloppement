@@ -1,0 +1,67 @@
+{
+  "comparison": "proto_attn_loopmem − base384 (DenseBridgeMLP 384 seul)",
+  "protocol": "socle gelé base_s{seed}.pt, 400 pas, lots 2801..3200, batch 8, seq 128, lr 3e-3, AdamW wd 0.01, clip 1.0, 1 thread, bancs propres",
+  "seeds": [
+    0
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "ctrl": {
+        "clean_large": 1.896099879911355,
+        "clean_ext": 2.0544981848821,
+        "val_sub256": 1.926893184173708
+      },
+      "attn": {
+        "clean_large": 1.8960168456069992,
+        "clean_ext": 2.0543556367097437,
+        "val_sub256": 1.9269009422496388
+      },
+      "delta": {
+        "clean_large": -8.303430435585568e-05,
+        "clean_ext": -0.0001425481723562605,
+        "val_sub256": 7.758075930786035e-06
+      },
+      "params_total_attn": 643026,
+      "params_attn_module": 0,
+      "train_seconds_attn": 223.08329844474792,
+      "train_seconds_ctrl": 146.85620307922363
+    }
+  ],
+  "aggregate": {
+    "clean_large": {
+      "n": 1,
+      "delta_mean": -8.303430435585568e-05,
+      "sd": NaN,
+      "se": NaN,
+      "wins": 1,
+      "t": NaN,
+      "p": NaN,
+      "ctrl_mean": 1.896099879911355,
+      "attn_mean": 1.8960168456069992
+    },
+    "clean_ext": {
+      "n": 1,
+      "delta_mean": -0.0001425481723562605,
+      "sd": NaN,
+      "se": NaN,
+      "wins": 1,
+      "t": NaN,
+      "p": NaN,
+      "ctrl_mean": 2.0544981848821,
+      "attn_mean": 2.0543556367097437
+    },
+    "val_sub256": {
+      "n": 1,
+      "delta_mean": 7.758075930786035e-06,
+      "sd": NaN,
+      "se": NaN,
+      "wins": 0,
+      "t": NaN,
+      "p": NaN,
+      "ctrl_mean": 1.926893184173708,
+      "attn_mean": 1.9269009422496388
+    }
+  },
+  "caveat": "n=2 ou 3 graines, un seul banc propre large de 116 phrases ; signal préliminaire, pas une preuve."
+}

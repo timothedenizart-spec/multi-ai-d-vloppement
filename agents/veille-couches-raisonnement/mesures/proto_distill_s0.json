@@ -1,0 +1,61 @@
+{
+  "arm": "distill",
+  "seed": 0,
+  "hidden": 384,
+  "protocol": {
+    "base": "base_s0.pt (2800 pas)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "teacher": "sprint_base384_s0.pt (contrôle, gelé)",
+    "temperature": 2.0,
+    "lambda_kl": 1.0,
+    "control": "sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s*.json",
+    "criterion": "banc propre externe (232 phrases, 10 818 jetons)",
+    "note": "mêmes socles, mêmes lots 2801..3200, mêmes pas, même lr ; ajout d'une perte KL vers le contrôle entraîné (born-again)"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "attn": 0,
+    "loop_gate": 0,
+    "total": 642978
+  },
+  "first_step_loss": 3.629734516143799,
+  "train_seconds": 218.4448435306549,
+  "val_sub256_bpc": 1.9265795324250823,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.8963244838507856,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0545819318614615,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "last_step": {
+    "tag": "proto_distill_s0",
+    "step": 400,
+    "batch": 3200,
+    "loss": 3.461155652999878,
+    "ce": 3.4594218730926514,
+    "kl": 0.0017338122706860304,
+    "grad_norm": 0.06517655402421951,
+    "elapsed_s": 218.44283866882324,
+    "rss_gib": 0.5220794677734375
+  },
+  "eval_seconds": 8.48554015159607,
+  "totals": {
+    "seconds": 231.52862215042114,
+    "peak_rss_gib": 0.6072578430175781
+  }
+}

@@ -1,0 +1,421 @@
+# Veille — couches expérimentales pour P.U.L.S.E. (21/12/2026)
+
+**Mission** : trouver dans la littérature 2024–2026 des couches ou mécanismes expérimentaux qui augmentent l'intelligence du petit modèle P.U.L.S.E. (605 538 paramètres, BPE 1024, `d_model` 48, séquence 128) sans dépasser ~2 à 4× le coût par pas, idéalement près du coût actuel.
+**Branche** : `freebuff/veille-couches-raisonnement`, créée depuis `freebuff/sprint-reconnaissance` (commit `6dfa134`).
+**Méthode** : lecture des `RAPPORT.md` du dépôt (ponts, assemblage v6/v7, socle E1, système deux phases, SG-JEPA, wiki-couches, sprint-reconnaissance), recherche web avec vérification des liens, puis 3 prototypes CPU 1 thread (≤ 5 min chacun) pour un premier signal mesuré. Aucun autre entraînement lourd n'a été lancé ni modifié ; le run lourd `systeme-deux-phases` n'a pas été touché.
+
+**Convention de preuve** : *mesuré ici* = chiffre produit par nos scripts sur cette machine ; *littérature* = chiffre publié, non reproduit ici ; *estimation* = calcul ou extrapolation non mesurés. Une idée non prouvée reste une hypothèse.
+
+---
+
+## 0. Résumé pour décideur
+
+Cinq propositions retenues (détail §2, classement §5) :
+
+| Rang | Proposition | Effet visé | Params ajoutés | FLOPs forward | Temps mural | Premier signal mesuré ici |
+|---|---|---|---|---|---|---|
+| 1 | **Pont d'attention causale multi-tête** (hybride attention + DeltaNet) | rappel par contenu, copie, induction | +9 312 (+1,4 %) | ×1,04 | ×1,13 sur le forward (mesuré) | **nul** sur BPC (2 graines, 400 pas gelés) |
+| 2 | **Sparse Delta Memory / PKM** (SDM) | état mémoire 85× plus grand à coût quasi constant | +~9 k (+49 k si M0 appris) | ×1,02–1,05 | ×1,05–1,2 (est.) | non mesuré (impl. officielle CUDA-only) |
+| 3 | **Boucle du mixer + profondeur adaptative** (MixerLoop / Ouro) | profondeur effective sans nouveaux poids | +~50–300 | ×1,04–1,25 | ×1,46 pour une 2e passe DeltaNet (mesuré) | **nul** (1 graine, 400 pas gelés ; +52 % de temps) |
+| 4 | **MoE fin sur le pont** (experts partagés, top-1/top-2) | capacité à FLOPs constants | +56 836 | ×1,00–1,03 | ×1,05–1,2 (est.) | non mesuré |
+| 5 | **Auto-distillation progressive / EMA** | meilleur signal d'entraînement, 0 couche à l'inférence | 0 | ×1,0 inférence ; ×1,35–1,5 entraînement | +49 % mesuré (1 forward enseignant) | **nul** : clean_ext +0,00008, clean_large +0,00022, val_sub256 −0,00031 (1 graine, 400 pas gelés) |
+
+**Constat honnête** : les trois tests courts (socle gelé, pont seul entraîné 400 pas) ne montrent **aucun gain clair** : ni l'attention (+9 k p), ni une 2e passe du mixer DeltaNet (+48 p), ni la distillation born-again (voir §4). Cela ne condamne pas les idées — le protocole ne teste que le pont sur 1024 jetons de lots fixes et les bancs BPC ne mesurent pas la copie en contexte — mais **rien n'est prouvé à l'échelle 600 k**. Le classement repose sur la littérature (1,4–8 B) et sur le coût structurel, pas sur un gain mesuré ici.
+
+---
+
+## 1. État des lieux mesuré du socle (ce que les candidats doivent améliorer)
+
+Chiffres mesurés dans ce dossier (`mesures/couts.json`, `mesures/profile_temps.json`) :
+
+- **Paramètres** : socle 605 538 (`emb` 49 152, `memory` 18 772, `ctm` 57 569, `refine` 10 226, `norm` 96, `head` 50 176 lié à `ctm.readout`, `adapter` 469 722). Avec le pont dense 384 (`DenseBridgeMLP`, 37 440 p, bras de référence v7) : **642 978 p**.
+- **Calcul forward** : 597 955 MACs/jeton pour le socle ; l'`adapter` (48→4842→48) en prend **77,7 %**. Le pont 384 ajoute 36 864 MACs (+6,2 %). L'attention causale à 2 têtes (L=128) ajouterait 21 552 MACs (+3,4 % sur v7).
+- **Temps mural mesuré** (forward seul, batch 8×128, 1 thread, 12 répétitions, `profile_temps.json`) : v7 = 171,5 ms ; v7 + attention = 193,5 ms (**×1,13**) ; v7 + 2e passe DeltaNet = 251,2 ms (**×1,46**). Par étage : DeltaNet **58,0 ms** (boucle Python sur 128 pas), `memory` total 68,3 ms, `ctm` 21,0 ms, `adapter` 47,0 ms, n-gram 9,8 ms, pont MLP 4,7 ms, attention 8,6 ms, `refine` 2,6 ms, `head` 3,2 ms.
+- **Conséquences** :
+  1. Le coût d'ajout d'une couche n'est pas proportionnel au nombre de MACs : **la boucle Python de DeltaNet est le premier poste de temps du forward** (34 %), devant l'adapter (27 %). Boucler le mixer coûte cher en temps mural (+46 % par passe), alors que son coût en MACs est minuscule (+1,8 %). *Leviers gratuits* : algorithmes chunkwise pour DeltaNet (Yang et al., NeurIPS 2024, arXiv:2406.06484 : 5,5× à 13,7× plus rapide que la récurrence sur H100 ; transposable en PyTorch CPU par blocs de 16–32) ; sortie anticipée.
+  2. Le socle **n'a aucune attention softmax** : seulement un état DeltaNet de 4 têtes × 12×12 = **576 valeurs** par séquence et un pooling n-gram local. Le rappel en contexte est sa faiblesse mesurée (E1 : 0/200 suites exactes tenues à l'écart, top-1 position 1 de 2,5–6,0 % contre 4,5 % pour un 4-gramme).
+  3. Les gains de données sont encore nets sur le run long : `val_bpc_full` 1,8364 à 20k pas → 1,8025 à 40k pas (rapport `systeme-deux-phases`), donc le modèle n'est pas saturé. Le pont 384 donne −0,010748 bpc sur banc propre large et −0,010975 sur banc propre externe (**10/10 graines** sur les deux, rapport `assemblage-v7-propre`) ; élargir à 512 n'ajoute presque rien (−0,0007 large / −0,0003 ext, non significatif, 3 graines) et le gain s'amenuise en prolongeant (4 000 pas contre 800 pas : −0,0086 large / −0,0088 ext, 3/3).
+
+**Implication pour le choix des couches** : viser (a) le rappel par contenu (attention), (b) la capacité de l'état mémoire (SDM/PKM), (c) la profondeur de calcul adaptative (boucle), plutôt que d'élargir encore le MLP dense du pont (déjà poussé à 512).
+
+---
+
+## 2. Cinq propositions retenues
+
+### 2.1 Pont d'attention causale multi-tête (hybride attention + DeltaNet)
+
+**Sources vérifiées**
+- Hymba (NVIDIA, 2024, ICLR 2025) : https://arxiv.org/abs/2411.13676 ; code https://github.com/NVlabs/hymba ; article https://developer.nvidia.com/blog/hymba-hybrid-head-architecture-boosts-small-language-model-performance . Architecture à têtes hybrides parallèles (attention + SSM). Ablation à 300 M : le SSM seul obtient 19,23 en rappel contre 49,90 pour la variante hybride parallèle ; à 1,5 B, dépasse SmolLM2-1.7B de +1,02 % en moyenne, avec un cache KV réduit d'un ordre de grandeur et 2,79× de débit (littérature).
+- Samba (Ren et al., Microsoft, arXiv:2406.07522) : https://arxiv.org/abs/2406.07522 ; code https://github.com/microsoft/Samba . SSM + attention à fenêtre glissante ; 3,73× de débit à 128k (littérature).
+- Zamba2 (Zyphra, arXiv:2411.15242) : https://arxiv.org/abs/2411.15242 . Bloc Mamba2 partagé avec une attention partagée tous les 6 blocs (adaptateurs bas rang), 6× moins de cache KV (littérature).
+- Gated DeltaNet (Yang et al., NVIDIA, ICLR 2025, arXiv:2412.06464) : https://arxiv.org/abs/2412.06464 . Les hybrides GDN + attention locale (H1/H2) sont les seules variantes à tenir les tâches de rappel, là où le mixer GDN seul s'effondre (littérature).
+- Étude d'hybrides sur BabyLM 2025 : https://aclanthology.org/2025.babylm-main.27.pdf . Au-delà de 430 M jetons, les hybrides battent les non-hybrides ; à contexte court, les architectures séquentielles restent bonnes (littérature).
+
+**Idée en 3 lignes**
+1. P.U.L.S.E. n'a pas d'attention softmax : un état DeltaNet de 576 valeurs et un pooling n-gram suffisent au local, pas à la copie/induction sur 128 jetons.
+2. Ajouter une couche résiduelle d'attention causale multi-tête (2 têtes × 24, RoPE, porte 48) après le pont dense : chaque jeton lit directement tout le passé par contenu.
+3. L'état DeltaNet reste là comme résumé O(1) ; l'attention n'ajoute que 3,4 % de MACs.
+
+**Pourquoi cela pourrait augmenter l'intelligence**
+La littérature sur les hybrides est l'un des résultats les plus convergents de 2024–2026 : un mixer d'état (SSM ou DeltaNet) seul est faible sur le rappel par contenu, et l'ajout de quelques têtes d'attention suffit à combler cet écart (Hymba : 19,23 → 49,90 en rappel à 300 M). C'est exactement la faiblesse mesurée de P.U.L.S.E. (0/200 suites recopiées exactement). L'attention est ici le seul mécanisme qui donne un accès direct par contenu sur les 128 jetons, donc la copie et l'induction de motifs.
+
+**Coût estimé par pas**
+- Paramètres : **+9 312** (qkv 48→144 sans biais : 6 912 ; sortie 48→48 : 2 352 ; porte 48) → 652 290 p (+1,4 %).
+- FLOPs : **+21 552 MACs/jeton à L=128** (proj. 6 912 + QK/AV 12 288 + sortie 2 304 + porte 48) → **×1,034** sur v7 (×1,036 sur socle).
+- Temps mural (mesuré, forward batch 8×128, 1 thread) : **+8,6 ms**, soit **×1,13** sur le forward de v7. En entraînement sur 400 pas, temps cumulé identique au contrôle (270,6 s contre 271,5 s, 2 graines : surcoût dans le bruit).
+- Mémoire : scores (B, 2, L, L) = 1,05 Mo à B=8, L=128 ; 13,2 Mo à L=455 (phrases longues d'éval), sans gradient ; +37 Ko de poids. Pas de cache KV (recalcul complet à chaque pas d'inférence).
+
+**Intégration concrète au socle**
+- Nouveau module `CausalAttnBridge(d_model=48, n_heads=2, RoPE max_len=1024)`, **9 312 p** : `qkv = Linear(48, 144, bias=False)`, reshape `(B, L, 3, 2, 24)`, RoPE sur q et k, `scores = q kᵀ / √24` masqués causalement, softmax, `y = attn · v`, `out = Linear(48, 48)` (poids ×0,5 à l'init), `gate` vecteur 48 initialisé à 0,1.
+- Branchement dans le pont, après le MLP dense : `h = h + self.mlp(h); h = h + self.attn(h)` avant `ctm`, `refine`, `adapter`, `head` (variante `attn` de `src/proto_attn.py`). Alternative : dans le tronc entre `memory` et `ctm`.
+- Tenseurs : `h (B, L, 48)` → `qkv (B, L, 144)` → `(3, B, 2, L, 24)` → `scores (B, 2, L, L)` → `y (B, L, 48)`.
+- Position : RoPE est la seule information de position apprise (le socle n'en a pas d'autre) ; `max_len=1024` couvre les phrases d'éval (jusqu'à 455 jetons).
+- À terme : entraîner conjointement le socle et l'attention (le protocole gelé ne laisse apprendre que 9 k p).
+
+**Risques**
+- Redondance avec DeltaNet + n-gram : sur 128 jetons, le 4-gramme local capte déjà une partie du contexte immédiat.
+- **Résultat mesuré nul en BPC** (§4.1) : l'attention n'apporte rien en 400 pas gelés ; le BPC ne mesure pas la copie, et le protocole ne permet pas au socle d'apprendre à s'en servir.
+- Coût quadratique en L pour les phrases longues (négligeable ici : 21k→53k MACs/jeton à L=455).
+- Un seul bloc d'attention dans un réseau de 4 modules séquentiels + adapter : l'effet pourrait être noyé.
+
+**Test minimal (≤ 5 min, CPU 1 thread, apparié)**
+- Fait : `src/proto_attn.py --variant attn`, 2 graines (0, 1), 400 pas, socle gelé identique, lots 2801..3200, même lr, même init de pont ; contrôle = JSON commités `sprint-ponts/.../arm_base384_s{0,1,2}.json`. Durée : 147 s + 149,5 s ≈ 4,9 min. Critère principal : banc propre externe (232 phrases, 10 818 jetons).
+- À faire ensuite (plus sensible) : banc de copie/rappel en contexte identique à E1 (suites tenues à l'écart) et entraînement conjoint socle + attention (≥ 4 000 pas, 3 graines).
+
+---
+
+### 2.2 Sparse Delta Memory (SDM) / mémoire à clés-produit
+
+**Sources vérifiées**
+- Sparse Delta Memory (Meta, NeurIPS 2026) : https://arxiv.org/abs/2607.07386 (HTML : https://arxiv.org/html/2607.07386) ; code officiel https://github.com/facebookresearch/sparse-delta-memory ; article https://lcabannes.github.io/sdm-blogpost/ .
+  - À 1,4 B, iso-FLOPs : NLL texte 2,654 vs GDN 2,683 vs FullAttn 2,660 ; RULER moyen 31,2 vs GDN 20,0 vs FullAttn 32,5.
+  - À 8 B : NLL 2,253 vs GDN 2,298 vs FullAttn 2,285 ; RULER 50,2 vs 34,2. État ~4 000× plus grand que GDN ; entraînement **1,49× plus lent** que GDN ; effets mixtes selon les tâches (RULER fwe 35,6→12,3 à 1,4 B ; BoolQ 74,98→67,13 à 8 B).
+  - **Implémentation** : existe, mais **CUDA/Triton, Linux, GPU NVIDIA uniquement, licence CC-BY-NC 4.0, pas de chemin CPU** → réimplémentation PyTorch CPU nécessaire (non fournie ici).
+- Product-Key Memory (Lample et al., NeurIPS 2019) : https://arxiv.org/abs/1907.05242 ; carnet de référence https://github.com/facebookresearch/XLM/blob/main/PKM-layer.ipynb ; version communautaire https://github.com/lucidrains/product-key-memory . Un modèle 12 couches + PKM dépasse le même modèle 24 couches, presque 2× plus rapide à l'inférence (littérature).
+- Memory Layers at Scale (Berges et al., Meta, ICML 2025) : https://arxiv.org/abs/2412.09764 ; code https://github.com/facebookresearch/memory . Battent les modèles denses à >2× le calcul et les MoE à calcul et paramètres égaux, surtout sur les tâches factuelles ; jusqu'à 128 B de paramètres mémoire (littérature). Code de recherche orienté GPU/Lingua.
+
+**Idée en 3 lignes**
+1. Remplacer (ou doubler) la mémoire DeltaNet du socle — un état dense de 4 têtes × 12×12 = 576 valeurs — par une table explicite de N cases par tête, adressée par clés-produit et mise à jour par la règle delta gated sur les k cases sélectionnées.
+2. Exemple à l'échelle P.U.L.S.E. : 4 têtes, N=1024 cases, d_v=12 → **49 152 valeurs d'état** par séquence (0,19 Mo en fp32, ×85), clés-produit 2×32×6 par tête, k=4 cases lues/écrites par jeton.
+3. La lecture et l'écriture ne touchent que k cases : le calcul par jeton reste quasi constant, seule la mémoire d'état grandit.
+
+**Pourquoi cela pourrait augmenter l'intelligence**
+L'état du socle (576 valeurs) est minuscule (2,5 % de la taille de l'embedding) et le modèle échoue en copie hors échantillon. SDM montre qu'à calcul et paramètres égaux, élargir l'état par adressage épars améliore le rappel long (RULER 20,0 → 31,2 à 1,4 B) et même la NLL de texte court (2,683 → 2,654). PKM/Memory Layers montrent qu'une mémoire à clés-produit ajoute de la capacité factuelle à coût de calcul négligeable. Avec 100 M jetons d'entraînement, la capacité de stockage devient un candidat sérieux au goulot d'étranglement, sans toucher à l'adapter (77,7 % des MACs).
+
+**Coût estimé par pas**
+- État : **+48 576 valeurs** (49 152 − 576) par séquence et par couche, soit 0,19 Mo fp32 ; ×B avec gradients (≈ 1,5 Mo pour B=8) ; réinitialisé à chaque séquence (ou M0 appris : +49 152 p, +7,6 %).
+- Paramètres appris : clés-produit 1 536 (4 têtes × 2 × 32 × 6), q 2 304, v 2 304, α/β 392, sortie 2 352, porte 48 ≈ **+8 900 p** (+1,4 %), hors M0.
+- FLOPs : ~9 000–10 000 MACs/jeton (scores de clés 1 536, lecture/écriture k=4 × 12 × 4 têtes × 2 = 384, projections ~7 000) → **×1,01–1,02** sur v7 ; mais opérations `topk`/`gather`/`scatter` sur 1024 cases → **memory-bound**.
+- Temps mural CPU : non mesuré ; la boucle Python existante de DeltaNet coûte déjà 58 ms/forward ; SDM ajouterait l'adressage k cases par pas → **estimation ×1,05–1,2** (à mesurer).
+- Mémoire : +0,19 Mo d'état par séquence (négligeable) ; pas de cache.
+
+**Intégration concrète au socle**
+- Module `SDMBridge(d_model=48, n_heads=4, d_k=12, d_v=12, n_slots=1024, top_k=4)` : `h (B, L, 48)` → q, v, α, β par tête ; pour chaque pas t (boucle identique à `DeltaNetMemory.forward`) : scores produit `s_i = κ1[i/32]·κ1(q) + κ2[i%32]·κ2(q)` sur les 1024 cases (somme de deux tables de 32 vecteurs de dim 6), `topk(k=4)`, `w = softmax(s_sel)`, lecture `r = Σ w_j M[i_j]`, écriture delta gated `M[i_j] ← λ M[i_j] + β (v − M[i_j])` (avec λ = α), sortie `out(h) + r` projetée et portée 48 init 0,1.
+- Branchement : soit `SDMBridge` résiduelle après `memory` (socle gelé, seules clés/projections apprennent), soit remplacement de `memory.delta` dans un nouveau socle entraîné conjointement (recommandé : les clés ont besoin de beaucoup plus que 400 pas pour se répartir).
+- Option M0 : matrice 4×1024×12 apprise et initialisée à petite échelle (le papier : NLL code 0,845 → 0,822 et RULER 28,0 → 31,2 à 1,4 B grâce à M0).
+- Réimplémentation CPU à écrire (le code officiel ne tourne pas ici) : ~80–120 lignes PyTorch, avec test d'équivalence numérique sur petites tailles (N=16) avant tout entraînement.
+
+**Risques**
+- **Pas d'implémentation CPU fournie** ; réimplémentation à valider (le top-k non différentiable ne propage le gradient que vers les cases choisies, comme dans le papier).
+- **À contexte 128 jetons, l'avantage long-contexte de SDM ne s'exprime pas** : les gains RULER sont mesurés à 4k–131k jetons. Seul l'effet « capacité d'état » sur 128 jetons est attendu, peut-être modeste.
+- Cases mortes / effondrement de l'adressage si les clés ne se diversifient pas (initialisation, taux d'utilisation à surveiller).
+- Effets mixtes publiés (RULER fwe −23,2 pts à 1,4 B, BoolQ −7,85 pts à 8 B) ; NLL gagnée à 1,4 B : −0,029 seulement.
+- Le protocole gelé à 400 pas est inadapté (les clés n'ont pas le temps d'apprendre) ; il faut un entraînement conjoint plus long, donc hors des 5 min de test.
+
+**Test minimal (≤ 5 min, CPU 1 thread, apparié)**
+1. *Test synthétique de rappel associatif* (le plus sensible, ~2–3 min) : 8 paires clé→valeur dans 128 jetons, prédire la valeur quand la clé réapparaît ; comparer `DeltaNetMemory` (576 valeurs) à `SDMBridge` (49 152 valeurs), même d_model, 3 graines, 200 pas, accuracy top-1 sur les positions requête.
+2. *Puis* protocole apparié base384 : `SDMBridge` (porte 48) vs `base384`, 2 graines × 400 pas ≈ 5 min (signal probablement sous-estimé car clés gelées).
+
+---
+
+### 2.3 Boucle du mixer avec profondeur adaptative (MixerLoop / Ouro)
+
+**Sources vérifiées**
+- Huginn (« Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach », Geiping et al., 2025) : https://arxiv.org/abs/2502.05171 ; poids https://huggingface.co/tomg-group-umd/huginn-0125 . Modèle récurrent de 3,5 B, 800 B jetons, jusqu'à 64 pas de récurrence à l'inférence, « jusqu'à un chargement de calcul équivalent à 50 B de paramètres » sur des tâches de raisonnement (littérature).
+- Ouro / LoopLM (ByteDance, 2025) : https://arxiv.org/abs/2510.25741 ; code https://github.com/rkstgr/LoopLM ; site https://ouro-llm.github.io/ . Pile partagée appliquée 4×, **porte de sortie apprise par pas** et régularisation d'entropie pour allouer la profondeur ; 1,4 B et 2,6 B, 7,7 T jetons ; le 1,4 B égale ou dépasse Qwen3-4B sur BBH, GSM8K, MATH500 ; le gain augmente avec le nombre de pas à l'inférence (littérature).
+- MixerLoop (2026) : https://arxiv.org/abs/2608.18230 . Boucler **le mixer** (DeltaNet gated) et appliquer le FFN une seule fois ; dépasse la boucle complète (FullLoop) en CORE à 15 M et 110 M de paramètres ; à 110 M, conserve **41,5 %** du gain CORE tout en réduisant de **45,9 %** les FLOPs de projections du backbone récurrent (littérature). Pas de code trouvé.
+- Iso-depth scaling (Schwethelm et al., NeurIPS 2026 Spotlight) : https://arxiv.org/abs/2604.21106 ; code https://github.com/kschwethelm/looped-lm-scaling . À calcul égal, une couche récurrente vaut ≈ 0,46 couche unique (φ=0,46) ; BPTT tronqué → 0,38 ; hyper-connections → 0,65 (littérature). **Avertissement fort.**
+- Loop Before You Leap (BabyLM 2026) : https://arxiv.org/abs/2611.06206 ; https://aclanthology.org/2026.babylm-main.43/ . À budget de 100 M mots, 3 graines, texte seul, une pile de 12 couches répétée 4× dépasse le Transformer standard de 48 couches de **+5,4 points BLiMP** à calcul d'inférence égal (littérature). Régime de données limitées proche de P.U.L.S.E.
+- Hyper-Connections : https://arxiv.org/abs/2409.19606 (littérature).
+
+**Idée en 3 lignes**
+1. Boucler R = 2 à 4 fois un bloc partagé (mixer DeltaNet, puis pont MLP) avant `ctm`/`refine`/`adapter`, avec un plongement d'étape `e_r ∈ R^48` ajouté à l'entrée de chaque passe et une porte de sortie `λ_r` apprise par jeton.
+2. Superviser chaque passe (tête `head` réutilisée sans l'adapter, ou petite tête auxiliaire) et régulariser l'entropie des `λ_r` pour que le modèle alloue la profondeur (Ouro) ; à l'inférence, s'arrêter quand `λ_r` dépasse un seuil.
+3. L'adapter (77,7 % des MACs) reste **hors** de la boucle : on boucle le mixer et le pont, pas la partie chère.
+
+**Pourquoi cela pourrait augmenter l'intelligence**
+C'est le levier « système 2 » le plus documenté récemment : plus de pas de calcul latents avec les mêmes paramètres, gain croissant avec le nombre de pas à l'inférence (Huginn, Ouro), et les résultats 2026 les plus proches de notre échelle (15 M–110 M pour MixerLoop ; budget de données limité pour Loop Before You Leap) disent que la récurrence du mixer est le bon compromis. Le socle a déjà un CTM 1 tick et un raffineur 1 pas ; l'échec antérieur portait sur un raffineur à attention croisée et la descente des pas du GRU, pas sur un mixer bouclé avec conditionnement d'étape et supervision profonde. L'iso-depth montre que sans ces correctifs la récurrence déçoit ; avec hyper-connections, φ passe de 0,46 à 0,65.
+
+**Coût estimé par pas**
+- Paramètres : `e_r` (R × 48), porte λ (48 + 1), tête aux réutilisée → **+~50–300 p** (version minimale 2e passe du mixer : +48 p mesuré).
+- FLOPs (par rapport à v7 = 634 819 MACs/jeton) :
+  - 2e passe DeltaNet seule : +11 520 MACs/jeton (+1,8 %) ;
+  - 2e passe du bloc pont + mixer : +~80 000 (+12,6 %) ;
+  - 2e passe de tout le tronc pré-adapter (`memory` + pont + `ctm` + `refine` ≈ 144 k MACs) : +23 % ; boucler ×4 : +~50–70 % ; l'adapter n'est jamais bouclé.
+- **Temps mural mesuré** (forward, batch 8×128, 1 thread) : 2e passe DeltaNet gelée après le pont = **251,2 ms contre 171,5 ms, soit ×1,46** ; coût entraînement observé ×1,52 (223,1 s contre 146,9 s pour 400 pas, 1 graine). Boucler aussi le pont ajouterait peu au temps (MLP = 4,7 ms). Une sortie anticipée (arrêt moyen R̄ ≈ 1,5–2) ramènerait le coût moyen vers **×1,1–1,3** (estimation).
+- Mémoire : activations de la boucle ×R (quelques Mo pour B=8, L=128) ; aucun état persistant ; si BPTT complet sur R=2–4, conserver les activations des R passes (recommandé, cf. iso-depth : BPTT tronqué → φ 0,38).
+
+**Intégration concrète au socle**
+- Dans `PulseV7.forward` (ou un nouveau `PulseLoop`) : `h = emb(x); h = h + memory(h)` puis
+  `for r in range(R): h = h + loop_block(h + step_emb[r])` où `loop_block` = `DenseBridgeMLP` partagé (et/ou `memory.delta` partagé), suivi de `ctm`, `refine`, `adapter`, `head`.
+- Porte de sortie : `λ_r = σ(w_λ · LayerNorm(h_r) + b_λ)` (w_λ ∈ R^48) ; perte `Σ_r λ_r · CE_r − β · Σ_r H(λ_r)` (β ≈ 0,01–0,05, comme Ouro) ; à l'inférence, arrêt si `λ_r > 0,5` ou `r = R`.
+- Supervision profonde : `logits_r = head(norm(projection(h_r)))` sans passer par l'adapter (coût 49 k MACs/jeton par passe supervisée, 0 paramètre de plus) ; la sortie finale passe par l'adapter comme aujourd'hui.
+- Conditionnement d'étape : `step_emb` = `nn.Embedding(R, 48)` (48–192 p) initialisé petit ; ajouté à `h` avant chaque passe.
+- Hyper-connections optionnelles : 2 voies résiduelles `h^1, h^2` avec matrice de mélange 2×2 par couche (~4–8 p) pour compenser la perte d'expressivité de la récurrence (φ 0,46 → 0,65).
+
+**Risques**
+- **Avertissement iso-depth** : à calcul égal, une couche récurrente vaut moins qu'une couche neuve (φ=0,46) ; la récurrence n'est rentable que si les paramètres sont la ressource rare, ou avec hyper-connections et BPTT complet.
+- Le socle est déjà une pile de 4 modules + adapter ; ajouter une boucle peut surtout créer un point fixe inutile (les portes mesurées ont d'ailleurs chuté de 0,1 à 0,019 en 400 pas).
+- **Mesure faite : aucune gain** (1 graine, mixeur gelé, 400 pas) et surcoût ×1,52 en entraînement. Le protocole gelé ne permet pas au mixer d'apprendre pour une 2e passe : c'est un test conservateur, mais il ne plaide pas pour la version simple.
+- Coût mural dominé par la boucle Python de DeltaNet : sans algorithme chunkwise (arXiv:2406.06484), chaque passe coûte cher.
+- Deux échecs P.U.L.S.E. antérieurs sur la profondeur imposent de ne pas refaire un simple raffineur : il faut bloc partagé + `e_r` + supervision profonde + porte d'arrêt, et BPTT complet.
+
+**Test minimal (≤ 5 min, CPU 1 thread, apparié)**
+- Fait : variante `loopmem` de `src/proto_attn.py` (2e passe du DeltaNet gelé après le pont, porte 48 init 0,1), 1 graine, 400 pas : 223 s + 16 s = **4,0 min** ; contrôle `arm_base384_s0`. Résultat §4.2.
+- À faire : bloc partagé (DeltaNet + MLP384) **entraîné** sur 2 passes avec `step_emb`, porte d'arrêt et supervision profonde ; 2 graines × 400 pas ≈ 2 × 4,5 min, ou 4 000 pas après la fin du run lourd ; mesurer aussi le temps par pas.
+
+---
+
+### 2.4 MoE fin à petit budget sur le pont (et MoD = boucle conditionnelle)
+
+**Sources vérifiées**
+- DeepSeekMoE (Dai et al., 2024) : https://arxiv.org/abs/2401.06066 ; code https://github.com/deepseek-ai/DeepSeek-MoE . Segmentation fine des experts + experts partagés ; 16,4 B atteint le niveau de DeepSeek 7B / LLaMA2 7B avec ~40 % du calcul (littérature).
+- Mixture-of-Depths (Raposo et al., DeepMind, arXiv:2404.02258) : https://arxiv.org/abs/2404.02258 . Routage top-k des jetons avec capacité ; égale la baseline à FLOPs et temps mural égaux, jusqu'à 50 % plus rapide à l'échantillonnage (littérature). Pas de code officiel trouvé (concept simple).
+- Memory Layers at Scale (arXiv:2412.09764) : les couches mémoire éparses battent les MoE à calcul **et** paramètres égaux ; à prendre en compte pour l'arbitrage avec §2.2.
+
+**Idée en 3 lignes**
+1. Remplacer le pont dense 48→384→48 (37 440 p, 36 864 MACs/jeton) par un expert partagé 48→192→48 (18 816 p, 18 432 MACs) plus E=4 experts 48→192→48 (75 264 p) et un routeur 48→4 (196 p), top-1 par jeton : ~94 276 p (+56 836) pour le **même** nombre de MACs.
+2. Variante top-2 (2 experts actifs) : +18 432 MACs/jeton (+2,9 %) et 37 k p d'experts actifs ; perte auxiliaire d'équilibrage `λ_lb · E · Σ_e f_e · P_e` (λ_lb = 0,01).
+3. Remarque MoD : avec un seul pont dans P.U.L.S.E., le Mixture-of-Depths de Raposo et al. revient à un **2e passage conditionnel** du pont partagé pour les 50 % de jetons les plus « utiles » (routeur 48→1) — c'est la version adaptative de la proposition 2.3, pas une couche séparée.
+
+**Pourquoi cela pourrait augmenter l'intelligence**
+À FLOPs constants, un MoE fin augmente la capacité stockée (experts spécialisés) et le routeur peut spécialiser les jetons ; sur 100 M jetons, le pont dense 384 peut devenir limitant. DeepSeekMoE montre qu'à grande échelle la segmentation fine + expert partagé est très efficace. C'est aussi la proposition la plus simple à greffer sur le pont existant.
+
+**Coût estimé par pas**
+- Paramètres : **+56 836** (total 699 814 p, +8,8 % sur v7) en top-1 ; +131 k (+20 %) en top-2 avec experts 192.
+- FLOPs : **≈ ×1,00** en top-1 (routeur +196 MACs/jeton) ; ×1,03 en top-2 (18 432 MACs/jeton en plus).
+- Temps mural CPU : dispatch par experts (`index_select` / `index_add_` ou boucle sur 4 groupes) → **estimation ×1,05–1,2** ; mémoire des poids +0,23 Mo ; activations similaires.
+- Mémoire d'état : aucune.
+
+**Intégration concrète au socle**
+- Module `MoEBridge(d_model=48, hidden=192, n_experts=4, top_k=1)` en remplacement de `self.mlp` dans `PulseV7` : `logits_r = Linear(48, 4)(LN(h))` → top-1/top-2 → `y = expert_partagé(h) + Σ_e g_e · expert_e(h)` → `h = h + gate_48 ⊙ out(y)` (porte init 0,1).
+- Tenseurs : `h (B, L, 48)` ; `logits_r (B, L, 4)` ; indices `(B, L)` ; masque de dispatch. Pour le CPU, trier les 1024 jetons par expert et appliquer chaque expert sur son sous-lot (4 petits GEMM) plutôt qu'un masque dense.
+- Perte auxiliaire d'équilibrage ajoutée à la perte LM (poids 0,01) ; journaliser la charge et l'entropie du routeur.
+- Alternative MoD : `m = top-50%-mask(routeur 48→1)` ; `h = h + m ⊙ mlp(h)` (2e passage conditionnel).
+
+**Risques**
+- À 600 k paramètres, des experts de 192 unités sont tout petits ; DeepSeekMoE est validé à 16 B / 2 T jetons, pas à 0,6 M / 100 M.
+- Routage instable ou effondré (un expert reçoit tout) ; sensible au lr et à λ_lb.
+- Dans le protocole gelé à 400 pas, routeur + 4 experts partent de zéro : peu de temps pour se spécialiser, gain probablement invisible.
+- La littérature (Memory Layers at Scale) suggère que la mémoire éparse PKM/SDM donne plus par paramètre et par FLOP que le MoE à budget égal → si un seul choix, préférer §2.2.
+- Ajoute des paramètres (contrairement à §2.3/2.5) : ~+11 % de poids sur disque (négligeable ici, ~0,3 Mo).
+
+**Test minimal (≤ 5 min, CPU 1 thread, apparié)**
+- `MoEBridge` top-1 vs `base384` : 2 graines × 400 pas, protocole identique (≈ 2 × 2,3 min), critère `clean_ext` + charge des experts ; puis top-2. Option MoD : `ProtoAttn` variante « 2e passage conditionnel top-50 % » vs base384.
+
+---
+
+### 2.5 Auto-distillation progressive / curriculum sans nouveaux paramètres
+
+**Sources vérifiées**
+- GKD (Agarwal et al., ICLR 2024) : https://arxiv.org/abs/2306.13649 . Distillation sur politiques (on-policy) ; gains relatifs 2,1× (résumé), 1,7× (traduction), 1,9× (arithmétique) sur la distillation supervisée classique ; l'**auto-distillation** sur GSM8K dépasse l'enseignant (littérature).
+- Progressive Distillation (Panigrahi et al., ICLR 2025, oral) : https://arxiv.org/abs/2410.05464 ; code https://github.com/abhishekpanigrahi1996/ProgressiveDistillation . L'élève apprend des checkpoints intermédiaires successifs de l'enseignant : curriculum implicite ; sur parité éparse, un petit modèle atteint la vitesse d'un grand ; améliore aussi des BERT plus petits sur PCFG, Wikipédia, Books (littérature).
+- Distillation curriculaire pour petits modèles de raisonnement (EMNLP 2025) : https://aclanthology.org/2025.emnlp-main.376/ . Qwen2-3B : Pass@1 28,38 contre 26,65 pour le meilleur entraînement en une étape (littérature).
+- Auto-distillation / reverse distillation à BabyLM 2024 : https://aclanthology.org/2024.conll-babylm.3/ . Ensembles de petits modèles et distillation inverse : gains modestes (littérature).
+
+**Idée en 3 lignes**
+1. Ne pas ajouter de couche : améliorer le signal d'entraînement. Deux variantes sur le pipeline existant : (a) **born-again / EMA** — `L = CE(y, p_s) + λ T² KL(p_ema/T ‖ p_s/T)`, T=2, λ=0,5–1,0, enseignant = moyenne exponentielle des poids (0,995) ou copie gelée d'un checkpoint entraîné ;
+2. (b) **progressive** — reprendre le checkpoint final d'une première passe sur les 100 M jetons et poursuivre sur les mêmes données avec un enseignant = checkpoint final de la passe 1 (curriculum implicite), ou distiller successivement des checkpoints intermédiaires.
+3. Coût à l'inférence : **nul** (mêmes poids, même architecture) ; surcoût uniquement à l'entraînement.
+
+**Pourquoi cela pourrait augmenter l'intelligence**
+GKD montre que des cibles douces produites par le modèle lui-même (ou un pair) peuvent surpasser la supervision dure, en particulier sur les tâches de raisonnement et de génération ; la distillation progressive crée un curriculum qui aide les petits modèles à apprendre des dépendances longues. Pour un modèle de 605 k paramètres entraîné de zéro sur 100 M jetons, un meilleur signal par jeton est un levier orthogonal aux couches, sans coût d'inférence.
+
+**Coût estimé par pas**
+- Inférence : **×1,00** ; paramètres : 0 ; mémoire : une copie des poids (2,4 Mo fp32) si enseignant séparé.
+- Entraînement : variante EMA en ligne = +1 forward enseignant par pas, soit **+30–40 %** du temps par pas (le forward est ≈ 1/3 du pas) ; pré-calcul des logits enseignants impossible à l'échelle du run 100 M (≈ 40k pas × 1024 positions × 1024 classes ≈ 160 Go en fp32) ; variante 2e passe = **×2** temps d'entraînement total.
+- Mémoire vive : +1 copie du modèle + pas de gradient enseignant (négligeable, < 0,5 Go).
+
+**Intégration concrète au socle**
+- Dans la boucle d'entraînement (`systeme-deux-phases`, après la fin du run en cours) : construire `teacher` (même `PulseV7`), charger le checkpoint enseignant, `teacher.eval()`, geler ; à chaque pas : `with torch.no_grad(): tl = teacher(x)["logits"]` ; `loss = CE(logits, y) + lam * T**2 * KL(log_softmax(logits/T) ‖ softmax(tl/T))`.
+- Variante EMA : `for p_t, p_s in zip(teacher.parameters(), model.parameters()): p_t.data.mul_(decay).add_(p_s.data, alpha=1-decay)` après `opt.step()`, `decay = 0,995` (attention : ne pas mettre à jour les buffers BatchNorm/LayerNorm s'ils existent ; ici RMSNorm/LayerNorm sans statistiques).
+- Variante progressive : pass 1 = entraînement standard sur tout le corpus ; pass 2 = reprise du checkpoint final comme enseignant gelé, élève ré-initialisé ou checkpoint intermédiaire, même ordre de lots (curriculum) ; journaliser CE et KL séparément.
+- Aucun changement de tenseurs ni de module ; compatible avec le harnais bit-à-bit du socle.
+
+**Risques**
+- **Auto-distillation d'un modèle à 605 k sous-capacité** : l'enseignant est corrélé à l'élève et n'apporte souvent qu'une calibration ; le gain BPC peut être nul ou négatif.
+- Le modèle est encore en sous-apprentissage (val_bpc 1,80 à 40k pas) ; un curriculum aide surtout quand le modèle a la capacité d'exploiter les exemples difficiles.
+- KL trop fort lisse les logits et dégrade le BPC ; λ et T à régler (0,5–1,0 ; 2,0).
+- Double le temps d'entraînement en variante progressive ; conflit avec le calendrier du sprint en cours.
+- Difficile à tester dans le protocole « pont gelé » (400 pas) : un pont seul n'a pas assez de masse pour une auto-distillation utile ; le test ci-dessous mesure surtout si des cibles douces d'un pair aident le pont.
+
+**Test minimal (≤ 5 min, CPU 1 thread, apparié)**
+- Born-again sur le pont : enseignant gelé = `sprint_base384_s0.pt` (contrôle entraîné 400 pas, même init, mêmes lots) ; élève = pont neuf (init identique au contrôle) entraîné 400 pas avec CE + 1,0 × 4 × KL(T=2) vers l'enseignant ; contrôle = `arm_base384_s0` commité. 1 graine ≈ 3,7 min (enseignant en ligne, +1 forward par pas). Résultat §4.3. 2 graines ≈ 7,4 min, au-delà des 5 min.
+- Pour la variante EMA en situation réelle : prévoir un run dédié de 2 × 4 000 pas après 18h05, 3 graines, contre un contrôle apparié.
+
+---
+
+## 3. Pistes examinées et non retenues
+
+| Piste | Sources vérifiées | Ce que dit la littérature / nos mesures | Pourquoi non retenue (condition de réexamen) |
+|---|---|---|---|
+| **JEPA latent / world model latent** | LLM-JEPA (ICLR 2026) https://arxiv.org/abs/2509.14252 , code https://github.com/galilai-group/llm-jepa ; Coconut https://github.com/facebookresearch/coconut ; critique EMNLP 2026 https://aclanthology.org/2026.emnlp-main.186.pdf | LLM-JEPA est un **objectif de régularisation** (prédire des plongements de jetons dans l'espace du LLM), pas une couche ; Coconut (raisonnement latent continu) est critiqué (les jetons latents s'effondrent, peu de raisonnement réel) ; sur P.U.L.S.E., SG-JEPA a échoué après correction de la fuite causale (+0,27/+0,31 bpc pire que contrôle) et le raffineur profond à attention croisée a échoué. | Pas une couche bon marché ; coût d'un 2e forward + encodeur cible ; nos deux échecs antérieurs. Réexamen seulement avec une conception causale neuve et un entraînement conjoint. |
+| **Fast weights, TTT, Titans, ATLAS, LaCT** | TTT https://arxiv.org/abs/2407.04620 , code https://github.com/test-time-training/ttt-lm-pytorch ; Titans https://arxiv.org/abs/2501.00663 ; ATLAS https://arxiv.org/abs/2505.23735 ; LaCT https://arxiv.org/abs/2505.23884 , code https://github.com/a1600012888/LaCT ; « TTT-KV = linear attention » https://arxiv.org/abs/2602.21204 | TTT-Linear est l'ancêtre direct du DeltaNet déjà présent ; TTT-MLP exige un état de taille d'un MLP par tête (coûteux) ; Titans momentum a été testé dans v6 (MemoryBridge) et est **neutre** (+0,000144 bpc, p=0,47) ; LaCT utilise des blocs de 2k–1M jetons (hors contexte 128) ; ATLAS ajoute une optimisation de second ordre à l'inférence ; TTT-KV avec liaison clé-valeur se réduit à une attention linéaire. | Rien de neuf à coût constant par rapport à DeltaNet ; le seul prolongement intéressant est l'état **épars** de SDM (§2.2). |
+| **Pause tokens / s1 / système 2 génératif** | Pause tokens https://arxiv.org/abs/2310.02226 ; s1 https://arxiv.org/abs/2501.19393 , code https://github.com/simplescaling/s1 | Les pause tokens aident surtout après pré-entraînement + fine-tuning avec pauses, et en génération (ajoutés > préfixés) ; s1 = fine-tuning sur 1 000 traces longues + « budget forcing » sur un base 32 B ; P.U.L.S.E. n'a pas de générateur fiable (0/200 suites exactes). | Pas adapté au socle actuel sans générateur ni corpus de traces ; le « système 2 » utile ici est la profondeur adaptative (§2.3), qui agit sur le BPC. Réexamen quand une tête de génération structurée existera. |
+| **Brouillon-puis-vérification / décodage spéculatif** | Leviathan et al. https://arxiv.org/abs/2211.17192 ; étude petits modèles EACL 2026 https://aclanthology.org/2026.eacl-long.255.pdf ; LayerSkip https://arxiv.org/abs/2404.16710 , code https://github.com/facebookresearch/LayerSkip | Le décodage spéculatif accélère la génération à distribution égale mais n'augmente pas l'intelligence ; chez les petits modèles le coût du brouillon est le goulot (seul le brouillon par récupération donne un gain constant) ; LayerSkip exige un entraînement avec dropout de couches et sortie anticipée. | N'améliore pas la qualité ; à revoir comme accélérateur seulement quand une génération utile existera. |
+| **Décodeur contraint par grammaire** | ACL 2025 industry https://aclanthology.org/2025.acl-industry.34.pdf | Les modèles contraints par grammaire/régex produisent des sorties structurées valides ; les **petits modèles en profitent le plus** (taux exécutable >60 % pour Gemma2-2B en logique du premier ordre contre presque 0 sans contrainte). | Zéro entraînement, zéro couche, mais c'est un échafaudage par tâche (grammaire/vérificateur à écrire) ; sans effet sur le BPC. **Complément recommandé** pour le banc logique/Q&R, pas une proposition retenue. |
+| **Mixture-of-Depths autonome** | https://arxiv.org/abs/2404.02258 | Utile surtout avec plusieurs couches ; sur P.U.L.S.E. (un seul pont), revient à un 2e passage conditionnel = variante adaptative de §2.3. | Fusionné avec §2.4 / §2.3. |
+| **Nested Learning / HOPE** | https://arxiv.org/abs/2512.24695 (NeurIPS 2025) | Système de mémoire multi-niveaux et optimiseurs imbriqués ; pas d'implémentation petite échelle CPU vérifiée dans cette veille ; coût d'entraînement élevé. | À surveiller ; pas de chemin d'intégration crédible à 5 min / 1 thread aujourd'hui. |
+| **Raffineur de profondeur, tête spécialiste, clé de reconnaissance, mémoires neutres, descente des pas du GRU** | Rapports du dépôt (`sprint-ponts`, `socle-e1`, `systeme-deux-phases`, `sg-jepa-verif`) | Déjà testés et échoués (consigne : ne pas reproposer tel quel). | Exclus par consigne ; les propositions §2.3/§2.2 sont conçues pour éviter leurs causes d'échec (poids partagés + `e_r` + supervision profonde + porte d'arrêt ; état épars + clés-produit). |
+
+---
+
+## 4. Prototypes mesurés
+
+**Protocole commun** (identique au contrôle `arm_base384` du sprint-ponts) : socle P.U.L.S.E. gelé (`base_s{seed}.pt`, 2 800 pas), pont dense 384 seul entraîné (init identique au contrôle pour la même graine), 400 pas, lots 2801..3200, batch 8, seq 128, lr 3e-3, AdamW wd 0,01, clip 1,0, 1 thread CPU, `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0`. Évaluation : `clean_large` (116 phrases, 4 207 jetons), `clean_ext` (232 phrases, 10 818 jetons, critère principal), `val_sub256`. Contrôle non réentraîné : JSON commités `sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s{0,1,2}.json`. Tous les poids produits sont restés dans `work/` (non versionné).
+
+### 4.1 Pont d'attention causale — `proto_attn_attn_s{0,1}.json`, `synthese_proto_attn.json`
+
+- Bras : `DenseBridgeMLP 384` + `CausalAttnBridge` (2 têtes, d_head 24, RoPE, porte 48 init 0,1), **9 312 p**, total 652 290 p. 2 graines (0, 1), 400 pas. Durée : 147,0 s et 149,5 s (**≈ 4,9 min**).
+- Contrôle de validité : première perte sans attention identique au contrôle commité (3,588551) ; la 1re perte avec attention diffère légèrement (3,589059) car la porte n'est pas nulle à l'init.
+
+| Graine | banc | base384 | attn | Δ (attn − ctrl) |
+|---|---|---|---|---|
+| 0 | clean_large | 1,896100 | 1,896434 | +0,000334 |
+| 0 | clean_ext | 2,054498 | 2,053970 | −0,000528 |
+| 0 | val_sub256 | 1,926893 | 1,926208 | −0,000684 |
+| 1 | clean_large | 1,899824 | 1,901000 | +0,001176 |
+| 1 | clean_ext | 2,057376 | 2,057428 | +0,000052 |
+| 1 | val_sub256 | 1,928467 | 1,928021 | −0,000446 |
+
+- Agrégat (n=2) : `clean_ext` Δ = **−0,000238** (SE 0,000290, p=0,56, 1/2 victoires) ; `clean_large` Δ = **+0,000755** (0/2) ; `val_sub256` Δ = **−0,000565** (2/2, p=0,13).
+- Porte d'attention après 400 pas (graine 0) : |g| moyen 0,055 (init 0,1) → l'optimiseur a **réduit** la contribution de l'attention.
+- **Lecture** : aucun gain démontré sur le critère principal ; les deltas sont du niveau du bruit entre graines (±0,002). Temps d'entraînement identique en pratique (270,6 s cumulés contre 271,5 s). Ce test ne mesure pas la copie et ne laisse pas le socle s'adapter : il ne condamne pas l'idée (Hymba, Samba), il dit que l'ajout d'attention à un socle gelé **ne suffit pas à améliorer le BPC en 400 pas**.
+
+### 4.2 2e passe du mixer DeltaNet — `proto_attn_loopmem_s0.json`, `synthese_proto_loopmem.json`
+
+- Bras : `DenseBridgeMLP 384` + `h += loop_gate ⊙ memory.delta(h)` (DeltaNet gelé, poids partagés, porte vectorielle 48 init 0,1), +48 p, total 643 026 p. **1 graine** (0), 400 pas. Durée : 223,1 s + 16,4 s = **4,0 min**.
+- Résultat (graine 0) : `clean_large` 1,896017 contre 1,896100 (**−0,000083**) ; `clean_ext` 2,054356 contre 2,054498 (**−0,000142**) ; `val_sub256` 1,926901 contre 1,926893 (**+0,000008**).
+- Porte apprise : |g| moyen **0,019** (init 0,1) → l'optimiseur a réduit la 2e passe à ~1/5 de son amplitude initiale.
+- **Lecture** : effet nul (deltas ≤ 0,00015 bpc, très inférieurs à l'écart entre graines du contrôle, ±0,002–0,003), pour un coût entraînement ×1,52 (223,1 s contre 146,9 s) et forward ×1,46 (profil). 1 seule graine, mixer gelé non entraîné pour une 2e passe : test conservateur, mais aucun signal.
+
+### 4.3 Auto-distillation born-again — `proto_distill_s0.json`
+
+- Bras : élève = pont neuf (init identique au contrôle), entraîné 400 pas avec `CE + 1,0 × 4 × KL(T=2)` vers l'enseignant gelé `sprint_base384_s0.pt` (contrôle entraîné sur les mêmes lots, même init, même architecture ; forward enseignant sous `torch.no_grad()`). **1 graine** (0), 400 pas. Durée : 218,4 s + 13,1 s = **3,9 min** (contre 146,9 s pour le contrôle : **+49 %** de temps d'entraînement).
+- Contrôle de validité : `kl.requires_grad` vérifié à chaque pas ; KL moyen journalisé 0,0412 au pas 1 → 0,0017 au pas 400 (l'élève rejoint l'enseignant) ; CE au pas 400 : 3,4594 contre 3,4597 pour le contrôle.
+- Résultat (graine 0) : `clean_large` 1,896324 contre 1,896100 (**+0,000224**) ; `clean_ext` 2,054582 contre 2,054498 (**+0,000084**) ; `val_sub256` 1,926580 contre 1,926893 (**−0,000313**).
+- **Lecture** : aucun gain sur les deux bancs propres (deltas ≤ 0,0003 bpc, dans le bruit) ; léger mieux sur `val_sub256` (−0,0003, non testé à n=1) ; surcoût d'entraînement +49 %. Un enseignant de même taille entraîné sur les mêmes 400 lots n'apporte presque rien de plus que la cible dure : cohérent avec un modèle de 643 k limité par la capacité et les données plutôt que par le signal d'optimisation. 1 graine : non concluant.
+- Note de méthode : un premier lancement calculait la KL sous `torch.no_grad()` (donc sans gradient) ; ses métriques étaient exactement celles du contrôle, ce qui l'a révélé. Corrigé, vérifié (`kl.requires_grad`) et relancé ; seuls les chiffres du lancement corrigé sont reportés ici.
+
+### 4.4 Limites communes des prototypes
+
+- n = 2 (attn) ou 1 (loopmem, distill) ; un seul banc propre large de 116 phrases (4 207 jetons) ; un delta < 0,001 bpc y est indiscernable du bruit de graine. Ce sont des **premiers signaux**, pas des preuves.
+- Socle gelé : seuls le pont (et la greffe) apprennent, 400 pas, 1024 jetons de lots fixes. Les techniques qui exigent un entraînement conjoint (clés SDM, mixer bouclé, MoE, curriculum) sont structurellement désavantagées ; à l'inverse, un résultat positif aurait été un signal fort.
+- Aucun des bancs utilisés ne mesure la copie/le rappel en contexte (la cible affichée de l'attention) ; le banc E1 (0/200 suites exactes) serait plus sensible.
+- Les scores d'attention pour les phrases > 128 jetons n'ont pas été mesurés en entraînement (RoPE étendu à 1024 pour l'éval seulement).
+
+---
+
+## 5. Classement par rapport gain / coût estimé
+
+| Rang | Proposition | Coût | Gain attendu | Confiance | Pourquoi ce rang |
+|---|---|---|---|---|---|
+| 1 | **Pont d'attention causale** (§2.1) | très faible : +1,4 % params, +3,4 % FLOPs, ×1,13 forward mesuré | moyen sur le rappel/copie, faible sur le BPC | moyenne | Meilleur ratio coût/bénéfice structurel (comble l'absence totale d'attention), intégration triviale (9 k p, 1 module), littérature large (Hymba, Samba, Zamba2, GDN hybrides). Test BPC court nul → à réévaluer sur une tâche de copie et en entraînement conjoint. |
+| 2 | **Sparse Delta Memory / PKM** (§2.2) | faible en FLOPs (+1–2 %), état 0,19 Mo/séquence, +~9 k params (+49 k avec M0) ; implémentation CPU à écrire | potentiellement le plus fort sur la mémoire et le rappel ; faible à modéré sur le BPC à contexte 128 | faible-moyenne | Attaque la limite n°1 (576 valeurs d'état) avec 85× plus de capacité à coût constant ; preuves solides à 1,4–8 B (RULER +11,2 pts, NLL −0,029). Mais aucun code CPU fourni, avantage long-contexte hors de portée à 128 jetons, test en 5 min difficile sans entraînement conjoint. |
+| 3 | **Boucle du mixer + profondeur adaptative** (§2.3) | FAIBLE en params (+~50–300 p) mais ÉLEVÉ en temps mural (×1,46 par passe DeltaNet mesuré ; ×1,1–1,3 avec sortie anticipée et chunkwise) | moyen à fort si entraînée (MixerLoop 15 M/110 M ; Loop Before You Leap +5,4 BLiMP) | moyenne | La littérature la plus proche de notre échelle de paramètres et de budget de données, mais coût mural élevé, avertissement iso-depth (φ=0,46), 1 graine mesurée nulle, et il faut d'abord optimiser DeltaNet (chunkwise) pour que la boucle reste sous ×1,5. |
+| 4 | **MoE fin sur le pont** (§2.4) | quasi nul en FLOPs (×1,00–1,03), +57 k params (+8,8 %), temps CPU +5–20 % estimé | faible à modéré à 600 k | faible | Simple et à FLOPs constants, mais validé à 16 B, concurrencé par PKM/SDM à budget égal (Memory Layers at Scale), et probablement peu de signal en 400 pas gelés. |
+| 5 | **Auto-distillation progressive / EMA** (§2.5) | nul à l'inférence ; +30–50 % temps d'entraînement (EMA) ou ×2 (2e passe) | faible à modéré sur le BPC ; incertain | faible | Zéro coût d'inférence, mais enseignant corrélé, modèle sous-capacité, validation coûteuse hors du protocole gelé ; voir résultat §4.3. |
+
+**Note sur le classement** : les rangs 1, 3 et 5 ont un test mesuré **nul** (n=2, n=1, n=1) ; les rangs 2 et 4 n'ont pas de test. Le classement est donc une **priorisation d'effort**, pas un palmarès de gains prouvés.
+
+---
+
+## 6. Ce qui reste incertain
+
+1. **Validité à 600 k** : toutes les preuves fortes (Hymba 300 M–1,5 B, Samba 3,8 B, Ouro 1,4 B, SDM 1,4–8 B, MixerLoop 15–110 M) sont à des échelles 25× à 10 000× plus grandes que P.U.L.S.E. Aucun résultat ici ne garantit un gain à 643 k sur 128 jetons.
+2. **BPC vs rappel** : le BPC mesure la prédiction locale ; l'attention, SDM et le MoE visent surtout la copie et la capacité. Le banc E1 (suites tenues à l'écart, ExactMatch) dirait plus que `clean_ext`.
+3. **Protocole gelé** : 400 pas sur le pont seul sous-estime probablement les greffes qui demandent un entraînement conjoint (surtout SDM, MoE, boucle). À l'inverse, 400 pas ne suffisent pas pour conclure qu'une idée est mauvaise.
+4. **Puissance statistique** : n=2 (attn), n=1 (loopmem, distill) ; bruit inter-graines ~0,002–0,003 bpc ; deltas mesurés < 0,001 bpc non interprétables.
+5. **Coûts muraux non mesurés** : SDM (top-k/gather), MoE (dispatch), distillation (+1 forward enseignant) sont estimés, pas chronométrés ; seul le forward des greffes attention/2e passe et le temps d'entraînement des 3 bras le sont.
+6. **Interaction avec le run 100 M jetons** : au moment de cette veille, `val_bpc_full` baisse encore (1,8364 à 20k pas → 1,8025 à 40k pas). Quelle couche devient limitante à 100 M jetons (pont, état, profondeur) n'est pas connu.
+7. **Effets mixtes publiés** : SDM perd sur certaines tâches (RULER fwe, BoolQ) ; la distillation auto peut être neutre ; la récurrence est moins efficace qu'une couche neuve à calcul égal (φ=0,46).
+8. **Implémentations** : SDM n'a pas de chemin CPU ; MixerLoop et MoD n'ont pas de code officiel trouvé ; une réimplémentation CPU doit être validée numériquement avant tout entraînement.
+
+---
+
+## 7. Repro
+
+Depuis `agents/veille-couches-raisonnement/` (worktree), avec le worktree local `sprint-ponts` (socle vendorisé, `work/base/base_s*.pt`, `work/full/sprint_base384_s0.pt`, `work/clean/*.csv` — **non versionnés**) :
+
+```bash
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+SR="C:/Users/Camille/.config/freebuff-desktop/local-projects/434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f/sprint-ponts/agents/sprint-ponts"
+
+python src/couts.py                 # mesures/couts.json (params, MACs)
+python src/profile_temps.py         # mesures/profile_temps.json (temps muraux par étage)
+python src/proto_attn.py --sprint-root "$SR" --variant attn --seed 0 --steps 400
+python src/proto_attn.py --sprint-root "$SR" --variant attn --seed 1 --steps 400
+python src/aggregate_proto.py --variant attn          # mesures/synthese_proto_attn.json
+python src/proto_attn.py --sprint-root "$SR" --variant loopmem --seed 0 --steps 400
+python src/aggregate_proto.py --variant loopmem       # mesures/synthese_proto_loopmem.json
+python src/proto_distill.py --sprint-root "$SR" --seed 0 --steps 400   # mesures/proto_distill_s0.json
+```
+
+Fichiers de ce dossier :
+- `RAPPORT.md` — ce rapport.
+- `src/proto_attn.py` — socle gelé + pont 384 + variantes `attn` (attention causale 2 têtes RoPE, 9 312 p), `loopmem` (2e passe DeltaNet, 48 p), `base384`.
+- `src/proto_distill.py` — auto-distillation born-again (enseignant gelé `sprint_base384_s0.pt`, CE + KL, T=2, λ=1).
+- `src/aggregate_proto.py` — agrégat apparié contre `arm_base384_s*.json` (moyenne, écart-type, SE, t, p indicatif).
+- `src/couts.py`, `src/profile_temps.py` — coûts en paramètres/MACs et temps muraux.
+- `mesures/*.json` — résultats bruts et synthèses (`couts.json`, `profile_temps.json`, `proto_attn_attn_s0.json`, `proto_attn_attn_s1.json`, `proto_attn_loopmem_s0.json`, `synthese_proto_attn.json`, `synthese_proto_loopmem.json`, `proto_distill_s0.json`).
+- `work/` — logs, checkpoints et fichiers temporaires, **ignoré par git** (poids jamais commités).
+
+---
+
+## 8. Sources (vérifiées le 21/12/2026)
+
+**Hybrides attention + état**
+- Hymba : https://arxiv.org/abs/2411.13676 ; https://github.com/NVlabs/hymba ; https://developer.nvidia.com/blog/hymba-hybrid-head-architecture-boosts-small-language-model-performance
+- Samba : https://arxiv.org/abs/2406.07522 ; https://github.com/microsoft/Samba
+- Zamba2 : https://arxiv.org/abs/2411.15242
+- Gated DeltaNet : https://arxiv.org/abs/2412.06464
+- Hybrides BabyLM 2025 : https://aclanthology.org/2025.babylm-main.27.pdf
+- Parallelizing Linear Transformers with the Delta Rule over Sequence Length : https://arxiv.org/abs/2406.06484 ; https://github.com/sustcsonglin/flash-linear-attention
+
+**Mémoire et clés-produit**
+- Sparse Delta Memory : https://arxiv.org/abs/2607.07386 ; https://github.com/facebookresearch/sparse-delta-memory ; https://lcabannes.github.io/sdm-blogpost/
+- Product-Key Memory : https://arxiv.org/abs/1907.05242 ; https://github.com/facebookresearch/XLM/blob/main/PKM-layer.ipynb ; https://github.com/lucidrains/product-key-memory
+- Memory Layers at Scale : https://arxiv.org/abs/2412.09764 ; https://github.com/facebookresearch/memory
+
+**Profondeur récurrente**
+- Huginn : https://arxiv.org/abs/2502.05171 ; https://huggingface.co/tomg-group-umd/huginn-0125
+- Ouro / LoopLM : https://arxiv.org/abs/2510.25741 ; https://github.com/rkstgr/LoopLM ; https://ouro-llm.github.io/
+- MixerLoop : https://arxiv.org/abs/2608.18230
+- Iso-depth scaling : https://arxiv.org/abs/2604.21106 ; https://github.com/kschwethelm/looped-lm-scaling
+- Loop Before You Leap : https://arxiv.org/abs/2611.06206 ; https://aclanthology.org/2026.babylm-main.43/
+- Hyper-Connections : https://arxiv.org/abs/2409.19606
+
+**Calcul adaptatif / MoE**
+- DeepSeekMoE : https://arxiv.org/abs/2401.06066 ; https://github.com/deepseek-ai/DeepSeek-MoE
+- Mixture-of-Depths : https://arxiv.org/abs/2404.02258
+- Pause tokens : https://arxiv.org/abs/2310.02226
+
+**Entraînement / inférence**
+- GKD : https://arxiv.org/abs/2306.13649
+- Progressive distillation : https://arxiv.org/abs/2410.05464 ; https://github.com/abhishekpanigrahi1996/ProgressiveDistillation
+- Curriculum distillation : https://aclanthology.org/2025.emnlp-main.376/
+- Auto-distillation BabyLM 2024 : https://aclanthology.org/2024.conll-babylm.3/
+- s1 : https://arxiv.org/abs/2501.19393 ; https://github.com/simplescaling/s1
+- LayerSkip : https://arxiv.org/abs/2404.16710 ; https://github.com/facebookresearch/LayerSkip
+- Décodage spéculatif : https://arxiv.org/abs/2211.17192 ; https://aclanthology.org/2026.eacl-long.255.pdf
+- Décodage contraint : https://aclanthology.org/2025.acl-industry.34.pdf
+
+**Pistes écartées / contexte**
+- LLM-JEPA : https://arxiv.org/abs/2509.14252 ; https://github.com/galilai-group/llm-jepa
+- Coconut : https://github.com/facebookresearch/coconut ; critique https://aclanthology.org/2026.emnlp-main.186.pdf
+- TTT : https://arxiv.org/abs/2407.04620 ; https://github.com/test-time-training/ttt-lm-pytorch
+- Titans : https://arxiv.org/abs/2501.00663
+- ATLAS : https://arxiv.org/abs/2505.23735
+- LaCT : https://arxiv.org/abs/2505.23884 ; https://github.com/a1600012888/LaCT
+- TTT-KV = linear attention : https://arxiv.org/abs/2602.21204
+- Nested Learning : https://arxiv.org/abs/2512.24695
