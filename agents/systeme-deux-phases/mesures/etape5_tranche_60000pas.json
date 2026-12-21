@@ -1,0 +1,258 @@
+{
+  "etape": 5,
+  "verdict": "reussi",
+  "date": "2026-12-21T18:36:33",
+  "commande": "python agents/systeme-deux-phases/src/phase1_train.py --steps 60000 --threads 1 --seed 0 --out C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\phase1_100m --corpus C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m",
+  "seed": 0,
+  "steps": 60000,
+  "steps_executes": 60000,
+  "optimisations": [
+    "delta-ctm",
+    "gru-fusion",
+    "stats"
+  ],
+  "slice_start": 40000,
+  "pas_tranche": 20000,
+  "pas_faits_dans_processus": 20000,
+  "threads": 1,
+  "reprise": true,
+  "corpus": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m",
+  "poids_depart": {
+    "chemin": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\full\\ref_v6_s0.pt",
+    "sha256": "e60e59ef0271ee7491a6f7200155675aa86f454a5cb5e3eae20eb0979f765e04"
+  },
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\phase1_100m\\checkpoint.pt",
+  "checkpoint_sha256": "266c6b11c09d870d4c16ce2053805210369a6a664960ddd26bafe2379d695716",
+  "garde_memoire_debut": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 7255015424,
+    "garde_octets": 5755015424,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 7.255,
+    "garde_go": 5.755,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "garde_memoire_fin": {
+    "ram_total_octets": 17119600640,
+    "ram_disponible_octets": 8382976000,
+    "garde_octets": 6882976000,
+    "ram_total_go": 17.12,
+    "ram_disponible_go": 8.383,
+    "garde_go": 6.883,
+    "formule": "min(RAM totale - 3,0 Go, RAM libre - 1,5 Go, 12,0 Go)"
+  },
+  "garde_min_go_tranche": -1.054,
+  "rss_mo": 1089.5,
+  "duree_s": 14600.819,
+  "duree_pas_s_tranche": 14242.441,
+  "pas_par_seconde_moyen": 1.404,
+  "secondes_par_pas_moyenne": 0.7121,
+  "jetons_par_seconde_moyen": 1438.0,
+  "pertes_fin": {
+    "l_lm": 2.3301498889923096,
+    "l_rec": 1.696925401687622,
+    "l_jepa": 0.005919872783124447,
+    "total": 2.500434398651123
+  },
+  "pertes_debut_tranche": {
+    "l_lm": 2.3877742290496826,
+    "l_rec": 1.6552613973617554,
+    "l_jepa": 0.0059250956401228905,
+    "total": 2.5538928508758545
+  },
+  "pertes_finies": true,
+  "groupes": {
+    "socle": {
+      "norme_min": 0.301042,
+      "norme_max": 0.77479691,
+      "non_nuls_min": 561952,
+      "non_nuls_max": 570784,
+      "actif": true
+    },
+    "pont_v6": {
+      "norme_min": 0.07552005,
+      "norme_max": 0.23406586,
+      "non_nuls_min": 37439,
+      "non_nuls_max": 37440,
+      "actif": true
+    },
+    "jepa": {
+      "norme_min": 0.12047466,
+      "norme_max": 0.82591533,
+      "non_nuls_min": 519743,
+      "non_nuls_max": 519744,
+      "actif": true
+    },
+    "reconnaissance": {
+      "norme_min": 0.01517296,
+      "norme_max": 0.09782118,
+      "non_nuls_min": 17186,
+      "non_nuls_max": 17186,
+      "actif": true
+    },
+    "porte_je_ne_sais_pas": {
+      "norme_min": 0.0,
+      "norme_max": 0.0,
+      "non_nuls_min": 0,
+      "non_nuls_max": 0,
+      "actif": false
+    }
+  },
+  "tous_groupes_actifs_ok": true,
+  "portes_fin": {
+    "key_gate": 0.0028888098895549774,
+    "key_gate_numel": 1,
+    "jepa_gate_abs_max": 0.12134873867034912,
+    "jepa_gate_abs_mean": 0.050910744816064835,
+    "jepa_gate_numel": 48,
+    "unknown_gate": 0.0,
+    "unknown_gate_numel": 1
+  },
+  "parametres": {
+    "reference": 642978,
+    "key_reconnaissance": 17186,
+    "jepa_word_encoder": 78432,
+    "jepa_action_encoder": 48512,
+    "jepa_predictor": 395392,
+    "jepa_injector": 12384,
+    "jepa_layer": 534720,
+    "unknown_gate": 50,
+    "ajouts": 551956,
+    "total": 1194934
+  },
+  "len_tranche_ok": true,
+  "evaluation_avant": {
+    "step": 40000,
+    "date": "2026-12-21T14:30:13",
+    "validation": {
+      "val_loss": 2.514165737539426,
+      "val_bpc_full": 1.8025001862382584,
+      "val_top1": 0.4108492049412979,
+      "val_tokens": 992128,
+      "val_chars": 1996461,
+      "fenetres": 7751,
+      "duree_s": 148.784
+    },
+    "val_bpc_full": 1.8025001862382584,
+    "val_loss": 2.514165737539426,
+    "test40": {
+      "bpc": 2.157288706663497,
+      "nll": 2422.4161071777344,
+      "chars": 1620,
+      "tokens": 550,
+      "phrases": 40,
+      "top1": 0.19454545454545455,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\wiki-couches\\agents\\wiki-couches\\assets\\e10_test_phrases.csv"
+    },
+    "test40_bpc": 2.157288706663497,
+    "test_large": {
+      "bpc": 2.0260674981415487,
+      "nll": 98278.72528076172,
+      "chars": 69981,
+      "tokens": 24827,
+      "phrases": 275,
+      "top1": 0.2183107101139888,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\assemblage-v6\\agents\\assemblage-v3\\assets\\test_large_v3.csv"
+    },
+    "test_large_bpc": 2.0260674981415487,
+    "test_ext": {
+      "bpc": 2.0052553786084837,
+      "nll": 160690.62951660156,
+      "chars": 115610,
+      "tokens": 40620,
+      "phrases": 462,
+      "top1": 0.22122107336287544,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\test_ext_v6.csv"
+    },
+    "test_ext_bpc": 2.0052553786084837,
+    "duree_eval_s": 162.505
+  },
+  "evaluation_apres": {
+    "step": 60000,
+    "date": "2026-12-21T18:36:21",
+    "validation": {
+      "val_loss": 2.4899423048275082,
+      "val_bpc_full": 1.7851334942486947,
+      "val_top1": 0.41697543058960135,
+      "val_tokens": 992128,
+      "val_chars": 1996461,
+      "fenetres": 7751,
+      "duree_s": 131.799
+    },
+    "val_bpc_full": 1.7851334942486947,
+    "val_loss": 2.4899423048275082,
+    "test40": {
+      "bpc": 2.1496675906212332,
+      "nll": 2413.858367919922,
+      "chars": 1620,
+      "tokens": 550,
+      "phrases": 40,
+      "top1": 0.18,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\wiki-couches\\agents\\wiki-couches\\assets\\e10_test_phrases.csv"
+    },
+    "test40_bpc": 2.1496675906212332,
+    "test_large": {
+      "bpc": 2.0246749071103802,
+      "nll": 98211.17468261719,
+      "chars": 69981,
+      "tokens": 24827,
+      "phrases": 275,
+      "top1": 0.21730374189390583,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\assemblage-v6\\agents\\assemblage-v3\\assets\\test_large_v3.csv"
+    },
+    "test_large_bpc": 2.0246749071103802,
+    "test_ext": {
+      "bpc": 2.004794998335183,
+      "nll": 160653.73706054688,
+      "chars": 115610,
+      "tokens": 40620,
+      "phrases": 462,
+      "top1": 0.21782373215164944,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\test_ext_v6.csv"
+    },
+    "test_ext_bpc": 2.004794998335183,
+    "duree_eval_s": 143.751
+  },
+  "ecart_tranche": {
+    "val_bpc_full": -0.017367,
+    "test40_bpc": -0.007621,
+    "test_large_bpc": -0.001393,
+    "test_ext_bpc": -0.00046,
+    "val_loss": -0.024223
+  },
+  "ecart_cumule_depuis_step0": {
+    "val_bpc_full": -2.180637,
+    "test40_bpc": -0.006641,
+    "test_large_bpc": 0.097763,
+    "test_ext_bpc": 0.109318,
+    "val_loss": -3.041599
+  },
+  "val_bpc_full": 1.7851334942486947,
+  "test40": {
+    "bpc": 2.1496675906212332,
+    "nll": 2413.858367919922,
+    "chars": 1620,
+    "tokens": 550,
+    "phrases": 40,
+    "top1": 0.18,
+    "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\wiki-couches\\agents\\wiki-couches\\assets\\e10_test_phrases.csv"
+  },
+  "test_large": {
+    "bpc": 2.0246749071103802,
+    "nll": 98211.17468261719,
+    "chars": 69981,
+    "tokens": 24827,
+    "phrases": 275,
+    "top1": 0.21730374189390583,
+    "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\assemblage-v6\\agents\\assemblage-v3\\assets\\test_large_v3.csv"
+  },
+  "test_ext": {
+    "bpc": 2.004794998335183,
+    "nll": 160653.73706054688,
+    "chars": 115610,
+    "tokens": 40620,
+    "phrases": 462,
+    "top1": 0.21782373215164944,
+    "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\test_ext_v6.csv"
+  }
+}

@@ -2,7 +2,7 @@
   "etape": 5,
   "final": 97656,
   "tranche": 20000,
-  "date": "2026-12-21T14:30:28",
+  "date": "2026-12-21T18:36:34",
   "tranches": [
     {
       "tranche": 20000,
@@ -83,6 +83,46 @@
         "total": 2.607597827911377
       },
       "checkpoint_sha256": "ef340c0e881f07260817ef97693c488b88e719b003c7b54158ad38ceb3cbbcee"
+    },
+    {
+      "tranche": 60000,
+      "pas_tranche": 20000,
+      "pas_cumules": 60000,
+      "date": "2026-12-21T18:36:33",
+      "verdict": "reussi",
+      "reprise": true,
+      "duree_s": 14600.819,
+      "duree_pas_s": 14242.441,
+      "secondes_par_pas": 0.7121,
+      "jetons_par_seconde": 1438.0,
+      "rss_mo": 1089.5,
+      "garde_min_go": -1.054,
+      "val_loss": 2.4899423048275082,
+      "val_bpc_full": 1.7851334942486947,
+      "test40_bpc": 2.1496675906212332,
+      "test_large_bpc": 2.0246749071103802,
+      "test_ext_bpc": 2.004794998335183,
+      "ecart_tranche": {
+        "val_bpc_full": -0.017367,
+        "test40_bpc": -0.007621,
+        "test_large_bpc": -0.001393,
+        "test_ext_bpc": -0.00046,
+        "val_loss": -0.024223
+      },
+      "ecart_cumule": {
+        "val_bpc_full": -2.180637,
+        "test40_bpc": -0.006641,
+        "test_large_bpc": 0.097763,
+        "test_ext_bpc": 0.109318,
+        "val_loss": -3.041599
+      },
+      "pertes_fin": {
+        "l_lm": 2.3301498889923096,
+        "l_rec": 1.696925401687622,
+        "l_jepa": 0.005919872783124447,
+        "total": 2.500434398651123
+      },
+      "checkpoint_sha256": "266c6b11c09d870d4c16ce2053805210369a6a664960ddd26bafe2379d695716"
     }
   ]
 }
