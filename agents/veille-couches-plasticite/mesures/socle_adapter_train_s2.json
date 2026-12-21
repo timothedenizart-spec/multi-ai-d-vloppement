@@ -1,0 +1,74 @@
+{
+  "experiment": "socle_adapter_train",
+  "seed": 2,
+  "steps": 400,
+  "base_checkpoint": "work/base/base_s2.pt",
+  "base_step": 2800,
+  "protocol": {
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "batches": [
+      2801,
+      3200
+    ],
+    "frozen": "trunk+emb+memory+ctm+refine+head+norm+aux_scale (base.adapter replaced)",
+    "init": "fresh adapter per arm, zero-initialised output, torch.manual_seed(seed) per arm",
+    "moe_aux_lambda": 0.01
+  },
+  "arms": {
+    "ref4842": {
+      "params": 469722,
+      "adapter_macs_per_token": 464832,
+      "final_train_loss": 3.8483092308044435,
+      "loss_curve": {
+        "1": 6.678072929382324,
+        "100": 4.048038005828857,
+        "200": 3.989027738571167,
+        "300": 3.9141194820404053,
+        "400": 4.0350518226623535
+      }
+    },
+    "dense134": {
+      "params": 13046,
+      "adapter_macs_per_token": 12864,
+      "final_train_loss": 4.404013705253601,
+      "loss_curve": {
+        "1": 6.678072929382324,
+        "100": 4.853548049926758,
+        "200": 4.588550090789795,
+        "300": 4.462804794311523,
+        "400": 4.624608039855957
+      }
+    },
+    "dense460": {
+      "params": 44668,
+      "adapter_macs_per_token": 44160,
+      "final_train_loss": 4.0679288625717165,
+      "loss_curve": {
+        "1": 6.678072929382324,
+        "100": 4.530334949493408,
+        "200": 4.24629020690918,
+        "300": 4.119863033294678,
+        "400": 4.261877059936523
+      }
+    },
+    "moe6": {
+      "params": 25462,
+      "adapter_macs_per_token": 12576,
+      "final_train_loss": 4.350510454177856,
+      "loss_curve": {
+        "1": 6.678072929382324,
+        "100": 4.791828632354736,
+        "200": 4.535654067993164,
+        "300": 4.39297342300415,
+        "400": 4.585579872131348
+      }
+    }
+  },
+  "params_orig_adapter": 469722,
+  "base_params": 605538,
+  "smoke_note": "temps machine non mesuré (consigne)"
+}

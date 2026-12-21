@@ -1,36 +1,52 @@
 # Veille — couches expérimentales pour P.U.L.S.E. et la couche de reconnaissance
 
-Date : 21/12/2026 (15 h 40 UTC, phase 1 ; 16 h 25 UTC, phase 2 ; 17 h 00 UTC, phase 3). Auteur :
-Buffy (chercheur Freebuff).
+Date : 21/12/2026 (15 h 40 UTC, phase 1 ; 16 h 25 UTC, phase 2 ; 17 h 00 UTC, phase 3 ; 17 h 20 UTC,
+phase 4). Auteur : Buffy (chercheur Freebuff).
 Branche : `freebuff/veille-couches-plasticite` (worktree `veille-couches-plasticite/`, basé sur
-`origin/main` `de5fe94` ; commits `6f16e59` phase 1, `b6d0770` phase 2, puis commit de phase 3).
+`origin/main` `de5fe94` ; commits `6f16e59` phase 1, `b6d0770` phase 2, `93f2825` phase 3, puis
+commit de phase 4).
 Aucun poids, aucun corpus, aucun `__pycache__` dans cette branche. Calculs : 1 thread CPU, un
 processus, PC partagé avec la tranche d'entraînement lourde. Phase 1 : temps indicatifs mesurés
-(comparaisons appariées). **Phases 2 et 3 : aucune mesure de temps machine** (un bras par
-processus, 5 graines, sans chronométrer ; le coût P.U.L.S.E. est un comptage de MACs, pas un temps).
+(comparaisons appariées). **Phases 2, 3 et 4 : aucune mesure de temps machine** (phase 4 : 3
+graines, 400 pas, socle figé, un processus par phase train/éval, sans chronométrer ; le coût
+P.U.L.S.E. de la phase 3 est un comptage de MACs, pas un temps).
 
 ---
 
-## 0. En bref — classement mis à jour après la phase 3
+## 0. En bref — classement mis à jour après la phase 4 (test sur le vrai socle)
 
-**Correction importante (phase 3)** : la perte d'équilibrage du MoE en phase 2 était calculée sous
-`torch.no_grad()`, donc **sans gradient**. Le résultat 0,8707 de la phase 2 est celui d'un MoE
-**sans équilibrage effectif** (7/12 experts morts) ; il est renommé `moe_legacy`. En phase 3, une
-vraie perte différentiable (importance + charge douce, λ = 0,001 / 0,01 / 0,05) réveille les 12
-experts et crée une spécialisation par tâche, mais **l'exactitude tombe à 0,813–0,832** : le gain
-contre le dense disparaît. Le contrôle de capacité `dense 64→134→64` (mêmes MACs actifs que le MoE,
-3,4× moins de paramètres) obtient **0,8599** avec le même protocole. Bilan : la calibration reste
-le seul gain mesuré robuste ; le MoE est rétrogradé, et un **adaptateur dense étroit 48→134→48**
-est le contrôle à battre avant tout MoE sur P.U.L.S.E.
+**Résultat décisif de la phase 4 (vrai socle P.U.L.S.E., 3 graines, 400 pas, socle figé)** : le
+**dense étroit 48→134→48 ne tient pas le bpc**. Sur test externe (v6), il perd **+0,2547 bpc**
+(SE 0,0036 ; 0/3 graines) contre l'adaptateur 48→4842→48 réentraîné 400 pas dans les mêmes
+conditions, soit 51× le seuil de +0,005 fixé ; dense 48→460→48 perd +0,1031 (SE 0,0016 ; 0/3) et
+le MoE 6 experts top-2 équilibré (λ=0,01) perd +0,2311 (SE 0,0025 ; 0/3). L'adaptateur 4842
+d'origine du checkpoint (2800 pas) reste à 1,9595 bpc externe, contre 2,0535 pour la référence
+réentraînée et 2,3082 pour dense134. Le gain de capacité du banc synthétique **ne se transpose
+pas** au vrai socle : à budget d'adaptation égal, la largeur 4842 est nécessaire. Seules la
+calibration par température et la tête rapide (secours) restent retenues ; dense étroit et MoE6
+sont écartés sur le vrai socle.
+
+Rappel phase 3 : la perte d'équilibrage du MoE de phase 2 était sous `torch.no_grad()` (gradient
+nul : `moe_legacy`, 0,8707, 7/12 experts morts) ; la vraie perte différentiable réveille les 12
+experts et crée une spécialisation par tâche (NMI 0,24), mais fait tomber l'exactitude du banc à
+0,813–0,832, déjà sous dense134 (0,8599).
 
 | Rg | Proposition | Preuve | Coût ajouté par pas | Gain observé / verdict |
 |---|---|---|---|---|
 | **1** | **Calibration de confiance par température** (1 paramètre par tête ; variantes 2–3 params) | **Mesurée** (10 versions, 5 graines, normal + dur) | 1 paramètre, 0 calcul par pas ; seuil d'abstention ajusté sur un jeu séparé | ECE **0,299 → 0,040** (normal, ÷ 7,5) et **0,462 → 0,026** (dur, ÷ 18) ; à seuil visant 80 % de précision, précision acceptée **0,306 → 0,809** (normal) et **0 → 0,205** (dur). Mais **abstention reste 96,2 % (normal) / 99,5 % (dur)** : le refus devient fiable, pas la reconnaissance. **SRTS 10 scalaires : moins bon → écarté.** **Seul gain mesuré robuste.** |
 | **2** | **Tête à poids rapides en forme fermée** (ridge + features ReLU aléatoires gelées) | **Mesurée** : 6 tâches (phase 1) et **10 versions (phase 2)** | Features 48×192 + lecture 241×K ≈ **11,6 k MACs/jeton ≈ 2,5 % de l'adaptateur** ; pas d'Adam, mise à jour par résolution linéaire | 6 clés : 0,802 vs 0,816 (Adam 300 pas). **10 versions proches : 0,362 (normal) / 0,267 (dur)** contre MLP 0,447/0,303 et linéaire 0,318/0,249. Le 0,997 old/new **ne tient pas** ; reste une tête de secours rapide, pas la meilleure. |
-| **3** | **Adaptateur dense étroit 48→134→48** (contrôle de capacité) | **Mesurée** (banc, 5 graines, phase 3) ; non testé sur P.U.L.S.E. | 17 350 p et 17 152 MACs/jeton au banc (mêmes MACs que le MoE 12) ; sur P.U.L.S.E. : 13 046 p d'adaptateur, 148 862 p au total, 150 720 MACs/jeton → **÷ 4,00 MACs et ÷ 4,07 params** vs socle 4842 ; 3,4× moins de paramètres que le MoE 12 | **0,8599 ± 0,0188** vs 0,8405 pour dense512 (+0,019 ; 3/5) et 0,8707 pour le MoE legacy (+0,0108 seulement ; **2/5**) ; **bat tous les MoE équilibrés** (0,813–0,832 ; 0/5 ou 1/5). **À tester en premier sur P.U.L.S.E.** |
-| **4** | **SAE TopK post-hoc** pour les marques / features de reconnaissance | **Mesurée** (phase 1, 5 graines) | Encodeur 48→192 ≈ 9 408 p, ~9,2 k MACs/jeton (~2 % adaptateur) ; encodeur seul en inférence | Pureté-analogue **0,794 vs 0,762** (+0,032 ; 4/5), contraste **0,599 vs 0,469** (+0,129 ; 4/5) ; lecture concat ridge 0,780 vs 0,764, mais **sous la tête Adam 0,816** ; SAE seule perd (0,685). **Gain modeste, cible pureté.** |
-| **5** | **Petit MoE épars en remplacement de l'adaptateur** (1 partagé + 12 experts fins, top-2) — **rétrogradé** | **Mesurée** (banc, 5 graines, phases 2–3) ; non testée sur P.U.L.S.E. | 59 404 p, 17 152 MACs/jeton au banc ; sur P.U.L.S.E. : 44 668 p d'adaptateur, 180 484 p au total, 150 720 MACs/jeton → **÷ 4,00 MACs**, ÷ 3,35 params totaux ; l'adaptateur 4842 actuel porte **77,13 % des MACs du forward** et 77,57 % des params | **0,8707** sans équilibrage effectif (aux phase 2 sous no_grad ; 5–6 experts utilisés, 7 morts ; NMI tâche-expert 0,068). Avec équilibrage réel : 12/12 experts vivants, NMI 0,236–0,243, mais exactitude **0,8133 (λ=0,001) / 0,8323 (λ=0,01) / 0,8255 (λ=0,05)** → **le gain disparaît** (0/5, 0/5, 2/5 vs legacy ; 0/5, 0/5, 1/5 vs dense134). À tester sur P.U.L.S.E. seulement contre dense134, routage équilibré. |
-| **6** | **Plasticité homéostatique par neurone** : resets SNR + AdaLin | **Mesurée** pour SNR : effet **nul** sur 6 tâches ; AdaLin non testé | SNR : 1 scalaire/neurone, 0 MAC ; AdaLin : +1 param/neurone (≤ 4 842 p) | Tâche 0,766 vs 0,768 ; routeur 0,371 vs 0,361 ; pureté 0,416 vs 0,430 ; **0 neurone mort** dans les deux bras. **Pas prioritaire** ; seulement sur flux longs (≥ 12 tâches). |
+| **3** | **SAE TopK post-hoc** pour les marques / features de reconnaissance | **Mesurée** (phase 1, 5 graines) | Encodeur 48→192 ≈ 9 408 p, ~9,2 k MACs/jeton (~2 % adaptateur) ; encodeur seul en inférence | Pureté-analogue **0,794 vs 0,762** (+0,032 ; 4/5), contraste **0,599 vs 0,469** (+0,129 ; 4/5) ; lecture concat ridge 0,780 vs 0,764, mais **sous la tête Adam 0,816** ; SAE seule perd (0,685). **Gain modeste, cible pureté.** |
+| **4** | **Plasticité homéostatique par neurone** : resets SNR + AdaLin | **Mesurée** pour SNR : effet **nul** sur 6 tâches ; AdaLin non testé | SNR : 1 scalaire/neurone, 0 MAC ; AdaLin : +1 param/neurone (≤ 4 842 p) | Tâche 0,766 vs 0,768 ; routeur 0,371 vs 0,361 ; pureté 0,416 vs 0,430 ; **0 neurone mort** dans les deux bras. **Pas prioritaire** ; seulement sur flux longs (≥ 12 tâches). |
+
+**Écartés après test sur le vrai socle (phase 4) :**
+- **Adaptateur dense étroit 48→134→48** : sur le banc synthétique (phase 3) il tenait 0,8599 à
+  MACs égaux, mais sur le vrai socle P.U.L.S.E. il perd **+0,2547 bpc test externe** (SE 0,0036 ;
+  0/3 graines) et de +0,250 à +0,261 sur val_full, test40 et test large contre la référence 4842 ;
+  le critère « pas plus de 0,005 bpc perdu » est très loin d'être tenu. MACs ÷ 4,00 et params
+  ÷ 4,07 sur le papier, mais bpc inacceptable dans ce protocole.
+- **Petit MoE épars (6 experts, top-2, λ=0,01)** sur le vrai socle : **+0,2311 bpc test externe**
+  (SE 0,0025 ; 0/3) contre la référence 4842, +0,217 à +0,233 sur les autres bancs. Le routage
+  équilibré ne sauve pas le bpc.
 
 **Écartés après test en phase 2 :**
 - **PKM comme adaptateur** : 0,668 (dot-product) / 0,756 (clés cosinus) contre 0,841 pour le dense,
@@ -40,18 +56,16 @@ est le contrôle à battre avant tout MoE sur P.U.L.S.E.
 - **PKM uniquement pour la table de clés de reconnaissance** : non testé comme tel ; la table
   produit reste un plan d'intégration, pas un résultat.
 
-**Portée des mesures** : le banc est celui du sprint de reconnaissance (16 dimensions, 6 tâches,
-un étage caché de 64 neurones ; 10 versions proches pour la phase 2), **pas le vrai P.U.L.S.E.**
-La phase 3 ajoute des contrôles de capacité sur ce même banc et une **mesure de MACs sur
-l'architecture réelle de P.U.L.S.E. v7** (sans poids chargés et sans entraînement) : 605 538 p
-vérifiés, dont 469 722 p (77,57 %) dans l'adaptateur 48→4842→48, qui porte aussi **77,13 % des
-MACs du forward** (602 688 MACs/jeton au total, 137 856 hors adaptateur). Aucun entraînement
-P.U.L.S.E. n'a été lancé en phase 3 ; le bpc, le temps CPU réel et le comportement en ligne restent
-non testés. Pour tenir dans ≤ 5 min et 1 thread, l'adaptateur dense de banc de référence fait
-64→512→64 (66 112 p, 65 536 MACs/jeton) ; les contrôles de phase 3 font 134 et 460 neurones
-cachés pour égaler exactement, respectivement, les MACs actifs et les paramètres du MoE
-(59 404 p, 17 152 MACs/jeton). Les valeurs absolues d'exactitude ne sont pas transposables à
-P.U.L.S.E.
+**Portée des mesures** : les propositions 1–4 sont mesurées sur le banc synthétique du sprint de
+reconnaissance (16 dimensions, 6 tâches, un étage caché de 64 neurones ; 10 versions proches pour
+la phase 2). La phase 3 a mesuré les MACs sur l'architecture réelle de P.U.L.S.E. v7 : 605 538 p
+vérifiés, dont 469 722 p (77,57 %) dans l'adaptateur 48→4842→48, qui porte **77,13 % des MACs du
+forward** (602 688 MACs/jeton au total, 464 832 pour l'adaptateur). La phase 4 a entraîné pour de
+vrai quatre adaptateurs (4842, 134, 460, MoE6) sur le vrai socle figé P.U.L.S.E. v7 (checkpoints
+base_s0..2, 3 graines, 400 pas, lots identiques, AdamW lr 3e-3), puis évalué les quatre bancs du
+projet : val_full, test40, test large v3, test externe v6. Le protocole complet d'entraînement
+P.U.L.S.E. (base dégelée, milliers de pas) n'a pas été lancé ; le bpc du modèle complet et le
+temps CPU réel ne sont pas mesurés.
 
 ### Réponses directes aux 3 questions de la phase 2
 
@@ -95,8 +109,18 @@ P.U.L.S.E.
    (d=48) ferait 12 864 MACs/jeton d'adaptateur (÷ 36,1), **150 720 MACs/jeton au total (÷ 4,00)**
    et 180 484 params (÷ 3,35). **Mais dense134 (48→134→48) fait exactement les mêmes
    150 720 MACs/jeton avec 148 862 params (13 046 pour l'adaptateur), soit 3,4× moins de
-   paramètres que le MoE 12.** Estimation : le forward est divisé par ~4 ; backward ≈ 2× forward
+   paramètres que le MoE 12.** Estimation : le    forward est divisé par ~4 ; backward ≈ 2× forward
    suppose le même rapport ; **aucun temps CPU mesuré**, surcoût des petites opérations MoE inconnu.
+
+### Réponse directe à la question de la phase 4 — le dense étroit tient-il le bpc ?
+
+**Non, pas sur le vrai socle.** 3 graines (0–2), 400 pas, socle figé, mêmes lots (2801–3200),
+même lr (3e-3), 4 bras ; critère : dense134 ne perd pas plus de 0,005 bpc sur test externe contre
+ref4842. Résultat apparié test externe : **dense134 − ref4842 = +0,2547 bpc (SE 0,0036 ; 0/3
+graines gagnantes)** — 51× le seuil. dense460 : +0,1031 (SE 0,0016 ; 0/3) ; moe6 : +0,2311
+(SE 0,0025 ; 0/3). Sur val_full, test40 et test large, dense134 perd +0,250 à +0,261 bpc (0/3).
+Le contrôle de capacité du banc synthétique **ne se transpose pas** : la piste dense étroit est
+abandonnée pour le vrai P.U.L.S.E. dans ce protocole. Voir §3 et §1.5.
 
 ---
 
@@ -238,16 +262,45 @@ la phase 1. Les mesures sont dans `mesures/proto_{faast,sae,snr}.json`.
   Aucune mesure de temps.
 - **Agrégation** : `code/aggregate_step3.py` → `mesures/synthese_step3.json`.
 
-### 1.5 Limites communes
+### 1.5 Phase 4 — test court sur le vrai socle P.U.L.S.E. (bpc)
 
-Banc synthétique (16-d, 6 tâches, 64 neurones, 5 graines), pas le vrai P.U.L.S.E. ; l'adaptateur de
-test est réduit à 512 unités cachées (au lieu de 4 842) pour tenir dans ≤ 5 min ; la version
-« old/new » de la phase 1 n'utilisait que 2 versions, la phase 2 teste 10 versions mais toujours
-des instantanés d'activations, pas un flux en ligne ; les tailles acceptées par les portes de
-calibration sont petites (≤ 4 % des 960 exemples de test) ; les contrôles de capacité et
-l'équilibrage MoE sont mesurés sur 5 graines (écarts-types 0,015–0,064) ; les MACs P.U.L.S.E. sont
-comptés sur l'architecture instanciée sans poids (un forward, pas d'entraînement, pas de temps
-CPU) ; les intégrations P.U.L.S.E. sont des plans de branchement argumentés, non exécutés.
+- **Script** : `code/socle_adapter_exp.py` (`--part train|eval --seed 0..2 --steps 400`).
+  Checkpoints réels `repo/agents/assemblage-v7/work/base/base_s{0,1,2}.pt` (P.U.L.S.E. v7,
+  605 538 p dont l'adaptateur 4842 entraîné 2800 pas), config `make_cfg` du projet.
+- **Socle figé** : emb, memory, CTM, refine, branches, head, norm, aux_scale gelés
+  (`requires_grad=False`, mode eval). L'adaptateur d'origine du checkpoint est **retiré** et
+  remplacé par un adaptateur neuf par bras, sortie zéro-initialisée, même graine d'init
+  (`torch.manual_seed(seed)`) : `ref4842` = ResidualAdapter(48, 4842), `dense134`,
+  `dense460`, `moe6` = MoE 1 partagé 48→64→48 + 6 experts 48→32→48, top-2, porte 48→6, perte
+  d'équilibrage différentiable λ=0,01 (même classe que phase 3 : 25 462 p, 12 576 MACs/jeton).
+  L'adaptateur d'origine 2800 pas est évalué à côté comme contexte (`base_orig`), hors
+  comparaison 400 pas.
+- **Entraînement apparié** : 400 pas, lots `token_batch(data, 8, 128, 2801..3200, seed)`
+  identiques pour les 4 bras, même seed que la graine ; AdamW lr 3e-3, weight_decay 0,01,
+  clip 1,0 ; CE_LM (+0,01×aux pour moe6). La sortie du trunk figé `(h, aux_logits)` est calculée
+  une seule fois par lot puis partagée par les 4 bras (chacun a son optimiseur) : mathématiquement
+  identique à 4 runs séparés (vérifié au bit près par `--smoke`, écart max 0,0 avec le forward
+  direct). Un processus par graine et par phase (train puis eval), 1 thread, `MemoryGuard`
+  5,80 Go.
+- **Évaluation** : mêmes maths que `common.evaluate_val_batched` / `evaluate_phrases_batched` —
+  `val_full` (4101 fenêtres), test40, test large v3 (275 phrases), test externe v6 (462 phrases),
+  tokenisation et padding identiques. Contrôle : `base_orig` redonne les bpc du checkpoint au bit
+  près (val_diff = 0,0 ; test40_diff ≤ 4,8e-8 pour les 3 graines). Aucun temps machine enregistré.
+- **Agrégation** : `code/aggregate_socle.py` → `mesures/synthese_socle.json` (écarts appariés
+  bras − ref4842, SE = écart-type apparié / √3, nombre de graines gagnantes).
+
+### 1.6 Limites communes
+
+Banc synthétique (16-d, 6 tâches, 64 neurones, 5 graines) pour les propositions 1–5 ; l'adaptateur
+de test y est réduit à 512 unités cachées (au lieu de 4 842) ; la version « old/new » de la phase 1
+n'utilisait que 2 versions, la phase 2 teste 10 versions mais toujours des instantanés
+d'activations, pas un flux en ligne ; les tailles acceptées par les portes de calibration sont
+petites (≤ 4 % des 960 exemples de test) ; les contrôles de capacité et l'équilibrage MoE sont
+mesurés sur 5 graines (écarts-types 0,015–0,064). La phase 4 teste le vrai socle P.U.L.S.E. v7
+mais seulement en protocole court : 3 graines, 400 pas, socle figé, adaptateur neuf (la référence
+4842 réentraînée 400 pas reste sous l'adaptateur d'origine du checkpoint), lr unique 3e-3 non
+réglé par largeur, pas de base dégelée ni de protocole complet. Les MACs P.U.L.S.E. sont comptés
+sur l'architecture instanciée sans poids et sans temps CPU.
 
 ---
 
@@ -484,7 +537,10 @@ table de clés de reconnaissance. La sortie est ajoutée en résidu, sortie zér
     différentiable, les 12 experts servent et les tâches se spécialisent (NMI 0,24), mais
     l'exactitude tombe à 0,813–0,832, sous un simple dense 48→134→48 à MACs égaux (0,860).
     **Tester d'abord le dense étroit comme contrôle** ; n'essayer le MoE que s'il le bat à MACs
-    égaux sur P.U.L.S.E., avec routage équilibré et 4–6 experts.
+    égaux sur P.U.L.S.E., avec routage équilibré et 4–6 experts. **Phase 4 (vrai socle)** : ce
+    contrôle ne tient pas — dense134 perd +0,255 bpc externe contre 4842 à budget égal (0/3) et
+    dense460 +0,103 ; le MoE6 équilibré +0,231. Le large adaptateur reste requis pour le bpc dans
+    ce protocole court.
 - **Couche de reconnaissance (plan non testé)** : table PKM `recon.K1, K2 ∈ R^{32×16}`,
   `V ∈ R^{1024×48}`, requête `W_q: 48→32` coupée en deux moitiés de 16 ; score
   `s_ij = q1·K1[i] + q2·K2[j]`, top-k (k=8). Pour une clé `(symbole, version)`,
@@ -502,6 +558,10 @@ table de clés de reconnaissance. La sortie est ajoutée en résidu, sortie zér
 - **Contrôle de capacité (phase 3)** : le gain de +0,030 vs dense512 n'est pas un effet épars
   robuste : dense134 (mêmes MACs, 3,4× moins de paramètres que le MoE) fait 0,860 ; le MoE legacy
   ne le dépasse que de +0,011 (2/5 graines), et tous les MoE équilibrés sont en dessous.
+- **Test vrai socle (phase 4, observé)** : à 3 graines × 400 pas sur socle figé, dense134 perd
+  +0,2547 bpc (SE 0,0036 ; 0/3) sur test externe contre la référence 4842 réentraînée ; dense460
+  +0,1031 ; MoE6 équilibré +0,2311. Le critère de +0,005 échoue ; la largeur 4842 reste requise
+  dans ce protocole.
 - **Chute de capacité** : l'adaptateur 4842 réel est bien plus large que le dense 512 testé ; un
   MoE de ~60 k paramètres sur P.U.L.S.E. peut dégrader le bpc. Le test doit comparer à pas égaux
   et à même budget d'optimisation, pas seulement au coût.
@@ -668,6 +728,46 @@ python -B aggregate_step3.py
 
 Note : `plateau_adapter_moe.json` (phase 2) se reproduit avec
 `python -B adapter_exp.py --arm moe --aux 0.01 --aux-mode switch_detached --seeds 0 1 2 3 4 --out ../mesures`.
+
+### Test phase 4 — adaptateur étroit sur le VRAI socle P.U.L.S.E. (3 graines, 400 pas, socle figé)
+
+Protocole détaillé §1.5. bpc plus bas = mieux ; `base_orig` = adaptateur 4842 d'origine du
+checkpoint (2800 pas), hors comparaison ; `ref4842` = adaptateur 4842 neuf réentraîné 400 pas ;
+chaque autre bras = même protocole 400 pas. Moyennes ± écart-type sur 3 graines.
+
+| Banc | base_orig (2800 pas) | ref4842 (400 pas) | dense134 | dense460 | moe6 |
+|---|---|---|---|---|---|
+| val_full | 1,970377 | 2,065144 ± 0,007826 | 2,321731 ± 0,004932 | 2,169497 ± 0,007591 | 2,297328 ± 0,006250 |
+| test40 | 2,185494 | 2,280218 ± 0,007606 | 2,530469 ± 0,012362 | 2,378873 ± 0,003307 | 2,497212 ± 0,011828 |
+| test large v3 | 1,989645 | 2,086248 ± 0,008340 | 2,347759 ± 0,007066 | 2,191172 ± 0,007681 | 2,319670 ± 0,007902 |
+| test externe v6 | 1,959479 | 2,053451 ± 0,007328 | 2,308179 ± 0,001480 | 2,156592 ± 0,007288 | 2,284531 ± 0,004180 |
+
+Écarts appariés contre ref4842 (bras − ref ; négatif = mieux ; SE = sd apparié / √3) :
+
+| Bras | val_full | test40 | test large | test externe | Graines gagnantes (test ext.) |
+|---|---|---|---|---|---|
+| `dense134` − `ref4842` | +0,256587 (SE 0,002849 ; 0/3) | +0,250251 (SE 0,003287 ; 0/3) | +0,261510 (SE 0,002048 ; 0/3) | **+0,254728 (SE 0,003557 ; 0/3)** | **0/3** |
+| `dense460` − `ref4842` | +0,104353 (SE 0,001451 ; 0/3) | +0,098655 (SE 0,003336 ; 0/3) | +0,104924 (SE 0,001310 ; 0/3) | +0,103141 (SE 0,001639 ; 0/3) | 0/3 |
+| `moe6` − `ref4842` | +0,232184 (SE 0,002904 ; 0/3) | +0,216995 (SE 0,002664 ; 0/3) | +0,233421 (SE 0,002504 ; 0/3) | +0,231081 (SE 0,002454 ; 0/3) | 0/3 |
+
+- **Critère** : dense134 ne perd pas plus de 0,005 bpc sur test externe contre ref4842. Mesuré :
+  **+0,2547 bpc, 0/3 graines, SE 0,0036** → critère **non tenu**, d'un facteur ≈ 51. Sur tous les
+  bancs, dense134 perd +0,25 à +0,26 bpc ; dense460 +0,10 ; moe6 +0,22 à +0,23 ; aucun bras ne
+  gagne une seule graine.
+- **Contexte** : tous les adaptateurs neufs sont sous `base_orig` (adaptateur 4842 entraîné
+  2800 pas avec le socle). Écart test externe vs base_orig : ref4842 +0,0939 ; dense460 +0,1971 ;
+  dense134 +0,3487 ; moe6 +0,3251. Même la référence 4842 réentraînée 400 pas n'a pas rattrapé
+  l'adaptateur d'origine : le protocole mesure le réapprentissage à budget égal sur socle figé,
+  pas le bpc final du modèle complet. La perte d'entraînement finale (moyenne 3 graines) suit le
+  même ordre : ref 3,834 ; dense460 4,055 ; moe6 4,338 ; dense134 4,392.
+- **Verdict honnête** : **le dense étroit ne tient pas le bpc sur le vrai socle**. Le contrôle de
+  capacité du banc synthétique (0,860 pour dense 134) ne se transpose pas à P.U.L.S.E. ; le MoE 6
+  experts équilibré ne tient pas non plus (+0,231 bpc externe). Dans ce protocole, l'adaptateur
+  large 48→4842→48 reste nécessaire pour le bpc. Limites : 400 pas, lr unique 3e-3 non réglé par
+  bras, socle figé, 3 graines ; un entraînement plus long ou un lr plus fort pour les petits
+  adaptateurs pourrait réduire l'écart, mais il faudrait aussi le faire pour la référence, et
+  rien ne garantit un retour sous +0,005. À confirmer sur le protocole complet (base dégelée) ;
+  le bpc final du modèle complet et le temps CPU réel ne sont pas mesurés.
 
 ---
 
@@ -1060,6 +1160,7 @@ python -B proto.py --exp snr --seeds 0 1 2 3 4 --out ../mesures
 | **FwPKM (poids rapides + clés-produits)** | **arXiv:2601.00671** | Très proche de P1+P2, mais **aucun code trouvé** et pas d'évaluation petite échelle ; listé comme évolution de la proposition 2. |
 | **PKM comme remplacement de l'adaptateur** | Lample 2019 ; Memory Layers 2024 ; PEER 2024 (test phase 2) | **Mesuré et écarté** : 0,668 (clés point) / 0,756 (clés cosinus) contre 0,841 pour le dense (0/5 graines devant) ; routage effondré sur 17 à 46 slots top-1 en moyenne sur 1 024 (7 à 62 selon la graine et la variante). Utilisable seulement comme table de clés de reconnaissance (plan non testé), pas comme adaptateur. |
 | **Calibration SRTS 10 scalaires (`risk_platt10`)** | **arXiv:2609.38936** (inspiration ; code non public) | **Mesurée et écartée pour le refus** : ECE correcte mais AUROC et précision acceptée inférieures à la température simple (0,738 vs 0,809 en normal au seuil 80 %) ; 10 paramètres pour 640 exemples de calibration. La température à 1 paramètre est retenue. |
+| **Adaptateur étroit 48→134→48 (et 460, MoE6) sur le vrai socle** | Test phase 4 (socle réel v7, 3 graines, 400 pas) | **Mesuré et écarté sur le vrai socle** : dense134 +0,2547 bpc test externe (SE 0,0036 ; 0/3) contre ref4842, dense460 +0,1031, MoE6 équilibré +0,2311 ; critère ≤ +0,005 non tenu. Le contrôle de capacité du banc synthétique ne se transpose pas. |
 | **Déjà échoué — ne pas reproposer** | RAPPORTs du dépôt | Raffineur de profondeur, tête spécialiste (v4), mémoires neutres (v3/v6), SG-JEPA (échec causal) ; côté sprint : marquages affinés, fusion apprise, kNN d'empreintes, porte de confiance naïve, chiffre de session avec collision. |
 
 ---
@@ -1103,24 +1204,23 @@ veille, pas qu'il n'en existe pas. `code/versions_lib.py` est une copie du suivi
 
 ## 9. Ce qui reste incertain
 
-1. **Toujours aucun test d'entraînement sur le vrai P.U.L.S.E.** Les cinq propositions et les
-   expériences de phase 2–3 portent sur le banc synthétique à 64 neurones ; les coûts P.U.L.S.E.
-   sont désormais des **MACs comptés sur l'architecture réelle v7** (forward 1×128, sans poids ni
-   entraînement), pas des calculs de dimensions, mais le bpc, la dynamique du caché et le temps
-   CPU réel sur P.U.L.S.E. restent inconnus. Le point de branchement 48-d et le vrai adaptateur
-   4842 peuvent changer les chiffres d'exactitude.
-2. **MoE adaptateur (rétrogradé)** : sans équilibrage effectif, 0,8707 (+0,030 vs dense512 ; 4/5)
-   mais 5–6 experts utilisés sur 12 et NMI tâche-expert 0,068. Avec la perte différentiable réelle
-   (phase 3), 12/12 experts servent et la NMI monte à 0,24, mais l'exactitude tombe à 0,813–0,832 ;
-   et le contrôle dense134 (mêmes MACs, 3,4× moins de paramètres) fait 0,860, ne laissant au MoE
-   legacy que +0,011 (2/5). On ne sait pas si un MoE à 4–6 experts, une autre forme
-   d'équilibrage (bruit de routage, biais sans gradient) ou plus de pas rétablirait le gain, ni ce
-   que cela donne en bpc sur P.U.L.S.E. ; aucun temps CPU n'a été mesuré.
-3. **Adaptateur dense étroit 48→134→48** : sur le banc il fait 0,8599 (3/5 vs dense512 ; +0,0108
-   vs MoE legacy sur 2/5) et sur le socle réel il coupe les MACs du forward par 4,00 avec
-   148 862 p au total (13 046 p d'adaptateur). Ce n'est **pas testé sur P.U.L.S.E.** : ni le bpc,
-   ni le temps CPU, ni le réglage de largeur (96/134/192) ne sont connus. C'est le contrôle à
-   comparer au MoE à MACs égaux avant tout entraînement lourd.
+1. **Test P.U.L.S.E. : court seul, pas le protocole complet.** Les propositions 1–4 restent
+   mesurées sur le banc synthétique à 64 neurones ; la phase 3 a compté les MACs sur
+   l'architecture réelle v7 ; la phase 4 a entraîné quatre adaptateurs sur le vrai socle figé
+   (3 graines, 400 pas) et mesuré les 4 bancs du projet. Le protocole complet (base dégelée,
+   milliers de pas), le temps CPU réel et le comportement en ligne ne sont pas testés.
+2. **MoE adaptateur (écarté sur le vrai socle)** : sans équilibrage effectif, 0,8707 (+0,030 vs
+   dense512 ; 4/5) mais 5–6 experts utilisés sur 12 et NMI 0,068. Avec la perte différentiable
+   réelle (phase 3), 12/12 experts servent et la NMI monte à 0,24, mais l'exactitude du banc tombe
+   à 0,813–0,832. Sur le vrai socle (phase 4), le MoE6 équilibré (λ=0,01) perd **+0,2311 bpc**
+   test externe (SE 0,0025 ; 0/3) contre la référence 4842. On ne sait pas si une autre forme
+   d'équilibrage, plus de pas ou la base dégelée changerait le verdict ; non testé.
+3. **Adaptateur dense étroit 48→134→48 (écarté sur le vrai socle)** : sur le banc il fait 0,8599
+   (3/5 vs dense512 ; +0,0108 vs MoE legacy sur 2/5) et coupe les MACs du forward par 4,00, mais
+   sur le vrai socle P.U.L.S.E. (phase 4) il perd **+0,2547 bpc** test externe (SE 0,0036 ; 0/3)
+   contre la référence 4842, et +0,250 à +0,261 sur les autres bancs ; dense460 perd +0,1031.
+   Le critère ≤ +0,005 n'est pas tenu. Reste à voir si un entraînement plus long, un lr différent
+   ou la base dégelée réduirait l'écart ; non testé, et rien ne garantit un retour sous +0,005.
 4. **PKM** : rejeté comme adaptateur sur ce banc (0,668/0,756 vs 0,841 ; 17–46 slots top-1
    utilisés en moyenne sur 1 024, 7 à 62 selon la graine et la variante).
    On ne sait pas si un autre schéma (normalisation, température, initialisation, beaucoup plus de
@@ -1155,6 +1255,8 @@ agents/veille-couches-plasticite/
                                   PKM / PKM cosinus, contrôles dense134 et dense460
   code/moe_lb_exp.py              phase 3 : équilibrage MoE λ=0,001/0,01/0,05, spécialisation tâche×expert
   code/pulse_macs.py              phase 3 : MACs et params du socle P.U.L.S.E. réel (sans entraînement)
+  code/socle_adapter_exp.py       phase 4 : adaptateurs 4842/134/460/MoE6 sur le vrai socle P.U.L.S.E.
+  code/aggregate_socle.py         phase 4 : écarts appariés et SE -> mesures/synthese_socle.json
   code/versions_calib_exp.py      phase 2 : 10 versions (têtes rapides) + calibration
   code/aggregate_plateau.py       agrégation phase 2 -> mesures/synthese_plateau.json
   code/aggregate_step3.py         agrégation phase 3 -> mesures/synthese_step3.json
@@ -1173,6 +1275,9 @@ agents/veille-couches-plasticite/
   mesures/plateau_moe_lb_{0p001,0p01,0p05}.json               phase 3, équilibrage réel (5 graines)
   mesures/plateau_pulse_macs.json                             phase 3, MACs/params socle réel P.U.L.S.E.
   mesures/synthese_step3.json     agrégats, écarts appariés et corrélations phase 3
+  mesures/socle_adapter_train_s{0,1,2}.json                   phase 4, entraînement 400 pas (4 bras)
+  mesures/socle_adapter_eval_s{0,1,2}.json                    phase 4, bpc val_full/test40/large/ext
+  mesures/synthese_socle.json     phase 4, appariements, SE, graines gagnantes, critère
 ```
 
 ```bash
@@ -1198,6 +1303,12 @@ for arm in dense134 dense460; do
 done
 python -B pulse_macs.py
 python -B aggregate_step3.py
+# phase 4 — par graine : entraînement 400 pas puis évaluation (un processus par phase, 1 thread)
+for s in 0 1 2; do
+  python -B socle_adapter_exp.py --part train --seed "$s" --steps 400
+  python -B socle_adapter_exp.py --part eval --seed "$s" --steps 400
+done
+python -B aggregate_socle.py
 ```
 
 Aucun poids, aucun corpus, aucun cache Python n'est inclus. Les seules données sont les JSON de
