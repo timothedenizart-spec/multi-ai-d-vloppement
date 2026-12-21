@@ -910,3 +910,35 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/systeme-deux-phases/tools/lanc
    - `eval-paquets` et `mots` restent hors de `tout` tant qu'aucun gain
      n'est mesuré ; `eval-paquets` ne se garde que si son ratio mesuré est
      positif et l'identité bits vraie.
+
+---
+
+## Suite du sprint du 21 décembre 2026 (16h40) — branche `freebuff/accelerateur-integre` complétée et validée
+
+- Branche `freebuff/accelerateur-integre`, HEAD
+  `9b70a6a` (poussée) : ajoute depuis `freebuff/accelerateur-paquets`
+  `src/paquets.py`, `src/paquets_eval.py`, `src/mots_fusion.py`, `tests/`
+  (4 fichiers), `tools/` (8 fichiers, dont `valider_integration.py`) ; étend
+  `src/optimisations.py` avec `LEVIERS_PROUVES = (delta-ctm, gru-fusion,
+  stats)` et les leviers optionnels `paquets`, `eval-paquets`, `mots` ;
+  `tout` reste les 3 leviers prouvés. La copie figée de référence des 5
+  sources de la tranche 3 est conservée dans `sources_figees/tranche_60000/`
+  (SHA256 vérifiés, inchangée) ; dans `src/`, 4 des 5 sources restent
+  identiques octet pour octet (`phase1_train.py`, `accelerateur.py`,
+  `gru_fusion.py`, `stats_fusion.py`) et `optimisations.py` est la version
+  étendue demandée (même comportement pour les 3 leviers de la tranche,
+  appels d'activation inchangés dans le même ordre).
+- `README.md` de la branche complété : rôle de chaque fichier ajouté et
+  commande unique de validation
+  (`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/systeme-deux-phases/tools/valider_integration.py`).
+- Validation exécutée dans un répertoire propre extrait de la branche
+  (`git archive`), 1 thread, sans mesure de temps : les 3 tests sont **PASS** —
+  `test_paquets_eval_bits.py` léger (`val_loss = 5,452749252319336`,
+  `test40_bpc = 2,1563087673541186`, `test_large_part_bpc = 1,9991694678453913`),
+  `test_mots_bits.py` (N = 1, 5, 20 pas + pas 1020, écart max pertes 0,0),
+  `test_optimisations_paquets.py` (banc 3 pas, CLI 3 pas, reprise sur snapshot
+  réel au pas 51 250, écart max pertes 0,0) ; `parser_leveaux("tout")` donne
+  bien `delta-ctm, gru-fusion, stats`.
+- Aucun temps ni ratio mesuré ; `paquets`, `eval-paquets` et `mots` restent
+  hors de `tout` tant que leur vitesse n'est pas prouvée. La tranche 3 tourne
+  toujours (pas 51 310/60 000 à 16h37).
