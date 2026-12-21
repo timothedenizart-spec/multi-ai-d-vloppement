@@ -637,3 +637,139 @@ partiel/insuffisant pour la mise a jour partielle.**
 - Tests : `tests/test_axone_boucle.py` 11/11 OK ; `check_axone_boucle.py` verdict
   `reussi` (10/10). Portes a zero inchangees (parametres optionnels ajoutes a
   `apply_feedback`, comportement par defaut identique).
+
+## 12. Affinage de l'ancrage, longue serie de 5 lecons, rollback repete
+
+Date : 21 decembre 2026. Branche : `freebuff/axone-boucle-mesures` (depuis
+`10e475d`). Poids `ref_v6_s{0,1,2}.pt`, tokenizer BPE 1024, banque 305 lecons.
+1 thread, pic RSS 0,443 Go (garde 5,80 Go respectee). Meme protocole que les
+sections 10 et 11 (correction contrastive, 1 pas, lr 1e-3, `wrong_weight=1.0`,
+lecons de test, `wrong_answer` = sortie gloutonne reelle avant correction, memes
+fenetres : val_full 4085 fenetres, test40, test_large, test_ext). Baselines et
+correction pleine reprises de `mesures_retention.json` ; nouvelles mesures dans
+`mesures/mesures_ancrage.json` (45 executions au total, 30 de la section 11 +
+12 pour `anchor20`/`anchor50` + 3 pour 5 lecons). Aucun temps machine annonce.
+
+### 12.1 Grille d'ancrage elargie et reglage par defaut
+
+Ecarts moyens sur 3 graines (delta positif = degradation du BPC) ; « effet
+garde » = part de l'effet de la correction pleine conservee sur la lecon 0.
+
+Apres 1 lecon :
+
+| reglage | delta val_full | delta test40 | delta test_large | delta test_ext | effet garde bonne / mauvaise |
+|---|---|---|---|---|---|
+| correction pleine | +0.00036 | -0.00272 | -0.00009 | +0.00032 | 100 % / 100 % |
+| **anchor10** | **+0.00025** | -0.00250 | -0.00015 | **+0.00022** | **89 % / 92 %** |
+| anchor20 | +0.00016 | -0.00227 | -0.00020 | +0.00013 | 78 % / 83 % |
+| anchor30 | +0.00009 | -0.00203 | -0.00023 | +0.00006 | 67 % / 75 % |
+| anchor50 | -0.00002 | -0.00151 | -0.00024 | -0.00003 | 46 % / 55 % |
+| anchor70 | -0.00006 | -0.00094 | -0.00019 | -0.00007 | 27 % / 35 % |
+
+Apres 3 lecons :
+
+| reglage | delta val_full | delta test40 | delta test_large | delta test_ext | effet garde bonne / mauvaise |
+|---|---|---|---|---|---|
+| correction pleine | +0.00156 | -0.00621 | +0.00121 | +0.00210 | 100 % / 100 % |
+| **anchor10** | **+0.00101** | -0.00603 | +0.00070 | **+0.00151** | **89 % / 92 %** |
+| anchor20 | +0.00055 | -0.00572 | +0.00028 | +0.00100 | 78 % / 83 % |
+| anchor30 | +0.00018 | -0.00529 | -0.00006 | +0.00057 | 67 % / 75 % |
+| anchor50 | -0.00033 | -0.00416 | -0.00049 | -0.00004 | 46 % / 55 % |
+
+- **Critere « garder au moins 80 % de l'effet »** : `anchor10` est le seul reglage
+  qui garde au moins 80 % sur les deux effets (89 % sur la hausse de la bonne
+  reponse, 91-93 % sur la baisse de la mauvaise, stable sur les 3 graines).
+  `anchor20` garde 83-85 % sur la mauvaise mais seulement 77-78 % sur la bonne :
+  il echoue de peu sur le critere. `anchor30`, `anchor50`, `anchor70` echouent.
+- **Reglage retenu par defaut : `anchor_alpha = 0.1` (`anchor10`)** : il divise le
+  degat val_full par ~1,4 apres 1 lecon (+0.00025 au lieu de +0.00036) et par ~1,5
+  apres 3 lecons (+0.00101 au lieu de +0.00156), et le degat test_ext par ~1,4.
+  Le compromis est moins fort que `anchor30` (section 11) mais respecte la regle
+  des 80 %. Si l'on accepte de descendre a ~78 % sur la bonne reponse, `anchor20`
+  est un peu plus protecteur (degat val_full +0.00016 / +0.00055).
+- Note : `apply_feedback` garde `anchor_alpha=0.0` par defaut dans le code (API et
+  tests inchanges) ; `anchor_alpha=0.1` est le reglage recommande pour la boucle.
+
+### 12.2 Longue serie : 5 lecons differentes a la suite avec `anchor10`
+
+5 premieres lecons de test corrigees l'une apres l'autre (chacune avec son
+`wrong_answer` et l'ancrage vers les poids v6 de depart). Ecarts vs baseline :
+
+| graine | lecons | delta val_full | delta top1 val | delta test40 | delta test_large | delta test_ext |
+|---|---|---|---|---|---|---|
+| s0 | 1 | +0.00028 | -0.0005 | -0.00177 | -0.00004 | +0.00035 |
+| s0 | 3 | +0.00126 | -0.0022 | -0.00431 | +0.00091 | +0.00211 |
+| s0 | 5 | -0.00044 | -0.0040 | -0.00233 | -0.00121 | +0.00163 |
+| s1 | 1 | +0.00037 | -0.0002 | -0.00296 | -0.00014 | +0.00008 |
+| s1 | 3 | +0.00135 | -0.0008 | -0.00581 | +0.00101 | +0.00148 |
+| s1 | 5 | -0.00252 | -0.0036 | -0.02107 | -0.00369 | -0.00196 |
+| s2 | 1 | +0.00011 | -0.0007 | -0.00278 | -0.00027 | +0.00024 |
+| s2 | 3 | +0.00043 | -0.0015 | -0.00796 | +0.00019 | +0.00094 |
+| s2 | 5 | -0.00320 | -0.0031 | -0.01887 | -0.00384 | -0.00216 |
+| moyenne | 1 | +0.00025 | -0.0005 | -0.00250 | -0.00015 | +0.00022 |
+| moyenne | 3 | +0.00101 | -0.0015 | -0.00603 | +0.00070 | +0.00151 |
+| moyenne | 5 | **-0.00205** | **-0.0036** | **-0.01409** | **-0.00291** | **-0.00083** |
+
+- **Le degat ne s'accumule pas lineairement : il se stabilise puis s'inverse.**
+  Avec `anchor10`, le BPC se degrade un peu apres 1 et 3 lecons (val_full +0.00025
+  puis +0.00101) puis devient meilleur que la baseline apres 5 lecons sur les 3
+  graines (val_full -0.00044, -0.00252, -0.00320 ; test40 -0.0023 a -0.0211 ;
+  test_ext +0.0016, -0.0020, -0.0022). L'ancrage vers les poids v6 borne le
+  deplacement cumule des poids, ce qui empeche l'accumulation ; les lecons 4 et 5
+  ramenent meme le modele legerement vers la distribution des reponses de la
+  banque. Attention : le top-1 val_full baisse encore avec le nombre de lecons
+  (-0.0005, -0.0015, -0.0036) : le BPC s'ameliore a 5 lecons mais la precision du
+  prochain jeton, elle, continue de perdre un peu. Les deux ne racontent pas la
+  meme histoire.
+- **Effet de correction sur la 5e lecon (lecon 4)** : il reste du meme ordre que
+  sur la 1re, en proportion. Bonne reponse : x1.52 (s0), x1.73 (s1), x1.59 (s2),
+  contre x1.52 a x1.57 sur la lecon 0 pour `anchor10`. Mauvaise reponse : x0.42,
+  x0.60, x0.41 contre x0.64, x0.65, x0.50 sur la lecon 0. En valeur absolue les
+  gains sont plus petits (bonne +0.0025 a +0.0030 au lieu de +0.0060 a +0.0072 ;
+  mauvaise -0.010 a -0.030 au lieu de -0.048 a -0.054) parce que les probabilites
+  de depart de la lecon 4 sont plus basses (~0.0042 de bonne reponse contre
+  ~0.011-0.013 pour la lecon 0). La correction garde donc son effet relatif ; la
+  baisse vient de la calibration des reponses, pas d'une perte d'effet.
+
+### 12.3 Rollback apres corrections repetees
+
+Sur les 45 executions de `mesures_ancrage.json` (3 graines x {anchor10, anchor20,
+anchor30, anchor50, anchor70, head, vocab_anchor} x {1, 3 lecons} + anchor10 a 5
+lecons), apres `VersionStore.rollback` vers la version sauvegardee avant
+correction : **rollback bit-exact 45/45** (SHA256 des poids identique au depart,
+`torch.equal` sur tous les tenseurs, y compris apres 5 corrections repetees sur
+les 3 graines). Les corrections changent bien les poids (45/45) et l'effet sur la
+bonne et la mauvaise reponse est dans le bon sens a chaque lecon (45/45).
+
+### 12.4 Ce qui reste a verifier sur les vrais bancs complets
+
+- Les mesures portent sur les bancs v6 deja utilises : val_full (tout
+  `e10_tok.pt`, 4085 fenetres), test40, test_large, test_ext. Il reste a verifier
+  la retention sur d'autres bancs complets du projet (par exemple les bancs
+  d'evaluation de la couche langue ou du palier 2) et sur des textes hors
+  distribution, pas seulement sur ces 4 bancs.
+- Le top-1 val_full baisse encore a 5 lecons malgre un BPC meilleur : a verifier
+  sur des mesures de qualite en aval (generation, exactitude), pas seulement BPC.
+- Seulement 3 poids v6 et des lecons de la banque AXONE ; les 5 lecons viennent
+  du split test de la banque, et une seule graine de tirage. Il faut verifier avec
+  des lecons plus variees (autres domaines, longueurs) et plus de 5 lecons.
+- L'interaction avec like/dislike et la distillation dans la boucle complete
+  (suite de corrections + likes + dislikes) n'est pas mesuree ici.
+
+### 12.5 Verdict
+
+- **Reglage retenu : `anchor10` (`anchor_alpha = 0.1`)**, seul a respecter le
+  critere « au moins 80 % de l'effet » (89 % sur la bonne reponse, 92 % sur la
+  mauvaise) avec le moins de degat parmi ceux qui le respectent : val_full +0.00025
+  (1 lecon) et +0.00101 (3 lecons) au lieu de +0.00036 et +0.00156. `anchor20`
+  (78 % / 83 %) est legerement plus protecteur mais rate le seuil de 2 points sur
+  la bonne reponse.
+- **Loi d'accumulation : le degat ne s'accumule pas lineairement avec l'ancrage.**
+  Il monte un peu de 1 a 3 lecons puis se stabilise et s'inverse a 5 lecons
+  (val_full -0.00205, test40 -0.01409 en moyenne, 3/3 graines meilleures que la
+  baseline). L'effet relatif de correction reste le meme sur la 5e lecon
+  (bonne x1.5-1.7, mauvaise x0.4-0.6). Reserve : le top-1 val_full continue de
+  baisser (-0.0036 en moyenne a 5 lecons).
+- **Rollback : reussi 45/45 bit-exact.** Tests : 11/11 OK ;
+  `check_axone_boucle.py` verdict `reussi` (10/10). Portes a zero inchangees.
+

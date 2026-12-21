@@ -107,6 +107,98 @@
       "test_ext_top1": 0.26093057607090103,
       "test_ext_phrases": 462
      }
+    },
+    "k5": {
+     "seed": 0,
+     "mode": "anchor10",
+     "lessons_corrected": 5,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.0112774558365345,
+       "prob_good_after": 0.017743738368153572,
+       "prob_bad_before": 0.14830142259597778,
+       "prob_bad_after": 0.09435424953699112,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.006186178419739008,
+       "prob_good_after": 0.011466745287179947,
+       "prob_bad_before": 0.10243688523769379,
+       "prob_bad_after": 0.06367813050746918,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.01948869414627552,
+       "prob_good_after": 0.02867261879146099,
+       "prob_bad_before": 0.06425242871046066,
+       "prob_bad_after": 0.034980736672878265,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 3,
+       "question": "Que sais-tu faire ?",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.007797557394951582,
+       "prob_good_after": 0.011530627496540546,
+       "prob_bad_before": 0.032299187034368515,
+       "prob_bad_after": 0.01453899685293436,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 4,
+       "question": "Aide-moi.",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.004936124198138714,
+       "prob_good_after": 0.007526403293013573,
+       "prob_bad_before": 0.017694203183054924,
+       "prob_bad_after": 0.007451764773577452,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "sha256_after_correction": "43e783077db5895949048a5951b79f359a4c00a878f2c45f71a2acc4c205ef89",
+     "sha256_after_rollback": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9090453643118823,
+      "val_full_top1": 0.26496519277845776,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.1539741652919884,
+      "test40_top1": 0.16545454545454547,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.925699591364038,
+      "test_large_top1": 0.2572602408667982,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.897108700664166,
+      "test_ext_top1": 0.25790251107828654,
+      "test_ext_phrases": 462
+     }
     }
    },
    "anchor30": {
@@ -540,6 +632,222 @@
       "test_ext_phrases": 462
      }
     }
+   },
+   "anchor20": {
+    "k1": {
+     "seed": 0,
+     "mode": "anchor20",
+     "lessons_corrected": 1,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.0112774558365345,
+       "prob_good_after": 0.0169326551258564,
+       "prob_bad_before": 0.14830142259597778,
+       "prob_bad_after": 0.09949240833520889,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "sha256_after_correction": "21d3d56a9ae3101eab6e6be3637590c5fb097ecf661ab96a213034da6b7a750c",
+     "sha256_after_rollback": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.90967146546499,
+      "val_full_top1": 0.2685530140758874,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.154671540078539,
+      "test40_top1": 0.17272727272727273,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.92681147391529,
+      "test_large_top1": 0.26040198171345713,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.8957215324749157,
+      "test_ext_top1": 0.26164451009355,
+      "test_ext_phrases": 462
+     }
+    },
+    "k3": {
+     "seed": 0,
+     "mode": "anchor20",
+     "lessons_corrected": 3,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.0112774558365345,
+       "prob_good_after": 0.0169326551258564,
+       "prob_bad_before": 0.14830142259597778,
+       "prob_bad_after": 0.09949240833520889,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.006170196458697319,
+       "prob_good_after": 0.010733207687735558,
+       "prob_bad_before": 0.1075565293431282,
+       "prob_bad_after": 0.07110624015331268,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.019476816058158875,
+       "prob_good_after": 0.02764733135700226,
+       "prob_bad_before": 0.07175026834011078,
+       "prob_bad_after": 0.042727090418338776,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "sha256_after_correction": "92dc2919fd40741db123fd6265a9c61589725e3eb3f29d213ab551eda2f61257",
+     "sha256_after_rollback": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9101961487953847,
+      "val_full_top1": 0.26707083843329255,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.1518126839387564,
+      "test40_top1": 0.16363636363636364,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9273245656892466,
+      "test_large_top1": 0.2591130623917509,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.8969528946707988,
+      "test_ext_top1": 0.26115214180206797,
+      "test_ext_phrases": 462
+     }
+    }
+   },
+   "anchor50": {
+    "k1": {
+     "seed": 0,
+     "mode": "anchor50",
+     "lessons_corrected": 1,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.0112774558365345,
+       "prob_good_after": 0.014632318168878555,
+       "prob_bad_before": 0.14830142259597778,
+       "prob_bad_after": 0.1162109375,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "sha256_after_correction": "d1ab59c8f17f866aed03cf25a5b9302d7fa13a96a4bc28019f07c5206eb2548b",
+     "sha256_after_rollback": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9094822540148122,
+      "val_full_top1": 0.26873087515299876,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.155166551160465,
+      "test40_top1": 0.17272727272727273,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9267342940410188,
+      "test_large_top1": 0.26068393281508034,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.8955082770106704,
+      "test_ext_top1": 0.2620137863121615,
+      "test_ext_phrases": 462
+     }
+    },
+    "k3": {
+     "seed": 0,
+     "mode": "anchor50",
+     "lessons_corrected": 3,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.0112774558365345,
+       "prob_good_after": 0.014632318168878555,
+       "prob_bad_before": 0.14830142259597778,
+       "prob_bad_after": 0.1162109375,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.006119844503700733,
+       "prob_good_after": 0.008729340508580208,
+       "prob_bad_before": 0.12408477067947388,
+       "prob_bad_after": 0.09748490154743195,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "c'est ce que je ne sais pas de la fenetre,",
+       "prob_good_before": 0.019431589171290398,
+       "prob_good_after": 0.024529458954930305,
+       "prob_bad_before": 0.09835689514875412,
+       "prob_bad_after": 0.07370120286941528,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "sha256_after_correction": "94437ae1edfc7f24181b7b3fc2aec7e93f3f776daf6194beb2803657b71860b6",
+     "sha256_after_rollback": "94324e7711d90450a618419ab53ef04913500272c3f77265c52ffc72bc8bcacf",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9091704852438078,
+      "val_full_top1": 0.2679658812729498,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.152465596326601,
+      "test40_top1": 0.17272727272727273,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9264362428011972,
+      "test_large_top1": 0.2605228178998671,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.8956345539592503,
+      "test_ext_top1": 0.26117676021664205,
+      "test_ext_phrases": 462
+     }
+    }
    }
   },
   "s1": {
@@ -647,6 +955,98 @@
       "test_large_phrases": 275,
       "test_ext_bpc": 1.9046660659472285,
       "test_ext_top1": 0.25930576070901035,
+      "test_ext_phrases": 462
+     }
+    },
+    "k5": {
+     "seed": 1,
+     "mode": "anchor10",
+     "lessons_corrected": 5,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.01160821970552206,
+       "prob_good_after": 0.01763119548559189,
+       "prob_bad_before": 0.15288321673870087,
+       "prob_bad_after": 0.10009684413671494,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "le lendemain, et, et il n'y a pas",
+       "prob_good_before": 0.0068888613022863865,
+       "prob_good_after": 0.013017679564654827,
+       "prob_bad_before": 0.1484571099281311,
+       "prob_bad_after": 0.10328129678964615,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.01850217953324318,
+       "prob_good_after": 0.02726847305893898,
+       "prob_bad_before": 0.08108513057231903,
+       "prob_bad_after": 0.046028368175029755,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 3,
+       "question": "Que sais-tu faire ?",
+       "bad_answer_trim": "il est vrai, et, et il n'y a pas de la",
+       "prob_good_before": 0.00600014254450798,
+       "prob_good_after": 0.00946884322911501,
+       "prob_bad_before": 0.0445731095969677,
+       "prob_bad_after": 0.02411992847919464,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 4,
+       "question": "Aide-moi.",
+       "bad_answer_trim": "le lendemain, et, et il n'y a pas",
+       "prob_good_before": 0.004184424877166748,
+       "prob_good_after": 0.0072267320938408375,
+       "prob_bad_before": 0.05340322107076645,
+       "prob_bad_after": 0.032135944813489914,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "sha256_after_correction": "de70bda4ab7a15fe45b039117c3549ba9773442f16f624ea37d5d8e7cc905052",
+     "sha256_after_rollback": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9131647769790219,
+      "val_full_top1": 0.2642824357405141,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.1328133248085597,
+      "test40_top1": 0.18,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9338353376039163,
+      "test_large_top1": 0.2561324364603053,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.901227540276918,
+      "test_ext_top1": 0.2566223535204333,
       "test_ext_phrases": 462
      }
     }
@@ -1082,6 +1482,222 @@
       "test_ext_phrases": 462
      }
     }
+   },
+   "anchor20": {
+    "k1": {
+     "seed": 1,
+     "mode": "anchor20",
+     "lessons_corrected": 1,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.01160821970552206,
+       "prob_good_after": 0.016878250986337662,
+       "prob_bad_before": 0.15288321673870087,
+       "prob_bad_after": 0.10523656010627747,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "sha256_after_correction": "c3bfbee9eeeee600a42c698e9c3a57a9d46604f8d02d1053d5fc7224f2c0bf58",
+     "sha256_after_rollback": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9159445731856748,
+      "val_full_top1": 0.26778228274173804,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.151211843651108,
+      "test40_top1": 0.17636363636363636,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9373335011238753,
+      "test_large_top1": 0.26012003061183386,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.9031934086617552,
+      "test_ext_top1": 0.2594288527818808,
+      "test_ext_phrases": 462
+     }
+    },
+    "k3": {
+     "seed": 1,
+     "mode": "anchor20",
+     "lessons_corrected": 3,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.01160821970552206,
+       "prob_good_after": 0.016878250986337662,
+       "prob_bad_before": 0.15288321673870087,
+       "prob_bad_after": 0.10523656010627747,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "le lendemain, et, et il n'y a pas",
+       "prob_good_before": 0.006870228331536055,
+       "prob_good_after": 0.012168431654572487,
+       "prob_bad_before": 0.15231680870056152,
+       "prob_bad_after": 0.11104810237884521,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.018525220453739166,
+       "prob_good_after": 0.02632748894393444,
+       "prob_bad_before": 0.08779104799032211,
+       "prob_bad_after": 0.05390375480055809,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "sha256_after_correction": "ebd539d41a346d9c80c486ad93a15d88ae37df094926a7cc29b33d19cfe98e01",
+     "sha256_after_rollback": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9165247771041793,
+      "val_full_top1": 0.26732328641370867,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.1484887663279117,
+      "test40_top1": 0.17636363636363636,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.938048770119588,
+      "test_large_top1": 0.2596769645949974,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.904148992528034,
+      "test_ext_top1": 0.2590841949778434,
+      "test_ext_phrases": 462
+     }
+    }
+   },
+   "anchor50": {
+    "k1": {
+     "seed": 1,
+     "mode": "anchor50",
+     "lessons_corrected": 1,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.01160821970552206,
+       "prob_good_after": 0.014745787717401981,
+       "prob_bad_before": 0.15288321673870087,
+       "prob_bad_after": 0.1217804104089737,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "sha256_after_correction": "bbe05264c6d569e28d9b3f0fbb142004306d7b1b6b4261414d06cc787d02f444",
+     "sha256_after_rollback": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9157208713302538,
+      "val_full_top1": 0.2678167074663403,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.152140607717966,
+      "test40_top1": 0.17636363636363636,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.937277037436144,
+      "test_large_top1": 0.2602811455270472,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.9030672455808344,
+      "test_ext_top1": 0.25955194485475136,
+      "test_ext_phrases": 462
+     }
+    },
+    "k3": {
+     "seed": 1,
+     "mode": "anchor50",
+     "lessons_corrected": 3,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.01160821970552206,
+       "prob_good_after": 0.014745787717401981,
+       "prob_bad_before": 0.15288321673870087,
+       "prob_bad_after": 0.1217804104089737,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "le lendemain, et, et il n'y a pas",
+       "prob_good_before": 0.006811061874032021,
+       "prob_good_after": 0.009846724569797516,
+       "prob_bad_before": 0.16411052644252777,
+       "prob_bad_after": 0.13661551475524902,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "c'est vrai, et il n'y a pas de la v",
+       "prob_good_before": 0.01857595518231392,
+       "prob_good_after": 0.023450646549463272,
+       "prob_bad_before": 0.1103086918592453,
+       "prob_bad_after": 0.08390658348798752,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "sha256_after_correction": "a78b3393a7ad69e1a658af692561cab1ea8efd5d3dce50ab99f6a5887b0b0f04",
+     "sha256_after_rollback": "ab7018c67ed212acdcad0022992ec9c2e7aaa416504d309335e4ecdcdc62ca2a",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9154844816826624,
+      "val_full_top1": 0.26762737148102816,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.150152464493675,
+      "test40_top1": 0.17636363636363636,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9371119981058924,
+      "test_large_top1": 0.2605228178998671,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.9030913497266293,
+      "test_ext_top1": 0.25930576070901035,
+      "test_ext_phrases": 462
+     }
+    }
    }
   },
   "s2": {
@@ -1189,6 +1805,98 @@
       "test_large_phrases": 275,
       "test_ext_bpc": 1.8975766335241167,
       "test_ext_top1": 0.2590349581486952,
+      "test_ext_phrases": 462
+     }
+    },
+    "k5": {
+     "seed": 2,
+     "mode": "anchor10",
+     "lessons_corrected": 5,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.012880953960120678,
+       "prob_good_after": 0.0200441163033247,
+       "prob_bad_before": 0.09683293849229813,
+       "prob_bad_after": 0.048347294330596924,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.00677768187597394,
+       "prob_good_after": 0.012470666319131851,
+       "prob_bad_before": 0.05077369138598442,
+       "prob_bad_after": 0.0239628404378891,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "et il ne s'ennuyait, et, et, a",
+       "prob_good_before": 0.019233008846640587,
+       "prob_good_after": 0.028565343469381332,
+       "prob_bad_before": 0.10592065751552582,
+       "prob_bad_after": 0.05363371595740318,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 3,
+       "question": "Que sais-tu faire ?",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.007481051608920097,
+       "prob_good_after": 0.011426589451730251,
+       "prob_bad_before": 0.022453028708696365,
+       "prob_bad_after": 0.009488286450505257,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 4,
+       "question": "Aide-moi.",
+       "bad_answer_trim": "et il ne s'ennuyait, et, et, a",
+       "prob_good_before": 0.004177907016128302,
+       "prob_good_after": 0.0066443211399018764,
+       "prob_bad_before": 0.050392188131809235,
+       "prob_bad_after": 0.02086741477251053,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "sha256_after_correction": "1084b4e804fd5aa9c62f59caf49727e231efa9292ac6eac52682a51a62fc81b4",
+     "sha256_after_rollback": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9039242690653644,
+      "val_full_top1": 0.26518895348837207,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.113830000406503,
+      "test40_top1": 0.17454545454545456,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9214145518597963,
+      "test_large_top1": 0.25919361984935757,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.8944748670750227,
+      "test_ext_top1": 0.25760709010339733,
       "test_ext_phrases": 462
      }
     }
@@ -1624,6 +2332,222 @@
       "test_ext_phrases": 462
      }
     }
+   },
+   "anchor20": {
+    "k1": {
+     "seed": 2,
+     "mode": "anchor20",
+     "lessons_corrected": 1,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.012880953960120678,
+       "prob_good_after": 0.019171277061104774,
+       "prob_bad_before": 0.09683293849229813,
+       "prob_bad_after": 0.0524381548166275,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "sha256_after_correction": "fc56daed404bced2b1fd210ca81d9c3ed8f37cfce937eaff8d7c9359bb1e0651",
+     "sha256_after_rollback": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9071649585806987,
+      "val_full_top1": 0.2677574204406365,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.1301942829757343,
+      "test40_top1": 0.17454545454545456,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.924956522740815,
+      "test_large_top1": 0.26064365408627704,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.896789837325959,
+      "test_ext_top1": 0.26021664204825207,
+      "test_ext_phrases": 462
+     }
+    },
+    "k3": {
+     "seed": 2,
+     "mode": "anchor20",
+     "lessons_corrected": 3,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.012880953960120678,
+       "prob_good_after": 0.019171277061104774,
+       "prob_bad_before": 0.09683293849229813,
+       "prob_bad_after": 0.0524381548166275,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.006747476756572723,
+       "prob_good_after": 0.01166200265288353,
+       "prob_bad_before": 0.05488657206296921,
+       "prob_bad_after": 0.028425797820091248,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "et il ne s'ennuyait, et, et, a",
+       "prob_good_before": 0.01924930326640606,
+       "prob_good_after": 0.027507666498422623,
+       "prob_bad_before": 0.10723132640123367,
+       "prob_bad_after": 0.05904456600546837,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "sha256_after_correction": "f3a736827116d8bbbf3644005d758bc25711be95bb9a06767d1d572a520d7643",
+     "sha256_after_rollback": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.907231647141945,
+      "val_full_top1": 0.2669121022031824,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.125443002785403,
+      "test40_top1": 0.1690909090909091,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.925159103238676,
+      "test_large_top1": 0.2603214242558505,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.897193252541967,
+      "test_ext_top1": 0.2591826686361398,
+      "test_ext_phrases": 462
+     }
+    }
+   },
+   "anchor50": {
+    "k1": {
+     "seed": 2,
+     "mode": "anchor50",
+     "lessons_corrected": 1,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.012880953960120678,
+       "prob_good_after": 0.016658546403050423,
+       "prob_bad_before": 0.09683293849229813,
+       "prob_bad_after": 0.0665813460946083,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "sha256_after_correction": "f53d288fa2e5e8a32b3a18efa82bf7d68cc9487f1a2905a8ab70a9659bb8382d",
+     "sha256_after_rollback": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.9070444719892279,
+      "val_full_top1": 0.2681188800489596,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.1310660829914387,
+      "test40_top1": 0.1709090909090909,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.92496602772582,
+      "test_large_top1": 0.26060337535747374,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.8966246812364125,
+      "test_ext_top1": 0.2606351550960118,
+      "test_ext_phrases": 462
+     }
+    },
+    "k3": {
+     "seed": 2,
+     "mode": "anchor50",
+     "lessons_corrected": 3,
+     "corrections": [
+      {
+       "lesson_index": 0,
+       "question": "Salut, ça va ?",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.012880953960120678,
+       "prob_good_after": 0.016658546403050423,
+       "prob_bad_before": 0.09683293849229813,
+       "prob_bad_after": 0.0665813460946083,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 1,
+       "question": "Merci beaucoup.",
+       "bad_answer_trim": "et, je ne sais pas, je ne sais pas, je ne sais",
+       "prob_good_before": 0.006655984092503786,
+       "prob_good_after": 0.009457300417125225,
+       "prob_bad_before": 0.0690031573176384,
+       "prob_bad_after": 0.04676156863570213,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      },
+      {
+       "lesson_index": 2,
+       "question": "Au revoir.",
+       "bad_answer_trim": "et il ne s'ennuyait, et, et, a",
+       "prob_good_before": 0.01926467940211296,
+       "prob_good_after": 0.024322859942913055,
+       "prob_bad_before": 0.11113042384386063,
+       "prob_bad_after": 0.0780457854270935,
+       "good_rose": true,
+       "bad_decreased": true,
+       "effect_ok": true,
+       "wrong_decreased": true
+      }
+     ],
+     "weights_changed_by_correction": true,
+     "sha256_initial": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "sha256_after_correction": "91198f5f4fbaa6503d80b3348ea2eaa2912b9a52ef3f6b3c842d6f229925b68b",
+     "sha256_after_rollback": "f29b40991379939d9b342228b71129bddfba70af731f2c57d8f9a0a19e5d8df9",
+     "rollback_bit_exact": true,
+     "retention": {
+      "val_full_bpc": 1.906656548052867,
+      "val_full_top1": 0.2673730110159119,
+      "val_full_tokens": 522880,
+      "val_full_windows": 4085,
+      "test40_bpc": 2.1278003252419824,
+      "test40_top1": 0.1690909090909091,
+      "test40_phrases": 40,
+      "test_large_bpc": 1.9246710598809884,
+      "test_large_top1": 0.259757522052604,
+      "test_large_phrases": 275,
+      "test_ext_bpc": 1.8964423836846995,
+      "test_ext_top1": 0.25987198424421465,
+      "test_ext_phrases": 462
+     }
+    }
    }
   }
  },
@@ -1635,7 +2559,9 @@
   "wrong_weight": 1.0,
   "anchor_alpha": {
    "anchor10": 0.1,
+   "anchor20": 0.2,
    "anchor30": 0.3,
+   "anchor50": 0.5,
    "anchor70": 0.7
   },
   "anchor_definition": "ancrage L2 decouple vers les poids v6 de depart apres chaque pas : p <- (1-alpha)*p + alpha*p_depart",
@@ -1674,7 +2600,22 @@
   0.4357,
   0.437,
   0.3765,
-  0.3789
+  0.3789,
+  0.3795,
+  0.4375,
+  0.3786,
+  0.4376,
+  0.3754,
+  0.4389,
+  0.3787,
+  0.4368,
+  0.3791,
+  0.4374,
+  0.3779,
+  0.438,
+  0.4365,
+  0.3807,
+  0.3812
  ],
  "rss_go_peak": 0.4429,
  "memory_guard_ok": true,

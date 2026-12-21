@@ -6,8 +6,8 @@ correction contrastive (wrong_answer = sortie gloutonne reelle avant correction)
 test40, test_large, test_ext, plus effet sur la bonne et la mauvaise reponse.
 
 Modes :
-- `anchor10`, `anchor30`, `anchor70` : ancrage L2 decouple vers les poids v6
-  d'origine apres chaque pas (rappel 10 %, 30 %, 70 %).
+- `anchor10`, `anchor20`, `anchor30`, `anchor50`, `anchor70` : ancrage L2 decouple
+  vers les poids v6 d'origine apres chaque pas (rappel 10 a 70 %).
 - `head` : mise a jour de la seule couche de sortie (poids + biais, poids lies).
 - `vocab_anchor` : mise a jour des seules lignes de la couche de sortie des tokens
   de la bonne et de la mauvaise reponse, avec ancrage 30 %.
@@ -43,8 +43,10 @@ from predifinies import build_bank  # noqa: E402
 from verification import normalize_answer  # noqa: E402
 
 MEMORY_GUARD_GO = 5.80
-ANCHOR_ALPHA = {"anchor10": 0.1, "anchor30": 0.3, "anchor70": 0.7}
-MODES = ["anchor10", "anchor30", "anchor70", "head", "vocab_anchor"]
+ANCHOR_ALPHA = {"anchor10": 0.1, "anchor20": 0.2, "anchor30": 0.3,
+               "anchor50": 0.5, "anchor70": 0.7}
+MODES = ["anchor10", "anchor20", "anchor30", "anchor50", "anchor70",
+         "head", "vocab_anchor"]
 
 
 def rss_go() -> float | None:
@@ -90,7 +92,7 @@ def run_entry(seed: int, mode: str, k: int, bank: dict, tok, data, benches) -> d
     v_init = store.save(model, f"s{seed}_{mode}_k{k}_avant")
 
     prepared = []
-    for r in bank["test"][:3]:
+    for r in bank["test"][:max(3, k)]:
         bad = generate_greedy(model, tok, r["question"], max_new_tokens=16)
         if normalize_answer(bad) == normalize_answer(r["answer"]):
             bad = "reponse fausse sans rapport avec la question"
@@ -148,7 +150,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--mode", required=True, choices=MODES)
-    ap.add_argument("--lessons", type=int, default=1, choices=[1, 3])
+    ap.add_argument("--lessons", type=int, default=1, choices=[1, 3, 5])
     ap.add_argument("--out", default=str(ROOT / "mesures" / "mesures_ancrage.json"))
     args = ap.parse_args()
 
