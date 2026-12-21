@@ -910,6 +910,128 @@ Limites : 3 graines, versions synthétiques, un seul étage caché, la variante
 `multi_dir` n'a été testée qu'à ws 32, le croisement ws 64 × `multi_dir` reste à
 faire, aucun chiffre du vrai socle v6.
 
+## 13. Suivi 7 — croisement multi-directions × canaux de version (ws 32)
+
+Code : `code/run_followup7.py`, `code/aggregate_followup7.py`. Mesures :
+`mesures/cross_rep_normal.json`, `cross_rep_hard.json`, `cross_rep_normal_s2.json`,
+`cross_rep_hard_s2.json`, `synthese_followup7.json`. 3 graines, ws 32 (`H = 256`,
+`params = 10 520`), 1 thread, 1 processus, aucun temps machine rapporté.
+
+### 13.1 Croisement (3 graines, seeds 0-2)
+
+`baseline_mlp` = `multi_dir` sans canaux de version (référence appariée) ;
+`version_channels_logits` = mêmes versions `multi_dir` + 10 canaux = logits de la
+sonde de version (entraînée sur le train seulement) avant la tête MLP ;
+`version_channels_probs` = idem avec les probabilités softmax.
+
+| banc / méthode | exactitude version | écart vs base `multi_dir` | graines meilleures | tâches (6) | routage clé |
+|---|---|---|---|---|---|
+| normal `baseline_mlp` | 0,631 ± 0,009 | — | — | 0,909 | 0,820 |
+| normal `version_channels_logits` | **0,698 ± 0,023** | **+0,066** | **3/3** | 0,909 | 0,820 |
+| normal `version_channels_probs` | 0,641 ± 0,020 | +0,009 | 2/3 | 0,909 | 0,820 |
+| dur `baseline_mlp` | 0,502 ± 0,044 | — | — | 0,798 | 0,692 |
+| dur `version_channels_logits` | **0,569 ± 0,039** | **+0,067** | **3/3** | 0,798 | 0,692 |
+| dur `version_channels_probs` | 0,531 ± 0,048 | +0,029 | 3/3 | 0,798 | 0,692 |
+
+- **Les gains ne s'additionnent pas complètement.** Attendu si additif :
+  0,631 + 0,104 = **0,735** en normal ; obtenu : **0,698** (+0,066 seulement).
+  En dur : attendu 0,502 + 0,094 = 0,596 ; obtenu **0,569** (+0,067). Les deux
+  leviers agissent sur la même marge de séparation, donc partiellement redondants.
+- **Le seuil de 0,70 n'est pas franchi en moyenne** (0,698 en normal, 0,699 sur le
+  second tirage), même si deux graines dépassent 0,70 (0,721 et 0,703).
+- **Tâches et routage clé restent stables** : 0,909 / 0,820 en normal, 0,798 /
+  0,692 en dur (identiques à la base `multi_dir`, même modèle).
+
+### 13.2 Seconde vérification : tirage différent (seeds 10-12)
+
+| banc / méthode | exactitude version | écart vs base `multi_dir` | graines meilleures | tâches (6) | routage clé |
+|---|---|---|---|---|---|
+| normal `baseline_mlp` | 0,624 ± 0,026 | — | — | 0,927 | 0,823 |
+| normal `version_channels_logits` | **0,699 ± 0,004** | **+0,075** | **3/3** | 0,927 | 0,823 |
+| dur `baseline_mlp` | 0,479 ± 0,009 | — | — | 0,810 | 0,701 |
+| dur `version_channels_logits` | **0,535 ± 0,031** | **+0,056** | **3/3** | 0,810 | 0,701 |
+
+- Le croisement **se reproduit sur un second jeu de tâches** (autres graines de
+données) : +0,075 normal et +0,056 dur, 3/3 graines, tâches et routage clé
+  stables (0,927 / 0,823 normal, 0,810 / 0,701 dur).
+- Le niveau reste le même : **0,699 en normal**, 0,535 en dur. Le gain est réel et
+  reproductible, mais le plafond reste sous 0,70 en moyenne et à environ 0,55 en
+  dur.
+
+### 13.3 Liste finale — prêt pour l'intégration
+
+**Branche** : `freebuff/sprint-reconnaissance`, poussée sur
+`https://github.com/timothedenizart-spec/multi-ai-d-vloppement`, dossier
+`agents/sprint-reconnaissance/`. Commits utiles :
+- `134fe92` : prototype de la clé `symbole + chiffre`, tête de reconnaissance,
+  3 premières améliorations mesurées ;
+- `6dfa134` : marquage affiné, fusion apprise, chiffre cumulatif sur 10 versions,
+  banc dur ;
+- `ce9982f` : tête MLP à deux étages (0,46 contre 0,33), porte de confiance ;
+- `6c61a1a` : portes non-softmax, `aux_ce`, matrice de capacité ;
+- `32c9857` : correction de la fuite `exp_keys` (0,715 → 0,684) et grille
+  d'espace de travail ;
+- `5b9e1ef` : matrice versions × ws, multi-directions, tête 2 étages ;
+- `04d2833` : croisement ws 64 × `multi_dir`, canaux de version ;
+- commit de ce suivi 7 : croisement `multi_dir` × canaux de version, second
+  tirage.
+
+**Briques retenues**
+| brique | réglage retenu | effet mesuré | preuve |
+|---|---|---|---|
+| Clé `symbole + chiffre` | chiffre cumulatif (ou compteur par neurone) | 10/10 clés distinctes, 0 collision sur 10 versions | §7.3, §10.1 |
+| Tête de reconnaissance | MLP 1 étage caché 64 sur activations cachées + canaux de version | 0,816 global routage clé (6 tâches, banc standard) ; +0,10 de version avec canaux | §2.2, §8.1, §12.2 |
+| Espace de travail par tâche | ws 32 (H = 256, 10 520 params) | tâches 0,910 normal / 0,801 dur ; routage clé 0,822 / 0,694 stables | §10.2, §13 |
+| Canaux de version | 10 logits de sonde de version (sonde entraînée sur le train seulement) | +0,104 normal, +0,094 dur (3/3 graines) ; +0,066 / +0,067 en croisement | §12.2, §13.1 |
+| Changements multi-directions | versions qui modifient plusieurs directions/blocs | +0,086 normal / +0,092 dur à ws 32 ; +0,121 en dur à ws 64 | §11.2, §12.1 |
+| Découpage strict | entraînement / calibration / test séparés | testé ; fuite `exp_keys` corrigée | §10.1 |
+
+**Ce qui est écarté** : portes softmax/marge/énergie/entropie/vote, fusion apprise,
+perte contrastive, normalisation des marques (L2/z-score), capacité brute seule,
+kNN d'empreintes seules, tête à deux étages cachés, réseau voisin probabiliste,
+règles de choix du premier neurone.
+
+**Reproduire l'ensemble** (chaque commande sous 5 min, 1 thread) :
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_sprint.py --exp keys --seeds 0 1 2
+python run_followup.py --exp marking --seeds 0 1 2 3 4
+python run_followup.py --exp fusion --seeds 0 1 2 3 4
+python run_followup.py --exp keys10 --seeds 0 1 2
+python run_followup.py --exp hard --seeds 0 1 2
+python run_followup2.py --exp versions --bench normal --seeds 0 1 2
+python run_followup3.py --exp wsgrid --bench normal --seeds 0 1 2
+python run_followup5.py --exp variants --bench normal --seeds 0 1 2
+python run_followup6.py --exp rep --bench normal --seeds 0 1 2
+python run_followup7.py --bench normal --seeds 0 1 2
+python aggregate.py && python aggregate_followup.py && python aggregate_followup2.py \
+  && python aggregate_followup3.py && python aggregate_followup5.py \
+  && python aggregate_followup6.py && python aggregate_followup7.py
+```
+(voir §6, §7.6, §8.4, §9.5, §10.4, §11.5, §12.4 pour les autres bancs et
+paramètres).
+
+### 13.4 Ce qui reste à faire sur le vrai socle v6
+
+1. **Reporter le prototype sur v6** : clé cumulée + tête MLP + canaux de version
+   + ws 32, avec partage strict entraînement / calibration / test, et mesurer
+   ensemble version, tâches et routage clé (aucun chiffre du vrai socle ici).
+2. **Tester les modifications réelles multi-directions** de v6 (plusieurs blocs ou
+   directions de changement de poids) : c'est le levier le plus prometteur avec
+   les canaux de version ; vérifier si les gains s'additionnent mieux sur de vrais
+   poids.
+3. **Franchir le plafond de version** : reste à 0,698 / 0,569 (ws 32) et 0,682 /
+   0,565 (ws 64 × multi_dir). Pistes non testées : canaux de version entraînés
+   conjointement au modèle, empreintes par version sur des changements
+   multi-directions, plusieurs versions réelles de v6.
+4. **Mesurer le coût réel** sur le réseau P14 (350 couches × 350 dimensions) :
+   ws 32 et ses 10 520 paramètres par étage ne sont que l'échelle d'un seul étage
+   caché synthétique.
+5. **Plus de graines** (≥ 10) et plusieurs ordres de tâches avant toute décision
+   d'intégration définitive.
+
 ## 12. Suivi 6 — croisement ws 64 × multi_dir et canaux dédiés à la version
 
 Code : `code/run_followup6.py`, `code/aggregate_followup6.py`. Mesures :
