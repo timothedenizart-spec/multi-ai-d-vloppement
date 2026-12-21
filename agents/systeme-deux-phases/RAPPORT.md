@@ -388,3 +388,225 @@ Rappel des pistes deja rejetees mesurees (a ne pas refaire) : cache RAM des
 shards (+0,03 %), preparation des lots precalculee (cout marginal ~8 ms/pas
 sur 1 thread), `AdamW foreach=True` (etat d'optimiseur non identique),
 multithread (SHA differents), GEMM empiles ci-dessus (bits differents).
+
+---
+
+## Vérification indépendante (agent vérificateur, 21 décembre 2026)
+
+Section séparée, ajoutée sans réécrire le travail de l'auteur. La branche a
+bougé pendant le contrôle : départ sur `148f701`, puis `8063b70` (00:44),
+puis `4b79ad3` (00:47). Le passage final a été exécuté sur `4b79ad3`, avec
+empreintes SHA256 des six sources (`paquets.py`, `optimisations.py`,
+`gru_fusion.py`, `accelerateur.py`, `phase1_train.py`, `paquets_eval.py`)
+identiques avant et après le test (`sha256sum -c` OK). Script :
+`tests/verification_independante_paquets.py` ; résultat brut :
+`mesures/accelerateur_paquets/verification_independante.json`.
+
+### Preuve exécutée — identité au bit près : OUI
+
+Point de départ : instantané du vrai `work/phase1_100m/checkpoint.pt` au pas
+29375 (le run lourd réécrit ce fichier toutes les 25 pas ; l'instantané est
+stable et identique pour les deux chemins). Lot 8 × 128, 1 thread, même RNG
+et mêmes optimiseurs chargés depuis l'instantané.
+
+| cas | pas | modèle SHA | AdamW SHA | pertes SHA | gradients SHA | écart max |
+|---|---:|---|---|---|---|---:|
+| `aucune` contre `delta-ctm,gru-fusion,stats,paquets` | 1 | égaux | égaux | égaux | égaux | 0,0 |
+| idem | 5 | égaux | égaux | égaux | égaux | 0,0 |
+| idem | 20 | égaux | égaux | égaux | égaux | 0,0 |
+| `aucune` contre `delta-ctm,gru-fusion,stats` | 5 | égaux | égaux | égaux | égaux | 0,0 |
+| `aucune` contre `paquets` seul (option) | 5 | égaux | égaux | égaux | égaux | 0,0 |
+| `aucune` contre `activer_paquets` brut sans dépendances | 5 | égaux | égaux | égaux | égaux | 0,0 |
+
+- Modèle : tous les tenseurs et buffers du `state_dict` (152 tenseurs),
+  SHA256 et écart max 0,0. Optimiseurs : `state_dict` complet des 3 AdamW
+  (`trunk`, `jepa`, `reco`), y compris tenseurs d'état (`exp_avg`,
+  `exp_avg_sq`, `step`) et `param_groups`, SHA256 et écart max 0,0. Pertes :
+  `l_lm`, `l_rec`, `l_jepa`, `total` à chaque pas, SHA256 et écart max 0,0.
+  Gradients : tous les paramètres après `backward` et avant clippage, à chaque
+  pas, SHA256 et écart max 0,0.
+- Reprise CLI réelle (`phase1_train.py`, 2 pas depuis le checkpoint au pas
+  29375, checkpoint copié dans un dossier temporaire) : `aucune` contre
+  `delta-ctm,gru-fusion,stats,paquets` → journal identique, `model_sha_égal`,
+  `optimiseurs_sha_égal`, `checkpoint_sha256` identique, écart max pertes 0,0,
+  verdict `reussi`, `optimisations = [delta-ctm, gru-fusion, stats, paquets]`.
+- Activation/désactivation : `acc.DeltaLoop` et `gf.GRUPredictorFusion`
+  remplacés puis restaurés exactement (mêmes objets de classe), tous les
+  `forward` d'instances restaurés, `_orig_forward` absent après fermeture,
+  `gp._fusion_active` à faux. `paquets` via l'option donne
+  `leveaux_effectifs = ['gru-fusion', 'delta-ctm', 'paquets']` (pas `stats`).
+- `--optimisations aucune` : `parser_leveaux` retourne `()`, aucun levier
+  installé. `tout` vaut désormais `['delta-ctm','gru-fusion','stats']` et
+  n'inclut plus `paquets` depuis `8063b70`.
+
+### Revue de code — risques vérifiés, aucun écart observé
+
+- `src/paquets.py` lignes 43–59 et 106–133 : vues par pas par `torch.unbind`.
+  Mêmes vues que les tranches d'origine, même ordre dans les boucles ; validé
+  bit à bit sur les 6 cas ci-dessus.
+- `src/paquets.py` lignes 69–74 : sorties/états préalloués écrits par
+  `copy_` au lieu d'assignations d'index. Mêmes valeurs ; validé.
+- `src/paquets.py` lignes 141, 143, 145, 147 : `torch.sum(..., out=...)` dans
+  des vues préallouées (`dalpha`, `dDelta`, `dk_outer`, `dbeta`). Aucun
+  résidu d'un pas sur l'autre détecté ; validé.
+- `src/paquets.py` lignes 321–324 contre `src/gru_fusion.py` ligne 155 :
+  l'original recalcule `grad_h_new * z` dans `grad_n = grad_h_new - grad_h_new * z`,
+  le paquet réutilise `grad_hz = grad_h_new * z` (et `grad_hp_cell = grad_hz`).
+  Multiplication déterministe, donc mêmes bits ; validé sur GRU réel.
+- `src/paquets.py` ligne 40 (`ctx.needs_input_grad[0]`) : les états ne sont
+  sauvegardés que si `q` exige un gradient. Même limitation que le
+  `DeltaLoop` d'origine (`src/accelerateur.py` ligne 60) ; dans ce modèle `q`
+  dépend toujours de paramètres entraînés. Risque hérité, pas introduit.
+- `src/paquets.py` lignes 385–399 : `activer_paquets` remplace des attributs
+  de module globaux (`acc.DeltaLoop`, `gf.GRPredictorFusion`) lus au moment de
+  l'appel. Restauration exacte testée. Non réentrant si deux contextes
+  s'imbriquent (`activer_gru_predictor` renvoie un no-op si déjà actif).
+- `src/optimisations.py` lignes 67–77 : `paquets` insère ses dépendances par
+  `insert(0, ...)`, d'où l'ordre effectif `gru-fusion, delta-ctm, paquets`
+  (cosmétique : les branches d'activation sont indépendantes). `paquets` seul
+  sans delta-ctm/gru-fusion (appel brut) remplace les classes mais ne s'exécute
+  jamais, car les forwards d'origine ne les appellent pas : résultat identique
+  mais aucun effet.
+- `src/optimisations.py` lignes 99–103 : `__enter__` renvoie `self` sans
+  activer ; il faut appeler `.activer(model, groups)` avant (c'est ce que fait
+  `phase1_train.py`). Piège d'API latent, pas de chemin de production cassé.
+- `src/accelerateur.py` lignes 146–155 : `delta_forward_accel` ne délègue à
+  `DeltaLoop` que pour les formes déclarées prouvées. Le modèle réel a
+  `n_heads=2, d_head=24`, forme valide, donc `paquets` est bien exercé.
+- `src/paquets.py` ligne 274 (comme `src/gru_fusion.py` ligne 124) : `grad_c`
+  créé sans `device=` (CPU). Machine CPU uniquement, risque CUDA non testé.
+
+### Chiffres des mesures — cohérents avec les JSON, avec une nuance
+
+- Recalcul depuis `mesures/accelerateur_paquets/ab/pair*.json` : médianes
+  avant 0,5828 s/pas et après 0,5552 s/pas ; gains appariés
+  `[0,0622, -0,0127, 0,0790, -0,0238, 0,0247]` (3 positifs, 2 négatifs),
+  gain médian 0,0247, moyenne 0,0259, ratio médian 1,0445 ; RSS max avant
+  464,6 Mo / après 463,4 Mo ; tous les SHA modèle/optimiseurs/pertes et les
+  records sont égaux dans chaque paire. Tout correspond à `mesures_ab.json`.
+- Profil : self CPU 125,3 ms/pas avant (44,2+90,3+33,3+82,8 sur 2 pas) et
+  73,0 ms/pas après (24,3+37,0+25,2+59,5 sur 2 pas), soit −41,7 % ; conforme
+  aux JSON `profil_avant.json` / `profil_apres.json`.
+- Nuance projections : `mesures_ab.json` donne `gain_s = 494,0` pour 20 000
+  pas et `2 412,1` pour 97 656 pas, c'est-à-dire `n × gain médian apparié`
+  (0,0247), pas `avant − après` (552,0 s et 2 695,3 s). La première version du
+  rapport présentait ces gains sans l'expliquer ; `4b79ad3` l'explique
+  désormais explicitement (ligne ~218). Les valeurs avant/après, elles,
+  correspondent exactement à `médiane × n`.
+- Aucune mesure de temps propre n'a été refaite : `phase1_train.py` PID 6908 et
+  `lancer_tranches.py` PID 13556 étaient actifs pendant tout le contrôle.
+  Le garde-fou `tools/bench_abba.py` a été exécuté : refus immédiat, code 2,
+  aucun run lancé. Les durées de mon test (par ex. N=20 : 15,28 s contre
+  11,02 s) sont bruitées : `paquets` brut sans accélération donne 3,94 s pour
+  N=5 comme la référence 3,93 s, alors que `paquets` actif donne 2,77 s dans
+  la même salve. Elles ne prouvent aucun gain.
+- Verdict vitesse : **non établi / bruité**. Le rapport lui-même retire
+  l'estimation de +4,5 % depuis `8063b70`. Commande à lancer quand la machine
+  sera libre :
+
+```bash
+cd accelerateur-paquets
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --steps 20 --warmup 5 \
+  --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+```
+
+### Points qui cassent ou à corriger
+
+1. Aucun écart de résultat trouvé pour `paquets` : identité au bit près
+   confirmée sur modèle, état AdamW, pertes, gradients et reprise réelle.
+2. `Optimisations.__enter__` n'active rien sans `.activer()` préalable.
+3. `paquets` demandé seul active silencieusement `delta-ctm` et `gru-fusion`
+   (ordre effectif `gru-fusion, delta-ctm, paquets`).
+4. Le worktree de la branche de référence `systeme-deux-phases` est sale :
+   fichiers accélérateur non suivis et `phase1_train.py` modifié avec
+   `--optimisations` par défaut `tout` (3 leviers). Le processus d'entraînement
+   PID 6908 lancé depuis ce worktree sans `--optimisations` tourne donc avec
+   `delta-ctm,gru-fusion,stats`, pas avec le chemin nu. Ces 3 leviers sont
+   eux-mêmes bit-exacts d'après mon test, mais le worktree n'est pas un état
+   « avant optimisations » propre. Je n'y ai rien touché.
+
+---
+
+## Sprint du 21 décembre 2026 (15h50) — machine en fait occupée, preuves bit-exactes `--full`, scripts de mesure prêts
+
+### État réel de la machine (vérifié, contraire à l'annonce « PC libre »)
+
+Au début du sprint, `lancer_tranches.py` (PID 13556) et `phase1_train.py`
+(PID 4264, tranche 3/5 : `--slice-start 40000 --slice-tag 60000`, pas 47 800
+à 15h52, puis 48 550 à 16h01, (débit observé sur son journal, fin non mesurée) étaient
+**actifs et écrivaient le journal chaque seconde**. La tranche a priorité et
+ne doit pas être touchée : **aucune mesure de temps ni aucun ratio n'a été
+lancé**. Les deux bancs ont été exécutés pour vérifier leur garde-fou et ont
+refusé immédiatement (code 2, aucun run) :
+
+- `tools/bench_abba.py --blocs 10 --debut 1 --fin 5 --steps 20 --warmup 5` → refus code 2 (PID 4264, 13556) ;
+- `tools/bench_eval_ab.py --passes 3 --windows 512` → refus code 2 (mêmes PID).
+
+### Verdict sur `paquets` : toujours NON PROUVÉ (mesure en attente, pas de rejet)
+
+Le gain de `paquets` reste **non prouvé** faute de mesure propre : le banc
+ABBA n'a pas pu tourner. Par conséquent `paquets` reste **hors de `tout`**
+(`LEVIERS_PROUVES = delta-ctm, gru-fusion, stats`) et n'est activable
+qu'explicitement. Il n'est **pas encore retiré de `LEVIERS`** uniquement pour
+que le banc ABBA puisse le désigner ; dès que le banc donnera son verdict,
+s'il n'est pas significatif (critère : IC 95 % > 0 **et** ≥ 8 blocs gagnants
+sur 10), `paquets` sera retiré de `LEVIERS` et du code par défaut. Je ne
+l'annonce ni prouvé ni rejeté avant cette mesure.
+
+### Preuve bit à bit `eval-paquets` sur validation complète : PASS
+
+Commande exécutée (1 thread, machine partagée, contrôle d'identité seulement) :
+`python agents/systeme-deux-phases/tests/test_paquets_eval_bits.py --full --out agents/systeme-deux-phases/mesures/accelerateur_paquets/test_eval_paquets_full.json`
+→ **PASS** (sortie dans `mesures/accelerateur_paquets/test_eval_paquets_full.json`).
+
+- validation **complète 4 085 fenêtres** : tous les champs identiques
+  (`val_loss = 5,5315408319092585`, `val_bpc_full = 3,965770128368323`),
+  `champs_differents = []` ; deuxième appel avec cache : identique ;
+- test40 complet : identique (`bpc = 2,1563087673541186`) ;
+- 96 phrases de test_large : identiques (`bpc = 1,9991694678453913`) ;
+- paquet forcé à 2 lots (plusieurs paquets) : identique ; seuls les temps
+  diffèrent.
+
+### Scripts prêts pour les mesures dès que la machine est libre
+
+Banc ABBA découpé en deux moitiés de 5 blocs (≤ 10 min chacune) avec
+assembleur (critère inchangé : IC 95 % du gain > 0 et ≥ 8 blocs gagnants sur
+10 ; identité SHA modèle/optimiseurs/pertes vérifiée à chaque bloc) :
+
+```bash
+cd accelerateur-paquets
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --debut 1 --fin 5 --steps 20 --warmup 5 --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --debut 6 --fin 10 --steps 20 --warmup 5 --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --assembler --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+```
+
+L'assembleur relit les 40 runs sur disque, vérifie l'identité bits par bloc
+et écrit `resume_abba.json` (`gain_median_s_pas`, `intervalle_ic95_gain_s_pas`,
+`ratio_median`, `blocs_gagnants`, `verdict`). Testé sur un dossier temporaire
+avec des valeurs synthétiques (gain 0,02 s/pas, 10/10 blocs → `PROUVE`) ; le
+garde-fou processus a été testé (refus code 2).
+
+Chronométrage `eval-paquets` (3 passages alternés A/B, mêmes données, 1 thread,
+batch 16, même garde ; vérifie l'identité bit à bit de toutes les sorties à
+chaque passage et s'arrête en erreur sinon) :
+
+```bash
+python agents/systeme-deux-phases/tools/bench_eval_ab.py --passes 3 --windows 512 --out agents/systeme-deux-phases/mesures/accelerateur_paquets/eval_ab/resume_eval_ab.json
+```
+
+Par défaut : 512 fenêtres de validation (sous-ensemble) + test40 + test_large
++ test_ext complets ; option `--full` pour la validation complète (4085
+fenêtres), à découper ou réduire en passages pour rester sous 10 min par
+commande. Aucune durée de ce banc n'a été mesurée ce tour. Le script calcule les
+durées A et B, le gain médian apparié, le ratio médian A/B et son min–max, et
+vérifie la garde mémoire (`--forcer` absent). Il refuse de démarrer tant que
+`lancer_tranches.py` / `phase1_train.py` tourne (code 2, testé).
+
+### Autre levier de vitesse supplémentaire
+
+Non exploré ce sprint : sans machine libre, aucun gain ne peut être mesuré
+avant/après ni comparé par SHA256 dans des conditions valables. Aucun levier
+non mesuré n'a été ajouté. Les pistes déjà rejetées restent celles listées
+plus haut (cache RAM shards, préparation précalculée, `AdamW foreach=True`,
+multithread, GEMM empilés, doublon `KeyBridge`).

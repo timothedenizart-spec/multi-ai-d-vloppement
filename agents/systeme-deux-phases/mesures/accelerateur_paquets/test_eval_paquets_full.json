@@ -1,0 +1,30 @@
+{
+  "windows": null,
+  "phrases_large": 96,
+  "paquet_lots_force": 2,
+  "validation": {
+    "identiques": true,
+    "champs_differents": []
+  },
+  "test40": {
+    "identiques": true,
+    "champs_differents": []
+  },
+  "test_large_part": {
+    "identiques": true,
+    "champs_differents": []
+  },
+  "validation_cache": {
+    "identiques": true,
+    "champs_differents": []
+  },
+  "test40_cache": {
+    "identiques": true,
+    "champs_differents": []
+  },
+  "val_loss": 5.5315408319092585,
+  "val_bpc_full": 3.965770128368323,
+  "test40_bpc": 2.1563087673541186,
+  "test_large_part_bpc": 1.9991694678453913,
+  "verdict": "PASS"
+}
