@@ -9,7 +9,7 @@ import torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from adapter_exp import (AdapterNet, DenseAdapter, MoEAdapter, PKMAdapter,
-                         full_head_accuracy)
+                         full_head_accuracy, make_adapter)
 from bench import build_tasks
 from versions_calib_exp import (RidgeHead, auroc, ece, fit_temperature, gate_from_conf,
                                 ridge_fit, ridge_fit_select, rff, rff_matrix)
@@ -31,6 +31,13 @@ def test_adapter_params_and_macs():
     # Ratios quoted in the report
     assert round(d.macs_per_token() / m.macs_per_token(), 2) == 3.82
     assert round(d.macs_per_token() / p.macs_per_token(), 2) == 8.53
+    # Capacity controls: same MACs as MoE, and same params as MoE
+    d134 = make_adapter("dense134")
+    assert d134.macs_per_token() == m.macs_per_token() == 17152
+    assert sum(q.numel() for q in d134.parameters()) == 17350
+    d460 = make_adapter("dense460")
+    assert sum(q.numel() for q in d460.parameters()) == 59404
+    assert d460.macs_per_token() == 58880
 
 
 def test_adapters_zero_init_and_learning():
@@ -50,15 +57,23 @@ def test_adapters_zero_init_and_learning():
 
 def test_moe_routing_and_aux():
     torch.manual_seed(0)
-    m = MoEAdapter()
+    m = MoEAdapter()  # balanced, differentiable aux by default
     m.train()
     x = torch.randn(32, 64)
     y = m(x)
     assert torch.isfinite(y).all()
     assert m.last_aux is not None and torch.isfinite(m.last_aux)
-    assert float(m.last_aux) >= 1.0 - 1e-6  # E * sum(frac * prob) >= 1 for a valid router
+    assert float(m.last_aux.detach()) >= -1e-9
+    assert m.last_aux.requires_grad  # real gradient path to the gate
+    (y.pow(2).mean() + 0.05 * m.last_aux).backward()
+    assert m.gate.weight.grad is not None and m.gate.weight.grad.abs().sum() > 0
     out = m.gate(x)
     assert out.shape == (32, 12)
+    # Legacy phase-2 mode is still reproducible and stays detached.
+    legacy = MoEAdapter(aux_mode="switch_detached")
+    legacy.train()
+    legacy(x.detach())
+    assert legacy.last_aux is not None and not legacy.last_aux.requires_grad
 
 
 def test_pkm_product_key_factorisation():

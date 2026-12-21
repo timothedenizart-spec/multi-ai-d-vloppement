@@ -1,0 +1,98 @@
+{
+  "experiment": "pulse_real_socle_macs",
+  "config": {
+    "d_model": 48,
+    "n_heads": 2,
+    "n_subspaces": 2,
+    "adapter_hidden": 4842,
+    "vocab_size": 1024,
+    "seq_len": 128,
+    "tie_output": true
+  },
+  "source": "repo/agents/assemblage-v7/vendor/socle_e1/pulse (architecture v7, seed 0, no weights loaded)",
+  "flop_counter": {
+    "flop_per_mac": 2,
+    "flops_full_forward": 154288128,
+    "flops_no_adapter": 35291136
+  },
+  "params": {
+    "total": 605538,
+    "without_adapter": 135816,
+    "adapter": 469722,
+    "adapter_share": 0.7757101949010632
+  },
+  "macs_per_forward_1x128": {
+    "total": 77144064,
+    "base_without_adapter": 17645568,
+    "adapter": 59498496,
+    "no_adapter_model_check": 17645568,
+    "base_check_relative_diff": 0.0
+  },
+  "macs_per_token": {
+    "total": 602688.0,
+    "base_without_adapter": 137856.0,
+    "adapter": 464832.0
+  },
+  "adapter_share_of_forward_macs": 0.7712647339917171,
+  "variants": {
+    "dense_4842_actuel": {
+      "adapter_params": 469722,
+      "total_params": 605538,
+      "adapter_macs_per_token": 464832.0,
+      "total_macs_per_token": 602688.0,
+      "total_macs_vs_current": 1.0,
+      "params_vs_current": 1.0,
+      "adapter_macs_vs_current": 1.0
+    },
+    "dense_134_memes_macs_que_moe12": {
+      "adapter_params": 13046,
+      "total_params": 148862,
+      "adapter_macs_per_token": 12864.0,
+      "total_macs_per_token": 150720.0,
+      "total_macs_vs_current": 0.25007964319847087,
+      "params_vs_current": 0.2458342829021465,
+      "adapter_macs_vs_current": 0.027674514663362248
+    },
+    "dense_460_memes_params_que_moe12": {
+      "adapter_params": 44668,
+      "total_params": 180484,
+      "adapter_macs_per_token": 44160.0,
+      "total_macs_per_token": 182016.0,
+      "total_macs_vs_current": 0.30200700860146545,
+      "params_vs_current": 0.2980556133553964,
+      "adapter_macs_vs_current": 0.09500206526228831
+    },
+    "moe_12_experts_top2": {
+      "adapter_params": 44668,
+      "total_params": 180484,
+      "adapter_macs_per_token": 12864.0,
+      "total_macs_per_token": 150720.0,
+      "total_macs_vs_current": 0.25007964319847087,
+      "params_vs_current": 0.2980556133553964,
+      "adapter_macs_vs_current": 0.027674514663362248
+    },
+    "moe_6_experts_top2": {
+      "adapter_params": 25462,
+      "total_params": 161278,
+      "adapter_macs_per_token": 12576.0,
+      "total_macs_per_token": 150432.0,
+      "total_macs_vs_current": 0.24960178400764574,
+      "params_vs_current": 0.2663383635709072,
+      "adapter_macs_vs_current": 0.027054935976869064
+    },
+    "dense_262_memes_params_que_moe6": {
+      "adapter_params": 25462,
+      "total_params": 161278,
+      "adapter_macs_per_token": 25152.0,
+      "total_macs_per_token": 163008.0,
+      "total_macs_vs_current": 0.2704683020070086,
+      "params_vs_current": 0.2663383635709072,
+      "adapter_macs_vs_current": 0.05410987195373813
+    }
+  },
+  "notes": [
+    "MACs = FLOPs/2 from torch.utils.flop_counter (matmul/conv ops) on one forward 1x128.",
+    "Params verified: 605538 total, 469722 adapter, 135816 without adapter.",
+    "CPU wall-clock not measured (constraint); backward not counted but scales the same ratio."
+  ]
+}

@@ -1,24 +1,36 @@
 # Veille — couches expérimentales pour P.U.L.S.E. et la couche de reconnaissance
 
-Date : 21/12/2026 (15 h 40 UTC, phase 1 ; 16 h 25 UTC, phase 2). Auteur : Buffy (chercheur Freebuff).
+Date : 21/12/2026 (15 h 40 UTC, phase 1 ; 16 h 25 UTC, phase 2 ; 17 h 00 UTC, phase 3). Auteur :
+Buffy (chercheur Freebuff).
 Branche : `freebuff/veille-couches-plasticite` (worktree `veille-couches-plasticite/`, basé sur
-`origin/main` `de5fe94` puis commit `6f16e59`).
+`origin/main` `de5fe94` ; commits `6f16e59` phase 1, `b6d0770` phase 2, puis commit de phase 3).
 Aucun poids, aucun corpus, aucun `__pycache__` dans cette branche. Calculs : 1 thread CPU, un
 processus, PC partagé avec la tranche d'entraînement lourde. Phase 1 : temps indicatifs mesurés
-(comparaisons appariées). **Phase 2 : aucune mesure de temps machine** (les runs sont restés dans
-la limite de 5 min par bras, sans chronométrer).
+(comparaisons appariées). **Phases 2 et 3 : aucune mesure de temps machine** (un bras par
+processus, 5 graines, sans chronométrer ; le coût P.U.L.S.E. est un comptage de MACs, pas un temps).
 
 ---
 
-## 0. En bref — classement mis à jour après la phase 2
+## 0. En bref — classement mis à jour après la phase 3
+
+**Correction importante (phase 3)** : la perte d'équilibrage du MoE en phase 2 était calculée sous
+`torch.no_grad()`, donc **sans gradient**. Le résultat 0,8707 de la phase 2 est celui d'un MoE
+**sans équilibrage effectif** (7/12 experts morts) ; il est renommé `moe_legacy`. En phase 3, une
+vraie perte différentiable (importance + charge douce, λ = 0,001 / 0,01 / 0,05) réveille les 12
+experts et crée une spécialisation par tâche, mais **l'exactitude tombe à 0,813–0,832** : le gain
+contre le dense disparaît. Le contrôle de capacité `dense 64→134→64` (mêmes MACs actifs que le MoE,
+3,4× moins de paramètres) obtient **0,8599** avec le même protocole. Bilan : la calibration reste
+le seul gain mesuré robuste ; le MoE est rétrogradé, et un **adaptateur dense étroit 48→134→48**
+est le contrôle à battre avant tout MoE sur P.U.L.S.E.
 
 | Rg | Proposition | Preuve | Coût ajouté par pas | Gain observé / verdict |
 |---|---|---|---|---|
-| **1** | **Petit MoE épars en remplacement de l'adaptateur** (1 partagé + 12 experts fins, top-2) | **Mesurée** (banc synthétique, 5 graines) ; non testée sur P.U.L.S.E. | 59 404 p, **17 152 MACs/jeton** contre 66 112 p et **65 536** pour l'adaptateur dense → **÷ 3,82 MACs**, 10 % de params en moins | Exactitude pleine tête **0,8707 vs 0,8405** pour le dense (+0,030 ; 4/5 graines) et 0,8341 sans adaptateur (+0,037 ; 3/5). **Routage partiel** : 5–6 experts utilisés sur 12 (7 morts par graine), débit max 0,37, aucune spécialisation par tâche visible. **Retenu pour test sur P.U.L.S.E.** |
-| **2** | **Calibration de confiance par température** (1 paramètre par tête ; variantes 2–3 params) | **Mesurée** (10 versions, 5 graines, normal + dur) | 1 paramètre, 0 calcul par pas ; seuil d'abstention ajusté sur un jeu séparé | ECE **0,299 → 0,040** (normal, ÷ 7,5) et **0,462 → 0,026** (dur, ÷ 18) ; à seuil visant 80 % de précision, précision acceptée **0,306 → 0,809** (normal) et **0 → 0,205** (dur). Mais **abstention reste 96,2 % (normal) / 99,5 % (dur)** : le refus devient fiable, pas la reconnaissance. **SRTS 10 scalaires : moins bon → écarté.** |
-| **3** | **Tête à poids rapides en forme fermée** (ridge + features ReLU aléatoires gelées) | **Mesurée** : 6 tâches (phase 1) et **10 versions (phase 2)** | Features 48×192 + lecture 241×K ≈ **11,6 k MACs/jeton ≈ 2,5 % de l'adaptateur** ; pas d'Adam, mise à jour par résolution linéaire | 6 clés : 0,802 vs 0,816 (Adam 300 pas). **10 versions proches : 0,362 (normal) / 0,267 (dur)** contre MLP 0,447/0,303 et linéaire 0,318/0,249. Le 0,997 old/new **ne tient pas** ; reste une tête de secours rapide, pas la meilleure. |
+| **1** | **Calibration de confiance par température** (1 paramètre par tête ; variantes 2–3 params) | **Mesurée** (10 versions, 5 graines, normal + dur) | 1 paramètre, 0 calcul par pas ; seuil d'abstention ajusté sur un jeu séparé | ECE **0,299 → 0,040** (normal, ÷ 7,5) et **0,462 → 0,026** (dur, ÷ 18) ; à seuil visant 80 % de précision, précision acceptée **0,306 → 0,809** (normal) et **0 → 0,205** (dur). Mais **abstention reste 96,2 % (normal) / 99,5 % (dur)** : le refus devient fiable, pas la reconnaissance. **SRTS 10 scalaires : moins bon → écarté.** **Seul gain mesuré robuste.** |
+| **2** | **Tête à poids rapides en forme fermée** (ridge + features ReLU aléatoires gelées) | **Mesurée** : 6 tâches (phase 1) et **10 versions (phase 2)** | Features 48×192 + lecture 241×K ≈ **11,6 k MACs/jeton ≈ 2,5 % de l'adaptateur** ; pas d'Adam, mise à jour par résolution linéaire | 6 clés : 0,802 vs 0,816 (Adam 300 pas). **10 versions proches : 0,362 (normal) / 0,267 (dur)** contre MLP 0,447/0,303 et linéaire 0,318/0,249. Le 0,997 old/new **ne tient pas** ; reste une tête de secours rapide, pas la meilleure. |
+| **3** | **Adaptateur dense étroit 48→134→48** (contrôle de capacité) | **Mesurée** (banc, 5 graines, phase 3) ; non testé sur P.U.L.S.E. | 17 350 p et 17 152 MACs/jeton au banc (mêmes MACs que le MoE 12) ; sur P.U.L.S.E. : 13 046 p d'adaptateur, 148 862 p au total, 150 720 MACs/jeton → **÷ 4,00 MACs et ÷ 4,07 params** vs socle 4842 ; 3,4× moins de paramètres que le MoE 12 | **0,8599 ± 0,0188** vs 0,8405 pour dense512 (+0,019 ; 3/5) et 0,8707 pour le MoE legacy (+0,0108 seulement ; **2/5**) ; **bat tous les MoE équilibrés** (0,813–0,832 ; 0/5 ou 1/5). **À tester en premier sur P.U.L.S.E.** |
 | **4** | **SAE TopK post-hoc** pour les marques / features de reconnaissance | **Mesurée** (phase 1, 5 graines) | Encodeur 48→192 ≈ 9 408 p, ~9,2 k MACs/jeton (~2 % adaptateur) ; encodeur seul en inférence | Pureté-analogue **0,794 vs 0,762** (+0,032 ; 4/5), contraste **0,599 vs 0,469** (+0,129 ; 4/5) ; lecture concat ridge 0,780 vs 0,764, mais **sous la tête Adam 0,816** ; SAE seule perd (0,685). **Gain modeste, cible pureté.** |
-| **5** | **Plasticité homéostatique par neurone** : resets SNR + AdaLin | **Mesurée** pour SNR : effet **nul** sur 6 tâches ; AdaLin non testé | SNR : 1 scalaire/neurone, 0 MAC ; AdaLin : +1 param/neurone (≤ 4 842 p) | Tâche 0,766 vs 0,768 ; routeur 0,371 vs 0,361 ; pureté 0,416 vs 0,430 ; **0 neurone mort** dans les deux bras. **Pas prioritaire** ; seulement sur flux longs (≥ 12 tâches). |
+| **5** | **Petit MoE épars en remplacement de l'adaptateur** (1 partagé + 12 experts fins, top-2) — **rétrogradé** | **Mesurée** (banc, 5 graines, phases 2–3) ; non testée sur P.U.L.S.E. | 59 404 p, 17 152 MACs/jeton au banc ; sur P.U.L.S.E. : 44 668 p d'adaptateur, 180 484 p au total, 150 720 MACs/jeton → **÷ 4,00 MACs**, ÷ 3,35 params totaux ; l'adaptateur 4842 actuel porte **77,13 % des MACs du forward** et 77,57 % des params | **0,8707** sans équilibrage effectif (aux phase 2 sous no_grad ; 5–6 experts utilisés, 7 morts ; NMI tâche-expert 0,068). Avec équilibrage réel : 12/12 experts vivants, NMI 0,236–0,243, mais exactitude **0,8133 (λ=0,001) / 0,8323 (λ=0,01) / 0,8255 (λ=0,05)** → **le gain disparaît** (0/5, 0/5, 2/5 vs legacy ; 0/5, 0/5, 1/5 vs dense134). À tester sur P.U.L.S.E. seulement contre dense134, routage équilibré. |
+| **6** | **Plasticité homéostatique par neurone** : resets SNR + AdaLin | **Mesurée** pour SNR : effet **nul** sur 6 tâches ; AdaLin non testé | SNR : 1 scalaire/neurone, 0 MAC ; AdaLin : +1 param/neurone (≤ 4 842 p) | Tâche 0,766 vs 0,768 ; routeur 0,371 vs 0,361 ; pureté 0,416 vs 0,430 ; **0 neurone mort** dans les deux bras. **Pas prioritaire** ; seulement sur flux longs (≥ 12 tâches). |
 
 **Écartés après test en phase 2 :**
 - **PKM comme adaptateur** : 0,668 (dot-product) / 0,756 (clés cosinus) contre 0,841 pour le dense,
@@ -28,17 +40,23 @@ la limite de 5 min par bras, sans chronométrer).
 - **PKM uniquement pour la table de clés de reconnaissance** : non testé comme tel ; la table
   produit reste un plan d'intégration, pas un résultat.
 
-**Portée des mesures** : tout a été mesuré sur le **banc synthétique du sprint de reconnaissance**
-(16 dimensions, 6 tâches, un étage caché de 64 neurones ; 10 versions proches pour la phase 2),
-**pas sur le vrai P.U.L.S.E.** Les coûts P.U.L.S.E. sont des calculs de dimensions. Pour tenir dans
-≤ 5 min et 1 thread, l'adaptateur dense de test fait 64→512→64 (66 112 p, 65 536 MACs/jeton) au lieu
-de 48→4842→48 (469 722 p, 464 832 MACs/jeton) : le rapport de largeur est 8× au lieu de 101×. Les
-paramètres totaux des bras sont proches (dense 66 112, MoE 59 404, PKM 72 800), ce qui rend la
-comparaison des MACs actifs significative.
+**Portée des mesures** : le banc est celui du sprint de reconnaissance (16 dimensions, 6 tâches,
+un étage caché de 64 neurones ; 10 versions proches pour la phase 2), **pas le vrai P.U.L.S.E.**
+La phase 3 ajoute des contrôles de capacité sur ce même banc et une **mesure de MACs sur
+l'architecture réelle de P.U.L.S.E. v7** (sans poids chargés et sans entraînement) : 605 538 p
+vérifiés, dont 469 722 p (77,57 %) dans l'adaptateur 48→4842→48, qui porte aussi **77,13 % des
+MACs du forward** (602 688 MACs/jeton au total, 137 856 hors adaptateur). Aucun entraînement
+P.U.L.S.E. n'a été lancé en phase 3 ; le bpc, le temps CPU réel et le comportement en ligne restent
+non testés. Pour tenir dans ≤ 5 min et 1 thread, l'adaptateur dense de banc de référence fait
+64→512→64 (66 112 p, 65 536 MACs/jeton) ; les contrôles de phase 3 font 134 et 460 neurones
+cachés pour égaler exactement, respectivement, les MACs actifs et les paramètres du MoE
+(59 404 p, 17 152 MACs/jeton). Les valeurs absolues d'exactitude ne sont pas transposables à
+P.U.L.S.E.
 
 ### Réponses directes aux 3 questions de la phase 2
 
-1. **Hypothèse 2 (MoE ou PKM contre l'adaptateur dense)** : le **petit MoE** gagne **+3,0 points**
+1. **Hypothèse 2 (MoE ou PKM contre l'adaptateur dense)** — *réponse de phase 2, corrigée par la
+   phase 3 ci-dessous* : le **petit MoE** gagne **+3,0 points**
    d'exactitude (0,8707 vs 0,8405 ; 4/5 graines) avec **3,82× moins de MACs actifs par jeton** et
    10 % de paramètres en moins ; le routage top-2 tient (aucun expert n'écrase les autres) mais
    **7 experts sur 12 sont morts** et les tâches ne se spécialisent pas. Le **PKM échoue**
@@ -54,6 +72,31 @@ comparaison des MACs actifs significative.
    (et de 0 à 0,205 en dur). Mais comme les versions restent mal séparées, l'abstention reste
    **96,2 %** (normal) et **99,5 %** (dur) : on n'accepte qu'un petit sous-ensemble (~1–4 %), avec
    une précision conforme à la cible. La version SRTS à 10 scalaires n'améliore pas ce compromis.
+
+### Réponses directes aux 3 questions de la phase 3
+
+1. **Équilibrage du MoE** : la perte différentiable **fonctionne** — 12/12 experts servent à
+   λ=0,01 et 0,05 (11,2/12 à λ=0,001), charge max 0,37 → 0,21–0,28, entropie 0,84 → 0,85–0,88,
+   NMI tâche-expert 0,068 → **0,236–0,243** (hasard ≈ 0,010) : spécialisation par tâche réelle mais
+   partielle (~8 experts distincts par tâche). **Mais le gain d'exactitude disparaît** : 0,871
+   (legacy) → **0,8133** (λ=0,001, 0/5), **0,8323** (λ=0,01, 0/5), **0,8255** (λ=0,05, 2/5) ;
+   tous sous le dense134 (0,8599) à MACs égaux. Corrélation sur 20 points MoE :
+   vivants~exactitude r=−0,476, NMI~exactitude r=−0,433.
+2. **Effet de capacité** : **le gain du MoE n'est pas un effet épars robuste**. À MACs actifs
+   égaux, le dense134 (17 350 p, 3,4× moins de paramètres que le MoE) fait **0,8599** ; le MoE
+   legacy ne le dépasse que de **+0,0108 (2/5 graines)**. Le +0,030 contre dense512 venait surtout
+   de la largeur 512 trop grande (dense134 dépasse dense512 de +0,0194, 3/5 ; dense460 de +0,0077,
+   4/5). Le MoE legacy garde +0,0225 (4/5) contre dense460 (mêmes paramètres, 3,43× plus de MACs),
+   mais c'est le régime à 7 experts morts ; les MoE équilibrés perdent contre dense460 (−0,0349,
+   −0,0159, −0,0227).
+3. **Coût sur le vrai socle P.U.L.S.E.** : mesuré sur l'architecture v7 (forward 1×128,
+   FlopCounter, FLOPs/2 = MACs, aucun poids chargé) : **602 688 MACs/jeton** au total, dont
+   464 832 pour l'adaptateur 4842 (77,13 %) et 137 856 pour le reste. Le MoE 12 experts top-2
+   (d=48) ferait 12 864 MACs/jeton d'adaptateur (÷ 36,1), **150 720 MACs/jeton au total (÷ 4,00)**
+   et 180 484 params (÷ 3,35). **Mais dense134 (48→134→48) fait exactement les mêmes
+   150 720 MACs/jeton avec 148 862 params (13 046 pour l'adaptateur), soit 3,4× moins de
+   paramètres que le MoE 12.** Estimation : le forward est divisé par ~4 ; backward ≈ 2× forward
+   suppose le même rapport ; **aucun temps CPU mesuré**, surcoût des petites opérations MoE inconnu.
 
 ---
 
@@ -123,8 +166,9 @@ la phase 1. Les mesures sont dans `mesures/proto_{faast,sae,snr}.json`.
   n'est masqué par le workspace : l'adaptateur est global, comme dans P.U.L.S.E. Un processus par
   bras, 1 thread. Mesures : `mesures/plateau_adapter_*.json`.
   - Bras : `ctrl` (aucun adaptateur), `dense` (64→512→64, GELU, sortie zéro-init, 66 112 p),
-    `moe` (expert partagé 64→64→64 + 12 experts 64→32→64, top-2, perte d'équilibrage 0,01, sortie
-    zéro-init, 59 404 p), `pkm` (clés-produits 32×32 = 1 024 slots de valeurs 64-d, clés point,
+    `moe` (expert partagé 64→64→64 + 12 experts 64→32→64, top-2, sortie zéro-init, 59 404 p) — la
+    « perte d'équilibrage 0,01 » de la phase 2 était calculée sous `torch.no_grad()` (gradient
+    nul) : **aucun équilibrage effectif**, corrigé en phase 3 (§1.4) ; `pkm` (clés-produits 32×32 = 1 024 slots de valeurs 64-d, clés point,
     top-8, projection de sortie 64→64, 72 800 p), `pkm_cos` (même chose avec clés cosinus
     normalisées et échelle apprenable, 72 801 p).
   - Métrique principale : `task_acc_full` = exactitude de classification sur les 6 tâches en
@@ -162,14 +206,48 @@ la phase 1. Les mesures sont dans `mesures/proto_{faast,sae,snr}.json`.
   gelée, tête ridge/RFF, métriques ECE/AUROC/température/porte).
 - Aucune mesure de temps machine n'est enregistrée dans les JSON de phase 2.
 
-### 1.4 Limites communes
+### 1.4 Phase 3 — équilibrage réel, contrôles de capacité, MACs du socle
+
+- **Correction phase 2** : dans `MoEAdapter.forward`, la perte Switch `E·Σ f_i·P_i` était sous
+  `with torch.no_grad()` ; ajoutée à la perte dans `train_task`, elle n'avait aucun `grad_fn` et
+  n'apportait **aucun gradient**. Les poids du MoE étaient donc ceux d'un MoE sans équilibrage
+  (les entraînements étant par ailleurs identiques, les chiffres de `plateau_adapter_moe.json`
+  restent valides comme référence « legacy », 0,8707).
+- **Perte d'équilibrage réelle (`code/moe_lb_exp.py`, `--lam`)** : perte différentiable
+  `E·Σ_e (P̄_e − 1/E)² + E·Σ_e (S̄_e − 1/E)²` où `P̄_e` est la probabilité moyenne de la porte et
+  `S̄_e` la charge douce moyenne (poids top-2 routés vers e) ; elle pousse vers l'uniforme même les
+  experts jamais sélectionnés (la perte Switch à f_i=0 ne le faisait pas). Testée à
+  **λ = 0,001 / 0,01 / 0,05**, 5 graines 0–4, même banc, même budget 150+150 pas, mêmes modules
+  (59 404 p, 17 152 MACs/jeton). Mesures : `mesures/plateau_moe_lb_{0p001,0p01,0p05}.json`.
+- **Métriques de routage** : experts utilisés (part top-1 > 0) et morts (< 0,5 %), charge max,
+  entropie normalisée de la charge top-1 et de la charge douce top-2, **NMI tâche × expert**
+  (information mutuelle des comptes top-1 / H(tâche), avec moyenne de 40 permutations comme
+  hasard), part majoritaire d'expert par tâche (et son hasard par permutation), pureté expert×tâche.
+- **Contrôles de capacité (`code/adapter_exp.py`, bras `dense134` et `dense460`)** : même
+  protocole, mêmes graines. `dense134` = 64→134→64 (17 350 p, 17 152 MACs/jeton, soit exactement
+  les MACs actifs du MoE) ; `dense460` = 64→460→64 (59 404 p, 58 880 MACs/jeton, soit exactement
+  les paramètres totaux du MoE). Mesures : `mesures/plateau_adapter_dense134.json`,
+  `plateau_adapter_dense460.json`.
+- **MACs et paramètres du vrai socle (`code/pulse_macs.py`)** : instancie la configuration v7
+  exacte depuis `repo/agents/assemblage-v7/vendor/socle_e1/pulse` (`d_model=48`, `n_heads=2`,
+  `n_subspaces=2`, `tie_output=True`, `adapter_hidden=4842`, `vocab_size=1024`, `seq_len=128`),
+  sans charger de poids et sans entraînement ; vérifie 605 538 p au total, 469 722 p d'adaptateur,
+  135 816 p sans adaptateur ; compte les FLOPs d'un forward 1×128 avec
+  `torch.utils.flop_counter.FlopCounterMode` (calibré sur `Linear(48,4842)` : FLOPs = 2×MACs ;
+  contrôle croisé base = modèle sans adaptateur, écart 0). Mesure : `mesures/plateau_pulse_macs.json`.
+  Aucune mesure de temps.
+- **Agrégation** : `code/aggregate_step3.py` → `mesures/synthese_step3.json`.
+
+### 1.5 Limites communes
 
 Banc synthétique (16-d, 6 tâches, 64 neurones, 5 graines), pas le vrai P.U.L.S.E. ; l'adaptateur de
 test est réduit à 512 unités cachées (au lieu de 4 842) pour tenir dans ≤ 5 min ; la version
 « old/new » de la phase 1 n'utilisait que 2 versions, la phase 2 teste 10 versions mais toujours
 des instantanés d'activations, pas un flux en ligne ; les tailles acceptées par les portes de
-calibration sont petites (≤ 4 % des 960 exemples de test) ; les intégrations P.U.L.S.E. sont des
-plans de branchement argumentés, non exécutés.
+calibration sont petites (≤ 4 % des 960 exemples de test) ; les contrôles de capacité et
+l'équilibrage MoE sont mesurés sur 5 graines (écarts-types 0,015–0,064) ; les MACs P.U.L.S.E. sont
+comptés sur l'architecture instanciée sans poids (un forward, pas d'entraînement, pas de temps
+CPU) ; les intégrations P.U.L.S.E. sont des plans de branchement argumentés, non exécutés.
 
 ---
 
@@ -338,7 +416,8 @@ python -B versions_calib_exp.py --bench hard --seeds 0 1 2 3 4 --out ../mesures
 
 Remplacer l'adaptateur dense final 48→4842→48 (469 722 p, 77,57 % des paramètres de P.U.L.S.E.) par
 un **petit MoE fin** : un expert partagé (toujours actif) + des experts minuscules routés top-2.
-Nous testons 1 partagé (64→64→64) + 12 experts (64→32→64), top-2, avec perte d'équilibrage.
+Nous testons 1 partagé (64→64→64) + 12 experts (64→32→64), top-2, avec perte d'équilibrage
+(différentiable en phase 3 ; celle de la phase 2 était sous `no_grad`, donc sans effet).
 La variante **PKM** (mémoire à clés-produits, 32×32 = 1 024 slots, top-8) a aussi été testée et
 est **écartée** comme adaptateur (résultats ci-dessous) ; elle reste un plan possible pour une
 table de clés de reconnaissance. La sortie est ajoutée en résidu, sortie zéro-initialisée comme
@@ -361,13 +440,20 @@ table de clés de reconnaissance. La sortie est ajoutée en résidu, sortie zér
 | `ctrl` (aucun adaptateur) | 0 | 0 | — | — |
 | `dense` 64→512→64 (GELU, sortie zéro-init) | 66 112 | **65 536** | 1× | ≈ 0,26 Mo |
 | `moe` partagé 64→64→64 + 12 experts 64→32→64, top-2, porte 64→12 | **59 404** | **17 152** | **÷ 3,82** | ≈ 0,24 Mo |
+| `dense134` 64→134→64 (contrôle, mêmes MACs que MoE) | 17 350 | **17 152** | 1× (÷ 3,82 vs dense512) | ≈ 0,07 Mo |
+| `dense460` 64→460→64 (contrôle, mêmes params que MoE) | 59 404 | 58 880 | ÷ 1,11 | ≈ 0,24 Mo |
 | `pkm` 32×32 slots × 64, clés point, top-8, proj. sortie 64→64 | 72 800 | 7 680 | ÷ 8,53 | ≈ 0,29 Mo |
 | `pkm_cos` idem avec clés cosinus + échelle apprenable | 72 801 | 7 680 | ÷ 8,53 | ≈ 0,29 Mo |
 
 - Ces nombres sont **mesurés/comptés sur le banc** (params = somme des tenseurs, MACs = formule de
-  la couche, biais exclus) ; P.U.L.S.E. avec l'adaptateur réel 48→4842→48 aurait 464 832 MACs et
-  469 722 p pour le dense, et le même MoE transposé à d=48 (partagé 48→64→48 + 12 experts
-  48→32→48, top-2) ferait ~12,9 k MACs et ~44,7 k p (÷ ~36 MACs).
+  la couche, biais exclus). En phase 3, le socle P.U.L.S.E. réel a été instrumenté (architecture
+  v7, forward 1×128, FlopCounter, sans poids ni entraînement) : **602 688 MACs/jeton au total**,
+  dont **464 832 pour l'adaptateur 4842 (77,13 %)** et 137 856 pour le reste ; 605 538 p dont
+  469 722 p d'adaptateur (77,57 %). Le MoE 12 experts transposé à d=48 (partagé 48→64→48 +
+  12 experts 48→32→48, top-2, porte 48→12) a **44 668 p**, **12 864 MACs/jeton d'adaptateur**
+  (÷ 36,1) et **150 720 MACs/jeton au total (÷ 4,00)** pour 180 484 p (÷ 3,35). Le contrôle
+  dense 48→134→48 a 13 046 p d'adaptateur et **les mêmes 150 720 MACs/jeton** (148 862 p au
+  total) : moins de paramètres que le MoE pour le même coût.
 - Pour tenir dans ≤ 5 min / 1 thread, la largeur dense testée est **512 (8× le caché)** au lieu de
   4 842 (101×) : les valeurs absolues d'exactitude ne sont pas transposables à P.U.L.S.E., mais
   les paramètres totaux des bras sont proches, ce qui rend la comparaison des MACs actifs et du
@@ -390,11 +476,15 @@ table de clés de reconnaissance. La sortie est ajoutée en résidu, sortie zér
     porte vectorielle initialisée à 0,1 (comme `DenseBridgeMLP.gate`). Entrée `h` de forme
     (B, L, 48) aplatie en (B·L, 48). Sortie (B, L, 48).
   - Entraînement : garder le protocole v7 (base gelée puis dégel, ou ordre B), perte LM + perte
-    auxiliaire d'équilibrage (importance × charge, style Switch/DeepSeekMoE) et `z-loss` sur les
-    logits de porte ; surveiller `experts morts`, charge max par expert et norme de sortie.
-  - **Leçon du banc** : avec 12 experts, 7 sont morts dans chaque graine et les 6 tâches routent
-    vers le même sous-ensemble de 5 experts ; commencer petit (4–6 experts), ou renforcer la perte
-    d'équilibrage / ajouter du bruit de routage.
+    auxiliaire d'équilibrage **différentiable** (importance + charge douce, vérifiée par
+    `requires_grad` ; pas de `no_grad`) et `z-loss` sur les logits de porte ; surveiller
+    `experts morts`, charge max par expert, NMI tâche×expert et norme de sortie.
+  - **Leçon du banc (phases 2–3)** : sans équilibrage effectif, 7 experts sur 12 sont morts et
+    toutes les tâches routent vers les mêmes 5 experts (exactitude 0,8707). Avec une vraie perte
+    différentiable, les 12 experts servent et les tâches se spécialisent (NMI 0,24), mais
+    l'exactitude tombe à 0,813–0,832, sous un simple dense 48→134→48 à MACs égaux (0,860).
+    **Tester d'abord le dense étroit comme contrôle** ; n'essayer le MoE que s'il le bat à MACs
+    égaux sur P.U.L.S.E., avec routage équilibré et 4–6 experts.
 - **Couche de reconnaissance (plan non testé)** : table PKM `recon.K1, K2 ∈ R^{32×16}`,
   `V ∈ R^{1024×48}`, requête `W_q: 48→32` coupée en deux moitiés de 16 ; score
   `s_ij = q1·K1[i] + q2·K2[j]`, top-k (k=8). Pour une clé `(symbole, version)`,
@@ -405,9 +495,13 @@ table de clés de reconnaissance. La sortie est ajoutée en résidu, sortie zér
 
 ### Risques
 
-- **Effondrement du routage (observé)** : 7/12 experts morts sur le banc, débit max 0,33–0,41,
-  aucune spécialisation par tâche visible (toutes les tâches routent vers les mêmes 5 experts) ;
-  la perte d'équilibrage 0,01 n'a pas suffi à répartir la charge.
+- **Effondrement du routage sans équilibrage (observé)** : 7/12 experts morts, charge max
+  0,33–0,41, NMI tâche-expert 0,068. Avec la perte d'équilibrage réelle (phase 3) : 12/12 experts
+  vivants, charge max 0,21–0,28, NMI 0,24, mais **exactitude 0,813–0,832 contre 0,871 avant et
+  0,860 pour dense134** : le routage sain coûte le gain.
+- **Contrôle de capacité (phase 3)** : le gain de +0,030 vs dense512 n'est pas un effet épars
+  robuste : dense134 (mêmes MACs, 3,4× moins de paramètres que le MoE) fait 0,860 ; le MoE legacy
+  ne le dépasse que de +0,011 (2/5 graines), et tous les MoE équilibrés sont en dessous.
 - **Chute de capacité** : l'adaptateur 4842 réel est bien plus large que le dense 512 testé ; un
   MoE de ~60 k paramètres sur P.U.L.S.E. peut dégrader le bpc. Le test doit comparer à pas égaux
   et à même budget d'optimisation, pas seulement au coût.
@@ -456,13 +550,12 @@ nettoyage des têtes, Adam lr 3e-3, batch 64. Métrique `full` = exactitude de c
   proche (0,984 → 0,858) ; sur ce banc, un adaptateur dense de largeur 512 n'est pas un bon
   investissement. La paire 01 et le routeur/pureté sont secondaires (le routeur est calculé sur le
   caché de base, avant l'adaptateur).
-- **Verdict** : l'hypothèse « un petit MoE épars remplace l'adaptateur dense » est **soutenue sur
-  ce banc** (+3 points d'exactitude à 3,8× moins de MACs), mais le routage n'est pas propre
-  (7/12 experts morts, pas de spécialisation) et le résultat n'est **pas testé sur P.U.L.S.E.**
-  Le PKM comme adaptateur est **rejeté**. Prochain test (non exécuté, ≤ 5 min, 1 thread) : sur les
-  checkpoints de base v7, après la fin de la tranche lourde, geler la base et entraîner le pont
-  (`DenseBridgeMLP(48,384)` vs MoE 48→partagé 64 + 4–6 experts 32, top-2) 64–100 pas × 3 graines,
-  comparer bpc de validation, MACs actifs et charge des experts.
+- **Verdict phase 2** : l'hypothèse « un petit MoE épars remplace l'adaptateur dense » est
+  **soutenue sur ce banc** (+3 points d'exactitude à 3,8× moins de MACs), mais le routage n'est
+  pas propre (7/12 experts morts, peu de spécialisation) et le résultat n'est **pas testé sur
+  P.U.L.S.E.** Le PKM comme adaptateur est **rejeté**. Ce verdict de phase 2 est **corrigé par la
+  phase 3 ci-dessous** : le gain ne survit ni à l'équilibrage réel ni au contrôle de capacité
+  dense134 ; le test sur checkpoints P.U.L.S.E. reste non exécuté.
 
 Reproduire :
 
@@ -474,6 +567,107 @@ for arm in ctrl dense moe pkm pkm_cos; do
 done
 python -B aggregate_plateau.py
 ```
+
+### Test phase 3 — équilibrage réel, contrôles de capacité (5 graines, même banc, sans temps machine)
+
+**1) Équilibrage du MoE.** Perte différentiable importance + charge douce ; mêmes 59 404 p,
+17 152 MACs/jeton. `moe_legacy` = phase 2, aux sous `no_grad` (aucun gradient d'équilibrage).
+
+| Bras | Exactitude full (moy. ± écart-type) | Experts vivants / 12 | Morts (<0,5 %) | Charge max | Entropie top-1 | Entropie douce top-2 | NMI tâche×expert (hasard) | Part maj. par tâche (hasard) | Routeur | Pureté |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `moe_legacy` (phase 2, sans équilibrage effectif) | **0,8707 ± 0,0217** | 5–6 (moy. 5,2) | 7 | 0,369 | 0,838 | — | 0,068 (≈0,004) | 0,421 | 0,397 | 0,406 |
+| `moe` λ=0,001 | 0,8133 ± 0,0356 | 11,2 (11–12) | 1,6 | 0,263 | 0,817 | 0,855 | 0,237 (0,010) | 0,367 (0,268) | 0,422 | 0,489 |
+| `moe` λ=0,01 | 0,8323 ± 0,0151 | **12,0 (12/12 chaque graine)** | 0,2 | 0,210 | 0,882 | 0,912 | 0,236 (0,011) | 0,309 (0,218) | 0,407 | 0,426 |
+| `moe` λ=0,05 | 0,8255 ± 0,0639 | **12,0 (12/12 chaque graine)** | 0,6 | 0,284 | 0,851 | 0,883 | 0,243 (0,010) | 0,355 (0,286) | 0,415 | 0,398 |
+
+- **Le routage s'équilibre et se spécialise** : à λ=0,01/0,05 les 12 experts servent à chaque
+  graine, la charge max tombe de 0,37 à 0,21–0,28, l'entropie monte à 0,85–0,88, et la NMI
+  tâche×expert passe de 0,068 à **0,236–0,243** contre ~0,010 au hasard : les tâches préfèrent des
+  experts différents, mais chaque tâche utilise encore ~8 experts distincts sur 12 (spécialisation
+  partielle). À λ=0,001, 11,2 experts servent en moyenne (1,6 « morts » < 0,5 %).
+- **Le gain d'exactitude ne tient pas** : le MoE équilibré tombe à 0,8133 / 0,8323 / 0,8255.
+  Écarts appariés vs `moe_legacy` : **−0,0574 (0/5)**, **−0,0384 (0/5)**, **−0,0452 (2/5)**. À
+  λ=0,05 la variance explose (une graine à 0,728 ; sd 0,064). Sur les 20 points MoE (legacy +
+  3 λ × 5 graines), la corrélation nombre d'experts vivants ~ exactitude est **r = −0,476** et
+  NMI ~ exactitude **r = −0,433** : dans ces runs, plus d'experts vivants et plus de spécialisation
+  vont avec **moins** d'exactitude.
+- Les MACs actifs (17 152) et les paramètres (59 404) ne changent pas avec λ : le coût est constant,
+  seul le routage change, et il change contre l'exactitude.
+
+**2) Contrôles de capacité.** Même banc, mêmes 5 graines, même protocole 150+150 pas.
+
+| Bras | Params | MACs/jeton | Exactitude full (moy. ± sd) | Paire 01 | Routeur | Pureté |
+|---|---|---|---|---|---|---|
+| `ctrl` | 0 | 0 | 0,8341 ± 0,0444 | 0,984 | 0,361 | 0,430 |
+| `dense` 64→512→64 | 66 112 | 65 536 | 0,8405 ± 0,0312 | 0,858 | 0,366 | 0,394 |
+| `dense134` 64→134→64 (mêmes MACs que MoE) | **17 350** | **17 152** | **0,8599 ± 0,0188** | 0,866 | 0,380 | 0,422 |
+| `dense460` 64→460→64 (mêmes params que MoE) | **59 404** | 58 880 | 0,8482 ± 0,0256 | 0,857 | 0,377 | 0,392 |
+| `moe_legacy` (phase 2) | 59 404 | 17 152 | 0,8707 ± 0,0217 | 0,861 | 0,397 | 0,406 |
+
+| Comparaison appariée | Écart moyen | Graines où le premier gagne |
+|---|---|---|
+| `moe_legacy` − `dense134` | +0,0108 | **2/5** |
+| `moe_legacy` − `dense460` | +0,0225 | 4/5 |
+| `moe_legacy` − `dense` 512 | +0,0302 | 4/5 |
+| `dense134` − `dense` 512 | +0,0194 | 3/5 |
+| `dense460` − `dense` 512 | +0,0077 | 4/5 |
+| `dense134` − `ctrl` | +0,0258 | 3/5 |
+| `dense460` − `dense134` | −0,0117 | 2/5 |
+| `moe` λ=0,001 − `dense134` | −0,0466 | 0/5 |
+| `moe` λ=0,01 − `dense134` | −0,0276 | 0/5 |
+| `moe` λ=0,05 − `dense134` | −0,0344 | 1/5 |
+
+- **Le +0,030 du MoE contre dense512 n'est pas un effet épars démontré** : à MACs actifs égaux,
+  le dense134 (3,4× moins de paramètres que le MoE, 17 350 p contre 59 404) fait 0,860 ; le MoE
+  legacy ne le dépasse que de +0,011, sur 2/5 graines. Le dense134 dépasse aussi dense512 de
+  +0,019 (3/5) : sur ce banc, **réduire la largeur dense est déjà un gain**, et le dense460 (mêmes
+  paramètres que le MoE) ne fait pas mieux que dense134. Face au dense460, le MoE legacy garde
+  +0,0225 (4/5) mais c'est le régime à 7 experts morts ; les MoE équilibrés perdent contre
+  dense460 (−0,0349, −0,0159, −0,0227) et contre dense134.
+- **Verdict phase 3** : l'équilibrage **réussit** (tous les experts servent, spécialisation par
+  tâche réelle), mais **le gain du MoE disparaît** (0,871 → 0,813–0,832, sous dense134 0,860) ;
+  et le contrôle de capacité montre que le gain initial contre dense512 provenait surtout d'une
+  largeur dense trop grande, pas d'un avantage de routage épars. Sur ce banc, **un adaptateur dense
+  étroit 64→134→64 est le meilleur compromis mesuré** (0,860 pour 17 350 p / 17 152 MACs).
+- **Coût mesuré sur le socle réel** (architecture v7, 1 forward 1×128, sans poids ni entraînement,
+  voir §1.4) :
+
+| Adaptateur (d=48) | Params adaptateur | Params totaux P.U.L.S.E. | MACs adaptateur/jeton | MACs totaux/jeton | MACs vs actuel | Params vs actuel |
+|---|---|---|---|---|---|---|
+| `dense` 48→4842→48 actuel | 469 722 | 605 538 | 464 832 | 602 688 | 1× | 1× |
+| `moe` 12 experts top-2 | 44 668 | 180 484 | 12 864 | **150 720** | **×0,250 (÷ 4,00)** | ×0,298 (÷ 3,35) |
+| `moe` 6 experts top-2 | 25 462 | 161 278 | 12 576 | 150 432 | ×0,250 | ×0,266 (÷ 3,75) |
+| `dense` 48→134→48 | **13 046** | **148 862** | 12 864 | **150 720** | **×0,250 (÷ 4,00)** | **×0,246 (÷ 4,07)** |
+| `dense` 48→460→48 | 44 668 | 180 484 | 44 160 | 182 016 | ×0,302 | ×0,298 |
+| `dense` 48→262→48 | 25 462 | 161 278 | 25 152 | 163 008 | ×0,270 | ×0,266 |
+
+- Le socle actuel : 602 688 MACs/jeton au total (base 137 856 + adaptateur 464 832), soit
+  **77,13 % des MACs du forward** dans l'adaptateur 48→4842→48 (et 77,57 % des paramètres).
+  Remplacer par le MoE 12 experts divise les MACs du forward par **4,00** et les paramètres
+  totaux par 3,35 ; mais **dense 134 fait exactement les mêmes MACs avec 3,4× moins de paramètres
+  que le MoE 12** (148 862 p au total contre 180 484). Estimation honnête : à forward+backward ≈ 3×
+  forward (supposition standard, non mesurée ici), le coût par pas d'entraînement suivrait le même
+  rapport ~×0,25 ; **aucun temps CPU n'a été mesuré** et le surcoût des petites opérations MoE
+  (boucle sur les experts, scatter) n'est pas compté dans les MACs. Sans entraînement sur P.U.L.S.E.,
+  le bpc reste inconnu.
+
+Reproduire (phase 3 ; un processus par bras, 1 thread, sans mesure de temps) :
+
+```bash
+cd agents/veille-couches-plasticite/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+for lam in 0.001 0.01 0.05; do
+  python -B moe_lb_exp.py --lam "$lam" --seeds 0 1 2 3 4 --out ../mesures
+done
+for arm in dense134 dense460; do
+  python -B adapter_exp.py --arm "$arm" --seeds 0 1 2 3 4 --out ../mesures
+done
+python -B pulse_macs.py
+python -B aggregate_step3.py
+```
+
+Note : `plateau_adapter_moe.json` (phase 2) se reproduit avec
+`python -B adapter_exp.py --arm moe --aux 0.01 --aux-mode switch_detached --seeds 0 1 2 3 4 --out ../mesures`.
 
 ---
 
@@ -909,35 +1103,44 @@ veille, pas qu'il n'en existe pas. `code/versions_lib.py` est une copie du suivi
 
 ## 9. Ce qui reste incertain
 
-1. **Toujours aucun test sur le vrai P.U.L.S.E.** Les cinq propositions et les trois expériences
-   de phase 2 portent sur le banc synthétique à 64 neurones ; les coûts P.U.L.S.E. sont des
-   calculs de dimensions. Le point de branchement 48-d, le vrai adaptateur 4842 et la dynamique
-   réelle du caché peuvent changer les chiffres.
-2. **MoE adaptateur** : le gain (+0,030 ; 4/5 graines) est mesuré avec un dense réduit à 512
-   unités (8× au lieu de 101×) ; 7/12 experts sont morts et aucune spécialisation par tâche n'est
-   visible. On ne sait pas si un MoE à 4–6 experts ou une perte d'équilibrage plus forte
-   stabiliserait le routage, ni ce que cela donne en bpc sur P.U.L.S.E. ; le temps CPU réel n'a pas
-   été mesuré.
-3. **PKM** : rejeté comme adaptateur sur ce banc (0,668/0,756 vs 0,841 ; 17–46 slots top-1
+1. **Toujours aucun test d'entraînement sur le vrai P.U.L.S.E.** Les cinq propositions et les
+   expériences de phase 2–3 portent sur le banc synthétique à 64 neurones ; les coûts P.U.L.S.E.
+   sont désormais des **MACs comptés sur l'architecture réelle v7** (forward 1×128, sans poids ni
+   entraînement), pas des calculs de dimensions, mais le bpc, la dynamique du caché et le temps
+   CPU réel sur P.U.L.S.E. restent inconnus. Le point de branchement 48-d et le vrai adaptateur
+   4842 peuvent changer les chiffres d'exactitude.
+2. **MoE adaptateur (rétrogradé)** : sans équilibrage effectif, 0,8707 (+0,030 vs dense512 ; 4/5)
+   mais 5–6 experts utilisés sur 12 et NMI tâche-expert 0,068. Avec la perte différentiable réelle
+   (phase 3), 12/12 experts servent et la NMI monte à 0,24, mais l'exactitude tombe à 0,813–0,832 ;
+   et le contrôle dense134 (mêmes MACs, 3,4× moins de paramètres) fait 0,860, ne laissant au MoE
+   legacy que +0,011 (2/5). On ne sait pas si un MoE à 4–6 experts, une autre forme
+   d'équilibrage (bruit de routage, biais sans gradient) ou plus de pas rétablirait le gain, ni ce
+   que cela donne en bpc sur P.U.L.S.E. ; aucun temps CPU n'a été mesuré.
+3. **Adaptateur dense étroit 48→134→48** : sur le banc il fait 0,8599 (3/5 vs dense512 ; +0,0108
+   vs MoE legacy sur 2/5) et sur le socle réel il coupe les MACs du forward par 4,00 avec
+   148 862 p au total (13 046 p d'adaptateur). Ce n'est **pas testé sur P.U.L.S.E.** : ni le bpc,
+   ni le temps CPU, ni le réglage de largeur (96/134/192) ne sont connus. C'est le contrôle à
+   comparer au MoE à MACs égaux avant tout entraînement lourd.
+4. **PKM** : rejeté comme adaptateur sur ce banc (0,668/0,756 vs 0,841 ; 17–46 slots top-1
    utilisés en moyenne sur 1 024, 7 à 62 selon la graine et la variante).
    On ne sait pas si un autre schéma (normalisation, température, initialisation, beaucoup plus de
    données) le sauverait ; ce n'est pas testé. La table de clés-produits pour la reconnaissance
    reste une hypothèse non testée.
-4. **Tête à poids rapides** : sur 10 versions proches elle ne bat pas le MLP (0,362 vs 0,447
+5. **Tête à poids rapides** : sur 10 versions proches elle ne bat pas le MLP (0,362 vs 0,447
    normal ; 0,267 vs 0,303 dur) ; on n'a pas testé de RFF plus large (1 024, 2 048) ni de tête MLP
    à poids rapides. Le plafond de séparabilité des versions (~0,45 normal, ~0,30 dur) est dans le
    caché, pas dans la tête.
-5. **Calibration** : elle corrige l'ECE et la précision acceptée, mais la couverture à 80 % de
+6. **Calibration** : elle corrige l'ECE et la précision acceptée, mais la couverture à 80 % de
    précision reste 3,8 % (normal) et 0,5 % (dur), sur 960 exemples de test (~36 et ~5 exemples
    acceptés) → chiffres bruités. Elle n'a pas été testée sur un flux en ligne (dérive entre
    versions) ni sur les tâches en phase 2. La variante `risk_platt10` n'est pas le code officiel
    SRTS.
-6. **Gain de la SAE** : pureté +0,032 / contraste +0,129 est modeste, une graine sur cinq est
+7. **Gain de la SAE** : pureté +0,032 / contraste +0,129 est modeste, une graine sur cinq est
    négative, la lecture concat reste sous la tête Adam ; non retestée sur 10 versions ; l'effet sur
    la stabilité des marques dans le temps (dérive des features) n'est pas testé.
-7. **Plasticité** : l'effet nul de SNR sur 6 tâches ne dit rien des flux longs ; AdaLin n'est pas
+8. **Plasticité** : l'effet nul de SNR sur 6 tâches ne dit rien des flux longs ; AdaLin n'est pas
    testé ; l'effet sur le caché 4 842 de P.U.L.S.E. est inconnu.
-8. **Horizon** : FwPKM, FWEM, Nested Learning/HOPE, MIRAS n'ont pas de code officiel ou pas de
+9. **Horizon** : FwPKM, FWEM, Nested Learning/HOPE, MIRAS n'ont pas de code officiel ou pas de
    test à petite échelle ; ils restent des signaux de veille.
 
 ---
@@ -948,9 +1151,13 @@ veille, pas qu'il n'en existe pas. `code/versions_lib.py` est une copie du suivi
 agents/veille-couches-plasticite/
   RAPPORT.md                      ce document
   code/proto.py                   phase 1 : 3 expériences (faast, sae, snr)
-  code/adapter_exp.py             phase 2 : adaptateur dense / MoE / PKM / PKM cosinus (5 graines)
+  code/adapter_exp.py             phases 2–3 : adaptateur dense / MoE (aux différentiable + legacy) /
+                                  PKM / PKM cosinus, contrôles dense134 et dense460
+  code/moe_lb_exp.py              phase 3 : équilibrage MoE λ=0,001/0,01/0,05, spécialisation tâche×expert
+  code/pulse_macs.py              phase 3 : MACs et params du socle P.U.L.S.E. réel (sans entraînement)
   code/versions_calib_exp.py      phase 2 : 10 versions (têtes rapides) + calibration
-  code/aggregate_plateau.py       agrégation -> mesures/synthese_plateau.json
+  code/aggregate_plateau.py       agrégation phase 2 -> mesures/synthese_plateau.json
+  code/aggregate_step3.py         agrégation phase 3 -> mesures/synthese_step3.json
   code/versions_lib.py            copie du suivi 2 du sprint (commit ce9982f, crédit)
   code/bench.py                   copie du banc sprint-reconnaissance (commit 6dfa134)
   code/recon.py                   copie (crédit sprint-reconnaissance)
@@ -961,7 +1168,11 @@ agents/veille-couches-plasticite/
   mesures/proto_snr.json          phase 1, 5 graines
   mesures/plateau_adapter_{ctrl,dense,moe,pkm,pkm_cos}.json   phase 2, 5 graines
   mesures/plateau_versions_{normal,hard}.json                 phase 2, 5 graines
-  mesures/synthese_plateau.json   agrégats et écarts appariés
+  mesures/synthese_plateau.json   agrégats et écarts appariés phase 2
+  mesures/plateau_adapter_{dense134,dense460}.json            phase 3, contrôles de capacité
+  mesures/plateau_moe_lb_{0p001,0p01,0p05}.json               phase 3, équilibrage réel (5 graines)
+  mesures/plateau_pulse_macs.json                             phase 3, MACs/params socle réel P.U.L.S.E.
+  mesures/synthese_step3.json     agrégats, écarts appariés et corrélations phase 3
 ```
 
 ```bash
@@ -978,6 +1189,15 @@ done
 python -B versions_calib_exp.py --bench normal --seeds 0 1 2 3 4 --out ../mesures
 python -B versions_calib_exp.py --bench hard --seeds 0 1 2 3 4 --out ../mesures
 python -B aggregate_plateau.py
+# phase 3 — chaque commande = un bras, un processus, 5 graines, 1 thread (sans mesure de temps)
+for lam in 0.001 0.01 0.05; do
+  python -B moe_lb_exp.py --lam "$lam" --seeds 0 1 2 3 4 --out ../mesures
+done
+for arm in dense134 dense460; do
+  python -B adapter_exp.py --arm "$arm" --seeds 0 1 2 3 4 --out ../mesures
+done
+python -B pulse_macs.py
+python -B aggregate_step3.py
 ```
 
 Aucun poids, aucun corpus, aucun cache Python n'est inclus. Les seules données sont les JSON de

@@ -57,11 +57,21 @@ class DenseAdapter(nn.Module):
 
 
 class MoEAdapter(nn.Module):
-    """Shared expert + fine-grained routed experts (top-k), residual zero-init."""
+    """Shared expert + fine-grained routed experts (top-k), residual zero-init.
 
-    def __init__(self, d=64, n_experts=12, width=32, k=2, shared_width=64):
+    aux_mode:
+      "balanced"        : differentiable importance + soft-load MSE loss. Pushes the
+                          mean gate probabilities and the actual top-k routing weights
+                          towards uniform, so dead experts get a real gradient.
+      "switch_detached" : legacy phase-2 Switch term, computed under no_grad (no
+                          gradient; kept only to reproduce plateau_adapter_moe.json).
+    """
+
+    def __init__(self, d=64, n_experts=12, width=32, k=2, shared_width=64,
+                 aux_mode="balanced"):
         super().__init__()
         self.d, self.n_experts, self.width, self.k = d, n_experts, width, k
+        self.aux_mode = aux_mode
         self.shared = nn.Sequential(nn.Linear(d, shared_width), nn.GELU(),
                                     nn.Linear(shared_width, d))
         nn.init.zeros_(self.shared[-1].weight)
@@ -89,12 +99,20 @@ class MoEAdapter(nn.Module):
             w = (topv * hits.float()).sum(-1, keepdim=True)[mask]
             out[mask] = out[mask] + w * self.experts[e_idx](x[mask])
         if self.training:
-            # Switch-style load-balancing auxiliary loss (top-1 load x mean gate prob).
-            with torch.no_grad():
-                counts = torch.bincount(topi[:, 0], minlength=self.n_experts).float()
-                frac = counts / counts.sum().clamp_min(1.0)
-                mean_p = probs.mean(0)
-                self.last_aux = self.n_experts * (frac * mean_p).sum()
+            e = self.n_experts
+            mean_p = probs.mean(0)
+            if self.aux_mode == "balanced":
+                uniform = 1.0 / e
+                soft = probs.new_zeros(e).scatter_add(
+                    0, topi.reshape(-1), topv.reshape(-1)) / x.shape[0]
+                self.last_aux = (e * ((mean_p - uniform) ** 2).sum()
+                                 + e * ((soft - uniform) ** 2).sum())
+            else:
+                # Legacy phase-2 term: detached, so it contributes no gradient.
+                with torch.no_grad():
+                    counts = torch.bincount(topi[:, 0], minlength=e).float()
+                    frac = counts / counts.sum().clamp_min(1.0)
+                    self.last_aux = e * (frac * mean_p).sum()
         return out
 
     def macs_per_token(self):
@@ -151,13 +169,18 @@ class PKMAdapter(nn.Module):
         return d * 2 * dk + 2 * m * dk + k * d + d * d
 
 
-def make_adapter(kind):
+def make_adapter(kind, aux_mode="balanced"):
     if kind == "ctrl":
         return None
     if kind == "dense":
         return DenseAdapter(d=H, hidden=512)
+    if kind == "dense134":
+        return DenseAdapter(d=H, hidden=134)   # same active MACs as MoE (17 152)
+    if kind == "dense460":
+        return DenseAdapter(d=H, hidden=460)   # same params as MoE (59 404)
     if kind == "moe":
-        return MoEAdapter(d=H, n_experts=12, width=32, k=2, shared_width=64)
+        return MoEAdapter(d=H, n_experts=12, width=32, k=2, shared_width=64,
+                          aux_mode=aux_mode)
     if kind == "pkm":
         return PKMAdapter(d=H, m=32, d_key=16, k=8)
     if kind == "pkm_cos":
@@ -169,10 +192,10 @@ def make_adapter(kind):
 # Network: same ReconNet + adapter on the hidden representation
 # --------------------------------------------------------------------------- #
 class AdapterNet(ReconNet):
-    def __init__(self, h=H, seed=0, kind="ctrl", aux_coef=0.01):
+    def __init__(self, h=H, seed=0, kind="ctrl", aux_coef=0.01, aux_mode="balanced"):
         super().__init__(h=h, seed=seed)
         self.kind = kind
-        self.adapter = make_adapter(kind)
+        self.adapter = make_adapter(kind, aux_mode=aux_mode)
         self.aux_coef = float(aux_coef) if kind == "moe" else 0.0
 
     def represent(self, x):
@@ -228,8 +251,8 @@ class AdapterNet(ReconNet):
         return len(modified)
 
 
-def train_all_adapter(tasks, seed, kind, aux_coef=0.01):
-    model = AdapterNet(h=H, seed=seed, kind=kind, aux_coef=aux_coef)
+def train_all_adapter(tasks, seed, kind, aux_coef=0.01, aux_mode="balanced"):
+    model = AdapterNet(h=H, seed=seed, kind=kind, aux_coef=aux_coef, aux_mode=aux_mode)
     for task in tasks:
         model.train_task(task, rule="align_act", workspace=WORKSPACE, seed=seed)
         model.stamp_session_digit("session")
@@ -274,7 +297,7 @@ def full_head_accuracy(model, tasks):
 
 def routing_stats(model, tasks):
     ad = model.adapter
-    if ad is None or model.kind == "dense":
+    if ad is None or model.kind.startswith("dense"):
         return dict(applicable=False)
     X = torch.cat([model.hidden(t.test_x) for t in tasks], 0)
     with torch.no_grad():
@@ -331,11 +354,11 @@ def routing_stats(model, tasks):
     raise ValueError(model.kind)
 
 
-def run_arm(kind, seeds, aux_coef=0.01):
+def run_arm(kind, seeds, aux_coef=0.01, aux_mode="balanced"):
     out = {}
     for seed in seeds:
         tasks = build_tasks(seed)
-        model = train_all_adapter(tasks, seed, kind, aux_coef=aux_coef)
+        model = train_all_adapter(tasks, seed, kind, aux_coef=aux_coef, aux_mode=aux_mode)
         full = full_head_accuracy(model, tasks)
         marked = {t.symbol: model.task_accuracy(t) for t in tasks}
         res = dict(
@@ -405,20 +428,27 @@ def run_arm(kind, seeds, aux_coef=0.01):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", required=True, choices=["ctrl", "dense", "moe", "pkm", "pkm_cos"])
+    ap.add_argument("--arm", required=True, choices=["ctrl", "dense", "dense134", "dense460",
+                                                   "moe", "pkm", "pkm_cos"])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3, 4])
     ap.add_argument("--aux", type=float, default=0.01)
+    ap.add_argument("--aux-mode", dest="aux_mode", default="balanced",
+                    choices=["balanced", "switch_detached"])
+    ap.add_argument("--tag", default=None)
     ap.add_argument("--out", default=os.path.join("..", "mesures"))
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
-    res, summary = run_arm(args.arm, args.seeds, aux_coef=args.aux)
-    path = os.path.join(args.out, f"plateau_adapter_{args.arm}.json")
+    res, summary = run_arm(args.arm, args.seeds, aux_coef=args.aux, aux_mode=args.aux_mode)
+    suffix = f"_{args.tag}" if args.tag else ""
+    path = os.path.join(args.out, f"plateau_adapter_{args.arm}{suffix}.json")
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(dict(
             experiment="adapter_replacement", arm=args.arm, seeds=args.seeds,
-            bench=dict(tasks=6, d_in=16, hidden=64, dense_hidden=512,
+            bench=dict(tasks=6, d_in=16, hidden=64,
+                       dense_hidden={"dense": 512, "dense134": 134, "dense460": 460}.get(args.arm),
                        dense_note="width reduced to 512 (8x) instead of PULSE 4842 (101x) for <=5 min budget"),
-            moe=dict(n_experts=12, width=32, top_k=2, shared_width=64, aux_coef=args.aux),
+            moe=dict(n_experts=12, width=32, top_k=2, shared_width=64, aux_coef=args.aux,
+                     aux_mode=args.aux_mode),
             pkm=dict(m=32, slots=1024, d_key=16, top_k=8,
                      normalize=(args.arm == "pkm_cos")),
             summary=summary, results=res,
