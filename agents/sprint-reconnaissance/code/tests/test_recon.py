@@ -4,6 +4,7 @@ from bench import N_OUT, N_TASKS, build_hard_tasks, build_tasks, shifted_variant
 from followup_lib import eval_marking, marking_groups
 from recon import ReconNet, tag_purity, train_key_head
 from versions_lib import gated_by_precision, make_versions
+from layer_sep import _conf_signals, collect_sep, mlp_version_acc
 
 
 def _trained(seed=0):
@@ -123,3 +124,25 @@ def test_gate_abstains_on_low_confidence():
     assert abs(r["abstention"] - 1 / 3) < 0.05
     assert r["accepted_acc"] > 0.9
     assert 0.0 <= r["gated_acc"] <= 1.0
+
+
+def test_conf_signals_shapes():
+    logits = torch.tensor([[2.0, 1.0, 0.0], [0.0, 0.0, 0.0], [5.0, 0.0, -1.0]])
+    sig = _conf_signals(logits)
+    assert set(sig) == {"softmax_max", "margin_prob", "margin_logit",
+                        "max_logit", "neg_entropy"}
+    for conf, pred in sig.values():
+        assert conf.shape == (3,) and pred.shape == (3,)
+    assert float(sig["margin_logit"][0][0]) == 1.0
+    assert float(sig["max_logit"][0][2]) == 5.0
+
+
+def test_collect_sep_aux_and_version_acc():
+    m, tasks = _trained()
+    versions = [tasks[0], shifted_variant(tasks[0], amount=1.0)]
+    snaps = collect_sep(m, versions, seed=0, mode="aux_ce", steps=5,
+                        n_tr=16, n_te=16, n_ver=2)
+    assert len(snaps["keys"]) == 2 and len(set(snaps["keys"])) == 2
+    assert snaps["h_te"][0].shape == (16, m.h)
+    acc = mlp_version_acc(snaps, seed=0, fit_slice=8, n_ver=2)
+    assert 0.0 <= acc <= 1.0

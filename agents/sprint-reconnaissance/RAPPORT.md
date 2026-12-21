@@ -486,3 +486,153 @@ Limites : 3 graines, reconnaissance de version évaluée sur des instantanés (p
 flux en ligne), le repli de la porte sur les versions ne peut pas identifier la
 version (le routeur est au niveau tâche), toujours un seul étage caché de 64
 neurones et aucun chiffre du vrai P.U.L.S.E.
+
+## 9. Suivi 3 — portes non-softmax, séparation dans la couche, capacité
+
+Code : `code/layer_sep.py`, `code/run_followup3.py`,
+`code/aggregate_followup3.py`. Mesures : `mesures/gates_normal.json`,
+`gates_hard.json`, `sep_normal.json`, `sep_hard.json`, `capacity_normal.json`,
+`capacity_hard.json`, `synthese_followup3.json`. 3 graines (0 à 2), 10 versions,
+banc normal et banc dur, 1 thread, 1 processus, aucun temps machine rapporté.
+
+### 9.1 Portes fondées sur un autre signal que le softmax (3 graines)
+
+Tête MLP à deux étages entraînée sur 128 exemples par version, seuil appris sur
+64 exemples de calibration séparés, mesuré sur 96 exemples de test par version.
+Signaux testés : `softmax_max` (référence), `margin_prob` (p1 − p2),
+`margin_logit` (l1 − l2), `max_logit` (énergie), `neg_entropy` (−entropie),
+`ensemble_max_prob` et `ensemble_vote` (ensemble de 5 MLP sur sous-échantillons
+aléatoires à 80 %). Exactitude simple de la tête MLP (sans porte) : **0,464** en
+normal, **0,332** en dur (moyenne 3 graines, même protocole que le §8.1).
+
+**Banc normal** — exactitude sur les entrées acceptées / taux d'abstention :
+
+| signal | couverture 100 % | abstention 50 % | abstention 75 % | exactitude « porte » à 50 % (abstention = erreur) |
+|---|---|---|---|---|
+| `softmax_max` | 0,464 | 0,585 | 0,695 | 0,297 |
+| `margin_prob` | 0,464 | 0,572 | 0,693 | 0,293 |
+| `margin_logit` | 0,464 | 0,563 | 0,693 | 0,297 |
+| `max_logit` | 0,464 | 0,568 | 0,666 | 0,291 |
+| `neg_entropy` | 0,464 | 0,587 | 0,702 | 0,286 |
+| **`ensemble_max_prob`** | **0,491** | **0,635** | **0,753** | **0,330** |
+| `ensemble_vote` | 0,479 | 0,531 | 0,639 | 0,422 |
+
+**Banc dur** :
+
+| signal | couverture 100 % | abstention 50 % | abstention 75 % | exactitude « porte » à 50 % |
+|---|---|---|---|---|
+| `softmax_max` | 0,332 | 0,409 | 0,453 | 0,205 |
+| `margin_prob` | 0,332 | 0,405 | 0,456 | 0,201 |
+| `margin_logit` | 0,332 | 0,399 | 0,440 | 0,199 |
+| `max_logit` | 0,332 | 0,411 | 0,489 | 0,200 |
+| `neg_entropy` | 0,332 | 0,410 | 0,468 | 0,210 |
+| **`ensemble_max_prob`** | **0,349** | **0,449** | **0,529** | **0,221** |
+| `ensemble_vote` | 0,341 | 0,398 | 0,465 | 0,259 |
+
+- **Les portes améliorent la précision sur le sous-ensemble accepté** : en normal,
+  à 50 % d'abstention, toutes dépassent 0,46 (0,53 à 0,64) ; à 75 %, 0,64 à 0,75.
+  En dur, aucune ne dépasse 0,46 à 50 % d'abstention (0,40-0,45), mais
+  `ensemble_max_prob` la dépasse à 75 % (0,529).
+- **Mais l'exactitude globale avec abstention comptée comme erreur baisse**
+  toujours (0,29-0,42 normal, 0,20-0,26 dur à 50 % d'abstention) : la porte
+  échange de la couverture contre de la précision, elle ne rend pas plus de bonnes
+  réponses au total.
+- **Le meilleur signal est `ensemble_max_prob`** : l'ensemble de 5 têtes dépasse
+  déjà la tête simple à couverture 100 % (0,491 contre 0,464 en normal ; 0,349
+  contre 0,332 en dur) et donne la meilleure précision acceptée aux deux bancs.
+  Les marges et l'énergie font à peu près aussi bien que le softmax ; le vote dur
+  (`ensemble_vote`) s'abstient moins et est moins précis.
+- **Verdict : une porte dépasse 0,46 sur les entrées acceptées (et l'ensemble à
+  couverture 100 %), mais aucune ne dépasse 0,46 en exactitude globale avec
+  abstention.** L'ensemble de 5 têtes est la seule amélioration nette de cette
+  partie.
+
+### 9.2 Séparation des versions dans la couche (3 graines)
+
+Modes : `base` (ré-entraînement normal), `aux_ce` (perte auxiliary CE de version,
+poids 0,3, têtes et couche entraînées conjointement avec rejeu des versions
+précédentes), `contrastive` (perte SuperCon entre versions, température 0,1,
+poids 0,3). Testé aussi : normalisation des marques avant la tête (L2 ou z-score)
+sur la couche de base.
+
+| banc / mode | exactitude version | version, marques L2 | version, marques z-score | exactitude tâches (6) | routage clé global | écart version vs base | graines meilleures |
+|---|---|---|---|---|---|---|---|
+| normal `base` | 0,464 ± 0,027 | 0,397 | 0,398 | 0,760 ± 0,025 | 0,820 | — | — |
+| normal `aux_ce` | **0,518 ± 0,052** | 0,433 | 0,471 | 0,746 ± 0,025 | 0,818 | +0,055 | 2/3 |
+| normal `contrastive` | 0,436 ± 0,049 | 0,377 | 0,375 | 0,755 ± 0,025 | 0,816 | -0,028 | 0/3 |
+| dur `base` | 0,332 ± 0,049 | 0,292 | 0,306 | 0,699 ± 0,013 | 0,672 | — | — |
+| dur `aux_ce` | **0,344 ± 0,077** | 0,322 | 0,336 | 0,688 ± 0,015 | 0,681 | +0,012 | 1/3 |
+| dur `contrastive` | 0,331 ± 0,024 | 0,292 | 0,310 | 0,694 ± 0,016 | 0,673 | -0,001 | 1/3 |
+
+- **`aux_ce` (perte auxiliaire de version) améliore un peu la version en normal**
+  (+0,055 en moyenne, 2 graines sur 3, mais graine 2 en baisse et écart entre
+  graines 0,052) ; en dur le gain est quasi nul (+0,012, 1/3).
+- **La perte contrastive n'aide pas** (-0,028 en normal, -0,001 en dur).
+- **Normaliser les marques avant la tête dégrade** la reconnaissance de version
+  (0,397 et 0,398 contre 0,464 en normal ; 0,292 et 0,306 contre 0,332 en dur).
+- **Le global des tâches ne s'effondre pas** : exactitude des 6 tâches 0,746-0,760
+  (normal) et 0,688-0,699 (dur), routage clé global 0,816-0,820 et 0,672-0,681,
+  stables dans tous les modes (baisse ≤ 0,014 sur les tâches).
+- **Verdict : la séparation dans la couche n'apporte qu'un gain faible et
+  incertain (aux_ce).**
+
+### 9.3 Capacité : 64 contre 256 neurones (3 graines)
+
+Pour séparer la capacité totale de la taille de l'espace de travail par tâche :
+`h64_ws8` (référence), `h256_ws8` (256 neurones, même espace de travail 8) et
+`h256_ws32` (256 neurones, espace de travail 32, même proportion qu'en 64).
+
+| banc / modèle | exactitude version | exactitude tâches (6) | routage clé global |
+|---|---|---|---|
+| normal `h64_ws8` | 0,464 ± 0,027 | 0,760 ± 0,025 | 0,820 |
+| normal `h256_ws8` | 0,373 ± 0,030 | 0,746 ± 0,013 | 0,823 |
+| normal `h256_ws32` | **0,545 ± 0,043** | **0,910 ± 0,024** | 0,822 |
+| dur `h64_ws8` | 0,332 ± 0,049 | 0,699 ± 0,013 | 0,672 |
+| dur `h256_ws8` | 0,291 ± 0,073 | 0,664 ± 0,007 | 0,709 |
+| dur `h256_ws32` | **0,410 ± 0,047** | **0,801 ± 0,032** | 0,694 |
+
+- **Augmenter la capacité seule (256 neurones, même espace de travail 8) ne
+  marque pas, voire diminue** : version -0,091 en normal (0/3 graines) et -0,041
+  en dur (1/3) ; tâches -0,014 et -0,035.
+- **Avec un espace de travail plus large (32 neurones marqués par tâche), tout
+  monte** : version +0,081 en normal et +0,078 en dur (3/3 graines), tâches
+  +0,151 et +0,103. Le routage clé global reste stable (0,822 et 0,694).
+- **Pourtant la version reste à 0,55 (normal) et 0,41 (dur)**, loin d'une
+  reconnaissance fiable.
+- **Verdict : le problème vient surtout de la représentation (nombre de neurones
+  dédiés à la tâche/version), pas de la capacité brute ni seulement de la tête.**
+  Plus de neurones marqués par tâche aide la version et la tâche ; la capacité
+  totale seule non.
+
+### 9.4 Fiche de décision après suivi 3
+
+| brique | décision | preuve |
+|---|---|---|
+| Ensemble de 5 têtes MLP | **retenu comme amélioration** | 0,491 contre 0,464 normal ; 0,349 contre 0,332 dur |
+| Porte par marge / énergie / entropie / vote | **à peu près équivalente au softmax** | précision acceptée à 50 % d'abstention : 0,53-0,59 normal, 0,40-0,41 dur |
+| Porte quel que soit le signal | **ne dépasse pas 0,46 en exactitude globale** | abstention comptée erreur : 0,20-0,42 |
+| `aux_ce` (perte auxiliaire de version) | **gain faible, incertain** | +0,055 normal (2/3), +0,012 dur (1/3) |
+| Perte contrastive | **écartée** | -0,028 normal, -0,001 dur |
+| Normalisation des marques (L2, z-score) | **écartée** | -0,05 à -0,07 points de version |
+| Capacité 256 sans changer l'espace de travail | **écartée** | version -0,091 normal (0/3) |
+| Espace de travail 32 neurones marqués par tâche | **retenu** | version +0,081 / +0,078 (3/3), tâches +0,151 / +0,103 |
+
+### 9.5 Reproduire le suivi 3
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_followup3.py --exp gates --bench normal --seeds 0 1 2
+python run_followup3.py --exp gates --bench hard --seeds 0 1 2
+python run_followup3.py --exp sep --bench normal --seeds 0 1 2
+python run_followup3.py --exp sep --bench hard --seeds 0 1 2
+python run_followup3.py --exp capacity --bench normal --seeds 0 1 2
+python run_followup3.py --exp capacity --bench hard --seeds 0 1 2
+python aggregate_followup3.py
+```
+
+Limites : 3 graines, 10 versions synthétiques en translation le long d'une seule
+direction, instantanés de l'étage caché, un seul étage caché ; l'effet de
+l'espace de travail 32 est mesuré sur un seul jeu de tâches ; aucun chiffre du
+vrai P.U.L.S.E.
