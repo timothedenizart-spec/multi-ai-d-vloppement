@@ -129,6 +129,27 @@ def refine_question_seed(model, tok, question: str, bad_answer: str) -> str:
     return (bad_answer + " " + " ".join(content)).strip()
 
 
+def refine_question_seed_weighted(model, tok, question: str, bad_answer: str,
+                                  top_k: int = 2) -> str:
+    """Piste 4 (section 9) : amorce question ponderee par la vraisemblance du modele.
+
+    Extrait les mots de contenu uniques de la question (hors mots de gabarit),
+    note chacun par sa NLL conditionnelle juste apres (question + reponse
+    candidate) sous le modele, garde les `top_k` plus probables et les ajoute a
+    la reponse candidate. Aucun acces a `expected`.
+    """
+    words: list[str] = []
+    for w in re.findall(r"[a-z]+", sanitize_for_socle(question)):
+        if w not in QUESTION_TEMPLATE_WORDS and w not in words:
+            words.append(w)
+    if not words:
+        return bad_answer
+    prefix = question + " Reponse : " + bad_answer
+    scored = sorted(words, key=lambda w: float(answer_nll(model, tok, prefix, w)))
+    chosen = scored[:max(1, min(top_k, len(scored)))]
+    return (bad_answer + " " + " ".join(chosen)).strip()
+
+
 @torch.no_grad()
 def _sample_tokens(model, tok, prompt: str, max_new_tokens: int, temperature: float,
                    seed: int, top_k: int = 40) -> str:

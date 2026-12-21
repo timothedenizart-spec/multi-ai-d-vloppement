@@ -324,3 +324,101 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 \
   reponses de la banque, et un score interne de qualite qui ne soit pas la seule NLL
   (par ex. recouvrement avec la question ou un verificateur non supervise), valide sur
   plusieurs graines et sur plus de 40 cas.
+
+## 9. Raffinage autonome solide — 5 graines de mesure x 100 cas faux apparies (piste 4)
+
+Date : 21 decembre 2026. Branche : `freebuff/axone-boucle-mesures` (depuis
+`6567dc2`). Memes poids `ref_v6_s{0,1,2}.pt`, tokenizer BPE 1024, banque 305 lecons.
+1 thread, pic RSS 0,221 Go (garde 5,80 Go respectee), 121,05 s au total (22 a 28 s par
+run, bien sous 10 min par run), palier 2 et `lancer_tranches.py` non touches.
+Resultats bruts : `mesures/mesures_raffinage_solide.json`. Script :
+`src/mesurer_raffinage_solide.py`.
+
+**Limite de protocole assumee** : seuls 3 poids v6 existent (`ref_v6_s0/s1/s2.pt`) et
+aucun entrainement lourd n'est autorise. Les 5 graines demandees sont donc **5 graines
+de mesure = 5 runs** combinant les 3 poids v6 et 2 tirages aleatoires deterministes de
+100 cas dans le pool (test + train) : `g0_s0_t0`, `g1_s1_t0`, `g2_s2_t0`, `g3_s0_t1`,
+`g4_s1_t1`. Chaque run a ses propres 100 cas faux apparies (sortie gloutonne 16 jetons,
+similarite initiale < 0.5, 5-6 test + 94-95 train), son controle apparie = le meme cas
+sans raffinage (`sim_before`), et une p-value appariee (t bilateral approche normale).
+Ce ne sont pas 5 poids differents : les runs `g0`/`g3` partagent le poids s0 et `g1`/`g4`
+le poids s1.
+
+**Aucun raffinage ne lit `expected`** : il ne sert qu'a calculer la similarite apres le
+raffinage.
+
+### 9.1 Deux variantes autonomes
+
+- **Amorce question extractive** (`refine_question_seed`, section 8) : ajoute a la
+  reponse candidate les mots de contenu de la question (hors mots de gabarit).
+- **Piste 4 — amorce question ponderee par le modele** (`refine_question_seed_weighted`,
+  nouvelle) : meme liste de mots de contenu uniques de la question, chaque mot est note
+  par sa NLL conditionnelle sous le modele juste apres `question + " Reponse : " +
+  candidat` (`answer_nll`), on garde les `top_k = 2` plus probables et on les ajoute a
+  la reponse candidate. Aucun `expected`, aucun autre signal.
+
+Commande executee :
+
+```bash
+cd agents/axone-boucle
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 \
+  python src/mesurer_raffinage_solide.py --cases 100 --runs 0:0,1:0,2:0,0:1,1:1
+```
+
+### 9.2 Resultats par graine de mesure (100 cas faux apparies chacune)
+
+Controle apparie sans raffinage : 500/500 egalites, delta 0.0000 (verifie dans le JSON).
+
+| graine | poids / tirage | variante | sim avant | sim apres | delta | SE | t | p | gains / pertes / egalites | exacts |
+|---|---|---|---|---|---|---|---|---|---|---|
+| g0 | s0 / t0 | amorce extractive | 0.140 | 0.157 | +0.0177 | 0.0019 | 9.37 | 7.0e-21 | 62 / 38 / 0 | 0/100 |
+| g0 | s0 / t0 | amorce ponderee modele | 0.140 | 0.157 | +0.0174 | 0.0019 | 9.34 | 9.8e-21 | 61 / 39 / 0 | 0/100 |
+| g1 | s1 / t0 | amorce extractive | 0.117 | 0.135 | +0.0180 | 0.0019 | 9.65 | 5.0e-22 | 62 / 37 / 1 | 0/100 |
+| g1 | s1 / t0 | amorce ponderee modele | 0.117 | 0.134 | +0.0177 | 0.0018 | 9.58 | 9.3e-22 | 61 / 38 / 1 | 0/100 |
+| g2 | s2 / t0 | amorce extractive | 0.051 | 0.073 | +0.0221 | 0.0022 | 10.09 | 6.4e-24 | 62 / 33 / 5 | 0/100 |
+| g2 | s2 / t0 | amorce ponderee modele | 0.051 | 0.072 | +0.0212 | 0.0021 | 10.21 | 1.9e-24 | 61 / 34 / 5 | 0/100 |
+| g3 | s0 / t1 | amorce extractive | 0.135 | 0.151 | +0.0161 | 0.0019 | 8.55 | 1.2e-17 | 58 / 42 / 0 | 0/100 |
+| g3 | s0 / t1 | amorce ponderee modele | 0.135 | 0.151 | +0.0160 | 0.0019 | 8.48 | 2.3e-17 | 57 / 43 / 0 | 0/100 |
+| g4 | s1 / t1 | amorce extractive | 0.116 | 0.132 | +0.0165 | 0.0019 | 8.81 | 1.3e-18 | 58 / 42 / 0 | 0/100 |
+| g4 | s1 / t1 | amorce ponderee modele | 0.116 | 0.132 | +0.0163 | 0.0019 | 8.69 | 3.6e-18 | 57 / 43 / 0 | 0/100 |
+
+Agregat des 5 graines (500 cas apparies) :
+
+| variante | n | sim avant | sim apres | delta | SE | t | p | gains / pertes / egalites | exacts | graines > 0 (p<0.05) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| controle sans raffinage | 500 | 0.1116 | 0.1116 | 0.0000 | 0.0000 | 0.00 | 1.0 | 0 / 0 / 500 | 0/500 | 0/5 |
+| amorce extractive | 500 | 0.1116 | 0.1297 | **+0.0181** | 0.0009 | 20.75 | 1.1e-95 | 302 / 192 / 6 | 0/500 | **5/5** |
+| amorce ponderee modele | 500 | 0.1116 | 0.1294 | **+0.0177** | 0.0009 | 20.71 | 2.9e-95 | 297 / 197 / 6 | 0/500 | **5/5** |
+
+### 9.3 Lecture honnete
+
+- **Le gain de l'amorce extractive tient sur les 5 graines de mesure** : delta positif
+  et significatif a chaque run (+0.016 a +0.022, p < 1e-16), 5/5 graines positives. Sur
+  500 cas apparies : +0.0181 de similarite, 302 gains / 192 pertes / 6 egalites.
+- **La piste 4 (ponderee par le modele) tient aussi** : +0.0177, 5/5 graines positives,
+  297 / 197 / 6. Elle fait **un peu moins bien que l'amorce extractive sur chacune des
+  5 graines** (-0.0001 a -0.0009). Le modele v6 ne trie donc pas utilement les mots de
+  la question mieux que l'ordre brut : son classement ne change presque rien.
+- **Ecart avec la section 8** : sur les 40 premiers cas du pool (graine 0, section 8),
+  l'amorce extractive donnait +0.010 avec 13 gains / 27 pertes. Sur des tirages de 100
+  cas, le profil est 58-62 gains / 33-43 pertes, avec une moyenne plus haute (+0.016 a
+  +0.022). Le resultat de la section 8 etait donc fragile par echantillon (40 cas trie
+  par ordre du pool), mais le signe du gain se confirme avec 100 cas et 5 graines.
+- **Limites qui restent** : aucun resultat exact (0/500) ; environ 40 % des cas perdent
+  un peu de similarite ; similarite moyenne apres raffinage 0.130 seulement ; le gain
+  vient de l'ajout de mots de la question, pas d'une reprise pilotee par le modele.
+  Les 5 graines reposent sur 3 poids v6 seulement.
+- Tests : `tests/test_axone_boucle.py` 11/11 OK ; `check_axone_boucle.py` (branche
+  verif) verdict `reussi` (10/10). Portes a zero et rollback inchanges (code non modifie
+  sur ces points ; `apply_feedback`, `VersionStore`, `couches.py` non touches).
+
+### 9.4 Verdict
+
+**Oui, l'amorce question extractive tient sur les 5 graines de mesure** : delta positif
+et significatif dans les 5 runs, +0.0181 sur 500 cas apparies, 5/5 graines positives.
+**Oui aussi pour la nouvelle piste 4 (ponderee par le modele)**, qui est significative
+dans les 5 runs (+0.0177) mais ne bat pas l'amorce extractive (inferieure sur les 5
+graines). **Non** pour une vraie reprise pilotee par le modele : 0 reponse exacte sur
+500 cas, et la ponderation apprise par le modele n'apporte rien de plus que l'ordre
+brut des mots de la question. Recommandation : garder `refine_question_seed` (simple,
+sans `expected`) ; ne pas retenir la piste 4 (plus couteuse, pas meilleure).
