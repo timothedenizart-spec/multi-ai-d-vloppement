@@ -1,0 +1,68 @@
+{
+  "arm": "sdm",
+  "seed": 1,
+  "hidden": 384,
+  "sdm_config": {
+    "n_heads": 4,
+    "d_head": 12,
+    "n_keys": 16,
+    "n_slots": 256,
+    "top_k": 2,
+    "state_values": 12288,
+    "state_bytes_fp32": 49152
+  },
+  "protocol": {
+    "base": "base_s1.pt (2800 pas)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 500,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "control": "proto_attn_base384_s1.json (mêmes 500 pas, même init MLP) et arm_base384_s*.json (400 pas) à titre indicatif",
+    "criterion": "banc propre externe (232 phrases, 10 818 jetons)",
+    "note": "mêmes socles, mêmes lots 2801..3300, mêmes pas, même lr ; ajout d'une SDM jouet (4 têtes, 256 cases/tête, k=2, delta gatee) après memory"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "sdm": 8168,
+    "total": 651146
+  },
+  "first_step_loss": 3.654353141784668,
+  "train_seconds": 250.223219871521,
+  "val_sub256_bpc": 1.925511340912229,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.8965539717373274,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0575786084380447,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "gates": {
+    "mlp_gate_abs_mean": 0.18763220310211182,
+    "sdm_gate_abs_mean": 0.09277927130460739
+  },
+  "last_step": {
+    "tag": "proto_sdm_s1",
+    "step": 500,
+    "batch": 3300,
+    "lm_loss": 3.5714259147644043,
+    "grad_norm": 0.07804755866527557,
+    "elapsed_s": 250.223219871521,
+    "rss_gib": 0.5476570129394531
+  },
+  "eval_seconds": 10.522948741912842,
+  "totals": {
+    "seconds": 265.0201222896576,
+    "peak_rss_gib": 0.5937347412109375
+  }
+}

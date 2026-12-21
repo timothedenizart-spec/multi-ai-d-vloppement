@@ -1,0 +1,81 @@
+{
+  "setup": "B=1, L=128, d_model=48, 1 thread, forward seul, hooks sur les Linear + termes manuels",
+  "reference": {
+    "socle_d48_macs_per_token": 597955.5,
+    "v7_socle_plus_mlp384_macs_per_token": 634819.5,
+    "mlp384_dense_macs_per_token": 36864.0,
+    "delta_pass_estime_macs_per_token": 10944
+  },
+  "modules": {
+    "dense_mlp384": {
+      "params": 37440,
+      "linear_macs_per_token": 36864.0,
+      "linear_detail": {
+        "inp": 18432.0,
+        "out": 18432.0
+      },
+      "macs_per_token": 36864.0
+    },
+    "attn_bridge": {
+      "params": 9312,
+      "linear_macs_per_token": 9216.0,
+      "linear_detail": {
+        "out": 2304.0,
+        "qkv": 6912.0
+      },
+      "non_linear_macs_per_token": {
+        "scores_QK": 6144,
+        "sortie_AV": 6144,
+        "porte": 48
+      },
+      "macs_per_token": 21552.0
+    },
+    "moe_bridge": {
+      "params": 93700,
+      "linear_macs_per_token": 37056.0,
+      "linear_detail": {
+        "experts_inp.0": 2664.0,
+        "experts_inp.1": 2664.0,
+        "experts_inp.2": 2088.0,
+        "experts_inp.3": 1800.0,
+        "experts_out.0": 2664.0,
+        "experts_out.1": 2664.0,
+        "experts_out.2": 2088.0,
+        "experts_out.3": 1800.0,
+        "router": 192.0,
+        "shared_inp": 9216.0,
+        "shared_out": 9216.0
+      },
+      "non_linear_macs_per_token": {
+        "porte": 48
+      },
+      "macs_per_token": 37104.0
+    },
+    "sdm_bridge": {
+      "params": 8168,
+      "linear_macs_per_token": 7296.0,
+      "linear_detail": {
+        "alpha": 192.0,
+        "beta": 192.0,
+        "out": 2304.0,
+        "q_proj": 2304.0,
+        "v_proj": 2304.0
+      },
+      "non_linear_macs_per_token": {
+        "scores_produit": 768,
+        "lecture": 96,
+        "ecriture_delta": 192
+      },
+      "macs_per_token": 8352.0,
+      "state_values_per_sequence": 12288,
+      "state_bytes_fp32": 49152
+    }
+  },
+  "ratios_vs_v7": {
+    "attn": 1.0339,
+    "moe": 1.0004,
+    "sdm": 1.0132,
+    "loopmem_2e_passe_delta": 1.0172
+  },
+  "notes": "MACs = multiplications-addition par jeton en forward, hors biais/norm/softmax/top-k ; l'état SDM (12 288 valeurs) est un état récurrent par séquence, pas des paramètres ; le backward n'est pas compté (≈ 2x le forward)."
+}

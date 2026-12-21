@@ -250,8 +250,11 @@ def run_one(variant: str, seed: int, steps: int, lr: float, hidden: int, sprint_
             "weight_decay": 0.01, "clip": 1.0, "batch_size": 8, "seq_len": 128,
             "threads": 1, "control": "sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s*.json",
             "criterion": "banc propre externe (232 phrases, 10 818 jetons)",
-            "note": "mêmes socles, mêmes lots 2801..3200, mêmes pas, même lr ; "
-                    "seul ajout : CausalAttnBridge 2 têtes RoPE après le DenseBridgeMLP",
+            "note": "mêmes socles, mêmes lots 2801.., mêmes pas, même lr ; " + {
+                "attn": "seul ajout : CausalAttnBridge 2 têtes RoPE après le DenseBridgeMLP",
+                "loopmem": "seul ajout : 2e passe du DeltaNet gelé, porte vectorielle 48",
+                "base384": "contrôle : DenseBridgeMLP 384 seul (aucun ajout)",
+            }[variant],
         },
         "params": model.param_counts(),
         "first_step_loss": first_loss,

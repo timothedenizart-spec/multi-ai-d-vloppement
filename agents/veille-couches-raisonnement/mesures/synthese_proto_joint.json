@@ -1,0 +1,86 @@
+{
+  "comparison": "entraînement conjoint : attn − base384 (socle dégelé, 350 pas, lr socle 1e-3, lr pont 3e-3)",
+  "protocol": "base_s{seed}.pt dégelé, 350 pas, lots 2801..3150, batch 8, seq 128, AdamW wd 0.01, clip 1.0, 1 thread",
+  "seeds": [
+    0,
+    1
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "ctrl": {
+        "clean_large": 1.8679641089140684,
+        "clean_ext": 2.0218744397867536,
+        "val_sub256": 1.8938227345393028
+      },
+      "arm": {
+        "clean_large": 1.8687731081002652,
+        "clean_ext": 2.020473180554045,
+        "val_sub256": 1.8934148317223995
+      },
+      "delta": {
+        "clean_large": 0.0008089991861968127,
+        "clean_ext": -0.0014012592327086182,
+        "val_sub256": -0.0004079028169032828
+      },
+      "params_total_arm": 652290,
+      "params_total_ctrl": 642978
+    },
+    {
+      "seed": 1,
+      "ctrl": {
+        "clean_large": 1.8713191716792166,
+        "clean_ext": 2.0331994284811112,
+        "val_sub256": 1.89798074603605
+      },
+      "arm": {
+        "clean_large": 1.872537558007354,
+        "clean_ext": 2.0335596425877545,
+        "val_sub256": 1.8972172902170705
+      },
+      "delta": {
+        "clean_large": 0.0012183863281374219,
+        "clean_ext": 0.0003602141066432196,
+        "val_sub256": -0.0007634558189795193
+      },
+      "params_total_arm": 652290,
+      "params_total_ctrl": 642978
+    }
+  ],
+  "aggregate": {
+    "clean_large": {
+      "n": 2,
+      "delta_mean": 0.0010136927571671173,
+      "sd": 0.0002894804241967844,
+      "se": 0.00020469357097030458,
+      "wins": 0,
+      "t": 4.952245213965105,
+      "p": 0.12684604678440606,
+      "ctrl_mean": 1.8696416402966425,
+      "arm_mean": 1.8706553330538096
+    },
+    "clean_ext": {
+      "n": 2,
+      "delta_mean": -0.0005205225630326993,
+      "sd": 0.0012455497431349972,
+      "se": 0.0008807366696759189,
+      "wins": 1,
+      "t": -0.5910081650446481,
+      "p": 0.6601840655274185,
+      "ctrl_mean": 2.0275369341339324,
+      "arm_mean": 2.0270164115708997
+    },
+    "val_sub256": {
+      "n": 2,
+      "delta_mean": -0.000585679317941401,
+      "sd": 0.0002514139388393415,
+      "se": 0.00017777650103811826,
+      "wins": 2,
+      "t": -3.294469823184458,
+      "p": 0.18761209624936262,
+      "ctrl_mean": 1.8959017402876763,
+      "arm_mean": 1.895316060969735
+    }
+  },
+  "caveat": "n=2 ou 3 graines, banc propre large de 116 phrases ; signal préliminaire, pas une preuve."
+}

@@ -46,11 +46,21 @@ def main() -> int:
     sprint_root = resolve_sprint_root()
     ctrl_dir = sprint_root / "mesures"
     arm_dir = AGENT_DIR / "mesures"
-    seeds = [s for s in (0, 1, 2) if (arm_dir / f"proto_attn_{variant}_s{s}.json").exists()]
+    def arm_file(s: int) -> Path | None:
+        # noms historiques puis noms renommés avec le nombre de pas (MàJ 2)
+        for name in (f"proto_attn_{variant}_s{s}.json",
+                     f"proto_attn400_{variant}_s{s}.json",
+                     f"proto_base384_500_s{s}.json"):
+            p = arm_dir / name
+            if p.exists():
+                return p
+        return None
+
+    seeds = [s for s in (0, 1, 2) if arm_file(s) is not None]
     rows = []
     for s in seeds:
         c = json.loads((ctrl_dir / f"arm_base384_s{s}.json").read_text(encoding="utf-8"))
-        a = json.loads((arm_dir / f"proto_attn_{variant}_s{s}.json").read_text(encoding="utf-8"))
+        a = json.loads(arm_file(s).read_text(encoding="utf-8"))
         rows.append({
             "seed": s,
             "ctrl": {"clean_large": c["eval"]["clean_large"]["bpc"],

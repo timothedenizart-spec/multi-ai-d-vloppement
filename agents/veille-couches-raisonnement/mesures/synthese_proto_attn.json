@@ -1,5 +1,5 @@
 {
-  "comparison": "proto_attn (DenseBridgeMLP 384 + CausalAttnBridge 2 têtes RoPE, 9 312 p) − base384 (DenseBridgeMLP 384 seul)",
+  "comparison": "proto_attn_attn − base384 (DenseBridgeMLP 384 seul)",
   "protocol": "socle gelé base_s{seed}.pt, 400 pas, lots 2801..3200, batch 8, seq 128, lr 3e-3, AdamW wd 0.01, clip 1.0, 1 thread, bancs propres",
   "seeds": [
     0,

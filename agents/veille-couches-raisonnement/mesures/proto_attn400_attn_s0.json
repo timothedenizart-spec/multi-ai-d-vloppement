@@ -1,0 +1,27 @@
+{
+  "arm": "attn",
+  "seed": 0,
+  "variant": "attn",
+  "hidden": 384,
+  "reconstructed_from": "synthese_proto_attn.json (le JSON brut 400 pas a été écrasé par le run 700 pas)",
+  "protocol": {
+    "steps": 400,
+    "note": "socle gelé base_s{seed}.pt, 400 pas, lots 2801..3200, batch 8, seq 128, lr 3e-3, AdamW wd 0.01, clip 1.0, 1 thread, bancs propres"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "attn": 9312,
+    "total": 652290
+  },
+  "train_seconds": 134.06910347938538,
+  "val_sub256_bpc": 1.9262088989463448,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.896434192574247
+    },
+    "clean_ext": {
+      "bpc": 2.053969773652708
+    }
+  }
+}

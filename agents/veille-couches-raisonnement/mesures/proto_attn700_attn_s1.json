@@ -1,0 +1,53 @@
+{
+  "arm": "attn",
+  "seed": 1,
+  "variant": "attn",
+  "hidden": 384,
+  "protocol": {
+    "base": "base_s1.pt (2800 pas)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 700,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "control": "sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s*.json",
+    "criterion": "banc propre externe (232 phrases, 10 818 jetons)",
+    "note": "mêmes socles, mêmes lots 2801.., mêmes pas, même lr ; seul ajout : CausalAttnBridge 2 têtes RoPE après le DenseBridgeMLP"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "attn": 9312,
+    "loop_gate": 0,
+    "total": 652290
+  },
+  "first_step_loss": 3.6548373699188232,
+  "train_seconds": 212.54049587249756,
+  "val_sub256_bpc": 1.922715059005225,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.8964409494214305,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.053196229953095,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "gates": {
+    "variant": "attn",
+    "mlp_gate_abs_mean": 0.20329928398132324,
+    "attn_gate_abs_mean": 0.045108526945114136
+  },
+  "eval_seconds": 9.422478437423706,
+  "totals": {
+    "seconds": 225.65627670288086,
+    "peak_rss_gib": 0.5938262939453125
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "arm": "joint_attn",
+  "variant": "attn",
+  "seed": 1,
+  "hidden": 384,
+  "protocol": {
+    "base": "base_s1.pt (2800 pas), dégelé",
+    "phase": "joint (socle + pont)",
+    "start_batch": 2800,
+    "steps": 350,
+    "lr_socle": 0.001,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "control": "proto_joint_base384_s1.json (mêmes pas, même lr socle et pont)",
+    "criterion": "banc propre externe (232 phrases, 10 818 jetons)",
+    "note": "contrôle et bras partagent socle dégelé + pont dense 384 ; seul ajout du bras attn : CausalAttnBridge 2 têtes RoPE (9 312 p) ; nouveau départ depuis base_s{seed}.pt"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "attn": 9312,
+    "loop_gate": 0,
+    "total": 652290
+  },
+  "first_step_loss": 3.6548373699188232,
+  "train_seconds": 224.09368801116943,
+  "val_sub256_bpc": 1.8972172902170705,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.872537558007354,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0335596425877545,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "gates": {
+    "variant": "attn",
+    "mlp_gate_abs_mean": 0.010900725610554218,
+    "attn_gate_abs_mean": 0.04063711687922478
+  },
+  "last_step": {
+    "tag": "proto_joint_attn_s1",
+    "step": 350,
+    "batch": 3150,
+    "lm_loss": 3.6935524940490723,
+    "grad_norm": 0.492258220911026,
+    "elapsed_s": 224.09368801116943,
+    "rss_gib": 0.51702880859375
+  },
+  "eval_seconds": 9.495121002197266,
+  "totals": {
+    "seconds": 238.20484280586243,
+    "peak_rss_gib": 0.6109466552734375
+  }
+}
