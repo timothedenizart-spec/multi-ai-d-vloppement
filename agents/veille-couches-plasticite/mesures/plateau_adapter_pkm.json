@@ -1,0 +1,324 @@
+{
+  "experiment": "adapter_replacement",
+  "arm": "pkm",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bench": {
+    "tasks": 6,
+    "d_in": 16,
+    "hidden": 64,
+    "dense_hidden": 512,
+    "dense_note": "width reduced to 512 (8x) instead of PULSE 4842 (101x) for <=5 min budget"
+  },
+  "moe": {
+    "n_experts": 12,
+    "width": 32,
+    "top_k": 2,
+    "shared_width": 64,
+    "aux_coef": 0.01
+  },
+  "pkm": {
+    "m": 32,
+    "slots": 1024,
+    "d_key": 16,
+    "top_k": 8,
+    "normalize": false
+  },
+  "summary": {
+    "task_acc_full": 0.6680989583333333,
+    "task_acc_full_sd": 0.04934921600086645,
+    "pair01_full": 0.69765625,
+    "task_acc_marked": 0.45481770833333335,
+    "router_global": 0.39427083333333335,
+    "router_pair01": 0.435546875,
+    "purity": 0.42864583333333334,
+    "adapter_params": 72800,
+    "adapter_macs_per_token": 7680,
+    "used_top1_slots": 17.4,
+    "n_slots": 1024,
+    "max_slot_load": 0.25078125298023224,
+    "load_norm_entropy": 0.3200518757104874
+  },
+  "results": {
+    "0": {
+      "task_acc_full": 0.595703125,
+      "pair01_full": 0.60546875,
+      "per_task_full": {
+        "T1": 0.69140625,
+        "T2": 0.51953125,
+        "T3": 0.33984375,
+        "T4": 0.6640625,
+        "T5": 0.46484375,
+        "T6": 0.89453125
+      },
+      "task_acc_marked": 0.5078125,
+      "per_task_marked": {
+        "T1": 0.73828125,
+        "T2": 0.703125,
+        "T3": 0.26171875,
+        "T4": 0.59375,
+        "T5": 0.53515625,
+        "T6": 0.21484375
+      },
+      "router": {
+        "global_acc": 0.3333333333333333,
+        "pair01_acc": 0.3671875,
+        "per_task": {
+          "T1": 0.64453125,
+          "T2": 0.08984375,
+          "T3": 0.12890625,
+          "T4": 0.203125,
+          "T5": 0.53515625,
+          "T6": 0.3984375
+        }
+      },
+      "purity": 0.4264322916666667,
+      "routing": {
+        "applicable": true,
+        "n_slots": 1024,
+        "top_k": 8,
+        "used_top1_slots": 17,
+        "used_top1_share": 0.0166015625,
+        "used_slots_any_topk": 95,
+        "used_slots_any_topk_share": 0.0927734375,
+        "max_slot_load": 0.265625,
+        "load_norm_entropy": 0.3144564628601074,
+        "per_task_distinct_top1_slots": [
+          11,
+          10,
+          6,
+          15,
+          4,
+          9
+        ]
+      },
+      "adapter_params": 72800,
+      "adapter_macs_per_token": 7680
+    },
+    "1": {
+      "task_acc_full": 0.6783854166666666,
+      "pair01_full": 0.80078125,
+      "per_task_full": {
+        "T1": 0.83203125,
+        "T2": 0.76953125,
+        "T3": 0.39453125,
+        "T4": 0.5546875,
+        "T5": 0.7734375,
+        "T6": 0.74609375
+      },
+      "task_acc_marked": 0.4485677083333333,
+      "per_task_marked": {
+        "T1": 0.578125,
+        "T2": 0.70703125,
+        "T3": 0.3125,
+        "T4": 0.4375,
+        "T5": 0.27734375,
+        "T6": 0.37890625
+      },
+      "router": {
+        "global_acc": 0.4986979166666667,
+        "pair01_acc": 0.453125,
+        "per_task": {
+          "T1": 0.69921875,
+          "T2": 0.20703125,
+          "T3": 0.7890625,
+          "T4": 0.3515625,
+          "T5": 0.8203125,
+          "T6": 0.125
+        }
+      },
+      "purity": 0.5403645833333334,
+      "routing": {
+        "applicable": true,
+        "n_slots": 1024,
+        "top_k": 8,
+        "used_top1_slots": 7,
+        "used_top1_share": 0.0068359375,
+        "used_slots_any_topk": 56,
+        "used_slots_any_topk_share": 0.0546875,
+        "max_slot_load": 0.4388020932674408,
+        "load_norm_entropy": 0.22682763636112213,
+        "per_task_distinct_top1_slots": [
+          7,
+          7,
+          5,
+          7,
+          3,
+          5
+        ]
+      },
+      "adapter_params": 72800,
+      "adapter_macs_per_token": 7680
+    },
+    "2": {
+      "task_acc_full": 0.6907552083333334,
+      "pair01_full": 0.763671875,
+      "per_task_full": {
+        "T1": 0.76171875,
+        "T2": 0.765625,
+        "T3": 0.22265625,
+        "T4": 0.671875,
+        "T5": 0.77734375,
+        "T6": 0.9453125
+      },
+      "task_acc_marked": 0.3932291666666667,
+      "per_task_marked": {
+        "T1": 0.609375,
+        "T2": 0.578125,
+        "T3": 0.30859375,
+        "T4": 0.32421875,
+        "T5": 0.265625,
+        "T6": 0.2734375
+      },
+      "router": {
+        "global_acc": 0.3912760416666667,
+        "pair01_acc": 0.466796875,
+        "per_task": {
+          "T1": 0.7890625,
+          "T2": 0.14453125,
+          "T3": 0.29296875,
+          "T4": 0.01953125,
+          "T5": 0.52734375,
+          "T6": 0.57421875
+        }
+      },
+      "purity": 0.36328125,
+      "routing": {
+        "applicable": true,
+        "n_slots": 1024,
+        "top_k": 8,
+        "used_top1_slots": 20,
+        "used_top1_share": 0.01953125,
+        "used_slots_any_topk": 99,
+        "used_slots_any_topk_share": 0.0966796875,
+        "max_slot_load": 0.1881510466337204,
+        "load_norm_entropy": 0.3535845875740051,
+        "per_task_distinct_top1_slots": [
+          13,
+          14,
+          9,
+          18,
+          4,
+          11
+        ]
+      },
+      "adapter_params": 72800,
+      "adapter_macs_per_token": 7680
+    },
+    "3": {
+      "task_acc_full": 0.7272135416666666,
+      "pair01_full": 0.62890625,
+      "per_task_full": {
+        "T1": 0.69140625,
+        "T2": 0.56640625,
+        "T3": 0.4140625,
+        "T4": 0.69140625,
+        "T5": 1.0,
+        "T6": 1.0
+      },
+      "task_acc_marked": 0.4485677083333333,
+      "per_task_marked": {
+        "T1": 0.7265625,
+        "T2": 0.69921875,
+        "T3": 0.21875,
+        "T4": 0.2734375,
+        "T5": 0.46484375,
+        "T6": 0.30859375
+      },
+      "router": {
+        "global_acc": 0.3138020833333333,
+        "pair01_acc": 0.44140625,
+        "per_task": {
+          "T1": 0.67578125,
+          "T2": 0.20703125,
+          "T3": 0.09765625,
+          "T4": 0.296875,
+          "T5": 0.28515625,
+          "T6": 0.3203125
+        }
+      },
+      "purity": 0.3404947916666667,
+      "routing": {
+        "applicable": true,
+        "n_slots": 1024,
+        "top_k": 8,
+        "used_top1_slots": 14,
+        "used_top1_share": 0.013671875,
+        "used_slots_any_topk": 88,
+        "used_slots_any_topk_share": 0.0859375,
+        "max_slot_load": 0.1927083283662796,
+        "load_norm_entropy": 0.31693437695503235,
+        "per_task_distinct_top1_slots": [
+          8,
+          7,
+          8,
+          11,
+          4,
+          12
+        ]
+      },
+      "adapter_params": 72800,
+      "adapter_macs_per_token": 7680
+    },
+    "4": {
+      "task_acc_full": 0.6484375,
+      "pair01_full": 0.689453125,
+      "per_task_full": {
+        "T1": 0.5859375,
+        "T2": 0.79296875,
+        "T3": 0.28125,
+        "T4": 0.65234375,
+        "T5": 0.76953125,
+        "T6": 0.80859375
+      },
+      "task_acc_marked": 0.4759114583333333,
+      "per_task_marked": {
+        "T1": 0.6796875,
+        "T2": 0.7265625,
+        "T3": 0.265625,
+        "T4": 0.44140625,
+        "T5": 0.4921875,
+        "T6": 0.25
+      },
+      "router": {
+        "global_acc": 0.4342447916666667,
+        "pair01_acc": 0.44921875,
+        "per_task": {
+          "T1": 0.63671875,
+          "T2": 0.26171875,
+          "T3": 0.65234375,
+          "T4": 0.2265625,
+          "T5": 0.46484375,
+          "T6": 0.36328125
+        }
+      },
+      "purity": 0.47265625,
+      "routing": {
+        "applicable": true,
+        "n_slots": 1024,
+        "top_k": 8,
+        "used_top1_slots": 29,
+        "used_top1_share": 0.0283203125,
+        "used_slots_any_topk": 106,
+        "used_slots_any_topk_share": 0.103515625,
+        "max_slot_load": 0.1686197966337204,
+        "load_norm_entropy": 0.3884563148021698,
+        "per_task_distinct_top1_slots": [
+          15,
+          16,
+          9,
+          23,
+          4,
+          11
+        ]
+      },
+      "adapter_params": 72800,
+      "adapter_macs_per_token": 7680
+    }
+  }
+}

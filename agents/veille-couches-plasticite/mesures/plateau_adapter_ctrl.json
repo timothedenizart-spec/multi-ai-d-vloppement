@@ -1,0 +1,239 @@
+{
+  "experiment": "adapter_replacement",
+  "arm": "ctrl",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "bench": {
+    "tasks": 6,
+    "d_in": 16,
+    "hidden": 64,
+    "dense_hidden": 512,
+    "dense_note": "width reduced to 512 (8x) instead of PULSE 4842 (101x) for <=5 min budget"
+  },
+  "moe": {
+    "n_experts": 12,
+    "width": 32,
+    "top_k": 2,
+    "shared_width": 64,
+    "aux_coef": 0.01
+  },
+  "pkm": {
+    "m": 32,
+    "slots": 1024,
+    "d_key": 16,
+    "top_k": 8
+  },
+  "summary": {
+    "task_acc_full": 0.8341145833333333,
+    "task_acc_full_sd": 0.04442709478189575,
+    "pair01_full": 0.983984375,
+    "task_acc_marked": 0.7677083333333333,
+    "router_global": 0.3608072916666667,
+    "router_pair01": 0.44375,
+    "purity": 0.430078125,
+    "adapter_params": 0,
+    "adapter_macs_per_token": 0
+  },
+  "results": {
+    "0": {
+      "task_acc_full": 0.8072916666666666,
+      "pair01_full": 0.982421875,
+      "per_task_full": {
+        "T1": 0.9765625,
+        "T2": 0.98828125,
+        "T3": 0.2734375,
+        "T4": 0.9296875,
+        "T5": 1.0,
+        "T6": 0.67578125
+      },
+      "task_acc_marked": 0.7428385416666666,
+      "per_task_marked": {
+        "T1": 0.83203125,
+        "T2": 0.98046875,
+        "T3": 0.23828125,
+        "T4": 0.7734375,
+        "T5": 1.0,
+        "T6": 0.6328125
+      },
+      "router": {
+        "global_acc": 0.3326822916666667,
+        "pair01_acc": 0.37890625,
+        "per_task": {
+          "T1": 0.484375,
+          "T2": 0.2734375,
+          "T3": 0.0,
+          "T4": 0.484375,
+          "T5": 0.75390625,
+          "T6": 0.0
+        }
+      },
+      "purity": 0.388671875,
+      "routing": {
+        "applicable": false
+      },
+      "adapter_params": 0,
+      "adapter_macs_per_token": 0
+    },
+    "1": {
+      "task_acc_full": 0.8046875,
+      "pair01_full": 0.986328125,
+      "per_task_full": {
+        "T1": 0.984375,
+        "T2": 0.98828125,
+        "T3": 0.453125,
+        "T4": 0.87890625,
+        "T5": 1.0,
+        "T6": 0.5234375
+      },
+      "task_acc_marked": 0.7265625,
+      "per_task_marked": {
+        "T1": 0.77734375,
+        "T2": 0.94921875,
+        "T3": 0.44140625,
+        "T4": 0.7890625,
+        "T5": 1.0,
+        "T6": 0.40234375
+      },
+      "router": {
+        "global_acc": 0.3697916666666667,
+        "pair01_acc": 0.48828125,
+        "per_task": {
+          "T1": 0.1875,
+          "T2": 0.7890625,
+          "T3": 0.0,
+          "T4": 0.421875,
+          "T5": 0.8203125,
+          "T6": 0.0
+        }
+      },
+      "purity": 0.41796875,
+      "routing": {
+        "applicable": false
+      },
+      "adapter_params": 0,
+      "adapter_macs_per_token": 0
+    },
+    "2": {
+      "task_acc_full": 0.90625,
+      "pair01_full": 0.990234375,
+      "per_task_full": {
+        "T1": 0.9921875,
+        "T2": 0.98828125,
+        "T3": 0.765625,
+        "T4": 0.9609375,
+        "T5": 1.0,
+        "T6": 0.73046875
+      },
+      "task_acc_marked": 0.7890625,
+      "per_task_marked": {
+        "T1": 0.90625,
+        "T2": 0.98828125,
+        "T3": 0.44921875,
+        "T4": 0.8125,
+        "T5": 1.0,
+        "T6": 0.578125
+      },
+      "router": {
+        "global_acc": 0.41015625,
+        "pair01_acc": 0.482421875,
+        "per_task": {
+          "T1": 0.3828125,
+          "T2": 0.58203125,
+          "T3": 0.0546875,
+          "T4": 0.6640625,
+          "T5": 0.77734375,
+          "T6": 0.0
+        }
+      },
+      "purity": 0.46484375,
+      "routing": {
+        "applicable": false
+      },
+      "adapter_params": 0,
+      "adapter_macs_per_token": 0
+    },
+    "3": {
+      "task_acc_full": 0.8483072916666666,
+      "pair01_full": 0.982421875,
+      "per_task_full": {
+        "T1": 0.98046875,
+        "T2": 0.984375,
+        "T3": 0.40234375,
+        "T4": 0.93359375,
+        "T5": 1.0,
+        "T6": 0.7890625
+      },
+      "task_acc_marked": 0.8235677083333334,
+      "per_task_marked": {
+        "T1": 0.96875,
+        "T2": 0.9765625,
+        "T3": 0.37890625,
+        "T4": 0.9296875,
+        "T5": 1.0,
+        "T6": 0.6875
+      },
+      "router": {
+        "global_acc": 0.3430989583333333,
+        "pair01_acc": 0.404296875,
+        "per_task": {
+          "T1": 0.640625,
+          "T2": 0.16796875,
+          "T3": 0.0,
+          "T4": 0.48046875,
+          "T5": 0.76953125,
+          "T6": 0.0
+        }
+      },
+      "purity": 0.466796875,
+      "routing": {
+        "applicable": false
+      },
+      "adapter_params": 0,
+      "adapter_macs_per_token": 0
+    },
+    "4": {
+      "task_acc_full": 0.8040364583333334,
+      "pair01_full": 0.978515625,
+      "per_task_full": {
+        "T1": 0.97265625,
+        "T2": 0.984375,
+        "T3": 0.29296875,
+        "T4": 0.9296875,
+        "T5": 1.0,
+        "T6": 0.64453125
+      },
+      "task_acc_marked": 0.7565104166666666,
+      "per_task_marked": {
+        "T1": 0.828125,
+        "T2": 0.90234375,
+        "T3": 0.3359375,
+        "T4": 0.87890625,
+        "T5": 1.0,
+        "T6": 0.59375
+      },
+      "router": {
+        "global_acc": 0.3483072916666667,
+        "pair01_acc": 0.46484375,
+        "per_task": {
+          "T1": 0.47265625,
+          "T2": 0.45703125,
+          "T3": 0.0,
+          "T4": 0.390625,
+          "T5": 0.76953125,
+          "T6": 0.0
+        }
+      },
+      "purity": 0.412109375,
+      "routing": {
+        "applicable": false
+      },
+      "adapter_params": 0,
+      "adapter_macs_per_token": 0
+    }
+  }
+}

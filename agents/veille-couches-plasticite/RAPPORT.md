@@ -1,27 +1,59 @@
 # Veille — couches expérimentales pour P.U.L.S.E. et la couche de reconnaissance
 
-Date : 21/12/2026 (15 h 40 UTC). Auteur : Buffy (chercheur Freebuff).
-Branche : `freebuff/veille-couches-plasticite` (worktree `veille-couches-plasticite/`, basé sur `origin/main` `de5fe94`).
-Aucun poids, aucun corpus, aucun `__pycache__` dans cette branche. Calculs : 1 thread CPU, PC partagé
-avec la tranche d'entraînement lourde (donc les temps sont des ordres de grandeur, les comparaisons
-sont appariées).
+Date : 21/12/2026 (15 h 40 UTC, phase 1 ; 16 h 25 UTC, phase 2). Auteur : Buffy (chercheur Freebuff).
+Branche : `freebuff/veille-couches-plasticite` (worktree `veille-couches-plasticite/`, basé sur
+`origin/main` `de5fe94` puis commit `6f16e59`).
+Aucun poids, aucun corpus, aucun `__pycache__` dans cette branche. Calculs : 1 thread CPU, un
+processus, PC partagé avec la tranche d'entraînement lourde. Phase 1 : temps indicatifs mesurés
+(comparaisons appariées). **Phase 2 : aucune mesure de temps machine** (les runs sont restés dans
+la limite de 5 min par bras, sans chronométrer).
 
 ---
 
-## 0. En bref — classement gain / coût estimé
+## 0. En bref — classement mis à jour après la phase 2
 
-| Rg | Proposition | Preuve | Coût ajouté par pas | Gain observé / attendu |
+| Rg | Proposition | Preuve | Coût ajouté par pas | Gain observé / verdict |
 |---|---|---|---|---|
-| **1** | **Tête de reconnaissance à poids rapides en forme fermée** (inspirée FAAST : ridge + features ReLU aléatoires gelées) | **Mesurée**, 5 graines | Features 48×192 = 9 216 mults + lecture 241×K ≈ **11,6 k MACs/jeton ≈ 2,5 % de l'adaptateur** ; poids 241×K (~10 Ko) + W_r fixe (~37 Ko) ; mise à jour en ~0,1 s au lieu de 0,44 s | Tâche (6 clés) : **0,802 vs 0,816** pour une tête Adam 300 pas (légèrement sous, jamais devant). Versions old/new : **0,997 vs 0,759** (5/5 graines). Mise à jour ~24× plus rapide (ridge pur) à ~4× (ReLU aléatoires). **Retenue.** |
-| **2** | **PKM / petit MoE épars pour remplacer l'adaptateur 48→4842→48** (77,6 % des paramètres) | **Hypothèse** (non testée ici) ; sources officielles DeepSeekMoE et Memory Layers | Actifs ≈ **2–6,5 k MACs/jeton (PKM)** ou **13 k (MoE)** au lieu de **465 k** (35–200× moins) ; paramètres ~16–32 k au lieu de 469 722 ; mémoire < 0,15 Mo. Gain de temps réel sur pas CPU **non garanti** (petites opérations, gather) | Attendu : soit un bpc égal avec un pas plus rapide, soit un bpc meilleur à budget égal. **Fort levier coût, risque de chute de capacité / routage.** À tester en priorité 2. |
-| **3** | **SAE TopK post-hoc** pour les marques / features de reconnaissance | **Mesurée**, 5 graines | Encodeur 48→192 ≈ 9 408 p, ~9,2 k MACs/jeton (~2 % adaptateur) ; entraînement hors ligne ~2,4 s (banc) ; encodeur seul en inférence | Pureté-analogue **0,794 vs 0,762** (+0,032 ; 4/5), contraste **0,599 vs 0,469** (+0,129 ; 4/5). Lecture concat ridge **0,780 vs 0,764** (4/5), mais **sous la tête Adam 0,816** ; SAE seule perd (0,685) ; paire01 inchangée (0,505 vs 0,499). **Gain modeste, cible pureté/interprétabilité.** |
-| **4** | **Calibration post-hoc à petit budget** (SRTS-BCe, 10 scalars ; temperature scaling) sur routeur et clé | **Hypothèse** ; suivi 2 du sprint : porte de confiance inutile sur les tâches, abstention massive sur versions | 10 paramètres, ~10–20 opérations/échantillon, ~0 calcul d'entraînement | Gain d'exactitude attendu **faible** (fusion apprise ≤ clé seule : 0,816 ; c'est un outil de **calibration / abstention**, pas de top-1). À considérer seulement si l'on veut une confiance fiable. |
-| **5** | **Plasticité homéostatique par neurone** : resets SNR + AdaLin | **Mesurée** pour SNR : effet **nul** sur 6 tâches ; AdaLin non testé | SNR : 1 scalaire/neurone, 0 MAC ; AdaLin : +1 param/neurone (≤ 4 842 p) | Tâche 0,766 vs 0,768 ; routeur 0,371 vs 0,361 (4/5 graines) ; paire01 0,431 vs 0,444 ; pureté 0,416 vs 0,430 ; **0 neurone mort** en fin dans les deux bras. **Pas prioritaire** ; ne se juge que sur flux longs (≥ 12 tâches) ou réseaux saturés. |
+| **1** | **Petit MoE épars en remplacement de l'adaptateur** (1 partagé + 12 experts fins, top-2) | **Mesurée** (banc synthétique, 5 graines) ; non testée sur P.U.L.S.E. | 59 404 p, **17 152 MACs/jeton** contre 66 112 p et **65 536** pour l'adaptateur dense → **÷ 3,82 MACs**, 10 % de params en moins | Exactitude pleine tête **0,8707 vs 0,8405** pour le dense (+0,030 ; 4/5 graines) et 0,8341 sans adaptateur (+0,037 ; 3/5). **Routage partiel** : 5–6 experts utilisés sur 12 (7 morts par graine), débit max 0,37, aucune spécialisation par tâche visible. **Retenu pour test sur P.U.L.S.E.** |
+| **2** | **Calibration de confiance par température** (1 paramètre par tête ; variantes 2–3 params) | **Mesurée** (10 versions, 5 graines, normal + dur) | 1 paramètre, 0 calcul par pas ; seuil d'abstention ajusté sur un jeu séparé | ECE **0,299 → 0,040** (normal, ÷ 7,5) et **0,462 → 0,026** (dur, ÷ 18) ; à seuil visant 80 % de précision, précision acceptée **0,306 → 0,809** (normal) et **0 → 0,205** (dur). Mais **abstention reste 96,2 % (normal) / 99,5 % (dur)** : le refus devient fiable, pas la reconnaissance. **SRTS 10 scalaires : moins bon → écarté.** |
+| **3** | **Tête à poids rapides en forme fermée** (ridge + features ReLU aléatoires gelées) | **Mesurée** : 6 tâches (phase 1) et **10 versions (phase 2)** | Features 48×192 + lecture 241×K ≈ **11,6 k MACs/jeton ≈ 2,5 % de l'adaptateur** ; pas d'Adam, mise à jour par résolution linéaire | 6 clés : 0,802 vs 0,816 (Adam 300 pas). **10 versions proches : 0,362 (normal) / 0,267 (dur)** contre MLP 0,447/0,303 et linéaire 0,318/0,249. Le 0,997 old/new **ne tient pas** ; reste une tête de secours rapide, pas la meilleure. |
+| **4** | **SAE TopK post-hoc** pour les marques / features de reconnaissance | **Mesurée** (phase 1, 5 graines) | Encodeur 48→192 ≈ 9 408 p, ~9,2 k MACs/jeton (~2 % adaptateur) ; encodeur seul en inférence | Pureté-analogue **0,794 vs 0,762** (+0,032 ; 4/5), contraste **0,599 vs 0,469** (+0,129 ; 4/5) ; lecture concat ridge 0,780 vs 0,764, mais **sous la tête Adam 0,816** ; SAE seule perd (0,685). **Gain modeste, cible pureté.** |
+| **5** | **Plasticité homéostatique par neurone** : resets SNR + AdaLin | **Mesurée** pour SNR : effet **nul** sur 6 tâches ; AdaLin non testé | SNR : 1 scalaire/neurone, 0 MAC ; AdaLin : +1 param/neurone (≤ 4 842 p) | Tâche 0,766 vs 0,768 ; routeur 0,371 vs 0,361 ; pureté 0,416 vs 0,430 ; **0 neurone mort** dans les deux bras. **Pas prioritaire** ; seulement sur flux longs (≥ 12 tâches). |
 
-Tout ce qui est « mesuré » ci-dessus l'a été sur le **banc synthétique du sprint de reconnaissance**
-(16 dimensions, 6 tâches, un étage caché de 64 neurones), **pas sur le vrai P.U.L.S.E.** Les coûts
-sur P.U.L.S.E. sont des calculs explicites de dimensions, pas des mesures. Le détail des chiffres,
-des protocoles et des limites suit.
+**Écartés après test en phase 2 :**
+- **PKM comme adaptateur** : 0,668 (dot-product) / 0,756 (clés cosinus) contre 0,841 pour le dense,
+  0/5 graines devant ; effondrement du routage (17 à 46 slots top-1 utilisés sur 1 024).
+- **SRTS-BCe 10 scalaires** pour le refus : ECE correcte mais précision acceptée et couverture
+  inférieures à la température simple à 1 paramètre.
+- **PKM uniquement pour la table de clés de reconnaissance** : non testé comme tel ; la table
+  produit reste un plan d'intégration, pas un résultat.
+
+**Portée des mesures** : tout a été mesuré sur le **banc synthétique du sprint de reconnaissance**
+(16 dimensions, 6 tâches, un étage caché de 64 neurones ; 10 versions proches pour la phase 2),
+**pas sur le vrai P.U.L.S.E.** Les coûts P.U.L.S.E. sont des calculs de dimensions. Pour tenir dans
+≤ 5 min et 1 thread, l'adaptateur dense de test fait 64→512→64 (66 112 p, 65 536 MACs/jeton) au lieu
+de 48→4842→48 (469 722 p, 464 832 MACs/jeton) : le rapport de largeur est 8× au lieu de 101×. Les
+paramètres totaux des bras sont proches (dense 66 112, MoE 59 404, PKM 72 800), ce qui rend la
+comparaison des MACs actifs significative.
+
+### Réponses directes aux 3 questions de la phase 2
+
+1. **Hypothèse 2 (MoE ou PKM contre l'adaptateur dense)** : le **petit MoE** gagne **+3,0 points**
+   d'exactitude (0,8707 vs 0,8405 ; 4/5 graines) avec **3,82× moins de MACs actifs par jeton** et
+   10 % de paramètres en moins ; le routage top-2 tient (aucun expert n'écrase les autres) mais
+   **7 experts sur 12 sont morts** et les tâches ne se spécialisent pas. Le **PKM échoue**
+   (0,668/0,756 vs 0,841) avec effondrement sur quelques slots. Le dense 512 lui-même n'apporte que
+   +0,0064 vs aucun adaptateur : le banc ne valide pas le choix d'une largeur dense.
+2. **Tête à poids rapides sur 10 versions** : le 0,997 old/new **ne tient pas** ; avec 10 versions
+   proches, la meilleure tête rapide (ridge + 512 ReLU aléatoires) obtient **0,362** (normal) et
+   **0,267** (dur), contre **0,447** et **0,303** pour la tête MLP à 2 étages du sprint (elle-même
+   loin d'être fiable). Elle dépasse le linéaire en normal, pas le MLP.
+3. **Calibration post-hoc** : la température simple (1 paramètre) **corrige massivement la
+   surconfiance** (ECE 0,299 → 0,040 normal ; 0,462 → 0,026 dur) et rend le seuil d'abstention
+   réellement fiable : la précision acceptée au seuil visant 80 % passe de 0,306 à 0,809 en normal
+   (et de 0 à 0,205 en dur). Mais comme les versions restent mal séparées, l'abstention reste
+   **96,2 %** (normal) et **99,5 %** (dur) : on n'accepte qu'un petit sous-ensemble (~1–4 %), avec
+   une précision conforme à la cible. La version SRTS à 10 scalaires n'améliore pas ce compromis.
 
 ---
 
@@ -58,13 +90,13 @@ des protocoles et des limites suit.
   `out`, gate scalaire zéro-init, softmax d'attention, `task_mask`).
 - Déjà échoué et non reproposé : raffineur de profondeur, tête spécialiste, mémoires neutres,
   SG-JEPA ; plus, côté sprint : marquages affinés, fusion apprise, kNN d'empreintes, porte de
-  confiance, chiffre de session avec collision.
+  confiance naïve, chiffre de session avec collision.
 
-### 1.2 Prototypes et validation du banc
+### 1.2 Phase 1 — prototypes et validation du banc
 
 Fichiers dans `code/` : `bench.py`, `recon.py`, `run_sprint.py` sont des **copies** du banc
 `sprint-reconnaissance` (commit `6dfa134`), créditées comme telles ; `proto.py` est le prototype de
-cette note. Les mesures sont dans `mesures/proto_{faast,sae,snr}.json`.
+la phase 1. Les mesures sont dans `mesures/proto_{faast,sae,snr}.json`.
 
 - 5 graines (0–4), mêmes tâches synthétiques, même réseau 64 neurones, même protocole séquentiel à
   6 tâches que le sprint (règle `align_act`, workspace, gel des colonnes).
@@ -79,16 +111,69 @@ cette note. Les mesures sont dans `mesures/proto_{faast,sae,snr}.json`.
   la part des entrées test dont la feature la plus active appartient à ce top-8. Contrôle et SAE
   sont mesurés avec exactement la même règle.
 
-### 1.3 Limites communes
+### 1.3 Phase 2 — nouveaux prototypes, protocoles et validations
 
-Banc synthétique (16-d, 6 tâches, 64 neurones, 5 graines), pas le vrai P.U.L.S.E. ; la version
-« old/new » n'utilise que **2 versions** (pas 10) et des instantanés d'activations, pas un flux en
-ligne ; la machine est partagée avec la tranche lourde. Les intégrations P.U.L.S.E. sont des plans
-de branchement argumentés, non exécutés.
+- **Adaptateur (`code/adapter_exp.py`, `--arm ctrl|dense|moe|pkm|pkm_cos`)** : réseau `AdapterNet`
+  héritant de `ReconNet`, avec un bloc résiduel `h → h + adapter(h)` inséré avant la tête de sortie
+  (même emplacement que l'adaptateur final de P.U.L.S.E. avant `head(norm(h))`). Mêmes graines
+  (0–4), mêmes 6 tâches, même initialisation de base (le générateur est consommé avant celle de
+  l'adaptateur), même ordre de données, même budget : 150 pas par tâche (`align_act`, workspace 8,
+  Adam lr 3e-3, batch 64) + 150 pas de nettoyage des têtes de sortie par tâche (adaptateur gelé
+  pendant ce nettoyage, comme les autres paramètres hors tête). Aucun gradient de l'adaptateur
+  n'est masqué par le workspace : l'adaptateur est global, comme dans P.U.L.S.E. Un processus par
+  bras, 1 thread. Mesures : `mesures/plateau_adapter_*.json`.
+  - Bras : `ctrl` (aucun adaptateur), `dense` (64→512→64, GELU, sortie zéro-init, 66 112 p),
+    `moe` (expert partagé 64→64→64 + 12 experts 64→32→64, top-2, perte d'équilibrage 0,01, sortie
+    zéro-init, 59 404 p), `pkm` (clés-produits 32×32 = 1 024 slots de valeurs 64-d, clés point,
+    top-8, projection de sortie 64→64, 72 800 p), `pkm_cos` (même chose avec clés cosinus
+    normalisées et échelle apprenable, 72 801 p).
+  - Métrique principale : `task_acc_full` = exactitude de classification sur les 6 tâches en
+    utilisant `hidden + adapter` puis la tranche de sortie de la tâche. (La métrique historique
+    `task_accuracy` du banc, restreinte aux neurones marqués + voisins, ignore l'adaptateur : elle
+    n'est **pas** comparable entre bras avec adaptateur et est seulement conservée dans les JSON.)
+  - Validation : le bras `ctrl` redonne exactement la référence du banc (`task_acc` marquée
+    0,7677, routeur 0,3608, pureté 0,4301, identiques au bras contrôle de `proto_snr`).
+  - MACs par jeton : comptés analytiquement sur les multiplications-additions de l'adaptateur
+    (biais exclus) ; vérifiés par les tests (`tests/test_plateau.py`).
+- **10 versions et calibration (`code/versions_calib_exp.py`, `code/versions_lib.py`)** :
+  `versions_lib.py` est une **copie** du suivi 2 du sprint (`ce9982f`), créditée ; le protocole est
+  identique : tâche 0 ré-entraînée séquentiellement sur 10 versions (translations 0 à 2,25),
+  instantanés des activations cachées 64-d, 128 exemples d'entraînement et 96 de test par version,
+  hasard 0,10 ; banc normal (`build_tasks`) et banc dur (`build_hard_tasks`). 5 graines (0–4).
+  - Partie têtes : entraînement sur les 128 exemples/version, 350 pas d'Adam (lr 1e-2, batch 128)
+    pour `linear_hidden` et `mlp_hidden` (64→64 ReLU→10), comme `eval_heads` du sprint ; en plus,
+    `ridge_hidden`, `ridge_rff256` et `ridge_rff512` en forme fermée (λ choisi sur 1/4 des lignes
+    d'entraînement, grille 0,01–0,1–1–10, refit sur tout ; générateur `seed+404`).
+  - Partie calibration : tête entraînée sur les **64 premiers** exemples/version, calibrée sur les
+    64 restants, testée sur les 96 de test (même découpage que `head_logits` du sprint). Méthodes :
+    `raw` (softmax brut), `temp_global` (1 température par NLL sur calibration), `temp_norm` et
+    `temp_margin` (3 températures par tercile de norme L2 du caché ou de marge top-1−top-2),
+    `platt_global` (2 scalaires), `risk_platt10` (10 scalaires inspirés de SRTS, pas le code
+    officiel : modèle de risque logistique à 3 signaux [norme, marge, entropie] → 3 classes de
+    risque → Platt par classe). Seuil d'abstention choisi sur la calibration pour viser une
+    précision acceptée de 0,50/0,80/0,95 (même règle que `gated_by_precision`).
+  - Validation : nos graines 0–2 redonnent exactement les moyennes du suivi 2 — normal : linéaire
+    (0,340+0,275+0,374)/3 = 0,330, MLP (0,474+0,433+0,483)/3 = 0,464 ; dur : linéaire 0,264, MLP
+    0,332. La porte `raw` redonne `gated_by_precision` au bit près (`raw_gate_matches_sprint=True`
+    sur les 10 couples graine × banc). Mesures : `mesures/plateau_versions_{normal,hard}.json`.
+- **Agrégation** : `code/aggregate_plateau.py` → `mesures/synthese_plateau.json`.
+- **Tests** : `python -B -m pytest tests -q -p no:cacheprovider` → **7 passed** (formes, init
+  zéro, gradients, routage MoE, factorisation PKM et bijection des clés, boucle d'entraînement
+  gelée, tête ridge/RFF, métriques ECE/AUROC/température/porte).
+- Aucune mesure de temps machine n'est enregistrée dans les JSON de phase 2.
+
+### 1.4 Limites communes
+
+Banc synthétique (16-d, 6 tâches, 64 neurones, 5 graines), pas le vrai P.U.L.S.E. ; l'adaptateur de
+test est réduit à 512 unités cachées (au lieu de 4 842) pour tenir dans ≤ 5 min ; la version
+« old/new » de la phase 1 n'utilisait que 2 versions, la phase 2 teste 10 versions mais toujours
+des instantanés d'activations, pas un flux en ligne ; les tailles acceptées par les portes de
+calibration sont petites (≤ 4 % des 960 exemples de test) ; les intégrations P.U.L.S.E. sont des
+plans de branchement argumentés, non exécutés.
 
 ---
 
-## 2. Proposition 1 — Tête de reconnaissance à poids rapides en forme fermée (FAAST + features ReLU aléatoires)
+## 2. Proposition 1 — Tête de reconnaissance à poids rapides en forme fermée (FAAST + ReLU aléatoires)
 
 ### Source
 
@@ -98,28 +183,28 @@ de branchement argumentés, non exécutés.
   L'auteur rapporte : adaptation qui égale ou dépasse la rétropropagation complète sur 10 tâches,
   > 90 % de temps d'adaptation en moins, jusqu'à 95 % de mémoire en moins, inférence en temps
   constant. **Non reproduit depuis le dépôt officiel** : le principe (poids rapides en forme
-  fermée) est réimplémenté ici (`code/proto.py`, `RidgeHead`/`ridge_fit_select`).
+  fermée) est réimplémenté ici (`code/proto.py`, `code/versions_calib_exp.py`).
 - Contexte poids rapides / mémoires : Titans, **arXiv:2501.00663** (code non officiel
   `lucidrains/titans-pytorch`, MIT) ; déjà testé dans le socle comme pont mémoire neutre — non
   reproposé ici en tant que module de séquence.
 
 ### Idée (3 lignes)
 
-Au lieu d'entraîner une tête de reconnaissance par 250–300 pas d'Adam à chaque nouvelle version,
+Au lieu d'entraîner une tête de reconnaissance par 250–350 pas d'Adam à chaque nouvelle version,
 on calcule directement une lecture linéaire en forme fermée `W = (XᵀX + λI)⁻¹ XᵀY` sur des features
-gelées `φ(h) = [h, ReLU(h W_r)]` (W_r aléatoire fixe, ~4× plus large). Seuls `(μ, σ, W)` ou la
+gelées `φ(h) = [h, ReLU(h W_r)]` (W_r aléatoire fixe, 4× ou 8× plus large). Seuls `(μ, σ, W)` ou la
 matrice cumulée `A = XᵀX`, `B = XᵀY` sont conservés : les exemples peuvent être jetés. La clé de
 version reste `(symbole, compteur cumulatif)`.
 
 ### Pourquoi cela peut augmenter la reconnaissance
 
 - La mise à jour d'une version devient une résolution de système de taille 241 (ou 2×2 pour deux
-  versions) au lieu d'une boucle de rétropropagation : on peut réidentifier une version en quelques
-  millisecondes, sans optimiseur, sans conserver les exemples.
-- Les features ReLU aléatoires apportent la non-linéarité qui manque au linéaire : sur le même
-  caché 64-d, elles rattrapent presque la tête Adam sur les tâches (0,802 vs 0,816) et **écrasent la
-  reconnaissance old/new** (0,997 vs 0,759). C'est cohérent avec le suivi 2 du sprint, où la tête MLP
-  à 2 étages est la seule à améliorer les versions (0,464 vs 0,330 sur 10 versions).
+  versions) au lieu d'une boucle de rétropropagation : on peut réidentifier une version sans
+  optimiseur, sans conserver les exemples.
+- Les features ReLU aléatoires apportent la non-linéarité qui manque au linéaire : sur le caché
+  64-d, elles rattrapent presque la tête Adam sur 6 clés (0,802 vs 0,816) et **séparent parfaitement
+  old/new** (0,997 vs 0,759). Mais la phase 2 montre que ce résultat ne se généralise pas à 10
+  versions proches (voir ci-dessous).
 - Pour la couche de reconnaissance de Timothée, c'est un **remplaçant direct de la tête de clé**
   (et non de la clé elle-même) : clé = symbole + version, tête = poids rapides recalculés à chaque
   version.
@@ -151,18 +236,17 @@ version reste `(symbole, compteur cumulatif)`.
   `φ = torch.cat([h, F.relu(h @ self.fast.W_r)], -1)` (48+192 = 240 dims) puis
   `logits = (φ - μ)/σ · W_fast` (avec biais). `KeyBridge` existant (260 clés, gate zéro-init)
   peut rester en parallèle pour ne rien casser ; sa `gate` part de 0. Pour la clé de version, garder
-  le compteur cumulatif `total_mods` (aucune collision observée sur 5 graines dans le proto ;
-  le chiffre de session, lui, collisionnait). Mise à jour : accumuler `A += XᵀX`, `B += XᵀY` à
-  chaque version (ou refit sur un tampon de 128 exemples), choisir λ sur 25 % des lignes, puis
+  le compteur cumulatif `total_mods` (aucune collision observée sur 5 graines dans le proto ; le
+  chiffre de session, lui, collisionnait). Mise à jour : accumuler `A += XᵀX`, `B += XᵀY` à chaque
+  version (ou refit sur un tampon de 128 exemples), choisir λ sur 25 % des lignes, puis
   `solve(A, B)`. Ne pas réintroduire `CE_key` en perte pleine sans vérifier : en v7 il coûte
   0,0022–0,0036 bpc ; utiliser la tête en post-hoc ou avec un poids très faible / gate.
 
 ### Risques
 
-- **Plafond de séparabilité** : sur 2 versions old/new, 0,997 ; sur **10 versions proches**, le
-  suivi 2 montre que même une tête MLP plafonne à 0,464 (normal) / 0,332 (dur). Les features
-  aléatoires ne créent pas d'information : elles donnent une lecture non linéaire bon marché, pas
-  une solution miracle à la dérive des versions. Non testé sur 10 versions ici.
+- **Séparabilité des versions** : mesuré en phase 2 — sur 10 versions proches, la tête rapide
+  plafonne à 0,362 (normal) / 0,267 (dur), sous la tête MLP (0,447 / 0,303) et loin du 0,997
+  old/new. Les features aléatoires ne créent pas d'information.
 - Nécessite des **étiquettes** (clé de la version courante) et un petit jeu de validation pour λ.
 - Aucun gradient vers le backbone : la tête ne pousse pas le modèle à rendre les versions
   séparables (contrairement à `CE_key`, qui a un coût bpc).
@@ -170,10 +254,10 @@ version reste `(symbole, compteur cumulatif)`.
   séparation old/new s'effondre.
 - La lecture est sur `h` 48-d dans P.U.L.S.E. (le banc testait 64-d) et après un autre point de
   coupe : à re-valider sur le vrai modèle.
-- `ridge_fit_select` choisit λ ∈ {0,01, 0,1, 1,0} sur un quart déterministe des lignes
-  d'entraînement (risque de fuite faible mais réel : ces lignes servent aussi au refit final).
+- `ridge_fit_select` choisit λ sur un quart déterministe des lignes d'entraînement (risque de fuite
+  faible mais réel : ces lignes servent aussi au refit final).
 
-### Test minimal ≤ 5 min (exécuté, 47,3 s, 5 graines, 1 thread)
+### Test phase 1 ≤ 5 min (exécuté, 47,3 s, 5 graines, 1 thread)
 
 Protocole : banc du sprint, 6 tâches, 256 exemples d'entraînement par tâche, 3 bras appariés
 (Adam 300 pas ; ridge ; ridge + ReLU aléatoires 256 gelées, graine `seed+404`), mêmes graines 0–4,
@@ -186,28 +270,47 @@ exemples/version, tête Adam 250 pas vs ridge vs ridge+ReLU).
 | Ridge forme fermée | 0,7642 | 0,4988 | 0,8008 | **0,0187 s** |
 | Ridge + ReLU aléatoires gelées | 0,8020 | 0,4969 | **0,9969** | ≈ 0,115 s |
 
-- Clé tâche : ridge + ReLU reste **0,0136 sous Adam** (0/5 graines devant ; écart par graine
-  −0,033 à −0,001) ; ridge pur 0,051 sous Adam (0/5).
-- Version old/new : ridge + ReLU gagne **5/5 graines** (+0,238 en moyenne ; min 0,988).
+- Clé tâche : ridge + ReLU reste **0,0136 sous Adam** (0/5 graines devant) ; ridge pur 0,051 sous
+  Adam (0/5).
+- Version old/new : ridge + ReLU gagne **5/5 graines** (+0,238 ; min 0,988).
 - 0 collision old/new sur 5 graines (clé = symbole + compteur cumulatif).
-- Coût banc : 47,3 s pour 5 graines.
 
-Lecture honnête : ce n'est pas une amélioration du maximum de reconnaissance de tâche ; c'est un
-**très bon compromis coût/précision** pour la mise à jour de versions, avec une perte faible sur
-les tâches. Le gain énorme sur old/new est à relativiser (2 versions, instantanés) et à retester
-sur 10 versions et sur P.U.L.S.E.
+### Retest phase 2 — 10 versions proches (5 graines, 1 thread, sans mesure de temps)
+
+Protocole exact du suivi 2 du sprint (têtes entraînées sur 128 exemples/version, test sur 96,
+hasard 0,10). Validation : nos 3 premières graines redonnent 0,330 / 0,464 (normal) et 0,264 /
+0,332 (dur), comme le suivi 2.
+
+| Tête (entraînée sur 128 ex./version) | Normal (10 versions) | Dur (10 versions) | Erreur abs. moy. (normal / dur) |
+|---|---|---|---|
+| `linear_hidden` (Adam 350) | 0,3177 ± 0,0391 | 0,2487 ± 0,0351 | 1,57 / 1,94 |
+| `mlp_hidden` (64→64→10, Adam 350) — **meilleure** | **0,4465 ± 0,0311** | **0,3033 ± 0,0539** | 0,93 / 1,50 |
+| `ridge_hidden` (forme fermée) | 0,3229 ± 0,0148 | 0,2831 ± 0,0370 | 1,57 / 1,84 |
+| `ridge_rff256` (64 + 256 ReLU gelées) | 0,3523 ± 0,0127 | 0,2771 ± 0,0301 | 1,41 / 1,85 |
+| `ridge_rff512` (64 + 512 ReLU gelées) | 0,3621 ± 0,0045 | 0,2665 ± 0,0307 | 1,38 / 1,87 |
+
+- Normal : MLP − RFF512 = **+0,0844** (5/5 graines >) ; RFF512 − ridge = +0,0392 (5/5) ;
+  MLP − linéaire = +0,1288 (5/5).
+- Dur : MLP − RFF512 = **+0,0369** (4/5 graines >) ; RFF512 − ridge = −0,0167 (2/5 ; le RFF fait
+  moins bien que le ridge pur en dur).
+- **Verdict** : le 0,997 ne tient pas sur 10 versions proches. La tête rapide reste utile comme
+  **tête de secours sans Adam** (elle dépasse le linéaire en normal, coût de mise à jour
+  négligeable) ; pour la reconnaissance fiable de versions, la tête MLP à 2 étages reste la
+  référence (et plafonne elle-même à ~0,45/0,30). Le plafond vient du caché, pas de la tête.
 
 Reproduire :
 
 ```bash
 cd agents/veille-couches-plasticite/code
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
-python -B proto.py --exp faast --seeds 0 1 2 3 4 --out ../mesures
+python -B proto.py --exp faast --seeds 0 1 2 3 4 --out ../mesures          # phase 1, 6 clés + old/new
+python -B versions_calib_exp.py --bench normal --seeds 0 1 2 3 4 --out ../mesures
+python -B versions_calib_exp.py --bench hard --seeds 0 1 2 3 4 --out ../mesures
 ```
 
 ---
 
-## 3. Proposition 2 — PKM / petit MoE épars en remplacement de l'adaptateur 48→4842→48
+## 3. Proposition 2 — Petit MoE épars pour remplacer l'adaptateur (mesuré) ; PKM écarté
 
 ### Sources (liens réels vérifiés)
 
@@ -234,93 +337,143 @@ python -B proto.py --exp faast --seeds 0 1 2 3 4 --out ../mesures
 ### Idée (3 lignes)
 
 Remplacer l'adaptateur dense final 48→4842→48 (469 722 p, 77,57 % des paramètres de P.U.L.S.E.) par
-un bloc épars : soit un **petit MoE fin** (1 expert partagé + 8 experts minuscules, top-2), soit
-une **mémoire à clés-produits** (m=16 → 256 slots de valeurs 48-d, accès O(√N)). Seuls k slots sont
-lus par jeton : la capacité peut rester grande sans payer le calcul dense. La sortie est ajoutée en
-résidu avec une porte initialisée à 0, comme `DenseBridgeMLP` en v7.
+un **petit MoE fin** : un expert partagé (toujours actif) + des experts minuscules routés top-2.
+Nous testons 1 partagé (64→64→64) + 12 experts (64→32→64), top-2, avec perte d'équilibrage.
+La variante **PKM** (mémoire à clés-produits, 32×32 = 1 024 slots, top-8) a aussi été testée et
+est **écartée** comme adaptateur (résultats ci-dessous) ; elle reste un plan possible pour une
+table de clés de reconnaissance. La sortie est ajoutée en résidu, sortie zéro-initialisée comme
+`ResidualAdapter`.
 
 ### Pourquoi cela peut augmenter l'intelligence / la reconnaissance
 
 - L'adaptateur est le plus gros poste de paramètres et de MACs du modèle : le rendre épars libère
   du budget pour une meilleure capacité (ou un pas plus rapide), sans toucher au reste.
-- Une mémoire à clés-produits stocke des associations (contexte → valeur) avec O(√N) comparaisons ;
-  c'est la brique la plus directement utile pour la couche de reconnaissance : les clés
-  `(symbole, version)` deviennent des paires d'indices dans deux codebooks, sans collision tant que
-  le nombre de paires < m² (256 pour m=16, 1 024 pour m=32).
 - Pour un MoE, DeepSeekMoE montre que la spécialisation fine + un expert partagé évite le gaspillage
-  de paramètres des experts larges.
+  de paramètres des experts larges ; sur le banc, l'expert partagé garde un chemin dense commun.
+- Une mémoire à clés-produits stocke des associations (contexte → valeur) avec O(√N) comparaisons ;
+  pour la reconnaissance, les clés `(symbole, version)` deviennent des paires d'indices dans deux
+  codebooks, sans collision tant que le nombre de paires < m² (1 024 pour m=32).
 
-### Coût estimé (calculs de dimensions, pas mesures)
+### Coût mesuré (banc) et calculé (P.U.L.S.E.)
 
-| Bloc | Params actifs | MACs / jeton | Mémoire fp32 |
-|---|---|---|---|
-| Adaptateur dense actuel (`ResidualAdapter(48, 4842)`) | 469 722 | 48×4842 + 4842×48 = **464 832** | ≈ 1,88 Mo |
-| Petit MoE (partagé 48→64→48 = 6 448 p ; 8 experts 48→32→48 = 3 184 p chacun = 25 472 p ; porte 48→8 = 392 p ; combinaison 8×48→48 ≈ 384 p) | ≈ **32 300** | 6 448 + 2×3 184 + 392 + 2×48×48 ≈ **13 200** (~35× moins) | ≈ 0,13 Mo |
-| PKM (m=16, 256 slots × 48 ; sous-clés 2×16×24 = 768 ; requête 48→16 = 768 ; valeurs 12 288 ; + projection 48→48 = 2 352) | ≈ **16 200** | 48×16 + 2×16×24 + 8×48 ≈ **1 920** sans projection de sortie ; + 48×48 ≈ **6 530** avec (~70–240× moins) | ≈ 0,065 Mo |
+| Bloc (banc 64-d) | Params | MACs / jeton | MACs vs dense | Mémoire fp32 |
+|---|---|---|---|---|
+| `ctrl` (aucun adaptateur) | 0 | 0 | — | — |
+| `dense` 64→512→64 (GELU, sortie zéro-init) | 66 112 | **65 536** | 1× | ≈ 0,26 Mo |
+| `moe` partagé 64→64→64 + 12 experts 64→32→64, top-2, porte 64→12 | **59 404** | **17 152** | **÷ 3,82** | ≈ 0,24 Mo |
+| `pkm` 32×32 slots × 64, clés point, top-8, proj. sortie 64→64 | 72 800 | 7 680 | ÷ 8,53 | ≈ 0,29 Mo |
+| `pkm_cos` idem avec clés cosinus + échelle apprenable | 72 801 | 7 680 | ÷ 8,53 | ≈ 0,29 Mo |
 
-- **Temps réel sur CPU** : non garanti. À 48 dimensions, PyTorch enchaîne de petites opérations ;
-  un `gather` de slots peut coûter plus cher qu'un `matmul` dense bien vectorisé. Objectif : pas
-  plus lent que **0,454 s/pas** (1 thread), idéalement 1,5–3× plus rapide ; **à mesurer**.
-- Multiplicateur de calcul du pas : ≤ 1 par construction (on remplace, on n'ajoute pas), ~0,028× le
-  coût de l'adaptateur pour le MoE, ~0,004–0,014× pour PKM.
-- Mémoire : < 0,15 Mo de paramètres supplémentaires (on en retire ~1,9 Mo).
+- Ces nombres sont **mesurés/comptés sur le banc** (params = somme des tenseurs, MACs = formule de
+  la couche, biais exclus) ; P.U.L.S.E. avec l'adaptateur réel 48→4842→48 aurait 464 832 MACs et
+  469 722 p pour le dense, et le même MoE transposé à d=48 (partagé 48→64→48 + 12 experts
+  48→32→48, top-2) ferait ~12,9 k MACs et ~44,7 k p (÷ ~36 MACs).
+- Pour tenir dans ≤ 5 min / 1 thread, la largeur dense testée est **512 (8× le caché)** au lieu de
+  4 842 (101×) : les valeurs absolues d'exactitude ne sont pas transposables à P.U.L.S.E., mais
+  les paramètres totaux des bras sont proches, ce qui rend la comparaison des MACs actifs et du
+  routage pertinente.
+- **Temps réel sur CPU** : non mesuré en phase 2 (consigne). Le surcoût PyTorch des petites
+  opérations et des boucles d'experts reste à mesurer sur P.U.L.S.E. ; il peut réduire, voire
+  annuler, le gain de MACs.
 
 ### Intégration concrète
 
 - **Socle** : dans `socle-e1/agents/socle-e1/pulse/model.py`, `PULSE.forward` applique
   `h = h + self.adapter(h)` ; dans `agents/assemblage-v7/src/v7_model.py`, `PulseV7.forward`
   applique `h = h + self.base.adapter(h)` en fin de bloc, juste avant `base.head(base.norm(h))`.
-  Remplacer cet appel par `h = h + self.bridge(h)` (mettre `base.adapter = None` ou `adapter_hidden=0`
-  pour ne pas compter deux fois les paramètres). Tenseurs :
-  - MoE : `bridge.norm = LayerNorm(48)`, `bridge.gate = Linear(48, 8)`, `bridge.shared =
-    Sequential(Linear(48,64), GELU, Linear(64,48))`, `bridge.experts[k] = Sequential(Linear(48,32),
-    GELU, Linear(32,48))`, `bridge.combine = Linear(8, 48)` (ou moyenne pondérée des sorties
-    d'experts) ; `bridge.out_gate` vecteur 48 initialisé à 0 (ou 0,1 comme `DenseBridgeMLP.gate`).
-    Entrées : `h` de forme (B, L, 48) aplatie en (B·L, 48). Sortie : (B, L, 48).
-  - PKM : `K1, K2 ∈ R^{16×24}` (codebooks), `W_q ∈ R^{48×16}`, `V ∈ R^{256×48}` (valeurs) ;
-    `q = W_q h` coupé en `q1, q2 ∈ R^8` (ou 2×24 avec projection), score
-    `s_ij = q1·K1[i] + q2·K2[j]`, top-k (k=8) → somme pondérée des `V[i*m+j]` ; `out_gate` 48
-    initialisé à 0. Sortie (B, L, 48).
-  - Entraînement : garder le protocole v7 (base gelée puis dégel ou ordre B), perte LM + perte
-    auxiliaire d'équilibrage des experts (importance + charge, style Switch/DeepSeekMoE) et
-    `z-loss` sur les logits de porte ; surveiller `experts morts` (part des jetons routés par
-    expert) et la norme de `out_gate`.
-- **Couche de reconnaissance** : table PKM dédiée `recon.V ∈ R^{256×48}` (prototypes ou logits de
-  tâche/version) avec `K1, K2 ∈ R^{16×24}`, requête `q(h) = W_q h` (48→16, coupée en deux moitiés
-  de 24 ou projetée en 2×24). Pour une clé `(symbole, version)`, `id = idx_symbole × 32 + version`
-  (m=16 → 256 paires, soit 8 symboles × 32 versions ; passer à m=32, 1 024 paires, ou 3 sous-clés
-  pour plus), puis `i = id // 16`, `j = id % 16` : **bijection sans collision** tant que
-  `id < 256`. Le lookup coûte 48×16 + 2×16×24 + 8×48 ≈ 1 920 MACs/jeton. Remplacer/compléter la
-  recherche par similarité de `KeyBridge` (260 clés, `q @ k.T`) par ce lookup puis, si l'on veut
-  conserver la reconnaissabilité douce, un softmax sur les scores des top-k slots. Attention :
-  `CE_key` coûte 0,0022–0,0036 bpc en v7 ; l'utiliser en post-hoc ou à poids faible.
+  Remplacer cet appel par `h = h + self.bridge(h)` (mettre `base.adapter = None` ou
+  `adapter_hidden=0` pour ne pas compter deux fois les paramètres). Tenseurs (P.U.L.S.E., d=48) :
+  - `bridge.norm = LayerNorm(48)`, `bridge.gate = Linear(48, E)` (E = 4 à 12 ; le banc suggère
+    que 4–6 experts actifs suffisent), `bridge.shared = Sequential(Linear(48,64), GELU,
+    Linear(64,48))`, `bridge.experts[k] = Sequential(Linear(48,32), GELU, Linear(32,48))`.
+    Sortie zéro-initialisée sur les dernières couches linéaires (comme `ResidualAdapter`), ou
+    porte vectorielle initialisée à 0,1 (comme `DenseBridgeMLP.gate`). Entrée `h` de forme
+    (B, L, 48) aplatie en (B·L, 48). Sortie (B, L, 48).
+  - Entraînement : garder le protocole v7 (base gelée puis dégel, ou ordre B), perte LM + perte
+    auxiliaire d'équilibrage (importance × charge, style Switch/DeepSeekMoE) et `z-loss` sur les
+    logits de porte ; surveiller `experts morts`, charge max par expert et norme de sortie.
+  - **Leçon du banc** : avec 12 experts, 7 sont morts dans chaque graine et les 6 tâches routent
+    vers le même sous-ensemble de 5 experts ; commencer petit (4–6 experts), ou renforcer la perte
+    d'équilibrage / ajouter du bruit de routage.
+- **Couche de reconnaissance (plan non testé)** : table PKM `recon.K1, K2 ∈ R^{32×16}`,
+  `V ∈ R^{1024×48}`, requête `W_q: 48→32` coupée en deux moitiés de 16 ; score
+  `s_ij = q1·K1[i] + q2·K2[j]`, top-k (k=8). Pour une clé `(symbole, version)`,
+  `id = idx_symbole × 32 + version`, `i = id // 32`, `j = id % 32` : bijection sans collision
+  jusqu'à 1 024 paires (m=32). Le lookup coûte ~2 k MACs/jeton. Vu l'échec du PKM comme adaptateur,
+  cette table ne doit être essayée que sur un vrai besoin de mémoire (beaucoup de clés), pas pour
+  remplacer la tête de clé actuelle ; `CE_key` coûte 0,0022–0,0036 bpc en v7.
 
 ### Risques
 
-- **Effondrement du routage** : experts morts ou un expert qui absorbe tout ; nécessite perte
-  d'équilibrage, température, monitoring.
-- **Chute de capacité** : l'adaptateur 4842 est large ; un MoE de 32 k paramètres peut dégrader le
-  bpc. Le test doit comparer à budget de pas égal et à paramètres actifs égaux, pas seulement au
-  coût.
-- **Code PEER non officiel / incomplet**, FwPKM sans code, Memory Layers testé par Meta à très
-  grande échelle (gains concentrés sur le factuel) : transférabilité à 605 k paramètres inconnue.
-- PKM exige des index discrets et des gather ; sur CPU, surcoût d'implémentation et de
-  vectorisation à mesurer ; risque de collisions si l'on dépasse m² paires sans changer de base.
-- La table de valeurs doit être mise à jour si le backbone continue d'apprendre (dérive des
-  représentations).
+- **Effondrement du routage (observé)** : 7/12 experts morts sur le banc, débit max 0,33–0,41,
+  aucune spécialisation par tâche visible (toutes les tâches routent vers les mêmes 5 experts) ;
+  la perte d'équilibrage 0,01 n'a pas suffi à répartir la charge.
+- **Chute de capacité** : l'adaptateur 4842 réel est bien plus large que le dense 512 testé ; un
+  MoE de ~60 k paramètres sur P.U.L.S.E. peut dégrader le bpc. Le test doit comparer à pas égaux
+  et à même budget d'optimisation, pas seulement au coût.
+- **PKM** : effondrement observé (17–46 slots top-1 utilisés sur 1 024 ; exactitude 0,668–0,756) ;
+  surcoût de `gather` CPU ; code PEER non officiel/incomplet, FwPKM sans code.
+- **Dérive** : la table de valeurs ou les experts doivent suivre si le backbone continue
+  d'apprendre.
+- **Extrapolation** : les résultats de Memory Layers/PEER/DeepSeekMoE sont à des échelles
+  (millions à milliards de paramètres) sans garantie à 605 k ; le dense 512 lui-même n'apporte que
+  +0,0064 vs aucun adaptateur sur ce banc.
 
-### Test minimal ≤ 5 min, 1 thread (non exécuté — protocole prêt)
+### Test phase 2 ≤ 5 min par bras (exécuté, 5 graines, 1 thread, sans mesure de temps)
 
-1. **Signal synthétique (≈ 1 min)** : sur le banc du sprint, comparer à 3 graines (0–2) le réseau
-   caché 64 dense actuel contre un caché « petit MoE » (partagé 8 + 8 experts de 8, top-2) de même
-   budget actif ; mesurer exactitude tâche, routeur, pureté, MACs actifs. Cela valide le branchement
-   sans toucher à P.U.L.S.E.
-2. **Banc P.U.L.S.E. (≤ 4 min)** : quand la tranche lourde est finie (après ~17 h 05 UTC), charger
-   les checkpoints de base v7 (sinon 2 bras × 3 graines × 64 pas à 0,454 s/pas ≈ 2,9 min), geler la
-   base, entraîner seulement le pont (bras A : `DenseBridgeMLP(48, 384)` ; bras B : petit MoE ou
-   PKM décrit ci-dessus), 64 pas, 3 graines (0–2), mêmes exemples, évaluer le bpc de validation et
-   le temps/pas. Critère de poursuite : bpc ≤ +0,01 du dense avec temps/pas ≤ 0,7×, ou bpc meilleur
-   à temps égal. (Durée estimée 2,9 min de calcul + évaluations ; à vérifier avant lancement.)
+Protocole : `code/adapter_exp.py`, banc 6 tâches, caché 64, graines 0–4, 150 pas/tâche + 150 pas de
+nettoyage des têtes, Adam lr 3e-3, batch 64. Métrique `full` = exactitude de classification des
+6 tâches via `hidden + adapter` et la tranche de sortie de la tâche.
+
+| Bras | Exactitude full (moy. ± écart-type) | Paire 01 full | Routeur (base) | Pureté (base) | Params | MACs/jeton |
+|---|---|---|---|---|---|---|
+| `ctrl` (sans adaptateur) | 0,8341 ± 0,0444 | 0,984 | 0,361 | 0,430 | 0 | 0 |
+| `dense` 64→512→64 | 0,8405 ± 0,0312 | 0,858 | 0,366 | 0,394 | 66 112 | 65 536 |
+| **`moe`** (partagé + 12 experts, top-2) | **0,8707 ± 0,0217** | 0,861 | 0,397 | 0,406 | 59 404 | **17 152** |
+| `pkm` (clés point) | 0,6681 ± 0,0493 | 0,698 | 0,394 | 0,429 | 72 800 | 7 680 |
+| `pkm_cos` (clés cosinus) | 0,7562 ± 0,0520 | 0,868 | 0,347 | 0,342 | 72 801 | 7 680 |
+
+Écarts appariés sur l'exactitude full (même graine) :
+
+| Comparaison | Écart moyen | Graines où le premier gagne |
+|---|---|---|
+| `moe` − `dense` | **+0,0302** | **4/5** |
+| `moe` − `ctrl` | +0,0366 | 3/5 |
+| `dense` − `ctrl` | +0,0064 | 2/5 |
+| `pkm` − `dense` | **−0,1724** | 0/5 |
+| `pkm_cos` − `dense` | **−0,0842** | 0/5 |
+
+- **MoE** : 4/5 graines au-dessus du dense (+0,030 en moyenne ; écarts par graine : +0,040,
+  −0,004, +0,035, +0,001, +0,080). Moins de paramètres (59 404 vs 66 112, −10 %) et **3,82× moins
+  de MACs actifs par jeton**. Le routage top-2 fonctionne (pas d'effondrement sur un seul expert :
+  charge max 0,33–0,41, entropie normalisée 0,84) mais **7 experts sur 12 sont morts dans chaque
+  graine** (5–6 utilisés) ; sur la graine 0, les 6 tâches routent vers les mêmes experts 3, 4, 9,
+  10, 11 dans des proportions proches → **pas de spécialisation par tâche**.
+- **PKM** : échec net. En clés point, 7 à 29 slots top-1 utilisés sur 1 024 (moyenne 17,4), débit
+  max 0,25, entropie 0,32 ; exactitude 0,668. En clés cosinus, 25 à 62 slots top-1 (moyenne 46),
+  exactitude 0,756 : mieux, mais toujours **−0,084 sous le dense** et 0/5 graines devant.
+- **Dense** : n'apporte que +0,0064 vs aucun adaptateur (2/5 graines devant) et dégrade la paire
+  proche (0,984 → 0,858) ; sur ce banc, un adaptateur dense de largeur 512 n'est pas un bon
+  investissement. La paire 01 et le routeur/pureté sont secondaires (le routeur est calculé sur le
+  caché de base, avant l'adaptateur).
+- **Verdict** : l'hypothèse « un petit MoE épars remplace l'adaptateur dense » est **soutenue sur
+  ce banc** (+3 points d'exactitude à 3,8× moins de MACs), mais le routage n'est pas propre
+  (7/12 experts morts, pas de spécialisation) et le résultat n'est **pas testé sur P.U.L.S.E.**
+  Le PKM comme adaptateur est **rejeté**. Prochain test (non exécuté, ≤ 5 min, 1 thread) : sur les
+  checkpoints de base v7, après la fin de la tranche lourde, geler la base et entraîner le pont
+  (`DenseBridgeMLP(48,384)` vs MoE 48→partagé 64 + 4–6 experts 32, top-2) 64–100 pas × 3 graines,
+  comparer bpc de validation, MACs actifs et charge des experts.
+
+Reproduire :
+
+```bash
+cd agents/veille-couches-plasticite/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+for arm in ctrl dense moe pkm pkm_cos; do
+  python -B adapter_exp.py --arm "$arm" --seeds 0 1 2 3 4 --out ../mesures
+done
+python -B aggregate_plateau.py
+```
 
 ---
 
@@ -343,7 +496,7 @@ résidu avec une porte initialisée à 0, comme `DenseBridgeMLP` en v7.
 
 ### Idée (3 lignes)
 
-Entraîner **hors ligne et sans étiquettes** un sae TopK surabondant (largeur 4×, k=8) sur les
+Entraîner **hors ligne et sans étiquettes** un SAE TopK surabondant (largeur 4×, k=8) sur les
 activations cachées ; en inférence, remplacer les « neurones » par les features SAE (8 actives par
 exemple, ReLU + top-k). Les marques de tâche, le routeur et la tête de clé s'appliquent alors à des
 features plus monosémantiques que les neurones polysémiques. L'encodeur seul est conservé (le
@@ -397,9 +550,9 @@ décodeur sert uniquement à l'entraînement).
 - Nécessite un jeu d'activations hors ligne ; ce n'est pas un mécanisme en ligne.
 - Non testé avec la tête Adam 300 pas : la concat SAE (0,780) reste sous la référence Adam (0,816).
 - La « pureté-analogue » du proto n'est pas la pureté du sprint (0,43) : ne pas comparer les
-  valeurs entre les deux.
+  valeurs entre les deux. Non retestée en phase 2 sur 10 versions.
 
-### Test minimal ≤ 5 min (exécuté, 40,3 s, 5 graines, 1 thread)
+### Test minimal ≤ 5 min (exécuté en phase 1, 40,3 s, 5 graines, 1 thread)
 
 Protocole : mêmes modèles entraînés que le bras `align_act` (5 graines), activation cachée 64-d
 de 6×256 exemples d'entraînement ; SAE TopK(64→256, k=8), Adam lr 1e-3, 400 pas, batch 256, sans
@@ -432,87 +585,159 @@ python -B proto.py --exp sae --seeds 0 1 2 3 4 --out ../mesures
 
 ---
 
-## 5. Proposition 4 — Calibration post-hoc à petit budget (SRTS-BCe / temperature scaling)
+## 5. Proposition 4 — Calibration de la confiance par température (1 param/tête) ; SRTS 10 scalaires écarté
 
 ### Sources (liens réels vérifiés)
 
+- **Temperature scaling** — Guo, Pleiss, Sun, Weinberger, ICML 2017, **arXiv:1706.04599**,
+  <https://arxiv.org/abs/1706.04599> (1 seul paramètre, post-traitement le plus simple).
 - **SRTS-BCe** — *Signal-Routed Temperature Scaling: Low-Capacity Risk-Conditioned Calibration for
   Small Validation Budgets*, Wenhao Liang et al., **arXiv:2609.38936**,
   <https://arxiv.org/abs/2609.38936> (30 sept. 2026). 10 scalaires ajustés, préserve l'argmax,
   réduit l'ECE d'un facteur ≈ 3–4 sur la plupart des jeux, conçu pour de petits budgets de
-  validation. **Code annoncé mais introuvable publiquement au 21/12/2026** : à réimplémenter depuis
-  l'article si retenu.
-- **Temperature scaling** — Guo, Pleiss, Sun, Weinberger, ICML 2017, **arXiv:1706.04599**,
-  <https://arxiv.org/abs/1706.04599> (1 seul paramètre, étape de post-traitement la plus simple).
+  validation. **Code annoncé mais introuvable publiquement au 21/12/2026** : la variante
+  `risk_platt10` testée ici est une réimplémentation inspirée (modèle de risque logistique à
+  4 scalaires + Platt par classe de risque 3×2 = 10 scalaires), **pas le code officiel**.
 - **SMART** — **arXiv:2506.23492**, <https://arxiv.org/abs/2506.23492> ; code
   <https://github.com/Misakaaaaaz/ICML2026-SMART> (calibration efficiente, alternative moderne).
 
 ### Idée (3 lignes)
 
-Après l'entraînement, ajuster une petite couche de calibration (10 scalaires : température
-conditionnée par quelques statistiques de risque, ou température simple) sur un petit jeu de
-validation séparé, **pour chaque tête séparément** (routeur et clé). Les probabilités calibrées
-servent à décider s'il faut s'abstendre, revenir au routeur ou refuser (« je ne sais pas »), pas à
-changer le gagnant d'une tête. Aucun paramètre du modèle n'est modifié.
+Après l'entraînement, ajuster une température `T` par tête (clé, routeur) sur un petit jeu de
+calibration séparé, en minimisant la log-vraisemblance négative (NLL). Les probabilités calibrées
+`softmax(logits / T)` servent à décider s'il faut s'abstenir ou refuser, pas à changer le gagnant
+de la tête. Aucun paramètre du modèle n'est modifié ; coût : 1 scalaire.
 
 ### Pourquoi cela peut aider la reconnaissance
 
-- Le suivi 2 montre que la tête de clé est **surconfiante** : la porte de confiance ne s'abstient
-  que sur 0,3 % des tâches (aucun gain), et sur les versions il faut un seuil ≈ 0,99 pour viser
-  80 % de précision, ce qui s'abstient sur 97,8–100 % des entrées. Une calibration correcte donne
-  des probabilités exploitables (seuil d'abstention, marge, tri des requêtes).
-- Pour la fusion routeur/clé, une fusion par produit de probabilités calibrées ou un poids dépendant
-  de la confiance a une base saine, contrairement à une fusion linéaire brute.
-- Coût quasi nul : c'est le seul levier « sans entraînement » qui ne touche pas au backbone.
+- La tête de clé est **très surconfiante** : mesuré ici, confiance moyenne 0,675 pour une exactitude
+  de 0,376 (normal) et 0,712 pour 0,250 (dur) ; ECE 0,299 / 0,462. Le seuil brut doit monter
+  jusqu'à 0,99 ou 1,0 pour viser 80 % de précision, et la porte brute accepte alors soit rien
+  (3/5 graines normal, 5/5 dur), soit un peu avec une précision réelle très basse (0,306 en
+  moyenne normal, 0 en dur).
+- Une température correcte rend la confiance interprétable : le seuil choisi sur calibration
+  atteint réellement la précision visée, et l'on peut refuser proprement les versions mal
+  reconnues au lieu de les accepter avec une confiance fausse.
+- Coût quasi nul, sans entraînement du backbone : c'est le levier « sans entraînement » le moins
+  risqué.
 
 ### Coût estimé
 
-- **10 paramètres** (3 classes de risque × 3 paramètres + 1 global) ; ~10–20 opérations par
-  échantillon ; aucun calcul d'entraînement ; ajustement sur 5–15 % des exemples d'entraînement
-  (64–128 exemples par tâche) en quelques millisecondes à < 1 s CPU.
+- **1 paramètre** (température globale par tête) ; 2 pour Platt global, 3 pour une température par
+  tercile, 10 pour `risk_platt10`. Aucun calcul par pas d'entraînement ; ajustement sur 640 exemples
+  de calibration (64/version) en quelques millisecondes à < 1 s CPU.
 - Multiplicateur du pas ≈ 1,000.
 
 ### Intégration concrète
 
 - **Modules / tenseurs** : `CalibLayer` après `KeyBridge` et après le routeur (dans
   `PulseV3.forward` : `task_probs`, `route_task_logits` ; dans `PulseV7.forward` : `task_probs`,
-  `key_task_logits`). Entrées : logits (B×K) et 6 statistiques par exemple — `max softmax`,
-  marge top-1−top-2, entropie, norme L2 de `h`, part de masse des k premiers, indicateur de
-  version nouvelle. Paramètres : `temp[r]` (3 classes de risque), `a[r]`, `b[r]`, `+ c` = 10
-  scalaires ; logits calibrés = `logits / softplus(temp[r])` puis recalibrage des probabilités.
-- **Décision** : `p_clé` calibrée ; si `max p_clé < τ` (τ fixé sur la courbe de risque), utiliser
-  le routeur ou s'abstenir ; sinon clé. Pour un chiffre de confiance unique, combiner les
-  probabilités calibrées (produit / somme pondérée) et **vérifier sur le banc** que le top-1 ne
-  baisse pas sous la clé seule.
-- **Ajustement** : découper un jeu de calibration **séparé du test** (et, idéalement, séparé aussi
-  de l'entraînement de la tête — le suivi 1 utilisait le jeu d'entraînement, ce qui surestime).
-  Comparer SRTS-BCe à la température simple (1 paramètre) avant de garder la version à 10 scalaires.
+  `key_task_logits`). Version retenue : un scalaire `T` par tête ; confiance
+  `p = softmax(logits / T).max`, prédiction inchangée (`argmax`). Seuil `τ` choisi sur le jeu de
+  calibration pour viser une précision acceptée cible (0,80) : accepter si `p ≥ τ`, sinon
+  s'abstenir / revenir au routeur (pour une version, le routeur ne connaît que la tâche et ne peut
+  pas identifier la version → abstention comptée comme refus).
+- **Ajustement** : découper un jeu de calibration **séparé du test et de l'entraînement de la
+  tête** ; ajuster `T` par minimisation de la NLL multi-classe sur calibration ; recalculer `T` et
+  `τ` après chaque version ou période (dérive des logits). Optionnel : 3 températures par tercile de
+  norme du caché (`temp_norm`) — gain marginal.
+- **Ne pas utiliser** la variante `risk_platt10` (10 scalaires) en l'état : elle n'a pas battu la
+  température simple.
 
 ### Risques
 
-- **Gain d'exactitude faible voire nul attendu** : dans le suivi 1, la fusion apprise (0,802) est
-  sous la clé seule (0,816) ; la fusion n'est pas le levier. Le gain réel est la qualité des
-  probabilités (ECE, NLL) et la courbe abstention/exactitude.
-- **Surconfiance des versions** : la calibration ne peut pas séparer des versions que le caché
-  confond (plafond 0,46 pour 10 versions) ; elle transforme la surconfiance en abstention massive
-  (déjà observé).
-- Variance d'échantillonnage sur un petit jeu de calibration ; dérive entre versions (recalibrer
-  périodiquement).
-- **Code public SRTS-BCe indisponible** ; la température simple (Guo 2017) est triviale à
-  implémenter.
-- Recoupe le travail du sprint (fusion apprise, porte de confiance) : ne pas dupliquer ; ne
-  l'ouvrir que si l'objectif est la calibration/l'abstention.
+- **Ne rend pas les versions reconnaissables** : la calibration ne change pas l'information dans le
+  caché ; même calibrée, la tête MLP plafonne à ~0,45 (normal) / ~0,30 (dur) sur 10 versions, et
+  l'abstention à 80 % de précision reste 96,2 % (normal) / 99,5 % (dur).
+- **Couverture minuscule** : à 80 % de précision, seuls ~3,8 % des exemples (normal) et ~0,5 %
+  (dur) sont acceptés ; la précision acceptée en dur (0,205) repose sur ~5 exemples sur 960, donc
+  très bruitée. Ce n'est pas un système de reconnaissance de version utilisable seul.
+- **Surconfiance des versions** : la calibration transforme la surconfiance en abstention massive
+  (déjà observé dans le suivi 2) ; elle ne crée pas de séparabilité.
+- Variance d'échantillonnage sur un petit jeu de calibration ; dérive entre versions.
+- Recoupe le travail du sprint (porte de confiance, fusion apprise) : la fusion apprise reste sous
+  la clé seule (0,802 vs 0,816), la calibration ne règle pas ce point.
+- `risk_platt10` surapprend sur 640 exemples de calibration (précision acceptée 0,738 vs 0,809 pour
+  la température simple en normal) ; code SRTS officiel indisponible.
 
-### Test minimal ≤ 5 min, 1 thread (non exécuté — protocole prêt)
+### Test phase 2 ≤ 5 min (exécuté, 5 graines, 1 thread, sans mesure de temps)
 
-Sur le banc 6 tâches, graines 0–4 : réutiliser les logits de clé et de routeur du banc (déjà
-produits en ≈ 6 s/graine) ; découper 15 % des exemples d'entraînement comme jeu de calibration
-(séparé du test) ; ajuster (a) température simple et (b) SRTS-BCe 10 scalaires séparément pour
-routeur et clé ; évaluer sur le test : ECE (15 bins), NLL, exactitude top-1, courbe
-couverture/exactitude (seuil de confiance) et exactitude de la fusion par produit calibré contre
-clé seule (0,816) et fusion apprise (0,802). Durée < 1 min pour les 5 graines. Critère : retenir
-seulement si l'ECE baisse d'au moins 2× sans perte de top-1 et si l'abstention à 80 % de précision
-acceptée est meilleure que la porte softmax brute.
+Protocole : 10 versions proches, banc normal et banc dur, graines 0–4 ; tête `mlp_hidden`
+(meilleure tête du sprint) entraînée sur les 64 premiers exemples/version, calibrée sur les 64
+restants, testée sur 96/version (960 exemples de test). Seuil ajusté sur calibration pour viser
+80 % de précision acceptée (et 50 %, 95 % en réserve dans les JSON). `raw` = softmax brut
+(reproduit exactement `gated_by_precision` du sprint : `raw_gate_matches_sprint=True` sur les
+10 couples graine × banc ; tête fit64 : exactitude 0,376 normal / 0,250 dur).
+
+**Banc normal (moyenne 5 graines) :**
+
+| Méthode | Params | Conf. moy. | ECE | Brier | AUROC | Abst. @80 % | Préc. acceptée @80 % | Justes acceptés @80 % | Abst. @50 % | Préc. acceptée @50 % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `raw` (softmax brut) | 0 | 0,675 | 0,299 | 0,313 | 0,662 | 0,979 | 0,306 | 0,016 | 0,592 | 0,526 |
+| **`temp_global`** | **1** | 0,353 | **0,040** | 0,212 | **0,672** | **0,962** | **0,809** | **0,030** | 0,559 | 0,514 |
+| `temp_norm` (3 terciles de norme) | 3 | 0,355 | 0,037 | 0,211 | 0,671 | 0,962 | **0,822** | 0,030 | 0,546 | 0,507 |
+| `temp_margin` (3 terciles de marge) | 3 | 0,356 | 0,033 | 0,212 | 0,669 | 0,962 | 0,807 | 0,030 | 0,560 | 0,511 |
+| `platt_global` | 2 | 0,373 | 0,033 | 0,214 | 0,662 | 0,969 | 0,755 | 0,023 | 0,612 | 0,527 |
+| `risk_platt10` (inspiré SRTS) | 10 | 0,373 | 0,032 | 0,214 | 0,660 | 0,970 | 0,738 | 0,022 | 0,585 | 0,519 |
+
+**Banc dur (moyenne 5 graines) :**
+
+| Méthode | Params | Conf. moy. | ECE | Brier | AUROC | Abst. @80 % | Préc. acceptée @80 % | Justes acceptés @80 % | Abst. @50 % | Préc. acceptée @50 % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `raw` | 0 | 0,712 | 0,462 | 0,426 | 0,565 | 1,000 | 0,000 | 0,000 | 0,985 | 0,081 |
+| **`temp_global`** | **1** | 0,248 | **0,026** | 0,183 | 0,585 | 0,995 | 0,205 | 0,003 | 0,973 | 0,297 |
+| `temp_norm` | 3 | 0,252 | 0,029 | 0,184 | 0,582 | 0,991 | **0,339** | **0,004** | 0,968 | **0,385** |
+| `temp_margin` | 3 | 0,248 | **0,015** | 0,183 | **0,589** | 0,995 | 0,205 | 0,003 | 0,968 | 0,382 |
+| `platt_global` | 2 | 0,252 | 0,019 | 0,185 | 0,551 | 0,997 | 0,286 | 0,002 | 0,981 | 0,349 |
+| `risk_platt10` | 10 | 0,253 | 0,038 | 0,188 | 0,547 | 0,995 | 0,186 | 0,002 | **0,958** | 0,259 |
+
+- **Température globale (1 param)** : l'ECE est divisée par ~7,5–8 en normal et ~18 en dur (rapport
+  des moyennes ; en moyenne par graine, facteur 8 en normal et 23 en dur) ; la confiance moyenne
+  redevient proche de l'exactitude (0,353 vs 0,376 normal ; 0,248 vs 0,250 dur).
+  À seuil visant 80 % de précision, l'abstention baisse un peu (0,979 → 0,962 normal ; 1,000 →
+  0,995 dur ; 5/5 graines en normal, 2/5 en dur) et surtout la **précision acceptée réelle**
+  passe de 0,306 à 0,809 (normal) et de 0 à 0,205 (dur) : le seuil tient enfin sa promesse.
+  Par graine en normal, le brut n'acceptait rien sur 3/5 graines (τ=1) et acceptait 4–7 % à
+  0,73–0,80 de précision sur les 2 autres ; la température accepte 0,3–9,4 % selon la graine à
+  0,67–1,00 de précision.
+- **Couverture** : même calibrée, la porte n'accepte que **3,8 %** des exemples en normal (~36/960)
+  et **0,5 %** en dur (~5/960) au seuil 80 % ; autrement dit elle refuse ~96–99,5 % des versions.
+  En dur, seules 2/5 graines acceptent quoi que ce soit à ce seuil (0,4 % et 2,0 %, précision
+  0,50 et 0,53) ; `temp_norm` accepte sur 3/5 graines (0,3–3,4 %, précision 0,46–0,67).
+- **3 températures par tercile** : `temp_norm` donne la meilleure précision acceptée en normal
+  (0,822) et en dur (0,339, mais sur 3 graines seulement) ; `temp_margin` donne le meilleur ECE en
+  dur (0,015). Gain marginal par rapport à 1 paramètre, à considérer seulement si un jeu de
+  calibration confortable est disponible.
+- **`platt_global` (2 params)** et **`risk_platt10` (10 params)** : ECE correcte mais moins bon
+  classement des erreurs (AUROC 0,660–0,662 vs 0,662–0,672 pour le brut et la température en
+  normal ; 0,547–0,551 vs 0,565 brut et 0,585 température en dur), donc précision acceptée et
+  couverture inférieures à la température simple. Le modèle de risque
+  s'appuie surtout sur l'entropie et les pentes Platt sont très écrasées sur la graine 0
+  (a ≈ 0,46–0,76 en normal, ≈ 0,01 en dur) ; **10 scalaires ne valent pas mieux que 1** sur ce
+  banc.
+- **Tête rapide `ridge_rff512` (fit64 : 0,310 normal / 0,224 dur)** : ici le softmax brut est
+  **sous-confiant** (confiance moyenne 0,146 / 0,155 ; ECE 0,167 / 0,076). La température remonte
+  la confiance (0,274 / 0,193 ; ECE 0,059 / 0,050) et améliore surtout le seuil 50 % : abstention
+  0,931 → 0,839 et précision acceptée 0,317 → 0,482 en normal ; en dur, `risk_platt10` porte la
+  précision acceptée @50 % à 0,152 contre 0,050 brut. Au seuil 80 %, la couverture reste quasi
+  nulle (abstention 0,984–1,000).
+- **Verdict** : la calibration post-hoc **marche pour la confiance et le refus** (la surconfiance
+  disparaît, le seuil de refus devient fiable, on accepte ~2 à 4 % des versions avec ~80 % de
+  précision en normal au lieu d'accepter à 31 % ou de tout refuser), mais **elle ne règle pas la
+  reconnaissance des versions** : l'abstention reste 96–99,5 %, et le gain de couverture est
+  marginal. Retenir la **température simple à 1 paramètre par tête** ; écarter `risk_platt10`
+  (10 scalaires) et ne pas compter sur la calibration pour améliorer le top-1. Sur les tâches, la
+  porte de confiance du sprint n'apportait déjà rien (abstention 0,3 %) ; non retestée ici.
+
+Reproduire :
+
+```bash
+cd agents/veille-couches-plasticite/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+python -B versions_calib_exp.py --bench normal --seeds 0 1 2 3 4 --out ../mesures
+python -B versions_calib_exp.py --bench hard --seeds 0 1 2 3 4 --out ../mesures
+python -B aggregate_plateau.py
+```
 
 ---
 
@@ -556,9 +781,9 @@ importants sont protégés. En complément, AdaLin ajoute une pente linéaire ap
 
 ### Coût estimé
 
-- SNR : 1 scalaire (EMA) et 1 compteur par neurone ; **0 MAC** ; reset occasionnel de
-  `d_in` poids (48) et d'une colonne de sortie, négligeable. Sur P.U.L.S.E. : ~4 842 scalaires
-  (19 Ko) si appliqué au caché de l'adaptateur ; ~48 scalaires si appliqué à `d_model`.
+- SNR : 1 scalaire (EMA) et 1 compteur par neurone ; **0 MAC** ; reset occasionnel de `d_in` poids
+  (48) et d'une colonne de sortie, négligeable. Sur P.U.L.S.E. : ~4 842 scalaires (19 Ko) si
+  appliqué au caché de l'adaptateur ; ~48 scalaires si appliqué à `d_model`.
 - AdaLin : +1 param/neurone ; sur 4 842 unités = 4 842 p (+0,8 % des 605 538 p) ; ~2 opérations
   par neurone (produit par α et addition).
 - Multiplicateur du pas ≈ 1,000–1,005. Entraînement inchangé.
@@ -566,14 +791,15 @@ importants sont protégés. En complément, AdaLin ajoute une pente linéaire ap
 ### Intégration concrète
 
 - **Socle** : dans `ResidualAdapter.forward` (`pulse/model.py`), c'est la seule activation de
-  l'adaptateur : `F.gelu(self.inp(x))`. Pour AdaLin, exposer `self.alpha = nn.Parameter(ones(hidden))`
-  et calculer une activation du type `tanh(z) + self.alpha * z` (ou appliquer AdaLin aux unités
-  CTM / `d_model` si l'on veut le gradient direct sans toucher 4 842 paramètres). Pour SNR, tenir
-  dans le modèle un buffer `fire_ema` de taille `hidden` mis à jour en `no_grad` sur chaque batch
+  l'adaptateur : `F.gelu(self.inp(x))`. Pour AdaLin, exposer
+  `self.alpha = nn.Parameter(ones(hidden))` et calculer une activation du type `tanh(z) +
+  self.alpha * z` (ou appliquer AdaLin aux unités CTM / `d_model` si l'on veut le gradient direct
+  sans toucher 4 842 paramètres). Pour SNR, tenir dans le modèle un buffer `fire_ema` de taille
+  `hidden` mis à jour en `no_grad` sur chaque batch
   (`ema = 0.99·ema + 0.01·(z > 0).float().mean(0)`), et un masque `protected` (neurones marqués /
-  importants). En fin de tâche, pour les unités non protégées avec `fire_ema < 0.01` : réinitialiser
-  la ligne `inp.weight[i]` (petite gaussienne `1/√d_in`), `inp.bias[i] = 0`, `out.weight[:, i] = 0`,
-  et remettre à zéro les moments Adam correspondants.
+  importants). En fin de tâche, pour les unités non protégées avec `fire_ema < 0.01` :
+  réinitialiser la ligne `inp.weight[i]` (petite gaussienne `1/√d_in`), `inp.bias[i] = 0`,
+  `out.weight[:, i] = 0`, et remettre à zéro les moments Adam correspondants.
 - **Couche de reconnaissance** : ne jamais réinitialiser les neurones marqués ; calculer
   l'importance par contraste de tâches sur les unités non marquées (au lieu du marquage fixe all8) ;
   si un neurone marqué meurt, le réveiller par SNR plutôt que de le réinitialiser. Les voisins à
@@ -591,11 +817,11 @@ importants sont protégés. En complément, AdaLin ajoute une pente linéaire ap
   convergence initiale ou interagir avec LayerNorm.
 - **Aucun effet mesuré sur 6 tâches** ; ne se justifie que sur des flux longs / grands adaptateurs.
 
-### Test minimal ≤ 5 min (SNR : exécuté, 54,7 s, 5 graines, 1 thread ; AdaLin : non exécuté)
+### Test minimal ≤ 5 min (SNR : exécuté en phase 1, 54,7 s, 5 graines, 1 thread ; AdaLin : non exécuté)
 
 SNR — protocole : banc du sprint, 6 tâches séquentielles, 5 graines appariées ; bras contrôle =
-`train_all(..., "align_act", seed)` ; bras SNR = même route avec, à la fin de chaque tâche, reset des
-neurones non marqués dont le taux d'activation moyen sur `train_x` est < 1 % (W_in ~ N(0, 1/16),
+`train_all(..., "align_act", seed)` ; bras SNR = même route avec, à la fin de chaque tâche, reset
+des neurones non marqués dont le taux d'activation moyen sur `train_x` est < 1 % (W_in ~ N(0, 1/16),
 b_in = 0, W_out[:, i] = 0) ; mêmes tâches, mêmes exemples. 27 resets au total sur 5 graines
 (1 à 9 par graine).
 
@@ -638,6 +864,8 @@ python -B proto.py --exp snr --seeds 0 1 2 3 4 --out ../mesures
 | **MESU (échantillonnage bayésien de poids)** | **arXiv:2504.13569** ; Nat. Commun. 2025 | Multiplie l'inférence par le nombre d'échantillons de poids → dépasse le budget 2–4× ; pas de test. |
 | **Nested Learning / HOPE, MIRAS** | **arXiv:2512.24695** ; **arXiv:2504.13173** | Cadres multi-échelles intéressants mais complexes ; **pas de code officiel trouvé** pour HOPE (dépôts tiers seulement) ; pas de test ≤ 5 min crédible. À surveiller. |
 | **FwPKM (poids rapides + clés-produits)** | **arXiv:2601.00671** | Très proche de P1+P2, mais **aucun code trouvé** et pas d'évaluation petite échelle ; listé comme évolution de la proposition 2. |
+| **PKM comme remplacement de l'adaptateur** | Lample 2019 ; Memory Layers 2024 ; PEER 2024 (test phase 2) | **Mesuré et écarté** : 0,668 (clés point) / 0,756 (clés cosinus) contre 0,841 pour le dense (0/5 graines devant) ; routage effondré sur 17 à 46 slots top-1 en moyenne sur 1 024 (7 à 62 selon la graine et la variante). Utilisable seulement comme table de clés de reconnaissance (plan non testé), pas comme adaptateur. |
+| **Calibration SRTS 10 scalaires (`risk_platt10`)** | **arXiv:2609.38936** (inspiration ; code non public) | **Mesurée et écartée pour le refus** : ECE correcte mais AUROC et précision acceptée inférieures à la température simple (0,738 vs 0,809 en normal au seuil 80 %) ; 10 paramètres pour 640 exemples de calibration. La température à 1 paramètre est retenue. |
 | **Déjà échoué — ne pas reproposer** | RAPPORTs du dépôt | Raffineur de profondeur, tête spécialiste (v4), mémoires neutres (v3/v6), SG-JEPA (échec causal) ; côté sprint : marquages affinés, fusion apprise, kNN d'empreintes, porte de confiance naïve, chiffre de session avec collision. |
 
 ---
@@ -647,24 +875,25 @@ python -B proto.py --exp snr --seeds 0 1 2 3 4 --out ../mesures
 Toutes les URL ci-dessous ont été consultées ou vues dans les résultats de recherche le 21/12/2026 ;
 les identifiants arXiv ont été recopiés depuis les pages ou les résultats, aucune citation n'est
 inventée. « Code non trouvé » signifie qu'aucun dépôt officiel n'a été localisé pendant cette
-veille, pas qu'il n'en existe pas.
+veille, pas qu'il n'en existe pas. `code/versions_lib.py` est une copie du suivi 2 du sprint
+(`sprint-reconnaissance`, commit `ce9982f`), pas une source externe.
 
 | Référence | Lien | Code | Remarque |
 |---|---|---|---|
 | FAAST (Bao et al., 2026) | <https://arxiv.org/abs/2605.04651> | MIT : <https://github.com/baoguangsheng/faast> ; HF `gshbao/faast-*` | Poids rapides en forme fermée ; non reproduit depuis le dépôt officiel. |
 | Titans (Behrouz et al., 2024/2025) | <https://arxiv.org/abs/2501.00663> | Non officiel : <https://github.com/lucidrains/titans-pytorch> (MIT) | Mémoire neuronale testée neutre dans le socle. |
-| Product-Key Memory (Lample et al., 2019) | <https://arxiv.org/abs/1907.05242> | — | Clés-produits O(√N). |
+| Product-Key Memory (Lample et al., 2019) | <https://arxiv.org/abs/1907.05242> | — | Clés-produits O(√N) ; testé comme adaptateur en phase 2 (échec). |
 | Memory Layers at Scale (Meta, 2024) | <https://arxiv.org/abs/2412.09764> | Officiel : <https://github.com/facebookresearch/memory> | Couche mémoire clé-valeur ; gains factuels, sans surcoût FLOPs/jeton. |
 | PEER (He, 2024) | <https://arxiv.org/abs/2407.04153> | **Officiel non trouvé** ; tiers incomplet `huyphan168/PEER` | Retrieval sur petits experts. |
-| DeepSeekMoE (2024) | <https://arxiv.org/abs/2401.06066> | Officiel : <https://github.com/deepseek-ai/DeepSeek-MoE> | Experts fins + partagés. |
+| DeepSeekMoE (2024) | <https://arxiv.org/abs/2401.06066> | Officiel : <https://github.com/deepseek-ai/DeepSeek-MoE> | Experts fins + partagés ; inspiration du bras MoE testé. |
 | Fast-weight Product Key Memory (2026) | <https://arxiv.org/abs/2601.00671> | **Non trouvé** | Hybride poids rapides + PKM ; horizon. |
 | Fast Weight External Memory (2026) | <https://arxiv.org/abs/2612.27029> | <https://github.com/sdkyuanpanda/FWEM> | Mémoire externe à poids rapides. |
 | SAE (Cunningham et al., ICLR 2024) | <https://arxiv.org/abs/2309.08600> | — | Features interprétables, superposition. |
 | JumpReLU SAE (DeepMind, 2024) | <https://arxiv.org/abs/2407.14435> | — | Variante SAE. |
 | Gemma Scope (DeepMind, 2024) | <https://arxiv.org/abs/2408.05147> | SAE HF ; bibliothèque <https://github.com/decoderesearch/SAELens> | SAE TopK/JumpReLU entraînables. |
 | A is for Absorption (Chanin et al., NeurIPS 2025) | <https://arxiv.org/abs/2409.14507> | <https://github.com/lasr-spelling/sae-spelling> | Risque d'absorption des features. |
-| Signal-Routed Temperature Scaling (SRTS-BCe, 2026) | <https://arxiv.org/abs/2609.38936> | **Public non trouvé** (annoncé par les auteurs) | Calibration 10 scalaires, petits budgets. |
-| On Calibration of Modern Neural Networks (Guo et al., ICML 2017) | <https://arxiv.org/abs/1706.04599> | — | Temperature scaling. |
+| Signal-Routed Temperature Scaling (SRTS-BCe, 2026) | <https://arxiv.org/abs/2609.38936> | **Public non trouvé** (annoncé par les auteurs) | Calibration 10 scalaires, petits budgets ; réimplémentation inspirée testée. |
+| On Calibration of Modern Neural Networks (Guo et al., ICML 2017) | <https://arxiv.org/abs/1706.04599> | — | Temperature scaling (retenue). |
 | SMART (2026) | <https://arxiv.org/abs/2506.23492> | <https://github.com/Misakaaaaaz/ICML2026-SMART> | Calibration efficiente. |
 | Self-Normalized Resets (ICLR 2025) | <https://arxiv.org/abs/2410.20098> | Officiel : <https://github.com/ajozefiak/SelfNormalizedResets> (Apache-2.0) | Resets de neurones inactifs. |
 | AdaLin (2025) | <https://arxiv.org/abs/2505.09486> | Officiel : <https://github.com/RoozbehRazavi/AdaLin> | Linéarité adaptative par neurone. |
@@ -680,27 +909,36 @@ veille, pas qu'il n'en existe pas.
 
 ## 9. Ce qui reste incertain
 
-1. **Aucune proposition n'a été testée sur le vrai P.U.L.S.E.** Les trois mesures portent sur le
-   banc synthétique à 64 neurones ; les coûts P.U.L.S.E. sont des calculs de dimensions. En
-   particulier, le point de branchement 48-d (et non 64-d) et la dynamique réelle du caché peuvent
-   changer les chiffres.
-2. **Versions** : le 0,997 de la proposition 1 porte sur **2 versions** en instantané ; sur 10
-   versions proches, le suivi 2 plafonne à 0,464 (MLP). On ne sait pas si les features ReLU
-   aléatoires atteignent ce plafond à moindre coût ; il faut refaire le test `keys10` avec cette
-   tête (protocole : 10 versions, 128 ex./version, 3 graines, identique au suivi 2).
-3. **Gain de la SAE** : pureté +0,032 / contraste +0,129 est modeste, une graine sur cinq est
-   négative, et la lecture concat reste sous la tête Adam ; l'effet sur la stabilité des marques
-   dans le temps (dérive des features) n'est pas testé.
-4. **Proposition 2 (PKM/MoE)** : entièrement hypothétique. Ni le bpc ni le temps de mur CPU ne
-   sont connus ; les gains de Memory Layers/PEER/DeepSeekMoE sont rapportés à des échelles
-   (millions à milliards de paramètres) sans garantie à 605 k. Le surcoût PyTorch CPU des petits
-   `gather` peut annuler le gain théorique de MACs.
-5. **Calibration** : le gain attendu en exactitude est faible ; l'ECE et la courbe
-   d'abstention n'ont pas été mesurées ici, et le code SRTS-BCe n'est pas public.
-6. **Plasticité** : l'effet nul de SNR sur 6 tâches ne dit rien des flux longs ; AdaLin n'a pas
-   été testé ; l'effet sur le caché 4 842 de P.U.L.S.E. est inconnu.
-7. **Horizon** : les pistes FwPKM, FWEM, Nested Learning/HOPE, MIRAS n'ont pas de code officiel
-   ou pas de test à petite échelle ; elles restent des signaux de veille.
+1. **Toujours aucun test sur le vrai P.U.L.S.E.** Les cinq propositions et les trois expériences
+   de phase 2 portent sur le banc synthétique à 64 neurones ; les coûts P.U.L.S.E. sont des
+   calculs de dimensions. Le point de branchement 48-d, le vrai adaptateur 4842 et la dynamique
+   réelle du caché peuvent changer les chiffres.
+2. **MoE adaptateur** : le gain (+0,030 ; 4/5 graines) est mesuré avec un dense réduit à 512
+   unités (8× au lieu de 101×) ; 7/12 experts sont morts et aucune spécialisation par tâche n'est
+   visible. On ne sait pas si un MoE à 4–6 experts ou une perte d'équilibrage plus forte
+   stabiliserait le routage, ni ce que cela donne en bpc sur P.U.L.S.E. ; le temps CPU réel n'a pas
+   été mesuré.
+3. **PKM** : rejeté comme adaptateur sur ce banc (0,668/0,756 vs 0,841 ; 17–46 slots top-1
+   utilisés en moyenne sur 1 024, 7 à 62 selon la graine et la variante).
+   On ne sait pas si un autre schéma (normalisation, température, initialisation, beaucoup plus de
+   données) le sauverait ; ce n'est pas testé. La table de clés-produits pour la reconnaissance
+   reste une hypothèse non testée.
+4. **Tête à poids rapides** : sur 10 versions proches elle ne bat pas le MLP (0,362 vs 0,447
+   normal ; 0,267 vs 0,303 dur) ; on n'a pas testé de RFF plus large (1 024, 2 048) ni de tête MLP
+   à poids rapides. Le plafond de séparabilité des versions (~0,45 normal, ~0,30 dur) est dans le
+   caché, pas dans la tête.
+5. **Calibration** : elle corrige l'ECE et la précision acceptée, mais la couverture à 80 % de
+   précision reste 3,8 % (normal) et 0,5 % (dur), sur 960 exemples de test (~36 et ~5 exemples
+   acceptés) → chiffres bruités. Elle n'a pas été testée sur un flux en ligne (dérive entre
+   versions) ni sur les tâches en phase 2. La variante `risk_platt10` n'est pas le code officiel
+   SRTS.
+6. **Gain de la SAE** : pureté +0,032 / contraste +0,129 est modeste, une graine sur cinq est
+   négative, la lecture concat reste sous la tête Adam ; non retestée sur 10 versions ; l'effet sur
+   la stabilité des marques dans le temps (dérive des features) n'est pas testé.
+7. **Plasticité** : l'effet nul de SNR sur 6 tâches ne dit rien des flux longs ; AdaLin n'est pas
+   testé ; l'effet sur le caché 4 842 de P.U.L.S.E. est inconnu.
+8. **Horizon** : FwPKM, FWEM, Nested Learning/HOPE, MIRAS n'ont pas de code officiel ou pas de
+   test à petite échelle ; ils restent des signaux de veille.
 
 ---
 
@@ -708,21 +946,38 @@ veille, pas qu'il n'en existe pas.
 
 ```
 agents/veille-couches-plasticite/
-  RAPPORT.md                  ce document
-  code/proto.py               prototype : 3 expériences (faast, sae, snr)
-  code/bench.py               copie du banc sprint-reconnaissance (commit 6dfa134)
-  code/recon.py               copie (crédit sprint-reconnaissance)
-  code/run_sprint.py          copie (crédit sprint-reconnaissance)
-  mesures/proto_faast.json    5 graines, résultats par graine + résumé
-  mesures/proto_sae.json      5 graines
-  mesures/proto_snr.json      5 graines
+  RAPPORT.md                      ce document
+  code/proto.py                   phase 1 : 3 expériences (faast, sae, snr)
+  code/adapter_exp.py             phase 2 : adaptateur dense / MoE / PKM / PKM cosinus (5 graines)
+  code/versions_calib_exp.py      phase 2 : 10 versions (têtes rapides) + calibration
+  code/aggregate_plateau.py       agrégation -> mesures/synthese_plateau.json
+  code/versions_lib.py            copie du suivi 2 du sprint (commit ce9982f, crédit)
+  code/bench.py                   copie du banc sprint-reconnaissance (commit 6dfa134)
+  code/recon.py                   copie (crédit sprint-reconnaissance)
+  code/run_sprint.py              copie (crédit sprint-reconnaissance)
+  code/tests/test_plateau.py      7 tests (formes, init, gradients, routage, PKM, tête, métriques)
+  mesures/proto_faast.json        phase 1, 5 graines
+  mesures/proto_sae.json          phase 1, 5 graines
+  mesures/proto_snr.json          phase 1, 5 graines
+  mesures/plateau_adapter_{ctrl,dense,moe,pkm,pkm_cos}.json   phase 2, 5 graines
+  mesures/plateau_versions_{normal,hard}.json                 phase 2, 5 graines
+  mesures/synthese_plateau.json   agrégats et écarts appariés
 ```
 
 ```bash
 cd agents/veille-couches-plasticite/code
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1
+# tests (7 passés ; pas de cache pytest)
+python -B -m pytest tests -q -p no:cacheprovider
+# phase 1 (2 min 29 s mesurées, 1 thread)
 python -B proto.py --exp all --seeds 0 1 2 3 4 --out ../mesures
-# mesuré : 2 min 29 s au total (faast 47,3 s ; sae 40,3 s ; snr 54,7 s), 1 thread
+# phase 2 — chaque commande = un bras, un processus, 5 graines, 1 thread (sans mesure de temps)
+for arm in ctrl dense moe pkm pkm_cos; do
+  python -B adapter_exp.py --arm "$arm" --seeds 0 1 2 3 4 --out ../mesures
+done
+python -B versions_calib_exp.py --bench normal --seeds 0 1 2 3 4 --out ../mesures
+python -B versions_calib_exp.py --bench hard --seeds 0 1 2 3 4 --out ../mesures
+python -B aggregate_plateau.py
 ```
 
 Aucun poids, aucun corpus, aucun cache Python n'est inclus. Les seules données sont les JSON de
