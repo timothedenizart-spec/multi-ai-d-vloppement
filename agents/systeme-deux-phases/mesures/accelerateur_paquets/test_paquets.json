@@ -5,7 +5,8 @@
     "gru-fusion",
     "stats",
     "paquets",
-    "eval-paquets"
+    "eval-paquets",
+    "mots"
   ],
   "parser_tout": [
     "delta-ctm",
@@ -46,7 +47,7 @@
   "reprise": {
     "checks": {
       "reprise_effective": true,
-      "step_depart": 28775,
+      "step_depart": 49325,
       "modele_identique": true,
       "optimiseurs_identiques": true,
       "journal_identique": true,
@@ -55,8 +56,8 @@
       "checkpoint_sha_identique": true,
       "verdict_reussi": true
     },
-    "model_sha256": "a30bc3f91b5cea8903f742f261632c28e9fae8157f4a770158d1e4faf68114d2",
-    "step_depart": 28775
+    "model_sha256": "debe2eb55dbffc764a047419ba69ab2e7329073648439dcffee36f2852c7c24e",
+    "step_depart": 49325
   },
   "verdict": "PASS"
 }

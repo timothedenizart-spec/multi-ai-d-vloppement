@@ -610,3 +610,126 @@ avant/après ni comparé par SHA256 dans des conditions valables. Aucun levier
 non mesuré n'a été ajouté. Les pistes déjà rejetées restent celles listées
 plus haut (cache RAM shards, préparation précalculée, `AdamW foreach=True`,
 multithread, GEMM empilés, doublon `KeyBridge`).
+
+---
+
+## Suite du sprint du 21 décembre 2026 (16h) — candidat `mots`, état réel du worktree `freebuff/systeme-deux-phases`, procédure de banc
+
+### 1. Candidat de levier bit-exact `mots` (opt-in, aucun chiffre de vitesse)
+
+Nouveau candidat `src/mots_fusion.py`, activable par `--optimisations mots`
+(ajouté à `LEVIERS`, **hors** `LEVIERS_PROUVES` : `tout` reste
+`delta-ctm, gru-fusion, stats`). Il remplace `sgjepa_data.word_index_batch`,
+appelé à chaque pas dans `SystemeEtendu.forward` : le texte de chaque ligne et
+les longueurs de jetons sont obtenus en un seul parcours de `tok.tokens` (même
+chaîne, mêmes longueurs, même repli `encode_with_lengths` si
+`sum(lens) != len(text)`), puis les bornes de jetons des mots `[a-z]+` sont
+calculées par positions cumulées, sans tuples de spans intermédiaires. La
+matrice `word_index` `(B,L)` et `max_w` doivent être identiques.
+
+Preuve d'identité exécutée (1 thread, machine partagée, contrôle seulement) :
+`python agents/systeme-deux-phases/tests/test_mots_bits.py`
+→ **PASS** (`mesures/accelerateur_paquets/test_mots.json`).
+
+- `word_index_batch` : `torch.equal` vrai et `max_w` égal sur N = 1, 5 et
+  20 lots réels (pas 1000 à 1019) ; activation/restauration des références
+  dans `sgjepa_data`, `phase1_train` et `systeme_model` vérifiées.
+- Entraînement réel (même initialisation `build_extended(seed=0)`, même lot
+  8 × 128, même graine, mêmes 3 optimiseurs AdamW), chemin `aucune` contre
+  `mots` sur N = 1, 5 et 20 pas (un pas = un lot) : SHA256 des poids, des
+  3 optimiseurs, des pertes et des gradients de tous les paramètres à chaque
+  pas identiques, écart max des pertes 0,0.
+
+| N pas | poids SHA256 (début) | 3 optimiseurs SHA256 | pertes SHA256 | gradients SHA256 | écart max |
+|---|---|---|---|---|---|
+| N=1 | `d93252bfcf161289…` | `39117ff0ebc4daa7…` | `7a7bf12c6d4f8855…` | `3a15a82f3595bc11…` | 0.0 |
+| N=5 | `dec1c119ba1a18f0…` | `0c78cd815a699f98…` | `cf6a20a163c7c58c…` | `19811630796ff660…` | 0.0 |
+| N=20 | `1ccb77fa236acffc…` | `41f0d7f83b536e89…` | `bd01ec1515983535…` | `93b4a455f538c5fe…` | 0.0 |
+
+- Test léger existant relancé : `tests/test_optimisations_paquets.py` →
+  **PASS** (`test_paquets.json`, reprise réelle sur snapshot du checkpoint au
+  pas 49 325, écart max pertes 0,0, checkpoint SHA identique, `tout` = 3
+  leviers prouvés). Seule l'identité est prouvée ; **aucune mesure de temps
+  ni aucun ratio n'est annoncé** pour `mots`.
+
+### 2. État réel du worktree `freebuff/systeme-deux-phases` (lu, non modifié)
+
+Constat fait le 21/12 à 16h11, sans toucher au worktree ni au processus :
+
+- Branche locale `freebuff/systeme-deux-phases` : HEAD
+  `9bfb92c38824f2056a1791451bc10906a055fc82` (« Etape 5 : tranche 40000/97656
+  pas (2/5 tranches) ; mesures et verdict=reussi »), **identique au distant**
+  `refs/heads/freebuff/systeme-deux-phases` (`git ls-remote`). La branche locale
+  est configurée pour suivre `origin/main` (`[origin/main: ahead 13]`) mais le
+  contenu de HEAD est bien celui poussé sur la branche distante.
+- Le commit `9bfb92c` ne contient que `RAPPORT.md`,
+  `mesures/etape5_tranche_40000pas.json` et `mesures/etape5_tranches.json`.
+  **Aucun fichier accélérateur n'est commité sur cette branche** : les sources
+  suivies restent les 13 fichiers d'origine (`phase1_train.py`,
+  `systeme_*.py`, lanceurs, corpus, tests de base, etc.).
+- Le worktree est **sale** (index vide, aucune modification indexée) :
+  - modifié non commité : `agents/systeme-deux-phases/src/phase1_train.py`
+    (7 lignes ajoutées : import `Optimisations, parser_leveaux`, argument
+    `--optimisations` de défaut `tout`, appel `.activer(model, groups)`,
+    `.fermer()`, champ `optimisations` dans le résultat) ;
+  - non suivis : `src/accelerateur.py`, `src/gru_fusion.py`,
+    `src/optimisations.py`, `src/stats_fusion.py` ;
+  - ignorés : `src/__pycache__/`, `work/` (checkpoint, journal, résultats de
+    tranches — non listés comme non suivis).
+- Le `optimisations.py` non suivi de ce worktree a `LEVIERS = (delta-ctm,
+  gru-fusion, stats)` et `tout` = ces 3 leviers. Le processus
+  `phase1_train.py` en cours (PID 4264, lancé sans `--optimisations`) utilise
+  donc le défaut `tout` = **3 leviers**, via ces fichiers non commités, pas le
+  chemin nu. Rien n'a été supprimé, déplacé ni commité dans ce worktree.
+
+### 3. Procédure exacte pour lancer le banc dès que la machine est libre
+
+À faire seulement quand **aucun** `lancer_tranches.py` ni `phase1_train.py`
+ne tourne (vérifier, ne jamais utiliser `--forcer`) et avec une garde mémoire
+suffisante (le banc utilise ~0,5 Go ; vérifier `garde_go > 1,5`) :
+
+```bash
+cd accelerateur-paquets
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+powershell.exe -NoProfile -Command "Get-CimInstance Win32_Process | Where-Object { $_.Name -like '*python*' } | Select-Object ProcessId,CommandLine"
+python -c "import sys; sys.path.insert(0,'agents/systeme-deux-phases/src'); from systeme_common import garde_memoire; print(garde_memoire())"
+```
+
+1. **Banc ABBA** (10 blocs, 20 pas chronométrés après 5 d'échauffement, 1
+   thread, lot 8 × 128 ; A = `delta-ctm,gru-fusion,stats`, B = les mêmes +
+   `paquets` ; chaque moitié dure moins de 10 min ; relancer une moitié
+   interrompue écrase ses propres fichiers) :
+
+```bash
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --debut 1 --fin 5 --steps 20 --warmup 5 --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --debut 6 --fin 10 --steps 20 --warmup 5 --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+python agents/systeme-deux-phases/tools/bench_abba.py --blocs 10 --assembler --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/abba
+```
+
+L'assembleur exige les 40 fichiers `blocNN_POS_A|B.json`, vérifie que
+modèle, optimiseurs et pertes ont les mêmes SHA256 dans chaque bloc, puis
+écrit `abba/resume_abba.json` avec `gain_median_s_pas`,
+`intervalle_ic95_gain_s_pas`, `ratio_median`, `blocs_gagnants`, `verdict`.
+
+2. **Critère de décision (déjà inscrit dans le code)** : `paquets` est
+   **PROUVÉ** seulement si la borne basse de l'IC 95 % du gain par bloc est
+   **strictement > 0** **et** au moins **8 blocs gagnants sur 10**. Alors
+   annoncer le gain médian/ratio mesuré et ajouter `paquets` aux leviers
+   prouvés (`LEVIERS_PROUVES`/`tout`). Sinon verdict **NON PROUVÉ / REJETÉ** :
+   retirer `paquets` de `LEVIERS` (et de `tout`), le consigner dans ce rapport
+   sans chiffre de vitesse inventé. Aucun run n'est à refaire avec `--forcer`.
+
+3. **Chrono `eval-paquets`** (sans `paquets`, peut être lancé dans la même
+   fenêtre libre ; 3 passages alternés A/B, 512 fenêtres de validation + tous
+   les jeux de phrases, 1 thread, même garde ; vérifie l'identité bit à bit de
+   toutes les sorties et s'arrête en erreur sinon) :
+
+```bash
+python agents/systeme-deux-phases/tools/bench_eval_ab.py --passes 3 --windows 512 --out agents/systeme-deux-phases/mesures/accelerateur_paquets/eval_ab/resume_eval_ab.json
+```
+
+Sortie : durées A et B, gain médian apparié, ratio médian A/B et min–max,
+`val_et_phrases_identiques`, gardes mémoire et RSS max. `--full` existe pour
+la validation complète (4085 fenêtres), à découper pour rester sous 10 min par
+commande. Ne garder `eval-paquets` que si son gain est mesuré positif et que
+l'identité bits reste vraie.

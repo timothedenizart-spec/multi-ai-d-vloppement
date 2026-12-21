@@ -19,13 +19,16 @@ Leviers :
     les deux noeuds de boucle, sans changer aucune operation ;
   - eval-paquets : lots d'evaluation (fenetres de validation, phrases de test)
     prepares par paquets dans la limite de la garde et mis en cache ; memes
-    lots, meme ordre, meme moyenne, pertes identiques au bit pres.
+    lots, meme ordre, meme moyenne, pertes identiques au bit pres ;
+  - mots (candidat) : index des mots par lot (word_index_batch) en un seul
+    parcours des jetons, sans listes intermediaires ; memes indices, bit-exact.
 
 Usage dans phase1_train.py : --optimisations "tout" ou liste separee par des
 virgules ("delta-ctm,gru-fusion,stats,paquets,eval-paquets") ou "aucune".
 `tout` designe les leviers PROUVES (accelerateur #1 : delta-ctm, gru-fusion,
-stats).  `paquets` et `eval-paquets` restent explicites tant que le gain de
-`paquets` n'est pas prouve par le banc ABBA (tools/bench_abba.py).
+stats).  `paquets`, `eval-paquets` et `mots` restent explicites tant que leur
+gain n'est pas mesure par un banc propre ; `mots` est un candidat sans aucun
+chiffre de vitesse annonce.
 `activer` retourne un contexte a refermer (ou utiliser avec `with`).
 """
 from __future__ import annotations
@@ -33,7 +36,7 @@ from __future__ import annotations
 import torch
 
 
-LEVIERS = ("delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets")
+LEVIERS = ("delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets", "mots")
 LEVIERS_PROUVES = ("delta-ctm", "gru-fusion", "stats")
 
 
@@ -82,6 +85,9 @@ class Optimisations:
         if "stats" in leveaux:
             from stats_fusion import activer_stats
             self._restaurer.append(activer_stats())
+        if "mots" in leveaux:
+            from mots_fusion import activer_mots
+            self._restaurer.append(activer_mots())
         if "paquets" in leveaux:
             from paquets import activer_paquets
             self._restaurer.append(activer_paquets(model))
