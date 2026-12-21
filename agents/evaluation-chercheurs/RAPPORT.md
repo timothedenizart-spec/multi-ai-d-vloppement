@@ -3,7 +3,7 @@
 - Date : 21 décembre 2026.
 - Branche : `freebuff/evaluation-chercheurs` (créée depuis `freebuff/assemblage-v7-propre`, `0b6a833`).
 - Dossier : `agents/evaluation-chercheurs/`.
-- Statut : **grille prête ; évaluation rétrospective du sprint reconnaissance ajoutée au §8 ; en attente des propositions**.
+- Statut : **grille prête ; §8 sprint reconnaissance ; §9 veille couches expérimentales (1re proposition) ; 2e proposition en attente**.
 - Aucun entraînement ni calcul lourd lancé pour ce rapport ; la tranche lourde en cours sur le PC n'a pas été touchée.
 
 Ce rapport fixe la grille, les chiffres de référence et le protocole minimal de test.
@@ -346,10 +346,10 @@ connus) ont été recoupés avec les RAPPORT ci-dessus ; l'écart 14,2 M / 15,66
 
 ## 7. Statut
 
-- Grille : **prête** ; évaluation du sprint reconnaissance : **§8**.
-- Propositions des deux chercheurs : **0 reçue**.
-- Calculs lancés : **aucun calcul lourd** ; seul un recalcul statistique sur JSON (sans torch, 1 thread)
-  a été exécuté pour le §8. Tranche lourde en cours non touchée ; aucune branche d'un autre agent modifiée.
+- Grille : **prête** ; évaluation du sprint reconnaissance : **§8** ; veille couches expérimentales : **§9**.
+- Propositions des deux chercheurs : **1 reçue et notée (§9)** ; 1 en attente.
+- Calculs lancés : **aucun calcul lourd** ; seuls des recalculs statistiques sur JSON (sans torch, 1 thread)
+  ont été exécutés pour les §8 et §9. Tranche lourde en cours non touchée ; aucune branche d'un autre agent modifiée.
 - Commit : seul `agents/evaluation-chercheurs/RAPPORT.md` est modifié ; aucun poids, aucun `__pycache__`.
 - J'attends les propositions des chercheurs. Pour chacune : notation avec la grille, ce qui tient et
   ce qui ne tient pas, classement `G/C`, et au maximum 2 ou 3 recommandations de test avec la
@@ -608,3 +608,263 @@ réelle définie, **aucun test PULSE** : on demande d'abord le libellé des tâc
 - Coûts et machine : `freebuff/moteur-ram` @ `4548dec` ; `freebuff/systeme-deux-phases` @ `9bfb92c`
   (0,5755 s/pas) ; `freebuff/accelerateur-integration` @ `30bb6c2` (4 085 fenêtres en 49,66 s) ;
   `freebuff/assemblage-v7-propre` @ `0b6a833` (référence `d_mlp384`, bancs propres).
+
+---
+
+## 9. Évaluation — veille « couches expérimentales » (`freebuff/veille-couches-plasticite` @ `6f16e59`)
+
+### 9.0 Périmètre et méthode
+
+- Objet : commit `6f16e59` (21/12 16:44:11), dossier `agents/veille-couches-plasticite/` :
+  `RAPPORT.md` (729 lignes), `code/proto.py`, copies `bench.py`, `recon.py`, `run_sprint.py`,
+  `mesures/proto_{faast,sae,snr}.json`. Branche basée sur `origin/main` `de5fe94` (pas sur la
+  branche sprint) ; les trois copies ont les **mêmes blobs** que `6dfa134` (hashes vérifiés).
+  Worktree propre à `6f16e59` ; aucun commit postérieur.
+- 5 graines 0–4, 1 thread, 3 prototypes ; somme des `wall_sec` = 47,254 + 40,297 + 54,703 =
+  **142,254 s = 2 min 22 s** (le RAPPORT écrit 2 min 29 s : écart de 7 s à corriger).
+- Recalcul apparié sur les JSON avec scipy 1.18.1 (t bilatéral, ddof = n−1), 1 thread, sans torch ;
+  aucun réentraînement, aucun calcul lourd. Les références externes (arXiv, GitHub) sont celles du
+  rapport ; je ne les ai pas rouvertes. Les chiffres internes sont vérifiés dans le code et les JSON.
+- Le rapport cite le « Suivi 2 » local `ce9982f` (porte de confiance) : chiffres vérifiés dans le
+  `RAPPORT.md` local de `ce9982f` (lignes 381–469), hors `6dfa134`.
+- **Sélection** : λ est choisi sur un quart déterministe des lignes d'**entraînement**, puis refit
+  sur tout l'entraînement (léger biais optimiste, reconnu par l'auteur) ; le test n'est pas utilisé
+  pour λ. En revanche les bras sont comparés sur le test sans validation séparée, sans correction
+  de multiplicité ; et le choix de P1 comme « retenue » s'appuie sur le chiffre de version fuité.
+
+### 9.1 Vérification chiffrée des annonces
+
+**A. FAAST (proposition 1)**
+
+| Annonce | Vérification (JSON + code) | Verdict |
+|---|---|---|
+| Clé de tâche 0,802 vs Adam 0,816 ; 0/5 devant | 0,801953 vs 0,815625 ; delta **−0,013672**, SE 0,005543, t = −2,47, p = 0,069, **0/5** ; paire01 0,496875 vs 0,536328 (delta −0,039453, SE 0,013664, p = 0,0447, 1/5). Tête entraînée sur `train_x[:256]`, évaluée sur `test_x` (`proto.py` 154–181) : **split propre** | **tient** : perte légère, 0/5, non significative à 0,05 ; paire01 à 0,497 ≈ hasard |
+| Versions old/new 0,997 vs 0,759 ; 5/5 | Valeurs 0,996875 vs 0,758594 ; delta +0,238281, SE 0,013644, p = 6,3e-5, 5/5. **Mais** `proto.py` 193–217 entraîne et évalue sur les **mêmes** `old_x`/`new_x` (128+128 exemples) : **100 % de recouvrement** pour Adam, ridge et ridge+ReLU. `old_x` et `new_x` passent par le modèle **après** `finetune_marked` ; ce n'est pas une comparaison de deux versions du modèle. 2 versions seulement, aucun split tenu à l'écart | **invalide** : 0,997 = précision d'entraînement (256 exemples, 2 classes, 321 features), pas une généralisation |
+| Temps 0,115 s vs 0,444 s | Tête 6 tâches : Adam 0,443997 s, ridge 0,018707 s, RFF 0,115218 s (0,097–0,166) → ×3,85 et ×23,7 : **vérifié pour la tête de tâche**. Pour la version : Adam 250 pas = 0,335119 s, ridge = 0,007294 s ; **temps RFF version non enregistré** | chiffres OK pour la tête de tâche ; « mise à jour de version à ~0,1 s au lieu de 0,44 s » n'est pas mesurée |
+| 11,6 k MACs/jeton ≈ 2,5 % de l'adaptateur | 48×192 + 240×10 = **11 616** ; 11 616/464 832 = **2,499 %** ; params W_r 9 216 + lecture 241×10 = 2 410 ; A 241×241 = 58 081 scalaires (~232 Ko). K = 10 supposé ; sur le jouet K = 6 → 10 656 MACs | arithmétique OK ; multiplicateur du pas 1,01–1,02 = **estimation** non mesurée sur PULSE |
+| 0 collision old/new, 5 graines | Clés `T1-1500` vs `T1-10350`/`10345`/`10500` ; `collision` = false 5/5 | tient ; propriété **mécanique** du compteur, pas une mesure de reconnaissance |
+
+**B. PKM / MoE (proposition 2)**
+
+| Annonce | Vérification (formules) | Verdict |
+|---|---|---|
+| Adaptateur = 77,6 % des paramètres | 48→4842→48 = 469 722 p sur 605 538 = **77,57 %** ; MACs 464 832 | tient |
+| PKM 2–6,5 k MACs, MoE ~13 k, vs 465 k | PKM : 1 920 sans projection ; **4 224** avec une projection 48×48 ; **6 528** avec deux projections (le RAPPORT écrit « + 48×48 ≈ 6 530 » : faux, 1 920 + 2 304 = 4 224 ; 6 530 = deux projections). MoE : **13 056** MACs (13 200 annoncé, ~1 % près). Paramètres : ~16 176 (PKM), ~32 296 (MoE) | ordres de grandeur OK ; **arithmétique PKM à corriger** ; MACs théoriques, aucun temps CPU mesuré |
+| Remplacer l'adaptateur libère du budget | Après remplacement : total ≈ **152 016 p** (PKM) ou **168 116 p** (MoE) au lieu de 605 538 p, soit **3,6–4,0× moins de paramètres** ; l'adaptateur passe de 469 722 à 16 200/32 300 p (14,5–29× moins) | **faux en l'état** : c'est une compression, pas un budget réinvesti ; le RAPPORT ne rajoute pas d'experts/slots pour compenser |
+| Test minimal ≤ 5 min | Non exécuté. Le protocole gèle la base (qui **garde** l'adaptateur 469 722 p) et entraîne un pont `DenseBridgeMLP(48,384)` (37 296 p) vs MoE/PKM (32 300/16 200 p) : ne teste pas le remplacement ; bras non appariés (36 864 MACs vs 13 056 vs 4 224–6 528) ; le critère temps/pas ≤ 0,7× ne peut pas venir du seul pont | **protocole invalide** pour la question posée |
+
+**C. SAE TopK (proposition 3)**
+
+| Annonce | Vérification (JSON + code) | Verdict |
+|---|---|---|
+| Pureté 0,794 vs 0,762 ; contraste 0,599 vs 0,469 ; 4/5 | Moyennes vérifiées. Apparié : pureté **+0,032161**, SE 0,036385, t = 0,88, p = 0,427, 4/5 ; contraste **+0,129427**, SE 0,051281, t = 2,52, p = 0,065, 4/5 ; graine 3 négative (−0,0749 ; −0,0078). Métrique « purity-analogue » (top-8 sélectionné sur train, part des entrées test dont la feature la plus active est dans ce top-8) **différente** de la pureté 0,43 du sprint ; SAE 256 features top-8 vs brut 64 features denses : ensembles et hasard non comparables sans normalisation | tient comme moyenne descriptive ; **pas significatif** à 0,05, pas comparable à la pureté du sprint |
+| Reste sous Adam 0,816 | Concat ridge 0,780469 vs Adam 0,815625 ; brut ridge 0,764193 ; SAE seule 0,684896 ; concat−brut +0,016276, SE 0,012783, p = 0,272, 4/5 ; paire01 concat 0,505469 vs 0,498828 (p = 0,543, 3/5) ; SAE−brut −0,079297, p = 0,015, 0/5 | tient ; aucun gain de clé, et sous RFF 0,801953 |
+| Coût 9,2 k MACs (~2 %), 2,4 s/graine | 48×192 = 9 216 ; 9 216/464 832 = **1,98 %** ; encodeur 9 408 p ; jouet : 33 088 p, 2,3885 s/graine ; MSE 1,500 calculé **avant top-k** (`proto.py` 378–380), pas sur les features top-k utilisées en inférence | arithmétique OK ; MSE mal défini ; coût PULSE non mesuré |
+| Split | SAE entraînée sans étiquettes sur `H` = états cachés de `train_x` uniquement (`proto.py` 366–375) ; top-8 et λ sur train ; évaluation sur `test_x` | **propre** (pas de fuite test) ; mais aucun test du routeur/marques en aval |
+
+**D. Calibration (proposition 4)**
+
+- Aucun code ni JSON pour cette proposition : **hypothèse**. Température scaling préserve l'argmax : le gain d'exactitude top-1 est **exactement 0**, pas « faible » ; SRTS-BCe préserve aussi l'argmax d'après la description du rapport. Seuls ECE, NLL et la courbe abstention/exactitude peuvent changer.
+- Preuve citée (Suivi 2 local `ce9982f` : abstention 0,3 % sur les tâches, 97,8–100 % sur les versions pour 80 % de précision) **vérifiée** dans le RAPPORT local (lignes 429–451, 468–469) ; la porte de confiance y est déjà écartée. Aucun ECE/NLL mesuré ici ; code SRTS-BCe introuvable.
+- « ~0 calcul d'entraînement » : il faut quand même ajuster 10 scalaires sur un jeu de calibration séparé (coût négligeable, mais pas nul).
+
+**E. SNR + AdaLin (proposition 5)**
+
+| Annonce | Vérification (JSON + code) | Verdict |
+|---|---|---|
+| SNR nul sur 6 tâches ; 0 neurone mort | Ctrl vs SNR : tâche 0,767708 vs 0,766406 (delta −0,001302, SE 0,009098, p = 0,893, 2/5) ; routeur 0,360807 vs 0,370703 (+0,009896, SE 0,011716, p = 0,446, 4/5) ; paire01 0,443750 vs 0,430859 (−0,012891, p = 0,554, 2/5) ; pureté 0,430078 vs 0,416146 (−0,013932, p = 0,410, 1/5) ; morts 0/0 (5/5) ; 27 resets ([5,9,1,8,4]) ; temps ~5,5 s/graine dans les deux bras | **tient** ; « 4/5 routeur » non significatif ; effet nul à légèrement négatif |
+| Contrôle = protocole du sprint | Les valeurs ctrl (tâche 0,767708 ; routeur 0,360807 ; pureté 0,430078) sont identiques à `marking.json` (`all8`) ; `train_all_snr` reprend `train_all` avec le reset en plus | comparaison appariée propre |
+| AdaLin non testé | Aucun code/JSON ; +4 842 p (+0,8 % de 605 538), ~2 ops/neurone ; change l'activation existante (GELU → `tanh(z)+α⊙z`) | hypothèse ; compatibilité bit-exact à prouver |
+| 5 graines, 1 thread, 2 min 29 s | Seeds 0–4 dans les trois JSON ; `torch.set_num_threads(1)` ; somme `wall_sec` = 142,254 s = **2 min 22 s**, pas 2 min 29 s | 5 graines/1 thread OK ; **total à corriger** |
+
+### 9.2 Notation des cinq propositions avec la grille
+
+| # | Proposition | G | C | M | F | B | I | R | S | Manque | P = G/C | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Tête à poids rapides (ridge + ReLU aléatoires) | 2 | 1 | 1 | 1 | WARN | 3 | 4 | 2 | Partiel | 2,0 | **Rejeter comme couche d'intelligence** ; test de clarification n°1 |
+| 2 | PKM / petit MoE à la place de l'adaptateur | 2 | 1 | 1 | 2 | **FAIL** (remplacement) / WARN (pont) | 4 | 4 | 2 | Insuffisant | 2,0 | **Rejeter en l'état** ; test de clarification n°2 seulement si budget |
+| 3 | SAE TopK post-hoc pour marques/clé | 2 | 1 | 1 | 1 | WARN | 3 | 4 | 2 | Partiel | 2,0 | **Rejeter comme gain de reconnaissance** ; option interprétabilité |
+| 4 | Calibration post-hoc (10 scalaires) | 1 | 1 | 1 | 1 | WARN | 2 | 4 | 1 | Insuffisant | 1,0 | **Rejeter** (aucun gain top-1) |
+| 5 | SNR + AdaLin | 2 | 1 | 1 | 2 | WARN | 2 | 4 | 2 | Partiel | 2,0 | **Rejeter en l'état** |
+
+Notes communes : C = 1 si ≤ ×1,10 (ici estimations : P1 ≈ ×1,01–1,02 ; P2 ≤ 1 mais temps CPU inconnu ;
+P3 ≈ 2 % de l'adaptateur ; P4 ≈ 0 ; P5 ≈ 0–0,005). M = 1 = estimation (poids négligeables ; **RSS non
+mesuré sur PULSE**) ; F = 1 pour un test jouet ou une sonde < 2 h, F = 2 pour un A/B complet 2–12 h.
+Aucune des cinq ne passe les portes dures comme couche à intégrer : toutes ont G ≤ 2 sans mesure
+cible PULSE, P2 a B = FAIL en remplacement et Manque Insuffisant, P4 a S = 1 et R = 4.
+
+**P1 — Tête à poids rapides en forme fermée (FAAST + ReLU aléatoires).**
+
+- **Tient** : sur la clé de tâche, split propre, 0,802 vs 0,816 Adam (0/5, p = 0,069) ; le coût est
+  réellement faible (11 616 MACs/jeton = 2,5 % des MACs de l'adaptateur ; tête 6 tâches 0,115 s
+  contre 0,444 s ; ridge pur 0,0187 s) ; 0 collision old/new (propriété du compteur).
+- **Ne tient pas** : le chiffre vedette **0,997 vs 0,759 est invalide** (entraînement et évaluation
+  sur les mêmes 128+128 exemples, 100 % de recouvrement, deux versions seulement, modèle d'après
+  finetune). Ce n'est pas une mesure de généralisation ; 0,997 est une précision d'entraînement
+  attendue d'une ridge à 321 features sur 256 points. Le prototype ne reproduit pas FAAST :
+  c'est une régression ridge sur features ReLU aléatoires (ELM), sans test-time training.
+  La paire proche est à 0,497 (hasard 0,50) ; la référence Adam reste devant sur la tâche
+  et sur la paire ; le temps « version » compare 0,444 s (tête 6 tâches) à 0,115 s alors que la
+  version Adam 250 pas mesurée est à 0,335 s et que le temps RFF version n'est pas enregistré.
+  Aucun test PULSE, aucune porte 0, aucun test de causalité, aucun contrôle entrée brute.
+- **Sur PULSE** : utilisable seulement comme **sonde de diagnostic** ; il faut des étiquettes de
+  tâche (ou de version) et un split tenu à l'écart ; la sonde sur états 48-D coûte < 5 min
+  (49,66 s pour 4 085 fenêtres ; ≈ 47 s pour 500 k jetons ; fit < 1 s). Le test de version sur PULSE
+  exigerait 10 versions réellement fine-tunées : coût non chiffré, à ne pas lancer.
+
+**P2 — PKM / petit MoE à la place de l'adaptateur 48→4842→48.**
+
+- **Tient** : l'adaptateur est bien 77,57 % des paramètres (469 722 / 605 538) et 464 832 MACs/jeton ;
+  les ordres de grandeur des modules proposés sont ~16 k p / ~4,2–6,5 k MACs (PKM) et ~32 k p /
+  ~13 k MACs (MoE) ; la mémoire ajoutée est négligeable. L'idée de tester une compression éparse
+  de ce poste est légitime.
+- **Ne tient pas** : aucune mesure de bpc ni de temps CPU ; c'est une **hypothèse**. Le remplacement
+  fait passer le modèle de 605 538 à ~152 000–168 000 p (3,6–4,0× moins) : ce n'est pas « libérer du
+  budget pour plus de capacité », c'est retirer 93–97 % des paramètres de l'adaptateur. Les gains
+  Memory Layers/DeepSeekMoE sont rapportés à grande échelle, pas à 605 k p. L'arithmétique PKM est
+  fausse (« + 48×48 ≈ 6 530 » : une projection donne 4 224, deux donnent 6 528). Le test ≤ 5 min
+  proposé **ne teste pas le remplacement** (base gelée avec l'adaptateur conservé + pont ajouté,
+  bras non appariés) et son critère temps/pas ≤ 0,7× est inatteignable par le seul pont. Enfin,
+  remplacer l'adaptateur rend impossible la porte à 0 identique au modèle de référence : nouveau
+  module à 0 ⇒ base sans adaptateur, logits différents ⇒ **B = FAIL** en remplacement.
+- **Sur PULSE** : A/B complet avec contrôle dense réduit obligatoire (h = 64 : 6 256 p / 6 144 MACs ;
+  h = 128 : 12 464 p / 12 288 MACs) et point de départ déclaré ; 3 graines × 3–4 bras × 1 400 pas
+  ≈ **2,0–2,7 h** (10 graines : **6,7–8,9 h**) à 0,5755 s/pas ; pas un test ≤ 5 min.
+
+**P3 — SAE TopK post-hoc pour les marques / la clé.**
+
+- **Tient** : SAE entraînée sans étiquettes sur les seuls états de `train_x` (split propre) ;
+  pureté-analogue 0,794 vs 0,762 (4/5) et contraste 0,599 vs 0,469 (4/5) ; concat ridge 0,780 vs
+  0,764 brut (4/5) ; encodeur 48→192 = 9 408 p, 9 216 MACs/jeton (1,98 % de l'adaptateur) ;
+  2,39 s/graine sur le jouet.
+- **Ne tient pas** : p = 0,427 (pureté) et p = 0,065 (contraste) : **non significatif** ; graine 3
+  négative ; la métrique n'est pas la pureté 0,43 du sprint et n'est pas comparable telle quelle
+  (256 features top-8 vs 64 features denses : taille du top-8 et hasard différents). Aucun test du
+  routeur ou des marques en aval ; la clé concat reste **sous Adam 0,816** et sous RFF 0,802 ; la
+  paire01 est à 0,505 (hasard 0,50) ; SAE seule perd (−0,079, p = 0,015, 0/5). Le MSE 1,500 est
+  calculé avant top-k, pas sur les features réellement utilisées. Aucun chiffre PULSE.
+- **Sur PULSE** : SAE hors ligne 48→192, k = 8, sur 100 k–200 k jetons d'activations (quelques
+  minutes CPU projetées, non mesurées), puis évaluation sur une tâche réelle avec labels ; sans
+  tâche réelle, aucune mesure de routage possible. À garder seulement si l'objectif devient
+  l'interprétabilité/pureté ; pas un gain de reconnaissance.
+
+**P4 — Calibration post-hoc (10 scalaires, SRTS-BCe / temperature scaling).**
+
+- **Tient** : coût quasi nul (10 scalaires, quelques opérations, aucun poids du modèle modifié) ;
+  la calibration peut améliorer ECE/NLL et la courbe abstention/exactitude ; le constat de
+  surconfiance du Suivi 2 est réel.
+- **Ne tient pas** : **aucun gain d'exactitude top-1** : la température préserve l'argmax (gain
+  exactement 0, pas « faible ») et SRTS-BCe préserve aussi l'argmax d'après le rapport. Aucun code
+  ni JSON ; code SRTS-BCe introuvable ; aucun ECE/NLL mesuré ; recoupe la fusion et la porte de
+  confiance déjà écartées ; S = 1 (préprint sans code public).
+- **Sur PULSE** : uniquement si un produit a besoin d'une confiance/abstention calibrée ; ajuster
+  sur un jeu de calibration séparé, mesurer ECE/NLL/abstention ; le top-1 reste identique ; coût
+  négligeable. À rejeter comme gain d'intelligence.
+
+**P5 — SNR + AdaLin.**
+
+- **Tient** : SNR mesuré nul sur 6 tâches (tâche −0,0013, p = 0,893 ; routeur +0,0099, p = 0,446,
+  4/5 ; paire01 −0,0129 ; pureté −0,0139, 1/5) ; 0 neurone mort dans les deux bras ; 27 resets
+  ([5,9,1,8,4]) ; contrôle identique au sprint ; temps ≈ 5,5 s/graine dans les deux bras ; coût
+  quasi nul (SNR : 0 MAC, 4 842 scalaires ~19 Ko ; AdaLin : +4 842 p = +0,8 % des 605 538 p,
+  ~2 ops/neurone).
+- **Ne tient pas** : 6 tâches seulement, pas de flux long ; « 4/5 routeur » n'est pas significatif
+  et s'accompagne d'une baisse de la paire et de la pureté ; il n'y a aucun neurone mort à secourir
+  sur cet horizon ; AdaLin n'est **pas testé** et changerait l'activation existante (GELU →
+  `tanh(z)+α⊙z`), donc bit-exactitude à prouver. Aucun chiffre PULSE.
+- **Sur PULSE** : SNR est training-only (0 MAC ; 4 842 scalaires) ; AdaLin +4 842 p (+0,8 %) ;
+  il faudrait un flux séquentiel long (≥ 12 tâches) ou une mesure de neurones morts sur
+  l'adaptateur 4 842 de PULSE. Un test court 2 bras × 3 graines × 600 pas coûterait ~35 min
+  (projection à 0,5755 s/pas) mais ne montrerait pas la plasticité long terme. Pas prioritaire.
+
+### 9.3 Ce qu'il faudrait pour tester sur le vrai P.U.L.S.E. (socle v6) et coût projeté
+
+| Prop. | Ce qu'il faut sur le socle v6 (`d_mlp384`, 642 978 p) | Coût projeté |
+|---|---|---|
+| **P1** | Une tâche/version réelle avec labels ; extraire les états 48-D au point `KeyBridge` (ou `base.norm`), split train/val tenu à l'écart ; sonde ridge+ReLU vs Adam linéaire vs entrée brute ; porte 0, causalité, 1 thread. Pour les versions : 10 versions fine-tunées, split disjoint (non budgété) | Sonde : 49,66 s pour 4 085 fenêtres ; ≈ 47 s pour 500 k jetons à 10 529 jetons/s (projection) ; fit < 1 s → **< 5 min**. Tête seule : 11 616 MACs/jeton, ≈ 2,5 % des MACs de l'adaptateur (estimation). Test complet si intégration : 3 graines × 1 400 pas ≈ 40 min/bras (référence §3.6) |
+| **P2** | Remplacer l'adaptateur (469 722 p) ; définir le point de départ (base sans adaptateur ou réinit + réchauffement identique) ; contrôles denses réduits h = 64 (6 256 p / 6 144 MACs) et h = 128 (12 464 p / 12 288 MACs) ; protocole v7 (600 pas conjoints + 800 pas couche seule) ; bancs propres large/ext + `val_full` | Palier 0 ≈ 30 s. A/B 3 graines × 3–4 nouveaux bras × 1 400 pas × 0,5755 s/pas ≈ **2,0–2,7 h** ; 10 graines ≈ **6,7–8,9 h** (hors évals ; à multiplier par le ratio de temps mesuré). **Pas ≤ 5 min** ; le test « pont gelé » du rapport est à écarter |
+| **P3** | SAE hors ligne 48→192, k = 8, sur 100 k–200 k jetons d'activations de train ; évaluation pureté + clé + routage sur une tâche réelle avec labels ; comparaison à Adam et à l'entrée brute | Entraînement SAE : quelques minutes CPU projetées (non mesurées ; jouet 2,39 s/graine) ; inférence 9 216 MACs/jeton (1,98 % de l'adaptateur) ; aucun gain bpc attendu |
+| **P4** | Split de calibration séparé ; mesurer ECE, NLL, abstention/exactitude sur une tâche réelle ; le top-1 reste identique par construction | Négligeable : < 1 min sur le jouet ; quelques passes avant sur PULSE (secondes à minutes) ; aucun test prioritaire sans objectif de confiance |
+| **P5** | Flux séquentiel long (≥ 12 tâches) ou mesure des neurones morts sur l'adaptateur 4 842 ; SNR training-only : 4 842 scalaires (~19 Ko) ; AdaLin : +4 842 p (+0,8 %), ~2 ops/neurone | Test court 2 bras × 3 graines × 600 pas ≈ **34,5 min** (projection 0,5755 s/pas), non concluant pour la plasticité long terme ; test long non budgété |
+
+### 9.4 Classement gain / coût et recommandation (au plus 2 tests)
+
+**Classement (ordre de test recommandé, pas le seul ratio brut) :**
+
+1. **P1** — meilleur rapport coût/gain **comme sonde** : C = 1, tête 6 tâches 0,802 vs 0,816,
+   coût 11,6 k MACs/jeton, 0,115 s contre 0,444 s ; mais le gain principal annoncé (0,997) est
+   invalide et il n'y a aucun gain PULSE. Test de clarification n°1.
+2. **P2** — seul levier crédible de **coût/bpc** (adaptateur = 77,6 % des paramètres, MACs
+   divisés par 35–200 en théorie) ; mais hypothèse non testée, compression de capacité 3,6–4×,
+   B = FAIL en remplacement et test proposé invalide. Test de clarification n°2 si un budget
+   de calcul est disponible.
+3. **P3** — gain de pureté modeste (p = 0,427/0,065), aucun gain de clé, aucune mesure du
+   routage en aval ; option interprétabilité seulement.
+4. **P5** — effet nul sur 6 tâches, AdaLin non testé, aucun protocole long ; ne pas rouvrir
+   maintenant.
+5. **P4** — aucun gain d'exactitude top-1 par construction, S = 1, recoupe un échec connu ;
+   outil de confiance uniquement.
+
+Le ratio brut `G/C` vaut 2,0 pour P1, P2, P3 et P5 ; le départage mécanique par I seul mettrait
+P5 devant, mais son effet mesuré est nul. Je classe par intérêt réel de test. **Aucune des cinq
+ne passe les portes dures comme couche à intégrer** : G ≤ 2 sans mesure cible PULSE, P2 a
+B = FAIL en remplacement et Manque Insuffisant, P4 a S = 1 et R = 4. Ce sont donc des tests de
+clarification, pas des feux verts d'intégration.
+
+**Recommandation n°1 — P1 : réparer la mesure de version, puis sonde PULSE (diagnostic).**
+
+- **Étape A (jouet, 1 thread, < 5 min, estimation) :** reprendre le protocole `keys10` du sprint
+  (10 versions, 128 exemples train / 96 test par version, 3–5 graines 0–4) ; entraîner chaque tête
+  **sur le train seul** et l'évaluer sur le test **disjoint** ; comparer Adam 250–300 pas, ridge et
+  ridge+ReLU ; λ choisi sur le quart d'entraînement seulement ; aucun exemple de test dans
+  l'entraînement. Rapport obligatoire : delta apparié, SE, p descriptif, graines gagnantes, et le
+  contrôle 2 versions avec split propre. **Critère d'arrêt** : si ridge+ReLU ne bat pas Adam sur
+  10 versions avec split propre (ou s'il reste sous Adam sur la tâche), on arrête ; le 0,997 actuel
+  ne doit plus être cité.
+- **Étape B (PULSE v6, seulement si A est positif et qu'une tâche/version réelle avec labels
+  existe) :** extraire les états 48-D au point `KeyBridge` (ou `base.norm`), split train/val
+  tenu à l'écart ; comparer sonde ridge+ReLU, Adam linéaire et sonde sur l'entrée brute ; vérifier
+  la porte à 0 (`torch.equal`, écart 0,0), la causalité (perturber `x[t+1]` ne change pas les
+  logits à `t`) et le 1 thread. Coût : 49,66 s pour 4 085 fenêtres, ≈ 47 s pour 500 k jetons,
+  fit < 1 s → **< 5 min** pour la sonde. **Ne pas lancer** de fine-tune de 10 versions PULSE :
+  coût non chiffré. Aucun gain d'intelligence ne peut être conclu d'une sonde seule.
+
+**Recommandation n°2 — P2 : contrôle dense réduit puis A/B complet (coût/bpc).**
+
+- **Étape A (palier 0, ~30 s) :** implémenter MoE et PKM ; corriger l'arithmétique PKM (4 224 MACs
+  avec une projection, 6 528 avec deux) ; compter les paramètres exacts (`sum(p.numel())`) ;
+  vérifier déterminisme 1 thread, 8 pas chronométrés vs adaptateur dense, RSS ; aucun bpc supposé.
+- **Étape B (A/B complet, seulement si A est propre) :** bras = `d_mlp384` (référence), dense réduit
+  h = 64 (6 256 p / 6 144 MACs), dense réduit h = 128 (12 464 p / 12 288 MACs), MoE (~32 300 p /
+  ~13 056 MACs) et PKM (~16 200 p / ~4 224–6 528 MACs) ; **même point de départ** pour tous les bras
+  (base sans adaptateur, ou réinit de l'adaptateur avec réchauffement identique déclaré) ; protocole
+  v7 (600 pas conjoints + 800 pas couche seule), 3 graines (10 si l'effet attendu est < 0,005 bpc) ;
+  bancs propres large/ext et `val_full` ; critère pré-enregistré : bpc ≤ +0,005 vs `d_mlp384` avec
+  temps/pas ≤ 0,7×, ou bpc meilleur à temps égal ; sinon arrêt.
+- **Coût** : 3 graines × 3 nouveaux bras × 1 400 pas × 0,5755 s/pas ≈ **2,0 h** (4 bras ≈ 2,7 h) ;
+  10 graines ≈ **6,7–8,9 h** (hors évals ; multiplier par le ratio de temps mesuré). Si le budget
+  est limité, ne tester d'abord que le contrôle dense h = 64 sur 3 graines : s'il égale MoE/PKM,
+  la sparsité n'apporte rien. **Ne pas lancer** le test « pont gelé » du rapport : il ne remplace
+  pas l'adaptateur.
+
+**Ce qu'on jette :** P3 comme gain de reconnaissance (option interprétabilité seulement) ; P4
+comme gain d'exactitude (confiance seulement) ; P5 en l'état (SNR nul, AdaLin non testé) ; le
+chiffre 0,997/0,759 ; le nom FAAST comme preuve (c'est ridge + ReLU aléatoires) ; le test
+≤ 5 min de P2 (pont gelé) et son calcul PKM de 6 530 MACs.
+
+### 9.5 Sources du §9
+
+- `freebuff/veille-couches-plasticite` @ `6f16e59` : `agents/veille-couches-plasticite/RAPPORT.md`
+  (729 lignes), `code/proto.py`, `code/{bench,recon,run_sprint}.py` (blobs identiques à
+  `freebuff/sprint-reconnaissance` @ `6dfa134`), `mesures/proto_{faast,sae,snr}.json`.
+- Recalcul apparié (moyenne, SD, SE, t de Student bilatéral, p, graines gagnantes) sur ces JSON
+  avec scipy 1.18.1, 1 thread, sans torch ; script temporaire supprimé après usage.
+- `freebuff/sprint-reconnaissance` @ `ce9982f` (local, Suivi 2) : `RAPPORT.md` lignes 381–469
+  (MLP 0,464/0,332 sur 10 versions ; porte de confiance 0,3 % / 97,8–100 %).
+- Coûts et références : `freebuff/systeme-deux-phases` @ `9bfb92c` (0,5755 s/pas ; 0,454 s/pas
+  socle ; 605 538 p ; adaptateur 469 722 p = 77,57 %) ; `freebuff/accelerateur-integration` @
+  `30bb6c2` (4 085 fenêtres en 49,66 s) ; `freebuff/assemblage-v7-propre` @ `0b6a833` (`d_mlp384`
+  642 978 p, bancs propres) ; `freebuff/moteur-ram` @ `4548dec` (machine).
+- Références externes : celles du RAPPORT évalué (§3, §4, §5, §6, §8) ; non rouvertes ici. Les
+  liens et le statut du code (officiel / absent) y sont détaillés ; ils ne remplacent pas les
+  mesures internes ci-dessus.
