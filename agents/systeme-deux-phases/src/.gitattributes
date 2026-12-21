@@ -3,3 +3,6 @@ accelerateur.py -text
 gru_fusion.py -text
 optimisations.py -text
 stats_fusion.py -text
+paquets.py -text
+paquets_eval.py -text
+mots_fusion.py -text

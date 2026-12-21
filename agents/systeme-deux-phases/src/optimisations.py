@@ -12,18 +12,32 @@ Leviers :
   - gru-fusion : GRUPredictor (2 couches GRU, boucle sur les mots) execute
     par un noeud autograd dedie qui reproduit au bit pres le forward et le
     backward de PyTorch (prep + GRU + projection de sortie) ;
-  - stats : statistiques de gradients en une passe sans copie float() inutile.
+  - stats : statistiques de gradients en une passe sans copie float() inutile ;
+  - paquets : boucles recurrentes de DeltaNet et du GRUPredictor executees par
+    paquet de pas (vues pre-decoupees par unbind, sorties preallouees,
+    accumulateurs locaux) ; inclut delta-ctm et gru-fusion dont il remplace
+    les deux noeuds de boucle, sans changer aucune operation ;
+  - eval-paquets : lots d'evaluation (fenetres de validation, phrases de test)
+    prepares par paquets dans la limite de la garde et mis en cache ; memes
+    lots, meme ordre, meme moyenne, pertes identiques au bit pres ;
+  - mots (candidat) : index des mots par lot (word_index_batch) en un seul
+    parcours des jetons, sans listes intermediaires ; memes indices, bit-exact.
 
 Usage dans phase1_train.py : --optimisations "tout" ou liste separee par des
-virgules ("delta-ctm,gru-fusion,stats") ou "aucune".  `activer` retourne un
-contexte a refermer (ou utiliser avec `with`).
+virgules ("delta-ctm,gru-fusion,stats,paquets,eval-paquets") ou "aucune".
+`tout` designe les leviers PROUVES (accelerateur #1 : delta-ctm, gru-fusion,
+stats).  `paquets`, `eval-paquets` et `mots` restent explicites tant que leur
+gain n'est pas mesure par un banc propre ; `mots` est un candidat sans aucun
+chiffre de vitesse annonce.
+`activer` retourne un contexte a refermer (ou utiliser avec `with`).
 """
 from __future__ import annotations
 
 import torch
 
 
-LEVIERS = ("delta-ctm", "gru-fusion", "stats")
+LEVIERS = ("delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets", "mots")
+LEVIERS_PROUVES = ("delta-ctm", "gru-fusion", "stats")
 
 
 def parser_leveaux(valeur: str | None) -> tuple[str, ...]:
@@ -33,7 +47,7 @@ def parser_leveaux(valeur: str | None) -> tuple[str, ...]:
     if v in ("", "aucune", "none", "off"):
         return ()
     if v in ("tout", "all", "on"):
-        return LEVIERS
+        return LEVIERS_PROUVES
     out = []
     for item in v.split(","):
         item = item.strip().lower()
@@ -54,17 +68,33 @@ class Optimisations:
         self._restaurer: list = []
 
     def activer(self, model, groups: dict | None = None):
-        if "delta-ctm" in self.leveaux:
+        leveaux = list(self.leveaux)
+        if "paquets" in leveaux:
+            # paquets remplace les noeuds de boucle de delta-ctm et gru-fusion.
+            for dep in ("delta-ctm", "gru-fusion"):
+                if dep not in leveaux:
+                    leveaux.insert(0, dep)
+        if "delta-ctm" in leveaux:
             import accelerateur as acc
             n = acc.activer_modele(model)
             self._restaurer.append(lambda: acc.desactiver_modele(model))
             self.delta_modules = n
-        if "gru-fusion" in self.leveaux:
+        if "gru-fusion" in leveaux:
             from gru_fusion import activer_gru_predictor
             self._restaurer.append(activer_gru_predictor(model))
-        if "stats" in self.leveaux:
+        if "stats" in leveaux:
             from stats_fusion import activer_stats
             self._restaurer.append(activer_stats())
+        if "mots" in leveaux:
+            from mots_fusion import activer_mots
+            self._restaurer.append(activer_mots())
+        if "paquets" in leveaux:
+            from paquets import activer_paquets
+            self._restaurer.append(activer_paquets(model))
+        if "eval-paquets" in leveaux:
+            from paquets_eval import activer_paquets_eval
+            self._restaurer.append(activer_paquets_eval())
+        self.leveaux_effectifs = list(leveaux)
         return self
 
     def fermer(self):
