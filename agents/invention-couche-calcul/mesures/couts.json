@@ -1,0 +1,61 @@
+{
+  "convention": "MACs = multiplications-addition linéaires par jeton en forward, hors biais/LayerNorm/GELU/softmax/topk ; backward ≈ 2× forward.",
+  "reference_v7_macs_per_token": 634819.5,
+  "reference_socle_params": 605538,
+  "rows": {
+    "base384": {
+      "params_bridge": 37440,
+      "params_total": 642978,
+      "macs_bridge_per_token": 36864,
+      "macs_total_per_token": 634819.5,
+      "ratio_vs_v7_macs": 1.0,
+      "delta_params_vs_base384": 0
+    },
+    "nab_512_128": {
+      "params_bridge": 74944,
+      "params_total": 680482,
+      "macs_bridge_per_token": 36864,
+      "params_detail": {
+        "norm": 96,
+        "router": 25088,
+        "u_in": 25088,
+        "v_out": 24624,
+        "gate": 48
+      },
+      "macs_detail_per_token": {
+        "router": 24576,
+        "selected_input": 6144,
+        "selected_output": 6144
+      },
+      "state_values_per_token": 0,
+      "gather_tensor_values_per_sequence_BL1024": 6291456,
+      "macs_total_per_token": 634819.5,
+      "ratio_vs_v7_macs": 1.0,
+      "delta_params_vs_base384": 37504
+    },
+    "dense771": {
+      "params_bridge": 74979,
+      "params_total": 680517,
+      "macs_bridge_per_token": 74016,
+      "macs_total_per_token": 671971.5,
+      "ratio_vs_v7_macs": 1.0585237220973835,
+      "delta_params_vs_base384": 37539
+    },
+    "dense964": {
+      "params_bridge": 93700,
+      "params_total": 699238,
+      "macs_bridge_per_token": 92544,
+      "macs_total_per_token": 690499.5,
+      "ratio_vs_v7_macs": 1.087709971102022,
+      "delta_params_vs_base384": 56260
+    },
+    "moe_ref_veille": {
+      "params_bridge": 93700,
+      "params_total": 699238,
+      "macs_bridge_per_token": 37104,
+      "macs_total_per_token": 635059.5,
+      "ratio_vs_v7_macs": 1.0003780602202674,
+      "delta_params_vs_base384": 56260
+    }
+  }
+}

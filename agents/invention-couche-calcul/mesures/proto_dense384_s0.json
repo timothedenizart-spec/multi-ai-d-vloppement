@@ -1,0 +1,54 @@
+{
+  "arm": "dense384",
+  "seed": 0,
+  "variant": "dense",
+  "hidden": 384,
+  "protocol": {
+    "base": "base_s0.pt (2800 pas, gelé)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "control": "controles/arm_base384_s*.json (mêmes socles, mêmes lots, même lr)",
+    "criterion": "banc propre externe clean_ext (232 phrases, 10 818 jetons)",
+    "machine_time_figures": "omis (tranche lourde en cours sur le PC)"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "total": 642978
+  },
+  "first_step_loss": 3.5885512828826904,
+  "first_step_ce": 3.5885512828826904,
+  "val_sub256_bpc": 1.926893184173708,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.896099879911355,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0544981848821,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "gates": {
+    "variant": "dense",
+    "mlp_gate_abs_mean": 0.17120857536792755
+  },
+  "totals": {
+    "peak_rss_gib": 0.6059303283691406,
+    "wall_guard_ok": true
+  },
+  "last_step": {
+    "step": 400,
+    "ce": 3.459428310394287,
+    "grad_norm": 0.05938553437590599
+  }
+}

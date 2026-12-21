@@ -1,0 +1,49 @@
+{
+  "arm": "wide",
+  "seed": 1,
+  "variant": "wide",
+  "hidden": 964,
+  "protocol": {
+    "base": "base_s1.pt (2800 pas)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "control": "sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s*.json",
+    "criterion": "banc propre externe (232 phrases, 10 818 jetons)",
+    "note": "mêmes socles, mêmes lots 2801.., mêmes pas, même lr ; contrôle de capacité : DenseBridgeMLP élargi (hidden=964, 93 700 p) à la place du pont dense 384"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 93700,
+    "attn": 0,
+    "loop_gate": 0,
+    "total": 699238
+  },
+  "first_step_loss": 3.6541707515716553,
+  "val_sub256_bpc": 1.9273046488264574,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.898054452833651,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0561661215883227,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "gates": {
+    "variant": "wide",
+    "mlp_gate_abs_mean": 0.12734860181808472
+  },
+  "totals": {
+    "peak_rss_gib": 0.5943717956542969
+  }
+}
