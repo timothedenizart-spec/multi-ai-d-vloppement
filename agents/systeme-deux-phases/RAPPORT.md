@@ -812,3 +812,101 @@ identiques au bit près, écart max des pertes 0,0 :
 Aucun ratio de vitesse ni durée n'est mesuré ou annoncé ce tour ; `mots` et
 `eval-paquets` restent hors de `tout`, `paquets` reste non prouvé en attente
 du script ci-dessus.
+
+---
+
+## Suite du sprint du 21 décembre 2026 (16h30) — branche d'intégration, vérification propre, ordre après la tranche 3
+
+### 1. Branche d'intégration `freebuff/accelerateur-integre`
+
+- Créée depuis le commit de tranche `9bfb92c` (`freebuff/systeme-deux-phases`)
+  et poussée sur `origin/freebuff/accelerateur-integre`, HEAD
+  `989e7a95e87d93ddf4004fd5c5e0937a867a77d4`.
+- Elle ajoute les 5 sources figées dans `agents/systeme-deux-phases/src/`
+  (`phase1_train.py`, `accelerateur.py`, `gru_fusion.py`, `optimisations.py`,
+  `stats_fusion.py`). **Aucun push n'a été fait sur
+  `freebuff/systeme-deux-phases`** et son worktree n'a pas été touché (même
+  état sale : `phase1_train.py` modifié non commité + 4 fichiers non suivis,
+  SHA source inchangés à 16h29).
+- Point corrigé avant de conclure : `core.autocrlf=true` avait normalisé les
+  fins de ligne de `accelerateur.py` (fichier source CRLF, 20 880 octets) au
+  premier commit, donnant un blob différent (20 352 octets). Ajout de
+  `.gitattributes` (`-text`) et des octets exacts :
+  - `freebuff/accelerateur-dans-tranches` : commit correctif
+    `6a93af84c307634dbfa577df149b033fd64cc148` (après `9ec8cd3`) ;
+  - `freebuff/accelerateur-integre` : commit correctif
+    `989e7a9` (après `e6844f6`), avec `src/.gitattributes` pour les 5 fichiers.
+- Vérification finale des blobs (`git cat-file blob` = SHA256 source live) :
+  `phase1_train.py` `cddc773c…`, `accelerateur.py` `a784d0b1…`,
+  `gru_fusion.py` `eb9c3a4c…`, `optimisations.py` `4655aa22…`,
+  `stats_fusion.py` `da777e6d…` : **les 5 sont OK octet pour octet** sur les
+  deux branches.
+
+### 2. Vérification des 5 fichiers dans un répertoire propre — résultats honnêtes
+
+Répertoire propre : archive de `freebuff/accelerateur-paquets` (tests et
+modules `paquets.py`, `paquets_eval.py`, `mots_fusion.py` présents) avec les
+5 fichiers écrasés par ceux de `freebuff/accelerateur-integre` (SHA vérifiés
+identiques ci-dessus). 1 thread, exécuté pendant la tranche 3, sans mesure de
+temps.
+
+- `tests/test_paquets_eval_bits.py` (mode léger) : code de sortie **0**,
+  `verdict = PASS`, mêmes valeurs (`val_loss = 5,452749252319336`,
+  `test40_bpc = 2,1563087673541186`, `test_large_part_bpc = 1,9991694678453913`).
+  **Mais ce PASS n'est pas probant** : l'`optimisations.py` figé a
+  `LEVIERS = (delta-ctm, gru-fusion, stats)` et aucune branche
+  `eval-paquets` dans `Optimisations.activer` ; le levier n'est donc pas
+  activé et le test compare le chemin d'origine à lui-même.
+- `tests/test_mots_bits.py` : **ÉCHEC** (code 1) —
+  `ImportError: cannot import name 'LEVIERS_PROUVES' from 'optimisations'`.
+  Le `optimisations.py` figé ne connaît ni `LEVIERS_PROUVES`, ni `mots`, ni
+  `eval-paquets`.
+- Sur `freebuff/accelerateur-integre` seul (sans overlay), il **manque**
+  aussi `tests/`, `src/paquets.py`, `src/paquets_eval.py` et
+  `src/mots_fusion.py` : les deux tests ne peuvent pas y être importés.
+- Conclusion : les 5 fichiers figés sont le code exact de la tranche 3
+  (3 leviers prouvés) ; ils ne suffisent pas aux leviers `eval-paquets` et
+  `mots` ajoutés après. Pour utiliser ces leviers, il faudra fusionner aussi
+  la branche `freebuff/accelerateur-paquets` (décision ultérieure).
+
+### 3. Ordre exact des opérations après la fin de la tranche 3
+
+1. **Figer la tranche 3** : laisser `lancer_tranches.py` terminer la tranche
+   60 000 et écrire son résultat/commit ; vérifier sans modifier son worktree
+   que `tranche_60000` est terminée (journal, checkpoint, `resultat_60000.json`,
+   commit de tranche). Les sources de la tranche 3 sont déjà figées
+   (`freebuff/accelerateur-dans-tranches`, `6a93af8`) et reportées sur
+   `freebuff/accelerateur-integre` (`989e7a9`).
+2. **Rendre la branche de tranche propre** : après la tranche 3 seulement,
+   appliquer/pousser `freebuff/accelerateur-integre` sur
+   `freebuff/systeme-deux-phases` (ou fusionner son commit `989e7a9`), pour
+   que `freebuff/systeme-deux-phases` contienne les 5 sources sans fichiers
+   non suivis ni `phase1_train.py` modifié. Ne rien pousser avant la fin de
+   la tranche 3.
+3. **Lancer les mesures machine libre** (aucun `lancer_tranches.py` /
+   `phase1_train.py` actif, garde > 1,5 Go) :
+
+```bash
+cd accelerateur-paquets
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/systeme-deux-phases/tools/lancer_mesures_sprint.py
+```
+
+   Le script refuse de démarrer si un entraînement tourne, enchaîne ABBA
+   (2 moitiés de 5 blocs + assembleur), le chrono `bench_eval_ab.py`, puis
+   écrit `mesures/accelerateur_paquets/sprint_mesures/decision.json` et
+   `decision.txt`.
+4. **Lire `decision.json`** : champs `paquets.verdict`, `intervalle_ic95_gain_s_pas`,
+   `blocs_gagnants`, `blocs_total`, `decision`, ainsi que
+   `eval_paquets.val_et_phrases_identiques` et
+   `eval_paquets.ratio_A_sur_B_median`.
+5. **Appliquer la décision** :
+   - si `verdict == "PROUVE"` (IC 95 % du gain > 0 **et** ≥ 8 blocs gagnants
+     sur 10) : annoncer le gain mesuré et ajouter `paquets` aux leviers
+     prouvés (`LEVIERS_PROUVES` et donc `tout`) sur
+     `freebuff/accelerateur-paquets` ; commit/push ;
+   - si `verdict == "REJETE_NON_PROUVE"` : retirer `paquets` de `LEVIERS`
+     (et le garder hors de `tout`), mettre à jour le rapport et les tests en
+     conséquence ; commit/push ;
+   - `eval-paquets` et `mots` restent hors de `tout` tant qu'aucun gain
+     n'est mesuré ; `eval-paquets` ne se garde que si son ratio mesuré est
+     positif et l'identité bits vraie.
