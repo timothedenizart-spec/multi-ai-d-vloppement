@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-ARMS = ("base384", "dynamic_gate", "postnorm", "silu", "dual", "dual_postnorm")
+ARMS = ("base384", "dynamic_gate", "postnorm", "silu", "dual", "dual_postnorm", "mlp480")
 SEEDS = (0, 1, 2, 3, 4, 5)
 METRICS = ("clean_ext", "clean_large", "old_ext", "old_large", "val_sub256")
 LABELS = {
@@ -178,6 +178,29 @@ def main() -> int:
                 "interaction": paired_stats([terms[s]["interaction"] for s in seeds_ok], seeds_ok),
             }
     res["additivity"] = add
+    # Comparaison directe capacite vs double pont : dual - mlp480
+    if any(("mlp480", s) in rows for s in SEEDS):
+        comp = {}
+        for m in METRICS:
+            ds, ss = [], []
+            for s in SEEDS:
+                if ("dual", s) in rows and ("mlp480", s) in rows:
+                    ds.append(get_metric(rows[("dual", s)], m) - get_metric(rows[("mlp480", s)], m))
+                    ss.append(s)
+            if ds:
+                comp[m] = paired_stats(ds, ss)
+        res["comparisons"]["dual_minus_mlp480"] = comp
+    if any(("mlp480", s) in rows for s in SEEDS):
+        comp = {}
+        for m in METRICS:
+            ds, ss = [], []
+            for s in SEEDS:
+                if ("mlp480", s) in rows and ("base384", s) in rows:
+                    ds.append(get_metric(rows[("mlp480", s)], m) - get_metric(rows[("base384", s)], m))
+                    ss.append(s)
+            if ds:
+                comp[m] = paired_stats(ds, ss)
+        res["comparisons"]["mlp480_minus_base384"] = comp
     out = ROOT / "mesures" / "resume_sprint.json"
     out.write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
 

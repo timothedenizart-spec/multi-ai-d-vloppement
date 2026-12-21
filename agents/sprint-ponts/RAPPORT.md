@@ -7,6 +7,46 @@ qui contient v7 et v7-propre). Tous les chiffres viennent des JSON commités dan
 machine (Windows, torch 2.15.0+cpu, 1 thread, un seul processus à la fois,
 `OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0`).
 
+## Dernier pas — capacité (+9 504 p) ou petit pont 96 ?
+
+**Réponse nette : le gain vient de la capacité, pas du petit pont 96.** Protocole réduit
+(400 pas, 6 graines 0–5, contrôle `base384`), nouveaux runs `mlp480` = MLP unique
+48→480→48 (46 752 p de pont, 652 290 p totales, soit 192 p de moins que `dual`).
+
+| comparaison | métrique | delta | SE | gagnantes | t | p | par graine |
+|---|---|---|---|---|---|---|---|
+| `mlp480 − base384` | **propre externe (critère)** | **−0,000381** | 0,000194 | 4/6 | −1,96 | 0,1074 | −0,000250 / +0,000039 / −0,001007 / −0,000750 / +0,000237 / −0,000553 |
+| | propre large | −0,000267 | 0,000167 | 4/6 | −1,60 | 0,1704 | |
+| | ancien externe v6 | −0,000379 | 0,000063 | 6/6 | −6,05 | 0,0018 | |
+| | ancien élargi v3 | −0,000348 | 0,000127 | 5/6 | −2,74 | 0,0406 | |
+| | val_sub256 | −0,000369 | 0,000118 | 5/6 | −3,12 | 0,0262 | |
+| `dual − mlp480` | **propre externe (critère)** | **−0,000054** | 0,000116 | 4/6 | −0,47 | **0,6583** | −0,000192 / −0,000092 / +0,000409 / −0,000006 / −0,000455 / +0,000010 |
+| | propre large | −0,000147 | 0,000163 | 5/6 | −0,90 | 0,4092 | |
+| | ancien externe v6 | −0,000051 | 0,000022 | 5/6 | −2,33 | 0,0668 | |
+| | ancien élargi v3 | −0,000043 | 0,000107 | 3/6 | −0,41 | 0,7021 | |
+| | val_sub256 | +0,000039 | 0,000132 | 3/6 | +0,30 | 0,7785 | |
+
+`mlp480` reproduit l'essentiel du gain de `dual` (−0,00038 sur le critère ; −0,00038 à
+−0,00035 sur les autres bancs, 6/6 sur l'ancien externe). L'écart direct `dual − mlp480`
+est quasi nul sur le critère (−0,000054 bpc, p = 0,66), non significatif partout (seul
+l'ancien externe approche p = 0,067 pour −0,000051), et change de signe sur `val_sub256`
+(+0,000039). Le petit pont 96 n'apporte donc rien de démontrable au-delà des paramètres
+qu'il ajoute : `dual` (384 + 96) et `mlp480` unique sont équivalents.
+
+Le bras « `dual` sans le pont 96 (384 seul) » est exactement le contrôle `base384` : même
+classe, même initialisation, même entraînement ; retirer le petit pont de `dual` redonne
+bit à bit le contrôle, donc écart nul par construction. Il n'y a pas d'effet
+« postnorm-like » à retrouver puisque `dual` n'utilise pas de LayerNorm de sortie.
+
+**Recommandation finale** : ne pas ajouter `dual` ; retenir le **MLP unique 48→480→48**
+(46 752 p de pont, +9 312 p vs `d_mlp384`, 652 290 p totales) avec un effet attendu
+−0,0004 bpc. Il est plus simple que `dual`, coûte 192 paramètres de moins et donne le même
+résultat. Avant intégration définitive : confirmer `mlp480` sur 6–10 graines en protocole
+complet v7 (le protocole réduit donne p = 0,11 sur le critère propre ; l'ancien externe
+est significatif 6/6 p = 0,0018) et vérifier la tenue après prolongation gelée 4 000 pas.
+Le gain reste faible (~0,02 % relatif) et vient de la largeur, pas d'une nouvelle porte
+ni d'une nouvelle connexion.
+
 ## Dernière heure (suite) — combinaison et protocole complet
 
 - **`dual + postnorm` combinés : échoue (non additif, sous-additif).** 6 graines 0–5, 400 pas,
@@ -84,12 +124,13 @@ le gain est ~25 fois plus petit que l'apport du pont MLP lui-même (~0,011 bpc v
    (0/3 ; p = 0,0382) ; ancien externe +0,002204 (0/3 ; p = 0,0025) ; ancien élargi +0,002260
    (0/3 ; p = 0,0050) ; `val_sub256` +0,002242 (0/3 ; p = 0,0009). GELU est supérieur ici.
 
-**Ce qu'on retient** : `d_mlp384` reste la référence ; `dual` est le meilleur candidat testé
-(petit gain cohérent 6/6 sur les 5 métriques en protocole réduit, et direction favorable
-7/7 métriques en protocole complet v7 à n = 3) et `postnorm` un second candidat (même taille
-d'effet, moins cohérent, presque gratuit en paramètres). **Ce qu'on écarte** : `silu` (dégradé
-net), `dynamic_gate` (neutre), `dual + postnorm` (sous-additif, interaction +0,000642,
-p = 0,0002). Voir la section « Dernière heure » pour ces deux derniers résultats.
+**Ce qu'on retient** : le gain observé pour `dual` est en fait un gain de capacité ; le
+meilleur bras simple est le **MLP unique 48→480→48 (`mlp480`)**, équivalent à `dual`
+(−0,000054 vs `dual`, p = 0,66) pour 192 paramètres de moins. `postnorm` reste un second
+candidat quasi gratuit mais moins cohérent. **Ce qu'on écarte** : `silu` (dégradé net),
+`dynamic_gate` (neutre), `dual + postnorm` (sous-additif, interaction +0,000642,
+p = 0,0002) et `dual` comme architecture séparée (aucun avantage sur `mlp480`). Voir les
+sections « Dernier pas » et « Dernière heure ».
 
 ## Protocole
 

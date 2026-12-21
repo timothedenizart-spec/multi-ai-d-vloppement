@@ -11,6 +11,8 @@ Variantes (toutes sans clé ni mémoire, CE_LM seule, même socle que v7) :
 - dual         : deux ponts MLP en parallèle de tailles différentes (384 puis 96),
                  sorties sommées : gate_l*delta_l + gate_s*delta_s. Coût : +9 504 paramètres.
 - dual_postnorm: combinaison dual + postnorm (LayerNorm de sortie sur les deux ponts).
+- mlp480       : MLP unique 48->480->48 (contrôle de capacité, 46 752 p de pont vs 46 944
+                 pour dual ; -192 p, -0,4 %).
 """
 from __future__ import annotations
 
@@ -74,7 +76,10 @@ class PulseSprint(nn.Module):
         self.variant = variant
         self.base = base
         self.d_model = base.d_model
-        if variant in ("dual", "dual_postnorm"):
+        if variant == "mlp480":
+            self.mlp = DenseBridgeMLP(self.d_model, hidden=480, variant="base384")
+            self.mlp_small = None
+        elif variant in ("dual", "dual_postnorm"):
             # grand pont d'abord (init identique à base384), petit pont 96 ensuite
             sub = "postnorm" if variant == "dual_postnorm" else "base384"
             self.mlp = DenseBridgeMLP(self.d_model, hidden=hidden, variant=sub)

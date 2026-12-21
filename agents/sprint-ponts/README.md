@@ -16,6 +16,7 @@ de v7/v7-propre) sans entraînement lourd.
 | `silu` | activation SiLU au lieu de GELU | 37 440 | 642 978 |
 | `dual` | deux ponts en parallèle (384 puis 96), sorties sommées | 46 944 | 652 482 |
 | `dual_postnorm` | combinaison `dual` + `postnorm` (LayerNorm de sortie sur les deux ponts) | 47 136 | 652 674 |
+| `mlp480` | MLP unique 48→480→48 (contrôle de capacité) | 46 752 | 652 290 |
 
 ## Protocole apparié (réduit pour tenir en ≤ 5 min par run)
 
@@ -41,6 +42,7 @@ cd agents/sprint-ponts
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 bash run_all.sh
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 bash run_extra.sh
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 bash run_combo.sh
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 bash run_mlp480.sh
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 python src/aggregate_sprint.py
 # validation protocole v7 complet (600 conjoints + 800 gelés, 3 graines, ~11-12 min/run)
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 bash run_full.sh
