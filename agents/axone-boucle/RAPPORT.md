@@ -924,3 +924,118 @@ Raffinage autonome : garder `refine_question_seed` uniquement.
   `reussi` (10/10). Recommandation : retenir `anchor_alpha=0.1` pour des series
   courtes (1 a 3 lecons, eventuellement 5) avec suivi du top-1, et ne pas
   considerer la retention comme acquise au-dela.
+## 14. Ancrage plus fort sur 10 lecons (anchor30, anchor50) et regle pour series longues
+
+Date : 21 decembre 2026. Branche : `freebuff/axone-boucle-mesures` (depuis
+`3bda9cd`). Poids `ref_v6_s{0,1,2}.pt`, tokenizer BPE 1024, banque 305 lecons.
+1 thread, pic RSS 0,449 Go (garde 5,80 Go respectee). Meme protocole que la
+section 13 : 10 premieres lecons de test corrigees l'une apres l'autre, 3
+graines, memes fenetres (val_full 4085 fenetres, test40, test_large, test_ext),
+baselines de `mesures_retention.json`. Nouvelles mesures dans
+`mesures/mesures_ancrage.json` (54 executions au total). Aucun temps machine
+annonce.
+
+### 14.1 Resultats a 10 lecons (ecarts moyens sur 3 graines vs baseline)
+
+| reglage | delta val_full | delta test_ext | delta test_large | delta test40 | delta top1 val_full | top1 val_full absolu | effet garde (lecon 0) bonne / mauvaise |
+|---|---|---|---|---|---|---|---|
+| anchor10 | +0.00282 | +0.00542 | +0.00105 | -0.01912 | -0.0113 | 0.2571 | 89 % / 92 % |
+| **anchor30** | **-0.00086** | **+0.00133** | **-0.00230** | -0.01593 | **-0.0088** | 0.2596 | 67 % / 75 % |
+| **anchor50** | **-0.00568** | **-0.00411** | **-0.00678** | -0.01686 | **-0.0046** | 0.2638 | 46 % / 55 % |
+
+Baseline val_full : s0 1.90949, s1 1.91569, s2 1.90713 bpc ; top1 val_full moyen
+0.2684.
+
+Par graine a 10 lecons (delta val_full / delta test_ext / delta top1 val ; effet
+garde lecon 0 bonne/mauvaise) :
+
+| graine | anchor30 | anchor50 |
+|---|---|---|
+| s0 | +0.00349 / +0.00709 / -0.0093 ; 67 % / 74 % | -0.00334 / -0.00067 / -0.0047 ; 46 % / 55 % |
+| s1 | -0.00289 / -0.00168 / -0.0091 ; 67 % / 73 % | -0.00749 / -0.00665 / -0.0048 ; 46 % / 54 % |
+| s2 | -0.00316 / -0.00141 / -0.0080 ; 67 % / 77 % | -0.00622 / -0.00502 / -0.0043 ; 47 % / 58 % |
+
+Effet sur la 10e lecon (indice 9) :
+- anchor30 : bonne x1.24 (s0), x1.25 (s1), x1.28 (s2) ; mauvaise x0.45, x0.49,
+  x0.48. Les 10 corrections ont les deux effets dans le bon sens sur les 3
+  graines.
+- anchor50 : bonne x1.17, x1.18, x1.20 ; mauvaise x0.56, x0.61, x0.60. Les 10
+  corrections ont les deux effets dans le bon sens sur les 3 graines.
+- Test40 top1 : bruité, sans tendance (anchor30 moyenne 0.0000, anchor50 +0.0012 ;
+  signes opposes selon la graine).
+
+### 14.2 Lecture honnete
+
+- **anchor30 ne fait pas disparaitre le degat de 10 lecons, mais l'annule en
+  moyenne.** val_full moyen passe de +0.00282 (anchor10) a -0.00086 (legerement
+  meilleur que la baseline), test_ext de +0.00542 a +0.00133, test_large de
+  +0.00105 a -0.00230. Mais 2 graines sur 3 seulement s'ameliorent : s0 reste
+  degrade (+0.00349 val_full, +0.00709 test_ext). Le top-1 val_full perd encore
+  0.0088 (-3.3 % relatif) au lieu de 0.0113 : ameliore, pas regle. Effet de
+  correction : 67 % sur la bonne reponse et 75 % sur la mauvaise, donc en dessous
+  du critere de 80 % ; l'effet relatif sur la 10e lecon reste net (bonne x1.25,
+  mauvaise x0.48) et les 30 corrections (3 graines x 10 lecons) ont le bon signe.
+- **anchor50 supprime le degat de 10 lecons sur les 3 graines** (val_full
+  -0.00568, test_ext -0.00411, test_large -0.00678 : les 3 graines meilleures que
+  la baseline) et reduit la perte de top-1 val_full a 0.0046 (-1.7 % relatif).
+  Mais il ne garde que 46 % de l'effet sur la bonne reponse et 55 % sur la
+  mauvaise ; la hausse de la bonne reponse reste faible (x1.17 a x1.20 sur la 10e
+  lecon). C'est le choix « protection d'abord », pas « correction intacte ».
+- **Aucun des deux ne tient les deux bouts** : ni anchor30 ni anchor50 ne garde
+  au moins 80 % de l'effet tout en supprimant le degat a 10 lecons.
+- **Rollback bit-exact 54/54** (y compris les 6 nouvelles executions a 10 lecons) :
+  apres `VersionStore.rollback`, SHA256 des poids identique au depart et
+  `torch.equal` vrai sur tous les tenseurs. Effets dans le bon sens pour la bonne
+  et la mauvaise reponse : 53 executions sur 54 (l'unique exception reste la
+  lecon 9 de s0 avec anchor10, mauvaise reponse deja a ~3e-4).
+
+### 14.3 Regle proposee pour les series longues
+
+Regle simple, un seul parametre `anchor_alpha` dans `apply_feedback` :
+
+- **1 a 5 lecons : `anchor_alpha = 0.1`** (`anchor10`) : il garde 89 % de l'effet
+  sur la bonne reponse et 92 % sur la mauvaise, avec un degat faible jusqu'a
+  3 lecons (+0.00101 val_full) et un creux a 5 lecons (-0.00205) ; le top-1
+  val_full perd au plus 0.0036 (-1.3 %).
+- **6 lecons et plus : `anchor_alpha = 0.3`** (`anchor30`) : a 10 lecons, il
+  ramene le degat BPC moyen a ~zero (val_full -0.00086, test_ext +0.00133) et le
+  top-1 val_full a -0.0088, en gardant ~2/3 de l'effet. Reserve claire : 1 graine
+  sur 3 (s0) reste degradee et le top-1 val_full baisse encore de 3.3 %.
+- Si la priorite est la retention pure (par exemple banc fige critique), passer a
+  `anchor_alpha = 0.5` (`anchor50`) : degat nul sur les 3 graines a 10 lecons et
+  top-1 val_full -0.0046, au prix de 46-55 % de l'effet de correction conserve.
+- Utilisation simple : la boucle choisit `anchor_alpha = 0.1 if n_lessons <= 5
+  else 0.3` et le passe a `apply_feedback` (le defaut du code reste 0.0 pour
+  l'API et les tests). Aucun autre changement, aucun nouveau module.
+
+### 14.4 Liste d'integration mise a jour
+
+- Fichiers (inchanges depuis la section 13) : `src/feedback.py` (correction
+  contrastive + `anchor_alpha`), `src/boucle.py` (`wrong_answer`),
+  `src/raffinage.py` (`refine_question_seed` seul), `src/raffinage_supervise.py`
+  (isole, non autonome), `tests/test_axone_boucle.py` (11 tests), 6 scripts
+  `src/mesurer_*` et leurs JSON dans `mesures/`, `RAPPORT.md` sections 6 a 14.
+- Commits de la branche `freebuff/axone-boucle-mesures` : `4e1c6ee`, `f153d71`,
+  `6567dc2`, `aae30dd`, `66173fd`, `10e475d`, `71c9727`, `3bda9cd`, plus le commit
+  de cette section 14.
+- Reglage recommande : correction contrastive `lr=1e-3, steps=1, weight=1.0,
+  wrong_weight=1.0` avec `anchor_alpha = 0.1` pour 1 a 5 lecons, `0.3` pour 6
+  lecons et plus (`0.5` si priorite retention pure, au prix de l'effet) ; raffinage
+  autonome : `refine_question_seed` seul.
+- Verifications encore attendues sur les vrais bancs complets : autres bancs du
+  projet et textes hors distribution ; qualite en aval (top-1 et exactitude) ;
+  series au-dela de 10 lecons ; interaction avec like/dislike et distillation ;
+  plus de 3 graines.
+
+### 14.5 Verdict
+
+- **Partiel.** `anchor30` a 10 lecons annule le degat BPC en moyenne (val_full
+  -0.00086, test_ext +0.00133) mais pas sur les 3 graines (s0 reste a +0.00349 /
+  +0.00709) et le top-1 val_full perd encore 0.0088 (-3.3 %) ; il ne garde que
+  67 % / 75 % de l'effet. `anchor50` supprime le degat sur les 3 graines et
+  ramene la perte de top-1 a 0.0046, mais ne garde que 46 % / 55 % de l'effet.
+- **Regle retenue : `anchor_alpha = 0.1` pour 1 a 5 lecons, `0.3` au-dela (avec
+  suivi du top-1 et reserve sur s0) ; `0.5` seulement si la retention prime.**
+  Un seul parametre a passer a `apply_feedback`, donc usage simple.
+- Rollback bit-exact 54/54 ; tests 11/11 OK ; `check_axone_boucle.py` verdict
+  `reussi` (10/10). Portes a zero inchangees.
