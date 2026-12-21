@@ -5,6 +5,7 @@
 **Méthode** : lecture des `RAPPORT.md` du dépôt (ponts, assemblage v6/v7, socle E1, système deux phases, SG-JEPA, wiki-couches, sprint-reconnaissance), recherche web avec vérification des liens, puis prototypes CPU 1 thread (≤ 5 min chacun) pour un premier signal mesuré. Aucun autre entraînement lourd n'a été lancé ni modifié ; le run lourd `systeme-deux-phases` n'a pas été touché.
 
 **Mise à jour 2 (même jour)** : ajout des deux tests manquants (MoE fin, SDM/PKM jouet), d'un contrôle dédié à 500 pas, d'un test d'entraînement conjoint socle + pont pour l'attention, et d'un test de l'attention à 700 pas en socle gelé. Chaque run dure ≤ 5 min, 1 thread, un seul processus à la fois ; **aucune mesure de temps machine n'est utilisée** (une tranche d'entraînement tournait jusqu'à ~18h05).
+**Mise à jour 3 (dernier pas, même jour)** : MoE top-1 porté à **6 graines**, contrôles de capacité (**dense 964** : même nombre de paramètres ; **base384** : même nombre de MACs), vérification d'arithmétique et de routage avec **test exécutable** (`src/test_moe_arith.py`), correction de l'erreur d'arithmétique top-2 signalée par l'évaluateur, liste d'intégration et critère exact pour le protocole complet v7 600 conjoints + 800 gelés (§4.9, §5, §5 bis, §5 ter).
 
 **Convention de preuve** : *mesuré ici* = chiffre produit par nos scripts sur cette machine ; *littérature* = chiffre publié, non reproduit ici ; *estimation* = calcul ou extrapolation non mesurés. Une idée non prouvée reste une hypothèse.
 
@@ -16,13 +17,13 @@ Cinq propositions retenues (détail §2, classement §5) :
 
 | Rang | Proposition | Effet visé | Params ajoutés | MACs forward | Résultat mesuré (contrôle apparié ; socle gelé sauf mention) |
 |---|---|---|---|---|---|
-| 1 | **MoE fin sur le pont** (partagé + 4 experts 192, top-1) | capacité à FLOPs constants | +56 260 (93 700 p pour le pont) | ×1,0004 (+240 MACs/jeton vs MLP 384) | **positif** (3 graines, 400 pas) : −0,00218 clean_large, −0,00224 clean_ext, −0,00256 val_sub256 ; 3/3 partout |
+| 1 | **MoE fin sur le pont** (partagé + 4 experts 192, top-1) | capacité à FLOPs constants | +56 260 (93 700 p pour le pont) | ×1,0004 (+240 MACs/jeton vs MLP 384) | **positif, majoritairement capacité** (6 graines, 400 pas) : vs base384 (même MACs) −0,00225 clean_large, −0,00249 clean_ext, −0,00267 val_sub256 (6/6 ; p ≤ 0,0015) ; vs dense964 (même nb de paramètres, 2,5× plus de MACs) encore −0,00084 / −0,00100 / −0,00132 (5/6, 5/6, 6/6 ; p = 0,036 / 0,023 / <0,0001) ; dense964 seul (capacité) vs base384 : −0,00141 / −0,00149 / −0,00135 (6/6) |
 | 2 | **Pont d'attention causale multi-tête** | rappel par contenu, copie | +9 312 (+1,4 %) | ×1,034 (+21 552) | **nul** en gelé 400 pas (2 gr.) ; **nul en conjoint** (2 gr., 350 pas) : clean_large +0,00101 (0/2), clean_ext −0,00052 (1/2), val_sub256 −0,00059 (2/2) ; **nul à 700 pas gelés** : clean_large +0,00076 (0/2), clean_ext −0,00015 (2/2), val_sub256 −0,00075 (2/2) |
 | 3 | **SDM / PKM jouet** (4 têtes, 256 cases, k=2) | état 12 288 valeurs (21× DeltaNet) | +8 168 | ×1,013 (+8 352 MACs/jeton) | **nul/négatif sur banc propre** (500 pas, 2 gr.) : clean_large +0,00019 (0/2), clean_ext +0,00023 (0/2), val_sub256 −0,00086 (2/2) |
 | 4 | **Boucle du mixer + profondeur adaptative** | profondeur sans nouveaux poids | +~50–300 | ×1,017 par passe DeltaNet | **nul** (1 graine, 400 pas, 2e passe gelée) ; non testé au-delà (run > 5 min) |
 | 5 | **Auto-distillation born-again** | signal d'entraînement | 0 | ×1,0 inférence ; +49 % entraînement mesuré | **nul** (1 graine, 400 pas) : clean_ext +0,00008, clean_large +0,00022, val_sub256 −0,00031 |
 
-**Constat (MàJ 2)** : un seul dispositif donne un gain reproductible dans le protocole court : le **MoE fin top-1** (−0,0022 bpc sur les deux bancs propres, 3/3 graines, à MACs constants, avec +56 260 paramètres). L'attention reste nulle sur les bancs propres, y compris avec le socle dégelé et entraîné conjointement (350 pas) et à 700 pas en socle gelé : le protocole « socle gelé » et la durée courte n'étaient donc pas les seules causes. Le SDM jouet (N=256) est neutre à légèrement défavorable sur banc propre et légèrement favorable sur `val_sub256` ; la 2e passe du mixer et la distillation restent nulles. Rien n'est testé à l'échelle du protocole complet ni sur 100 M jetons : ces signaux restent préliminaires.
+**Constat (MàJ 3)** : le **MoE fin top-1** est le seul gain reproductible du lot. À 6 graines, il bat le pont dense 384 (même nombre de MACs) de −0,00225 / −0,00249 / −0,00267 bpc (clean_large / clean_ext / val_sub256 ; 6/6 ; p ≤ 0,0015). **Mais le contrôle de capacité montre que ~60 % de ce gain vient des 56 260 paramètres ajoutés** : un simple pont dense élargi à 93 700 p (hidden 964, 92 544 MACs) gagne déjà −0,00141 / −0,00149 / −0,00135 vs base384 (6/6). À nombre de paramètres égal, le MoE garde un avantage modeste sur le dense 964 : −0,00084 clean_large, −0,00100 clean_ext (5/6 ; p = 0,036 / 0,023) et −0,00132 val_sub256 (6/6), avec 2,5× moins de MACs (37 104 vs 92 544). C'est donc un **gain réel de routage/architecture, qui s'ajoute à un effet de capacité majoritaire**. L'arithmétique et le routage sont vérifiés par test (`src/test_moe_arith.py`, 6 tests verts) : 93 700 p, 37 104 MACs/jeton, top-1 dur, sortie = partagé + p·expert(argmax), pas un mélange de poids. L'attention reste nulle sur les bancs propres, y compris avec le socle dégelé et entraîné conjointement (350 pas) et à 700 pas en socle gelé : le protocole « socle gelé » et la durée courte n'étaient donc pas les seules causes. Le SDM jouet (N=256) est neutre à légèrement défavorable sur banc propre et légèrement favorable sur `val_sub256` ; la 2e passe du mixer et la distillation restent nulles. Rien n'est testé à l'échelle du protocole complet ni sur 100 M jetons : ces signaux restent préliminaires.
 
 ---
 
@@ -190,8 +191,8 @@ C'est le levier « système 2 » le plus documenté récemment : plus de pas de 
 - Memory Layers at Scale (arXiv:2412.09764) : les couches mémoire éparses battent les MoE à calcul **et** paramètres égaux ; à prendre en compte pour l'arbitrage avec §2.2.
 
 **Idée en 3 lignes**
-1. Remplacer le pont dense 48→384→48 (37 440 p, 36 864 MACs/jeton) par un expert partagé 48→192→48 (18 816 p, 18 432 MACs) plus E=4 experts 48→192→48 (75 264 p) et un routeur 48→4 (196 p), top-1 par jeton : ~94 276 p (+56 836) pour le **même** nombre de MACs.
-2. Variante top-2 (2 experts actifs) : +18 432 MACs/jeton (+2,9 %) et 37 k p d'experts actifs ; perte auxiliaire d'équilibrage `λ_lb · E · Σ_e f_e · P_e` (λ_lb = 0,01).
+1. Remplacer le pont dense 48→384→48 (37 440 p, 36 864 MACs/jeton) par un expert partagé 48→192→48 (18 672 p, 18 432 MACs) plus E=4 experts 48→192→48 (4 × 18 672 = 74 688 p, mais un seul exécuté par jeton) et un routeur 48→4 (196 p), plus LayerNorm (96 p) et porte 48 : **93 700 p** (+56 260 vs base384, +8,75 % sur v7) pour 37 104 MACs/jeton (+0,65 % du pont, +0,04 % sur v7). (Chiffres exacts, MàJ 3 : l'estimation initiale « ~94 276 p / +56 836 p » comptait mal les biais.)
+2. Variante top-2 (2 experts routés actifs par jeton, **non implémentée ici**) : **aucun paramètre en plus** (mêmes 93 700 p) ; +18 432 MACs/jeton (+2,9 % de v7, soit 55 536 MACs pour le pont). Perte auxiliaire d'équilibrage `λ_lb · E · Σ_e f_e · P_e` (λ_lb = 0,01).
 3. Remarque MoD : avec un seul pont dans P.U.L.S.E., le Mixture-of-Depths de Raposo et al. revient à un **2e passage conditionnel** du pont partagé pour les 50 % de jetons les plus « utiles » (routeur 48→1) — c'est la version adaptative de la proposition 2.3, pas une couche séparée.
 
 **Pourquoi cela pourrait augmenter l'intelligence**
@@ -208,14 +209,21 @@ C'est le levier « système 2 » le plus documenté récemment : plus de pas de 
 
 Moyennes contrôle → bras : `clean_large` 1,895779 → 1,893595 ; `clean_ext` 2,052826 → 2,050582 ; `val_sub256` 1,926321 → 1,923761. Routeur : charge par expert 0,24–0,26 sur les 3 graines (aucun effondrement), aux ≈ 1,00, porte |g| moyenne ≈ 0,18 (init 0,1 → amplifiée, contrairement à l'attention et à la 2e passe). **Verdict : premier gain reproductible du lot** (≈ +20 % du gain du pont dense vs socle, à FLOPs égaux, mais avec 2,5× plus de paramètres que le pont dense). Limites : 3 graines, `clean_ext` p=0,097 (pas < 0,05), protocole gelé 400 pas, +56 260 paramètres ; confirmation sur protocole complet à faire.
 
+**Résultat mesuré (MàJ 3)** — 6 graines (0–5), 400 pas gelés, contrôle `arm_base384_s{0..5}.json` (même nombre de MACs : 36 864 vs 37 104) et contrôle de capacité `proto_dense964_s{0..5}.json` (`DenseBridgeMLP` hidden=964 : **93 700 p exactement**, comme le MoE ; 92 544 MACs/jeton, 2,5× le MoE ; `src/proto_attn.py --variant wide --hidden 964`) :
+- MoE − base384 (n=6) : `clean_large` **−0,002252** (SE 0,000290 ; 6/6 ; p=0,0006) ; `clean_ext` **−0,002488** (SE 0,000398 ; 6/6 ; p=0,0015) ; `val_sub256` **−0,002666** (SE 0,000168 ; 6/6 ; p<0,0001).
+- dense964 − base384 (n=6, effet de capacité seul) : −0,001409 / −0,001490 / −0,001349 (6/6 ; p = 0,0022 / 0,0019 / 0,0003).
+- MoE − dense964 (n=6, même nombre de paramètres, MoE 2,5× moins de MACs) : **−0,000843** `clean_large` (SE 0,000295 ; 5/6 ; p=0,036) ; **−0,000999** `clean_ext` (SE 0,000309 ; 5/6 ; p=0,023) ; **−0,001317** `val_sub256` (SE 0,000085 ; 6/6 ; p<0,0001).
+- Décomposition du gain MoE vs base384 : ~60 % capacité (dense964) + ~40 % routage/architecture (MoE − dense964). Routeur sur 6 graines : charge 0,240–0,258 par expert, probabilité top-1 moyenne 0,607–0,624, aux 1,0004–1,0061, porte |g| 0,183–0,195.
+- **Verdict : gain réel, pas seulement un effet de capacité** — mais la capacité en explique la majorité. Détail, vérification d'arithmétique et test au §4.9.
+
 **Coût estimé par pas**
-- Paramètres : **+56 836** (total 699 814 p, +8,8 % sur v7) en top-1 ; +131 k (+20 %) en top-2 avec experts 192. *Mesuré (MàJ 2, MoEBridge à 93 700 p, sans biais comptés deux fois) : **+56 260** (total 699 238 p, +8,75 % sur v7).*
-- FLOPs : **≈ ×1,00** en top-1 (routeur +196 MACs/jeton) ; ×1,03 en top-2 (18 432 MACs/jeton en plus).
+- Paramètres (MàJ 3, comptés à la main et vérifiés par `src/test_moe_arith.py`) : +56 260 (total 699 238 p, +8,75 % sur v7). Détail : LayerNorm 96 + partagé 18 672 + 4 experts 74 688 + routeur 196 + porte 48 = **93 700 p**. **Correction d'une erreur d'arithmétique signalée par l'évaluateur indépendant** : l'estimation « +131 k (+20 %) en top-2 avec E=4 » était fausse (elle correspond à E=8) ; en top-2 avec E=4, le nombre de paramètres ne change pas, seuls les MACs augmentent (+18 432 MACs/jeton).
+- FLOPs : **37 104 MACs/jeton** en top-1 mesuré (partagé 18 432 + 1 expert routé 18 432 + routeur 192 + porte 48) contre 36 864 pour le pont 384 (+240, ×1,0004 sur v7) ; en top-2 (non implémenté) : 55 536 MACs/jeton (+18 432, ×1,0294 sur v7).
 - Temps mural CPU : dispatch par experts (`index_select` / `index_add_` ou boucle sur 4 groupes) → **estimation ×1,05–1,2** ; mémoire des poids +0,23 Mo ; activations similaires.
 - Mémoire d'état : aucune.
 
 **Intégration concrète au socle**
-- Module `MoEBridge(d_model=48, hidden=192, n_experts=4, top_k=1)` en remplacement de `self.mlp` dans `PulseV7` : `logits_r = Linear(48, 4)(LN(h))` → top-1/top-2 → `y = expert_partagé(h) + Σ_e g_e · expert_e(h)` → `h = h + gate_48 ⊙ out(y)` (porte init 0,1).
+- Module `MoEBridge(d_model=48, hidden=192, n_experts=4, top_k=1)` en remplacement de `self.mlp` dans `PulseV7` : `logits_r = Linear(48, 4)(LN(h))` → `p = softmax(logits_r)`, `e* = argmax p` (top-1 dur) → `y = expert_partagé(h) + p_{e*} · expert_{e*}(h)` → `h = h + gate_48 ⊙ y` (porte init 0,1). La sortie est une combinaison des **sorties** d'experts (le seul expert routé, multiplié par sa probabilité), pas un mélange de poids.
 - Tenseurs : `h (B, L, 48)` ; `logits_r (B, L, 4)` ; indices `(B, L)` ; masque de dispatch. Pour le CPU, trier les 1024 jetons par expert et appliquer chaque expert sur son sous-lot (4 petits GEMM) plutôt qu'un masque dense.
 - Perte auxiliaire d'équilibrage ajoutée à la perte LM (poids 0,01) ; journaliser la charge et l'entropie du routeur.
 - Alternative MoD : `m = top-50%-mask(routeur 48→1)` ; `h = h + m ⊙ mlp(h)` (2e passage conditionnel).
@@ -228,8 +236,9 @@ Moyennes contrôle → bras : `clean_large` 1,895779 → 1,893595 ; `clean_ext` 
 - Ajoute des paramètres (contrairement à §2.3/2.5) : ~+11 % de poids sur disque (négligeable ici, ~0,3 Mo).
 
 **Test minimal (≤ 5 min, CPU 1 thread, apparié)**
-- Fait (MàJ 2) : `src/proto_moe.py`, `MoEBridge` top-1 vs `base384`, **3 graines** (0, 1, 2) × 400 pas, protocole identique, critère `clean_ext` + charge des experts. Détail §4.4.
-- À faire : top-2 ; variante MoD (2e passage conditionnel top-50 %) ; entraînement conjoint socle dégelé.
+- Fait (MàJ 2) : `src/proto_moe.py`, `MoEBridge` top-1 vs `base384`, 3 graines (0, 1, 2) × 400 pas, protocole identique, critère `clean_ext` + charge des experts. Détail §4.4.
+- Fait (MàJ 3) : **6 graines** vs base384 (même MACs) et vs dense964 (même nombre de paramètres) ; test d'arithmétique et de routage `src/test_moe_arith.py` ; détail §4.9.
+- À faire : top-2 (non implémenté : `MoEBridge` refuse `top_k≠1`) ; variante MoD (2e passage conditionnel top-50 %) ; entraînement conjoint socle dégelé ; contrôle de capacité dense 964 p (fait, §4.9).
 
 ---
 
@@ -370,32 +379,92 @@ GKD montre que des cibles douces produites par le modèle lui-même (ou un pair)
 
 ### 4.8 Limites communes des prototypes
 
-- Tailles d'échantillon : attention 2 graines (400 pas), MoE 3 graines (400 pas), SDM 2 graines (500 pas), boucle 1 graine, distillation 1 graine, conjoint 2 graines par bras, 700 pas 2 graines ; un seul banc propre large de 116 phrases (4 207 jetons) ; un delta < 0,001 bpc y est indiscernable du bruit de graine. Ce sont des **premiers signaux**, pas des preuves.
+- Tailles d'échantillon : attention 2 graines (400 pas), MoE 6 graines (400 pas), dense964 6 graines (400 pas), SDM 2 graines (500 pas), boucle 1 graine, distillation 1 graine, conjoint 2 graines par bras, 700 pas 2 graines ; un seul banc propre large de 116 phrases (4 207 jetons) ; un delta < 0,001 bpc y est indiscernable du bruit de graine. Ce sont des **premiers signaux**, pas des preuves.
 - Socle gelé (sauf §4.6) : seuls le pont et la greffe apprennent, 350–700 pas, lots fixes. Les techniques qui exigent un entraînement conjoint long (SDM, mixer bouclé, MoE, curriculum) sont structurellement désavantagées ; à l'inverse, un résultat positif en gelé (MoE) est un signal fort mais demande confirmation.
 - Aucun des bancs utilisés ne mesure la copie/le rappel en contexte (la cible affichée de l'attention) ; le banc E1 (0/200 suites exactes) serait plus sensible.
 - Les scores d'attention pour les phrases > 128 jetons n'ont pas été mesurés en entraînement (RoPE étendu à 1024 pour l'éval seulement).
 - Les tests « plus de pas » et « socle dégelé » ne couvrent que l'attention : la boucle et la distillation dépasseraient la limite de 5 min par run au-delà de 400 pas ; le SDM n'a pas été testé au-delà de 500 pas.
 
+### 4.9 MàJ 3 — MoE top-1 à 6 graines, contrôles de capacité, arithmétique du routage
+
+**a) 6 graines (0–5), 400 pas gelés, socle gelé.** Bras `proto_moe_s{0..5}.json` (s3–5 : 200–201 s par run en parallèle de 2 autres, ≤ 5 min). Contrôle même nombre de MACs : `arm_base384_s{0..5}.json` (sprint-ponts ; nos réentraînements indépendants `proto_base384_400_s{3,4,5}.json` donnent les **mêmes valeurs au bit près** que `arm_base384_s{3,4,5}.json` : 1,902986 / 1,881071 / 1,884102 sur `clean_large`, etc. — vérification de reproductibilité du harnais).
+
+| Graine | Δ clean_large | Δ clean_ext | Δ val_sub256 |
+|---|---|---|---|
+| 0 | −0,002547 | −0,002308 | −0,002219 |
+| 1 | −0,001469 | −0,000906 | −0,002302 |
+| 2 | −0,002535 | −0,003519 | −0,003160 |
+| 3 | −0,002086 | −0,003070 | −0,002954 |
+| 4 | −0,001532 | −0,001934 | −0,002372 |
+| 5 | −0,003345 | −0,003194 | −0,002989 |
+| **Moyenne (n=6)** | **−0,002252** (SE 0,000290 ; 6/6 ; p=0,0006) | **−0,002488** (SE 0,000398 ; 6/6 ; p=0,0015) | **−0,002666** (SE 0,000168 ; 6/6 ; p<0,0001) |
+
+Moyennes contrôle → bras : `clean_large` 1,892583 → 1,890330 ; `clean_ext` 2,049473 → 2,046984 ; `val_sub256` 1,928205 → 1,925539. `synthese_proto_moe.json` (p-values = t apparié à 5 ddl, indicatifs, normalité non testée).
+
+**b) Contrôles de capacité (n=6, mêmes socles, mêmes lots, mêmes évals).**
+
+| Comparaison | Params pont | MACs/jeton | Δ clean_large | Δ clean_ext | Δ val_sub256 |
+|---|---|---|---|---|---|
+| dense964 − base384 (capacité seule) | 93 700 vs 37 440 | 92 544 vs 36 864 | −0,001409 (SE 0,000243 ; 6/6 ; p=0,0022) | −0,001490 (SE 0,000251 ; 6/6 ; p=0,0019) | −0,001349 (SE 0,000152 ; 6/6 ; p=0,0003) |
+| MoE − dense964 (routage, à params égaux) | 93 700 = 93 700 | 37 104 vs 92 544 | −0,000843 (SE 0,000295 ; 5/6 ; p=0,036) | −0,000999 (SE 0,000309 ; 5/6 ; p=0,023) | −0,001317 (SE 0,000085 ; 6/6 ; p<0,0001) |
+| MoE − base384 (total, même MACs) | 93 700 vs 37 440 | 37 104 vs 36 864 | −0,002252 | −0,002488 | −0,002666 |
+
+- `dense964` = `DenseBridgeMLP(hidden=964)` : 97×964 + 192 = **93 700 p**, exactement le compte du MoE ; 2×48×964 = 92 544 MACs/jeton ; porte |g| apprise 0,122–0,131. Fichiers `proto_dense964_s{0..5}.json` (`proto_attn.py --variant wide --hidden 964`).
+- **Décomposition** : sur `clean_ext`, −0,002488 = −0,001490 (capacité, 60 %) + −0,000999 (routage, 40 %) ; sur `clean_large` : −0,002252 = −0,001409 (63 %) + −0,000843 (37 %) ; sur `val_sub256` : −0,002666 = −0,001349 (51 %) + −0,001317 (49 %).
+- **Verdict** : le gain du MoE **n'est pas uniquement de la capacité**. La majorité (~60 % sur banc propre) vient bien des 56 260 paramètres ajoutés (le dense 964, avec 2,5× plus de MACs, capte −0,0014) ; mais à nombre de paramètres égal et avec 2,5× moins de MACs, le MoE top-1 reste devant le dense 964 de −0,00084 à −0,00132 bpc (5/6 à 6/6 ; p = 0,036 / 0,023 / <0,0001). Le routage top-1 apporte donc un supplément réel mais modeste.
+
+**c) Arithmétique et routage (vérifiés, `src/test_moe_arith.py`, 6 tests verts).**
+- **Paramètres** : LayerNorm 96 + partagé (48×192+192 + 192×48+48 = 18 672) + 4 experts (4 × 18 672 = 74 688) + routeur (48×4+4 = 196) + porte 48 = **93 700 p** ; total 605 538 + 93 700 = 699 238 p (+56 260 vs base384). Compté à la main et par `named_parameters()`.
+- **MACs/jeton** : partagé 2×48×192 = 18 432 + **un seul** expert routé 18 432 + routeur 192 + porte 48 = **37 104** (hooks sur les `Linear` sur un forward réel : la somme des 4 experts exécutés vaut exactement 18 432 MACs/jeton, un jeton = un expert). Contrôles : base384 36 864 (+48 porte) ; dense964 92 544 (+48 porte).
+- **Routage** : `probs = softmax(router(norm(h)))`, `top_probs, top_idx = probs.max(-1)` (argmax dur, un indice par jeton, `top_k=1` imposé — `top_k=2` lève `ValueError`). 4 experts + 1 partagé. La sortie est recalculée à la main et comparée : `delta = gate ⊙ (shared_out(gelu(shared_inp(x))) + p_top1 · experts_out[e*](gelu(experts_inp[e*](x))))` avec `e* = top_idx` — égal à 1e-6 près. **Ce n'est pas un mélange doux** (la somme des 4 experts pondérés par `probs` diffère de plus de 1e-3) **ni une moyenne de poids** (un MLP dense avec `W_moy = Σ_k p_k W_k` diffère aussi de plus de 1e-3).
+- **Experts non sélectionnés** : modifier le biais d'entrée ou de sortie d'un expert non choisi ne change **pas** la sortie du jeton considéré (égalité exacte) ; le gradient d'un scalaire pris à ce jeton est nul pour les 3 experts non sélectionnés et non nul pour l'expert choisi.
+- **Porte et aux** : `gate = 0` ⇒ `delta = 0` ; `aux = E · Σ_e f_e P_e ≥ 1`, égal à 1 quand charge et probabilités sont uniformes. Sur les 6 graines : charge 0,240–0,258 par expert, `top_prob` moyen 0,607–0,624, aux 1,0004–1,0061, porte |g| 0,183–0,195.
+- **Correction top-2** : l'erreur d'arithmétique relevée par l'évaluateur (« +131 k p en top-2 avec E=4 », en réalité E=8) est corrigée au §2.4 ; le top-2 n'est pas implémenté ici (mêmes 93 700 p, +18 432 MACs/jeton).
+
 ---
 
-## 5. Classement final gain / coût (MàJ 2)
+## 5. Classement final gain / coût (MàJ 3)
 
 | Rang | Proposition | Coût | Gain mesuré (MàJ 2) | Confiance | Pourquoi ce rang |
 |---|---|---|---|---|---|
-| 1 | **MoE fin sur le pont** (§2.4, §4.4) | +56 260 p ; +0,04 % MACs vs v7 (×1,0004) ; top-1, FLOPs constants | **−0,0022 bpc** sur `clean_large` et `clean_ext` (3/3, n=3) ; −0,0026 `val_sub256` | moyenne | Seul dispositif mesuré positif ; routeur équilibré (0,24–0,26) ; porte amplifiée (≈ 0,18) ; réserves : 2,5× plus de paramètres que le pont dense, 400 pas gelés, p=0,097 sur `clean_ext` |
+| 1 | **MoE fin sur le pont** (§2.4, §4.4, §4.9) | +56 260 p ; +0,04 % MACs vs v7 (×1,0004) ; top-1, FLOPs constants | vs base384, n=6 : **−0,00225** large, **−0,00249** ext, **−0,00267** val (6/6 ; p ≤ 0,0015) ; vs dense964 (même params, 2,5× MACs) : −0,00084 / −0,00100 / −0,00132 (5/6, 5/6, 6/6 ; p = 0,036 / 0,023 / <0,0001) | moyenne | Seul dispositif mesuré positif ; **~60 % du gain vs base384 est de la capacité** (dense964 seul : −0,0014), ~40 % du routage/archi à params égaux avec 2,5× moins de MACs ; routeur équilibré (0,24–0,26), porte 0,18–0,20 ; réserves : 400 pas gelés, un seul lr, pas de test long ni conjoint |
 | 2 | **Pont d'attention causale** (§2.1, §4.1, §4.6, §4.7) | +9 312 p ; +3,4 % MACs (×1,034) | nul en gelé 400 pas (2 gr.) ; nul en conjoint 350 pas (`clean_large` +0,00101, 0/2 ; `clean_ext` −0,00052, 1/2) ; nul en gelé 700 pas (`clean_large` +0,00076, 0/2 ; `clean_ext` −0,00015, 2/2) | faible-moyenne | Coût marginal le plus faible, cible un manque structurel (aucune attention), littérature large ; mais aucun gain BPC mesuré, ni avec le dégel ni avec plus de pas. Reste pertinent seulement si un critère de copie/rappel est ajouté |
 | 3 | **SDM / PKM jouet** (§2.2, §4.5) | +8 168 p ; +1,3 % MACs ; état 12 288 valeurs (×21) | `clean_large` +0,00019, `clean_ext` +0,00023 (0/2) ; `val_sub256` −0,00086 (2/2) ; 500 pas | faible-moyenne | Neutre/défavorable sur banc propre dans le SDM jouet N=256 gelé ; potentiel de capacité non testé (N=1024, contexte long, entraînement conjoint) |
 | 4 | **Boucle du mixer + profondeur adaptative** (§2.3, §4.2) | +~50–300 p ; +1,7 % MACs par passe ; ×1,46 de temps forward par passe DeltaNet | nul (1 graine, 400 pas, 2e passe gelée) ; non testé au-delà (run > 5 min) | faible | Coût mural élevé, avertissement iso-depth, test le plus limité (1 graine, mixer gelé) |
 | 5 | **Auto-distillation born-again** (§2.5, §4.3) | 0 à l'inférence ; +49 % de temps d'entraînement mesuré | nul (1 graine, 400 pas : `clean_ext` +0,00008, `clean_large` +0,00022) ; non testé au-delà | faible | Signal d'optimisation sans effet mesurable dans ce protocole ; validation coûteuse (2 passes ou 4 000 pas) |
 
-**Note sur le classement** : un seul dispositif (MoE) a un gain mesuré positif (n=3, 400 pas, socle gelé) ; les rangs 2 et 3 sont nuls sur banc propre mais gardent un intérêt structurel ; les rangs 4 et 5 sont nuls avec un seul essai. Le classement est une **priorisation d'effort**, pas un palmarès de gains prouvés.
+**Note sur le classement** : un seul dispositif (MoE) a un gain mesuré positif (n=6, 400 pas, socle gelé), dont ~60 % est un effet de capacité chiffré par le contrôle dense964 ; les rangs 2 et 3 sont nuls sur banc propre mais gardent un intérêt structurel ; les rangs 4 et 5 sont nuls avec un seul essai. Le classement est une **priorisation d'effort**, pas un palmarès de gains prouvés.
 
 ---
 
-## 5 bis. Recommandation finale : 2 idées à tester sur le socle v6 avec le protocole complet
+## 5 bis. Recommandation finale : 2 idées à tester avec le protocole complet
 
-1. **MoE fin top-1 sur le pont** (expert partagé 192 + 4 experts 192, routeur 48→4, top-1, perte aux 0,01 ; 93 700 p pour le pont ; 37 104 MACs/jeton contre 36 864 pour le pont dense). Seul dispositif mesuré positif : −0,00218 `clean_large`, −0,00224 `clean_ext`, −0,00256 `val_sub256` (3/3 graines, 400 pas gelés ; p = 0,026 / 0,097 / 0,014). Sur le protocole complet : 3 à 5 graines, comparaison directe au pont dense de même budget (déjà en place), suivi de la charge du routeur (0,24–0,26 ici) et de la porte (≈ 0,18), critères `test_large`, `test_ext`, `val_full` ; vérifier la tenue en entraînement long (100 M jetons) et le coût mémoire (+56 260 paramètres, ≈ 0,35 Mo fp32 avec le pont).
+1. **MoE fin top-1 sur le pont** (expert partagé 192 + 4 experts 192, routeur 48→4, top-1, perte aux 0,01 ; 93 700 p pour le pont ; 37 104 MACs/jeton contre 36 864 pour le pont dense). Seul dispositif mesuré positif sur 6 graines (400 pas gelés) : vs pont dense 384, −0,00225 `clean_large`, −0,00249 `clean_ext`, −0,00267 `val_sub256` (6/6 ; p ≤ 0,0015) ; mais ~60 % du gain est de la capacité (+56 260 p) : le contrôle dense964 (mêmes 93 700 p, 2,5× plus de MACs) capte −0,0014, et le MoE garde −0,00084 / −0,00100 / −0,00132 sur dense964 (p = 0,036 / 0,023 / <0,0001). À tester sur le protocole complet v7 600 conjoints + 800 gelés, contre `d_mlp384` **et** `d_mlp964`, avec le critère exact du §5 ter.
 2. **Pont d'attention causale multi-tête** (2 têtes × 24, RoPE, 9 312 p, 21 552 MACs/jeton, +3,4 % sur v7). Coût marginal le plus faible du lot ; sur le BPC pur il est nul dans tous nos tests (gelé 400 pas, gelé 700 pas, conjoint 350 pas : `clean_ext` −0,00015 à −0,00052 ; `clean_large` +0,0008 à +0,0010) ; il ne se justifie que si le protocole complet juge aussi la copie / le rappel en contexte (banc E1) ou la tenue en contexte long, cibles que la littérature hybride (Hymba, Samba, Zamba2, GDN) associe à l'attention. À intégrer dans le pont (ou le tronc) et entraîner conjointement ; prévoir un critère de copie, sinon ne pas le retenir.
+
+---
+
+## 5 ter. Liste d'intégration et critère exact — protocole complet v7 (600 conjoints + 800 gelés)
+
+**Liste d'intégration (MoE top-1, l'idée n°1)**
+1. **Module** : reprendre `MoEBridge` de `src/proto_moe.py` (LayerNorm 48 → routeur `Linear(48, 4)` ; partagé `Linear(48, 192)` + `Linear(192, 48)` ; 4 experts `Linear(48, 192)` + `Linear(192, 48)` ; GELU ; porte 48 init 0,1 ; sorties experts × 0,5 à l'init) dans le modèle v7, en remplacement de `DenseBridgeMLP` à la même position (après `h = h + base.memory(h)`, avant `ctm`), sous le nom de bras `d_moe`. 93 700 p pour le pont, total 699 238 p (+56 260 vs `d_mlp384`).
+2. **Forward** : identique à `d_mlp384` ; le wrapper (comme `PulseSprint` / `PulseMoE`) retourne `logits`, `aux` (Switch : `E · Σ_e f_e · P_e`, avec `f` = fraction de jetons routés vers e, `P` = probabilité moyenne du routeur) et `top_idx` pour la charge.
+3. **Perte** : `loss = CE_LM + 0,01 · aux` dans les deux phases (600 conjoints puis 800 gelés) ; ne pas ajouter le terme aux au contrôle `ctrl` (socle seul).
+4. **Journalisation** (à chaque éval) : `expert_load` (4 fractions), `top_prob_mean`, `gate_abs_mean`, `aux` ; alerte si une charge sort de [0,15 ; 0,35] ou si `aux > 1,10`.
+5. **Contrôles à entraîner dans le même protocole** : `ctrl` (socle seul, 600 conjoints) et `d_mlp384` (déjà dans v7) ; **ajouter `d_mlp964`** = `DenseBridgeMLP(hidden=964)` (93 700 p, 92 544 MACs/jeton, porte 48 init 0,1) comme contrôle de capacité.
+6. **Tests à porter** : `src/test_moe_arith.py` (6 tests verts : 93 700 p, 37 104 MACs, top-1 dur, sortie = partagé + p·expert(argmax), experts non sélectionnés sans effet ni gradient, porte/aux, refus de `top_k ≠ 1`).
+7. **Graines** : 3 graines (0–2) pour un premier verdict ; 10 si l'effet attendu est < 0,005 bpc (règle de l'évaluateur).
+8. **Fichiers à reprendre de cette veille** : `src/proto_moe.py` (module + wrapper), `src/test_moe_arith.py`, `src/proto_attn.py` (variante `wide`), `mesures/couts_variantes.json`, `mesures/synthese_proto_moe.json`, `synthese_proto_moe_vs_dense964.json`, `synthese_proto_dense964.json`.
+
+**Critère exact (protocole v7, ordre B)**
+- **Entraînement** : 600 pas conjoints (lots 3601..4200, lr socle 1,5e-3, lr ponts 3e-3) puis 800 pas ponts seuls (lots 2801..3600, socle figé, lr ponts 3e-3) ; AdamW wd 0,01, clip 1,0, batch 8, séquence 128 (référence : `repo/agents/assemblage-v7-propre`, `evaluation-chercheurs` P2).
+- **Mesures** : `val_full` tous les 100 pas (6 points conjoints, 8 gelés) ; évaluation finale `clean_large` et `clean_ext` (bpc, plus bas = mieux) ; journaliser routeur, porte, aux.
+- **Décision, appariée par graine, Δ = MoE − `d_mlp384`** :
+  1. **Gain vs `d_mlp384`** : `clean_ext` Δ ≤ −0,002 bpc **et** ≥ 2/3 graines négatives (à 10 graines : ≥ 7/10 et p < 0,05) **et** `clean_large` Δ ≤ 0.
+  2. **Pas de dégât en phase conjointe** : `val_full` final Δ ≤ +0,001 bpc.
+  3. **Contrôle capacité** : si Δ(MoE − `d_mlp964`) > −0,0005 bpc sur `clean_ext` (moins de 2/3 graines négatives), le gain est attribué à la capacité et non au routage → retenir `d_mlp964` (ou un pont dense élargi) et rejeter le MoE comme gain de routage. Le MoE n'est retenu comme gain propre que si Δ(MoE − `d_mlp964`) ≤ −0,0005 bpc avec ≥ 2/3 graines négatives (seuil aligné sur le signal mesuré ici : −0,00100, 5/6, p=0,023).
+  4. **Coût** : temps par pas du bras MoE ≤ 1,10× celui de `d_mlp384` (MACs +0,65 % + dispatch) ; sinon arrêter. À mesurer pendant le run v7 (aucune mesure de temps machine dans cette veille).
+- **Lecture** : à 3 graines, le bruit inter-graines observé ici est SD ≈ 0,001 bpc sur `clean_ext` (n=6) ; un Δ de −0,002 est détectable à 3 graines, un Δ < 0,001 ne l'est pas.
 
 ---
 
@@ -404,14 +473,15 @@ GKD montre que des cibles douces produites par le modèle lui-même (ou un pair)
 1. **Validité à 600 k** : toutes les preuves fortes (Hymba 300 M–1,5 B, Samba 3,8 B, Ouro 1,4 B, SDM 1,4–8 B, MixerLoop 15–110 M) sont à des échelles 25× à 10 000× plus grandes que P.U.L.S.E. Aucun résultat ici ne garantit un gain à 643 k sur 128 jetons.
 2. **BPC vs rappel** : le BPC mesure la prédiction locale ; l'attention, SDM et le MoE visent surtout la copie et la capacité. Le banc E1 (suites tenues à l'écart, ExactMatch) dirait plus que `clean_ext`.
 3. **Protocole gelé** : 400 pas sur le pont seul sous-estime probablement les greffes qui demandent un entraînement conjoint (surtout SDM, MoE, boucle). À l'inverse, 400 pas ne suffisent pas pour conclure qu'une idée est mauvaise.
-4. **Puissance statistique** : n=2 (attn 400, attn 700, conjoint, SDM), n=3 (MoE), n=1 (loopmem, distill) ; bruit inter-graines ~0,002–0,003 bpc sur `clean_large` ; deltas mesurés < 0,001 bpc non interprétables.
+4. **Puissance statistique** : n=2 (attn 400, attn 700, conjoint, SDM), n=6 (MoE, dense964), n=1 (loopmem, distill) ; bruit inter-graines ~0,002–0,003 bpc sur `clean_large` (SD des deltas MoE−base384 : 0,0007) ; deltas mesurés < 0,001 bpc sur `clean_large` non interprétables sans plus de graines.
 5. **Coûts muraux** : seuls le profil de forward de la veille (§1, sans MoE, SDM, conjoint ni 700 pas) et les durées totales des runs (bornées à 5 min) existent ; aucun temps par étage n'a été mesuré pour les nouvelles variantes.
 6. **Interaction avec le run 100 M jetons** : au moment de cette veille, `val_bpc_full` baisse encore (1,8364 à 20k pas → 1,8025 à 40k pas). Quelle couche devient limitante à 100 M jetons (pont, état, profondeur) n'est pas connu.
 7. **Effets mixtes publiés** : SDM perd sur certaines tâches (RULER fwe, BoolQ) ; la distillation auto peut être neutre ; la récurrence est moins efficace qu'une couche neuve à calcul égal (φ=0,46).
 8. **Implémentations** : SDM n'a pas de chemin CPU ; MixerLoop et MoD n'ont pas de code officiel trouvé ; une réimplémentation CPU doit être validée numériquement avant tout entraînement.
-9. **MàJ 2 — MoE** : le gain repose sur 3 graines, 400 pas gelés, `clean_ext` p=0,097 ; il vient avec +56 260 paramètres et n'a été testé ni en socle dégelé, ni sur 100 M jetons, ni contre un pont dense élargi de même nombre de paramètres : on ne sait pas quelle part revient à la capacité ajoutée, au routage ou à l'initialisation.
+9. **MàJ 2 — MoE** : le gain repose sur 3 graines, 400 pas gelés, `clean_ext` p=0,097 ; il vient avec +56 260 paramètres et n'a été testé ni en socle dégelé, ni sur 100 M jetons, ni contre un pont dense élargi de même nombre de paramètres : on ne sait pas quelle part revient à la capacité ajoutée, au routage ou à l'initialisation. → **Résolu en MàJ 3** : sur 6 graines, capacité ≈ 60 %, routage/architecture ≈ 40 % (§4.9).
 10. **MàJ 2 — autres tests** : l'entraînement conjoint n'a été fait que pour l'attention (socle lr 1e-3, pont lr 3e-3, 350 pas, 2 graines) ; ces lr sont arbitraires. Le SDM jouet utilise N=256 (12 288 valeurs) et non N=1024. Le test « plus de pas » ne couvre que l'attention (700 pas) ; la boucle et la distillation dépasseraient 5 min par run au-delà de 400 pas et n'ont pas été testées au-delà.
 11. **MàJ 2 — temps machine** : aucune mesure de temps n'a été faite dans cette mise à jour ; les seuls coûts muraux cités sont ceux du profil de la veille (§1), et les MACs mesurés dans `mesures/couts_variantes.json` (forward, hors coût du backward).
+12. **MàJ 3 — portée des contrôles de capacité** : `dense964` a 2,5× plus de MACs que le MoE, et le MoE garde 56 260 p de plus que `base384`. L'avantage résiduel du MoE sur `dense964` (−0,00084 à −0,00132 bpc, 5/6 à 6/6) est mesuré à 400 pas gelés, un seul lr, 6 graines ; les p-values sont indicatives (t apparié, normalité non testée). Ni le dégel, ni 100 M jetons, ni le top-2, ni MoD, ni le coût mural du dispatch ne sont testés ; l'initialisation du MoE diffère de celle du dense 964 (pas d'init commune possible entre architectures différentes).
 
 ---
 
@@ -455,18 +525,30 @@ for s in 0 1; do python src/proto_attn.py --sprint-root "$SR" --variant base384 
 python src/aggregate_pair.py --arm-pattern "proto_attn700_attn_s{seed}.json" \
   --ctrl-pattern "proto_attn700_base384_s{seed}.json" --ctrl-dir same --seeds 0,1 --out synthese_proto_attn700.json \
   --comparison "attn@700 − base384@700"
+
+# Mise à jour 3 : 6 graines MoE, contrôles de capacité, test d'arithmétique et de routage
+python src/test_moe_arith.py                                   # 6 tests verts (params, MACs, top-1 dur, sorties d'experts, porte, aux)
+for s in 3 4 5; do python src/proto_moe.py --sprint-root "$SR" --seed $s --steps 400; done      # proto_moe_s3..5.json
+for s in 0 1 2 3 4 5; do python src/proto_attn.py --sprint-root "$SR" --variant wide --hidden 964 --seed $s --steps 400; done  # -> proto_dense964_s*.json
+python src/aggregate_pair.py --arm-pattern "proto_moe_s{seed}.json" --ctrl-pattern "arm_base384_s{seed}.json" \
+  --seeds 0,1,2,3,4,5 --out synthese_proto_moe.json --comparison "proto_moe − base384 (6 graines)"
+python src/aggregate_pair.py --arm-pattern "proto_moe_s{seed}.json" --ctrl-pattern "proto_dense964_s{seed}.json" --ctrl-dir same \
+  --seeds 0,1,2,3,4,5 --out synthese_proto_moe_vs_dense964.json --comparison "proto_moe − dense964 (6 graines)"
+python src/aggregate_pair.py --arm-pattern "proto_dense964_s{seed}.json" --ctrl-pattern "arm_base384_s{seed}.json" \
+  --seeds 0,1,2,3,4,5 --out synthese_proto_dense964.json --comparison "dense964 − base384 (6 graines)"
 ```
 
-Note : `proto_attn.py` écrit toujours `proto_attn_{variant}_s{seed}.json`. Après chaque série, les fichiers ont été renommés avec le nombre de pas (`proto_attn400_*`, `proto_base384_500_*`, `proto_attn700_*`) pour ne pas se recouvrir ; le JSON brut 400 pas de l'attention graine 0 a été écrasé par le run 700 pas avant le renommage et a été reconstruit depuis `synthese_proto_attn.json` (`reconstructed_from`).
+Note : `proto_attn.py` écrit toujours `proto_attn_{variant}_s{seed}.json`. Après chaque série, les fichiers ont été renommés avec le nombre de pas (`proto_attn400_*`, `proto_base384_500_*`, `proto_attn700_*`) pour ne pas se recouvrir ; le JSON brut 400 pas de l'attention graine 0 a été écrasé par le run 700 pas avant le renommage et a été reconstruit depuis `synthese_proto_attn.json` (`reconstructed_from`). Pour la MàJ 3, `--variant wide --hidden 964` écrit `proto_attn_wide_s*.json`, renommés `proto_dense964_s*.json`. Le contrôle `arm_base384_s0..5.json` vient du worktree sprint-ponts (les graines 3–5 y ont été produites par l'équipe sprint à 16h41–16h46) ; nos réentraînements indépendants `proto_base384_400_s3..5.json` redonnent exactement les mêmes valeurs (reproductibilité au bit près).
 
 Fichiers de ce dossier :
 - `RAPPORT.md` — ce rapport.
-- `src/proto_attn.py` — socle gelé + pont 384 + variantes `attn` (attention causale 2 têtes RoPE, 9 312 p), `loopmem` (2e passe DeltaNet, 48 p), `base384`.
+- `src/proto_attn.py` — socle gelé + pont 384 + variantes `attn` (attention causale 2 têtes RoPE, 9 312 p), `loopmem` (2e passe DeltaNet, 48 p), `base384`, `wide` (contrôle de capacité : pont dense élargi, `--hidden 964` → 93 700 p).
+- `src/test_moe_arith.py` — tests d'arithmétique et de routage du `MoEBridge` (6 tests : 93 700 p, 37 104 MACs, top-1 dur, sorties d'experts, gradient des experts non sélectionnés, porte/aux, refus top_k ≠ 1).
 - `src/proto_distill.py` — auto-distillation born-again (enseignant gelé `sprint_base384_s0.pt`, CE + KL, T=2, λ=1).
 - `src/proto_moe.py` — pont MoE fin top-1 (expert partagé + 4 experts 192, routeur 48→4, perte aux Switch) ; `src/proto_sdm.py` — SDM jouet CPU (clés-produit 16×16, 256 cases/tête, top_k=2, delta gatee) ; `src/proto_joint.py` — entraînement conjoint socle dégelé + pont (contrôle vs attention).
 - `src/aggregate_proto.py`, `src/aggregate_pair.py` — agrégats appariés (moyenne, écart-type, SE, t, p indicatif).
 - `src/couts.py`, `src/couts_variantes.py`, `src/profile_temps.py` — coûts en paramètres/MACs (socle et variantes) et temps muraux (veille 1 seulement).
-- `mesures/*.json` — résultats bruts et synthèses : `couts.json`, `couts_variantes.json`, `profile_temps.json`, `proto_attn400_attn_s{0,1}.json`, `proto_attn_loopmem_s0.json`, `proto_distill_s0.json`, `proto_moe_s{0,1,2}.json`, `proto_base384_500_s{0,1}.json`, `proto_sdm_s{0,1}.json`, `proto_joint_{base384,attn}_s{0,1}.json`, `proto_attn700_{attn,base384}_s{0,1}.json` et les synthèses `synthese_proto_{attn,loopmem,moe,sdm,joint,attn700}.json`.
+- `mesures/*.json` — résultats bruts et synthèses : `couts.json`, `couts_variantes.json`, `profile_temps.json`, `proto_attn400_attn_s{0,1}.json`, `proto_attn_loopmem_s0.json`, `proto_distill_s0.json`, `proto_moe_s{0..5}.json`, `proto_base384_400_s{3,4,5}.json`, `proto_dense964_s{0..5}.json`, `proto_base384_500_s{0,1}.json`, `proto_sdm_s{0,1}.json`, `proto_joint_{base384,attn}_s{0,1}.json`, `proto_attn700_{attn,base384}_s{0,1}.json` et les synthèses `synthese_proto_{attn,loopmem,moe,sdm,joint,attn700,dense964,moe_vs_dense964}.json`.
 - `work/` — logs, checkpoints et fichiers temporaires, **ignoré par git** (poids jamais commités).
 
 ---

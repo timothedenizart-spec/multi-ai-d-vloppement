@@ -1,0 +1,69 @@
+{
+  "arm": "moe",
+  "seed": 5,
+  "hidden": 192,
+  "n_experts": 4,
+  "top_k": 1,
+  "aux_weight": 0.01,
+  "protocol": {
+    "base": "base_s5.pt (2800 pas)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "control": "sprint-ponts/agents/sprint-ponts/mesures/arm_base384_s*.json",
+    "criterion": "banc propre externe (232 phrases, 10 818 jetons)",
+    "note": "mêmes socles, mêmes lots 2801..3200, mêmes pas, même lr ; pont MoE fin (partagé 192 + 4 experts 192 top-1, routeur 4) à la place du MLP dense 384"
+  },
+  "params": {
+    "base": 605538,
+    "moe": 93700,
+    "total": 699238
+  },
+  "first_step_loss": 3.559276819229126,
+  "train_seconds": 182.89682960510254,
+  "val_sub256_bpc": 1.9274744322162596,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.8807577596451128,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0433251083767474,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "router": {
+    "expert_load": [
+      0.25163328647613525,
+      0.24873779714107513,
+      0.24418945610523224,
+      0.2554394602775574
+    ],
+    "top_prob_mean_last": 0.6165550947189331,
+    "gate_abs_mean": 0.19484061002731323
+  },
+  "last_step": {
+    "tag": "proto_moe_s5",
+    "step": 400,
+    "batch": 3200,
+    "loss": 3.6195340156555176,
+    "ce": 3.6095221042633057,
+    "aux": 1.001192331314087,
+    "grad_norm": 0.06942930072546005,
+    "elapsed_s": 182.89682960510254,
+    "rss_gib": 0.5015640258789062
+  },
+  "eval_seconds": 10.865580320358276,
+  "totals": {
+    "seconds": 200.43321418762207,
+    "peak_rss_gib": 0.6027107238769531
+  }
+}

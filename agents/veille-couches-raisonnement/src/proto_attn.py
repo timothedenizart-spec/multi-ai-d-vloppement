@@ -109,7 +109,7 @@ class PulseAttn(nn.Module):
 
     def __init__(self, base: nn.Module, variant: str = "attn", hidden: int = 384, seed: int = 0):
         super().__init__()
-        if variant not in ("attn", "base384", "loopmem"):
+        if variant not in ("attn", "base384", "loopmem", "wide"):
             raise ValueError(f"unknown variant {variant!r}")
         from sprint_model import DenseBridgeMLP
 
@@ -254,6 +254,7 @@ def run_one(variant: str, seed: int, steps: int, lr: float, hidden: int, sprint_
                 "attn": "seul ajout : CausalAttnBridge 2 têtes RoPE après le DenseBridgeMLP",
                 "loopmem": "seul ajout : 2e passe du DeltaNet gelé, porte vectorielle 48",
                 "base384": "contrôle : DenseBridgeMLP 384 seul (aucun ajout)",
+                "wide": "contrôle de capacité : DenseBridgeMLP élargi (hidden=964, 93 700 p) à la place du pont dense 384",
             }[variant],
         },
         "params": model.param_counts(),
@@ -279,7 +280,7 @@ def run_one(variant: str, seed: int, steps: int, lr: float, hidden: int, sprint_
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", default="attn", choices=["attn", "base384", "loopmem"])
+    ap.add_argument("--variant", default="attn", choices=["attn", "base384", "loopmem", "wide"])
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--steps", type=int, default=400)
     ap.add_argument("--lr", type=float, default=3e-3)
