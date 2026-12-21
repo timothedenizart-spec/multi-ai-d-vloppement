@@ -1022,92 +1022,6 @@ python run_followup6.py --exp rep --bench hard --seeds 0 1 2
 python aggregate_followup6.py
 ```
 
-## 14. Suivi 8 — consolidation à 10 graines et ordres de tâches
-
-Code : `code/run_followup7.py` (option `--order`), `code/aggregate_followup8.py`.
-Mesures : `mesures/cross_rep_normal_n10.json`, `cross_rep_hard_n10.json`,
-`cross_rep_{normal,hard}_o_perm1.json`, `cross_rep_{normal,hard}_o_reverse.json`,
-`synthese_followup8.json`. Réglage retenu : ws 32 (`H = 256`, 10 520 paramètres),
-`multi_dir` + canaux de version logits. 1 thread, 1 processus, aucun temps machine.
-
-### 14.1 Dix graines (seeds 0 à 9)
-
-| banc / méthode | exactitude version | écart vs `multi_dir` seul | graines où le gain > 0 | min / max | tâches (6) | routage clé |
-|---|---|---|---|---|---|---|
-| normal `multi_dir` seul | 0,626 ± 0,023 | — | — | 0,589 / 0,659 | 0,902 | 0,822 |
-| normal **`+ canaux (logits)`** | **0,705 ± 0,027** | **+0,079** | **10/10** | 0,649 / 0,736 | 0,903 | 0,822 |
-| dur `multi_dir` seul | 0,490 ± 0,033 | — | — | 0,441 / 0,552 | 0,805 | 0,696 |
-| dur **`+ canaux (logits)`** | **0,560 ± 0,035** | **+0,070** | **10/10** | 0,507 / 0,620 | 0,805 | 0,697 |
-
-- **10 graines sur 10 montrent un gain positif** sur les deux bancs : +0,079 en
-  normal, +0,070 en dur. C'est le résultat le plus solide du sprint pour le
-  croisement.
-- **En normal, la moyenne passe juste au-dessus de 0,70** : 0,705 ± 0,027
-  (min 0,649, max 0,736). 7 graines sur 10 sont au-dessus de 0,70 (0,701, 0,710,
-  0,711, 0,714, 0,721, 0,733, 0,736) ; 3 sont en dessous (0,698, 0,674, 0,649).
-  Le seuil est donc franchi de peu, pas nettement.
-- **En dur, le niveau reste 0,560 ± 0,035** : le gain est réel (10/10) mais la
-  reconnaissance de version reste nettement non fiable (max 0,620).
-- **Tâches et routage clé stables** : 0,903 / 0,822 en normal, 0,805 / 0,697 en dur
-  (même modèle, seuls les canaux changent).
-
-### 14.2 Ordres de tâches (3 graines, seeds 0 à 2)
-
-Trois ordres d'entraînement des 6 tâches : `natural` (0,1,2,3,4,5),
-`perm1` (2,0,4,1,5,3), `reverse` (5,4,3,2,1,0). Les versions restent celles de la
-même tâche de référence.
-
-| banc / ordre | `multi_dir` seul | `+ canaux (logits)` | écart | graines meilleures | tâches | routage clé |
-|---|---|---|---|---|---|---|
-| normal `natural` | 0,631 | 0,698 | +0,066 | 3/3 | 0,909 | 0,820 |
-| normal `perm1` | 0,666 | **0,721** | +0,055 | 3/3 | 0,913 | 0,820 |
-| normal `reverse` | 0,648 | **0,715** | +0,067 | 3/3 | 0,919 | 0,825 |
-| dur `natural` | 0,502 | 0,569 | +0,067 | 3/3 | 0,798 | 0,692 |
-| dur `perm1` | 0,516 | **0,585** | +0,068 | 3/3 | 0,787 | 0,702 |
-| dur `reverse` | 0,459 | **0,546** | +0,087 | 3/3 | 0,798 | 0,708 |
-
-- **Le résultat ne dépend pas de l'ordre** : le gain des canaux de version est
-  positif sur 3/3 graines pour les 3 ordres et les 2 bancs (+0,055 à +0,087).
-  En normal, les deux autres ordres sont à 0,721 et 0,715 (au-dessus de 0,70) ;
-  en dur, 0,585 et 0,546.
-- **Tâches et routage clé stables** sur les trois ordres : tâches 0,909-0,919
-  normal, 0,787-0,798 dur ; clé 0,820-0,825 normal, 0,692-0,708 dur.
-- La base `multi_dir` seule varie avec l'ordre (0,631-0,666 normal, 0,459-0,516
-  dur), mais le classement canaux > base ne change jamais.
-
-### 14.3 Mise à jour de la liste d'intégration
-
-| brique | chiffre consolidé | statut |
-|---|---|---|
-| `multi_dir` + canaux de version logits, ws 32 | normal 0,705 ± 0,027 (10 graines, 10/10 > base, +0,079) ; dur 0,560 ± 0,035 (10/10, +0,070) ; ordres perm1/reverse : 0,721 / 0,715 normal, 0,585 / 0,546 dur | **retenu, robuste en signe ; tout juste au-dessus de 0,70 en normal, non fiable en dur** |
-| Tâches et routage clé | 0,90-0,92 / 0,82 normal ; 0,79-0,81 / 0,69-0,71 dur | **stables partout** |
-| ws 32, clé cumulée, tête MLP + canaux de version | inchangés | retenus |
-| Reconnaissance fiable de 10 versions proches | plafond 0,705 normal (10 graines), 0,560 dur | **non résolue en dur ; à la limite en normal** |
-
-Le reste de la liste (§13.3) ne change pas. Prochaine étape sur v6 : reproduire
-ce réglage (ws 32, multi-directions réelles, canaux de version, partage strict)
-et viser le banc dur (0,56), le vrai facteur limitant restant.
-
-### 14.4 Reproduire le suivi 8
-
-```bash
-cd agents/sprint-reconnaissance/code
-export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
-python -m pytest tests -q
-python run_followup7.py --bench normal --seeds 0 1 2 3 4 5 6 7 8 9 --tag n10
-python run_followup7.py --bench hard --seeds 0 1 2 3 4 5 6 7 8 9 --tag n10
-python run_followup7.py --bench normal --seeds 0 1 2 --order perm1 --tag o_perm1
-python run_followup7.py --bench normal --seeds 0 1 2 --order reverse --tag o_reverse
-python run_followup7.py --bench hard --seeds 0 1 2 --order perm1 --tag o_perm1
-python run_followup7.py --bench hard --seeds 0 1 2 --order reverse --tag o_reverse
-python aggregate_followup8.py
-```
-
-Limites : 10 graines mais seeds 0-9 seulement ; ordres de tâches testés sur 3
-graines ; toujours synthétique à un seul étage caché ; aucun chiffre du vrai
-socle v6.
-
-
 ## 13. Suivi 7 — croisement multi-directions × canaux de version (ws 32)
 
 Code : `code/run_followup7.py`, `code/aggregate_followup7.py`. Mesures :
@@ -1229,3 +1143,89 @@ paramètres).
    caché synthétique.
 5. **Plus de graines** (≥ 10) et plusieurs ordres de tâches avant toute décision
    d'intégration définitive.
+
+
+## 14. Suivi 8 — consolidation à 10 graines et ordres de tâches
+
+Code : `code/run_followup7.py` (option `--order`), `code/aggregate_followup8.py`.
+Mesures : `mesures/cross_rep_normal_n10.json`, `cross_rep_hard_n10.json`,
+`cross_rep_{normal,hard}_o_perm1.json`, `cross_rep_{normal,hard}_o_reverse.json`,
+`synthese_followup8.json`. Réglage retenu : ws 32 (`H = 256`, 10 520 paramètres),
+`multi_dir` + canaux de version logits. 1 thread, 1 processus, aucun temps machine.
+
+### 14.1 Dix graines (seeds 0 à 9)
+
+| banc / méthode | exactitude version | écart vs `multi_dir` seul | graines où le gain > 0 | min / max | tâches (6) | routage clé |
+|---|---|---|---|---|---|---|
+| normal `multi_dir` seul | 0,626 ± 0,023 | — | — | 0,589 / 0,659 | 0,902 | 0,822 |
+| normal **`+ canaux (logits)`** | **0,705 ± 0,027** | **+0,079** | **10/10** | 0,649 / 0,736 | 0,903 | 0,822 |
+| dur `multi_dir` seul | 0,490 ± 0,033 | — | — | 0,441 / 0,552 | 0,805 | 0,696 |
+| dur **`+ canaux (logits)`** | **0,560 ± 0,035** | **+0,070** | **10/10** | 0,507 / 0,620 | 0,805 | 0,697 |
+
+- **10 graines sur 10 montrent un gain positif** sur les deux bancs : +0,079 en
+  normal, +0,070 en dur. C'est le résultat le plus solide du sprint pour le
+  croisement.
+- **En normal, la moyenne passe juste au-dessus de 0,70** : 0,705 ± 0,027
+  (min 0,649, max 0,736). 7 graines sur 10 sont au-dessus de 0,70 (0,701, 0,710,
+  0,711, 0,714, 0,721, 0,733, 0,736) ; 3 sont en dessous (0,698, 0,674, 0,649).
+  Le seuil est donc franchi de peu, pas nettement.
+- **En dur, le niveau reste 0,560 ± 0,035** : le gain est réel (10/10) mais la
+  reconnaissance de version reste nettement non fiable (max 0,620).
+- **Tâches et routage clé stables** : 0,903 / 0,822 en normal, 0,805 / 0,697 en dur
+  (même modèle, seuls les canaux changent).
+
+### 14.2 Ordres de tâches (3 graines, seeds 0 à 2)
+
+Trois ordres d'entraînement des 6 tâches : `natural` (0,1,2,3,4,5),
+`perm1` (2,0,4,1,5,3), `reverse` (5,4,3,2,1,0). Les versions restent celles de la
+même tâche de référence.
+
+| banc / ordre | `multi_dir` seul | `+ canaux (logits)` | écart | graines meilleures | tâches | routage clé |
+|---|---|---|---|---|---|---|
+| normal `natural` | 0,631 | 0,698 | +0,066 | 3/3 | 0,909 | 0,820 |
+| normal `perm1` | 0,666 | **0,721** | +0,055 | 3/3 | 0,913 | 0,820 |
+| normal `reverse` | 0,648 | **0,715** | +0,067 | 3/3 | 0,919 | 0,825 |
+| dur `natural` | 0,502 | 0,569 | +0,067 | 3/3 | 0,798 | 0,692 |
+| dur `perm1` | 0,516 | **0,585** | +0,068 | 3/3 | 0,787 | 0,702 |
+| dur `reverse` | 0,459 | **0,546** | +0,087 | 3/3 | 0,798 | 0,708 |
+
+- **Le résultat ne dépend pas de l'ordre** : le gain des canaux de version est
+  positif sur 3/3 graines pour les 3 ordres et les 2 bancs (+0,055 à +0,087).
+  En normal, les deux autres ordres sont à 0,721 et 0,715 (au-dessus de 0,70) ;
+  en dur, 0,585 et 0,546.
+- **Tâches et routage clé stables** sur les trois ordres : tâches 0,909-0,919
+  normal, 0,787-0,798 dur ; clé 0,820-0,825 normal, 0,692-0,708 dur.
+- La base `multi_dir` seule varie avec l'ordre (0,631-0,666 normal, 0,459-0,516
+  dur), mais le classement canaux > base ne change jamais.
+
+### 14.3 Mise à jour de la liste d'intégration
+
+| brique | chiffre consolidé | statut |
+|---|---|---|
+| `multi_dir` + canaux de version logits, ws 32 | normal 0,705 ± 0,027 (10 graines, 10/10 > base, +0,079) ; dur 0,560 ± 0,035 (10/10, +0,070) ; ordres perm1/reverse : 0,721 / 0,715 normal, 0,585 / 0,546 dur | **retenu, robuste en signe ; tout juste au-dessus de 0,70 en normal, non fiable en dur** |
+| Tâches et routage clé | 0,90-0,92 / 0,82 normal ; 0,79-0,81 / 0,69-0,71 dur | **stables partout** |
+| ws 32, clé cumulée, tête MLP + canaux de version | inchangés | retenus |
+| Reconnaissance fiable de 10 versions proches | plafond 0,705 normal (10 graines), 0,560 dur | **non résolue en dur ; à la limite en normal** |
+
+Le reste de la liste (§13.3) ne change pas. Prochaine étape sur v6 : reproduire
+ce réglage (ws 32, multi-directions réelles, canaux de version, partage strict)
+et viser le banc dur (0,56), le vrai facteur limitant restant.
+
+### 14.4 Reproduire le suivi 8
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_followup7.py --bench normal --seeds 0 1 2 3 4 5 6 7 8 9 --tag n10
+python run_followup7.py --bench hard --seeds 0 1 2 3 4 5 6 7 8 9 --tag n10
+python run_followup7.py --bench normal --seeds 0 1 2 --order perm1 --tag o_perm1
+python run_followup7.py --bench normal --seeds 0 1 2 --order reverse --tag o_reverse
+python run_followup7.py --bench hard --seeds 0 1 2 --order perm1 --tag o_perm1
+python run_followup7.py --bench hard --seeds 0 1 2 --order reverse --tag o_reverse
+python aggregate_followup8.py
+```
+
+Limites : 10 graines mais seeds 0-9 seulement ; ordres de tâches testés sur 3
+graines ; toujours synthétique à un seul étage caché ; aucun chiffre du vrai
+socle v6.
