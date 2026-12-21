@@ -910,6 +910,204 @@ Limites : 3 graines, versions synthétiques, un seul étage caché, la variante
 `multi_dir` n'a été testée qu'à ws 32, le croisement ws 64 × `multi_dir` reste à
 faire, aucun chiffre du vrai socle v6.
 
+## 12. Suivi 6 — croisement ws 64 × multi_dir et canaux dédiés à la version
+
+Code : `code/run_followup6.py`, `code/aggregate_followup6.py`. Mesures :
+`mesures/cross_normal.json`, `cross_hard.json`, `rep_normal.json`, `rep_hard.json`,
+`synthese_followup6.json`. 3 graines (0 à 2), 1 thread, 1 processus, aucun temps
+machine rapporté.
+
+### 12.1 Croisement ws 64 × `multi_dir` (3 graines)
+
+`ws 64` = 64 neurones marqués par tâche, `H = 512`, `params = 21 016`
+(×8 par rapport à ws 8 qui a 2 648 paramètres).
+
+| banc / variante | exactitude version | écart vs `single_shift` | graines meilleures | tâches (6) | routage clé |
+|---|---|---|---|---|---|
+| normal `single_shift` | 0,664 ± 0,050 | — | — | 0,911 | 0,817 |
+| normal `multi_dir` | **0,682 ± 0,016** | +0,017 | 2/3 | 0,913 | 0,816 |
+| dur `single_shift` | 0,444 ± 0,041 | — | — | 0,852 | 0,697 |
+| dur `multi_dir` | **0,565 ± 0,030** | **+0,121** | **3/3** | 0,848 | 0,699 |
+
+- **La reconnaissance de version ne dépasse pas 0,70** : 0,682 en normal (moyenne
+  3 graines, maximum par graine 0,699 ; une graine de `single_shift` atteint 0,717),
+  0,565 en dur. Le croisement n'atteint pas le seuil de 0,70.
+- En normal, le gain de `multi_dir` sur `single_shift` à ws 64 est faible (+0,017,
+  2/3 graines) alors qu'il était de +0,086 à ws 32 : à ws 64 la traduction simple
+  était déjà à 0,664. En dur, le croisement ajoute +0,121 (3/3).
+- **Coût** : 21 016 paramètres (×8 contre ws 8, ×2 contre ws 32) et H = 512
+  neurones cachés. Tâches et routage clé restent stables (0,91 / 0,82 normal,
+  0,85 / 0,70 dur).
+- **Verdict : le croisement n'atteint pas 0,70 et coûte 8× les paramètres du
+  réglage ws 8 pour un gain partiel (surtout en dur).**
+
+### 12.2 Représentation dédiée à la version à ws 32 (3 graines)
+
+`ws 32` (`H = 256`, `params = 10 520`). Quatre variantes de la tête MLP (même
+entraînement du modèle, même partage strict : entraînement sur `train_x`, test sur
+`test_x`) :
+- `baseline_mlp` : MLP sur les 256 activations cachées (référence 0,545 / 0,410) ;
+- `version_channels_logits` : on ajoute 10 canaux = logits d'une sonde linéaire de
+  version (entraînée sur le train uniquement) avant la tête MLP ;
+- `version_channels_probs` : idem avec les probabilités softmax des 10 versions ;
+- `fingerprint_sim` : on ajoute 10 canaux = similarité cosinus avec les empreintes
+  moyennes de chaque version (calculées sur le train) ;
+- `fingerprint_sim_only` : ces 10 canaux seuls, sans les activations cachées.
+
+| banc / méthode | exactitude version | écart vs baseline | graines meilleures |
+|---|---|---|---|
+| normal `baseline_mlp` | 0,545 ± 0,043 | — | — |
+| normal `version_channels_logits` | **0,649 ± 0,008** | **+0,104** | **3/3** |
+| normal `version_channels_probs` | 0,626 ± 0,013 | +0,081 | 3/3 |
+| normal `fingerprint_sim` | 0,563 ± 0,047 | +0,018 | 2/3 |
+| normal `fingerprint_sim_only` | 0,097 ± 0,017 | -0,448 | 0/3 |
+| dur `baseline_mlp` | 0,410 ± 0,047 | — | — |
+| dur `version_channels_logits` | **0,503 ± 0,038** | **+0,094** | **3/3** |
+| dur `version_channels_probs` | 0,445 ± 0,066 | +0,036 | 2/3 |
+| dur `fingerprint_sim` | 0,406 ± 0,051 | -0,004 | 1/3 |
+| dur `fingerprint_sim_only` | 0,117 ± 0,005 | -0,292 | 0/3 |
+
+- **Les canaux de version (logits de la sonde) sont le meilleur levier de la
+  partie** : +0,104 en normal et +0,094 en dur, sur 3 graines sur 3, avec un écart
+  entre graines faible (0,008 normal). C'est cohérent avec le diagnostic : donner
+  à la tête une représentation qui sépare les versions.
+- Les probabilités softmax sont moins bonnes que les logits (+0,081 / +0,036).
+  L'empreinte par similarité seule ne suffit pas (0,097 / 0,117 ≈ hasard) ;
+  ajoutée aux activations elle n'apporte presque rien en dur (-0,004).
+- **Tâches et routage clé inchangés** : 0,910 / 0,822 en normal, 0,801 / 0,694 en
+  dur (même modèle, seuls les canaux de la tête changent).
+- **Même avec les canaux de version, on reste à 0,649 (normal) / 0,503 (dur)** :
+  pas un niveau utilisable.
+
+### 12.3 Verdict final du sprint
+
+**Prêt pour l'intégration**
+- Clé `symbole + chiffre` avec chiffre **cumulatif** (10/10 clés distinctes, 0
+  collision) et tête de reconnaissance sur la clé (le seul signal de routage
+  retenu, 0,816 global sur le banc standard).
+- Grille d'espace de travail : `ws` 32 suffit pour saturer l'exactitude des tâches
+  (0,910 normal), le routage clé reste stable (0,82 / 0,69). ws 64 n'apporte que
+  +0,12 de version en dur pour ×8 de paramètres.
+- Canaux de version pour la tête (sonde de version entraînée sur le train) :
+  +0,10 de reconnaissance de version sur les deux bancs, 3/3 graines, sans coût
+  sur le modèle ni sur les tâches.
+- Changements multi-directions : le cas réaliste (plusieurs directions de
+  changement de poids) se reconnaît mieux que la translation simple (+0,09 à ws 32,
+  +0,12 en dur à ws 64).
+
+**Ce qui reste non résolu**
+- La reconnaissance fiable de 10 versions proches : plafond mesuré **0,682** (normal,
+  ws 64 × multi_dir) et **0,565** (dur) ; avec canaux de version à ws 32 : 0,649 /
+  0,503. Le seuil de 0,70 n'est atteint en moyenne sur aucun réglage.
+- Les leviers écartés : têtes plus profondes, portes (softmax, marge, énergie,
+  entraînement, vote), fusion apprise, perte contrastive, normalisation des marques,
+  capacité brute seule, kNN d'empreintes.
+- Aucun chiffre du vrai socle v6 / P14 : tout est mesuré sur des tâches synthétiques
+  à un seul étage caché, 3 graines.
+- Prochaine étape recommandée sur v6 : combiner `multi_dir` réel (plusieurs blocs
+  ou directions de changement) + canaux de version + ws 32, avec partage strict
+  entraînement / calibration / test, et mesurer version, tâches et routage clé
+  ensemble.
+
+### 12.4 Reproduire le suivi 6
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_followup6.py --exp cross --bench normal --seeds 0 1 2
+python run_followup6.py --exp cross --bench hard --seeds 0 1 2
+python run_followup6.py --exp rep --bench normal --seeds 0 1 2
+python run_followup6.py --exp rep --bench hard --seeds 0 1 2
+python aggregate_followup6.py
+```
+
+## 14. Suivi 8 — consolidation à 10 graines et ordres de tâches
+
+Code : `code/run_followup7.py` (option `--order`), `code/aggregate_followup8.py`.
+Mesures : `mesures/cross_rep_normal_n10.json`, `cross_rep_hard_n10.json`,
+`cross_rep_{normal,hard}_o_perm1.json`, `cross_rep_{normal,hard}_o_reverse.json`,
+`synthese_followup8.json`. Réglage retenu : ws 32 (`H = 256`, 10 520 paramètres),
+`multi_dir` + canaux de version logits. 1 thread, 1 processus, aucun temps machine.
+
+### 14.1 Dix graines (seeds 0 à 9)
+
+| banc / méthode | exactitude version | écart vs `multi_dir` seul | graines où le gain > 0 | min / max | tâches (6) | routage clé |
+|---|---|---|---|---|---|---|
+| normal `multi_dir` seul | 0,626 ± 0,023 | — | — | 0,589 / 0,659 | 0,902 | 0,822 |
+| normal **`+ canaux (logits)`** | **0,705 ± 0,027** | **+0,079** | **10/10** | 0,649 / 0,736 | 0,903 | 0,822 |
+| dur `multi_dir` seul | 0,490 ± 0,033 | — | — | 0,441 / 0,552 | 0,805 | 0,696 |
+| dur **`+ canaux (logits)`** | **0,560 ± 0,035** | **+0,070** | **10/10** | 0,507 / 0,620 | 0,805 | 0,697 |
+
+- **10 graines sur 10 montrent un gain positif** sur les deux bancs : +0,079 en
+  normal, +0,070 en dur. C'est le résultat le plus solide du sprint pour le
+  croisement.
+- **En normal, la moyenne passe juste au-dessus de 0,70** : 0,705 ± 0,027
+  (min 0,649, max 0,736). 7 graines sur 10 sont au-dessus de 0,70 (0,701, 0,710,
+  0,711, 0,714, 0,721, 0,733, 0,736) ; 3 sont en dessous (0,698, 0,674, 0,649).
+  Le seuil est donc franchi de peu, pas nettement.
+- **En dur, le niveau reste 0,560 ± 0,035** : le gain est réel (10/10) mais la
+  reconnaissance de version reste nettement non fiable (max 0,620).
+- **Tâches et routage clé stables** : 0,903 / 0,822 en normal, 0,805 / 0,697 en dur
+  (même modèle, seuls les canaux changent).
+
+### 14.2 Ordres de tâches (3 graines, seeds 0 à 2)
+
+Trois ordres d'entraînement des 6 tâches : `natural` (0,1,2,3,4,5),
+`perm1` (2,0,4,1,5,3), `reverse` (5,4,3,2,1,0). Les versions restent celles de la
+même tâche de référence.
+
+| banc / ordre | `multi_dir` seul | `+ canaux (logits)` | écart | graines meilleures | tâches | routage clé |
+|---|---|---|---|---|---|---|
+| normal `natural` | 0,631 | 0,698 | +0,066 | 3/3 | 0,909 | 0,820 |
+| normal `perm1` | 0,666 | **0,721** | +0,055 | 3/3 | 0,913 | 0,820 |
+| normal `reverse` | 0,648 | **0,715** | +0,067 | 3/3 | 0,919 | 0,825 |
+| dur `natural` | 0,502 | 0,569 | +0,067 | 3/3 | 0,798 | 0,692 |
+| dur `perm1` | 0,516 | **0,585** | +0,068 | 3/3 | 0,787 | 0,702 |
+| dur `reverse` | 0,459 | **0,546** | +0,087 | 3/3 | 0,798 | 0,708 |
+
+- **Le résultat ne dépend pas de l'ordre** : le gain des canaux de version est
+  positif sur 3/3 graines pour les 3 ordres et les 2 bancs (+0,055 à +0,087).
+  En normal, les deux autres ordres sont à 0,721 et 0,715 (au-dessus de 0,70) ;
+  en dur, 0,585 et 0,546.
+- **Tâches et routage clé stables** sur les trois ordres : tâches 0,909-0,919
+  normal, 0,787-0,798 dur ; clé 0,820-0,825 normal, 0,692-0,708 dur.
+- La base `multi_dir` seule varie avec l'ordre (0,631-0,666 normal, 0,459-0,516
+  dur), mais le classement canaux > base ne change jamais.
+
+### 14.3 Mise à jour de la liste d'intégration
+
+| brique | chiffre consolidé | statut |
+|---|---|---|
+| `multi_dir` + canaux de version logits, ws 32 | normal 0,705 ± 0,027 (10 graines, 10/10 > base, +0,079) ; dur 0,560 ± 0,035 (10/10, +0,070) ; ordres perm1/reverse : 0,721 / 0,715 normal, 0,585 / 0,546 dur | **retenu, robuste en signe ; tout juste au-dessus de 0,70 en normal, non fiable en dur** |
+| Tâches et routage clé | 0,90-0,92 / 0,82 normal ; 0,79-0,81 / 0,69-0,71 dur | **stables partout** |
+| ws 32, clé cumulée, tête MLP + canaux de version | inchangés | retenus |
+| Reconnaissance fiable de 10 versions proches | plafond 0,705 normal (10 graines), 0,560 dur | **non résolue en dur ; à la limite en normal** |
+
+Le reste de la liste (§13.3) ne change pas. Prochaine étape sur v6 : reproduire
+ce réglage (ws 32, multi-directions réelles, canaux de version, partage strict)
+et viser le banc dur (0,56), le vrai facteur limitant restant.
+
+### 14.4 Reproduire le suivi 8
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_followup7.py --bench normal --seeds 0 1 2 3 4 5 6 7 8 9 --tag n10
+python run_followup7.py --bench hard --seeds 0 1 2 3 4 5 6 7 8 9 --tag n10
+python run_followup7.py --bench normal --seeds 0 1 2 --order perm1 --tag o_perm1
+python run_followup7.py --bench normal --seeds 0 1 2 --order reverse --tag o_reverse
+python run_followup7.py --bench hard --seeds 0 1 2 --order perm1 --tag o_perm1
+python run_followup7.py --bench hard --seeds 0 1 2 --order reverse --tag o_reverse
+python aggregate_followup8.py
+```
+
+Limites : 10 graines mais seeds 0-9 seulement ; ordres de tâches testés sur 3
+graines ; toujours synthétique à un seul étage caché ; aucun chiffre du vrai
+socle v6.
+
+
 ## 13. Suivi 7 — croisement multi-directions × canaux de version (ws 32)
 
 Code : `code/run_followup7.py`, `code/aggregate_followup7.py`. Mesures :
@@ -1031,115 +1229,3 @@ paramètres).
    caché synthétique.
 5. **Plus de graines** (≥ 10) et plusieurs ordres de tâches avant toute décision
    d'intégration définitive.
-
-## 12. Suivi 6 — croisement ws 64 × multi_dir et canaux dédiés à la version
-
-Code : `code/run_followup6.py`, `code/aggregate_followup6.py`. Mesures :
-`mesures/cross_normal.json`, `cross_hard.json`, `rep_normal.json`, `rep_hard.json`,
-`synthese_followup6.json`. 3 graines (0 à 2), 1 thread, 1 processus, aucun temps
-machine rapporté.
-
-### 12.1 Croisement ws 64 × `multi_dir` (3 graines)
-
-`ws 64` = 64 neurones marqués par tâche, `H = 512`, `params = 21 016`
-(×8 par rapport à ws 8 qui a 2 648 paramètres).
-
-| banc / variante | exactitude version | écart vs `single_shift` | graines meilleures | tâches (6) | routage clé |
-|---|---|---|---|---|---|
-| normal `single_shift` | 0,664 ± 0,050 | — | — | 0,911 | 0,817 |
-| normal `multi_dir` | **0,682 ± 0,016** | +0,017 | 2/3 | 0,913 | 0,816 |
-| dur `single_shift` | 0,444 ± 0,041 | — | — | 0,852 | 0,697 |
-| dur `multi_dir` | **0,565 ± 0,030** | **+0,121** | **3/3** | 0,848 | 0,699 |
-
-- **La reconnaissance de version ne dépasse pas 0,70** : 0,682 en normal (moyenne
-  3 graines, maximum par graine 0,699 ; une graine de `single_shift` atteint 0,717),
-  0,565 en dur. Le croisement n'atteint pas le seuil de 0,70.
-- En normal, le gain de `multi_dir` sur `single_shift` à ws 64 est faible (+0,017,
-  2/3 graines) alors qu'il était de +0,086 à ws 32 : à ws 64 la traduction simple
-  était déjà à 0,664. En dur, le croisement ajoute +0,121 (3/3).
-- **Coût** : 21 016 paramètres (×8 contre ws 8, ×2 contre ws 32) et H = 512
-  neurones cachés. Tâches et routage clé restent stables (0,91 / 0,82 normal,
-  0,85 / 0,70 dur).
-- **Verdict : le croisement n'atteint pas 0,70 et coûte 8× les paramètres du
-  réglage ws 8 pour un gain partiel (surtout en dur).**
-
-### 12.2 Représentation dédiée à la version à ws 32 (3 graines)
-
-`ws 32` (`H = 256`, `params = 10 520`). Quatre variantes de la tête MLP (même
-entraînement du modèle, même partage strict : entraînement sur `train_x`, test sur
-`test_x`) :
-- `baseline_mlp` : MLP sur les 256 activations cachées (référence 0,545 / 0,410) ;
-- `version_channels_logits` : on ajoute 10 canaux = logits d'une sonde linéaire de
-  version (entraînée sur le train uniquement) avant la tête MLP ;
-- `version_channels_probs` : idem avec les probabilités softmax des 10 versions ;
-- `fingerprint_sim` : on ajoute 10 canaux = similarité cosinus avec les empreintes
-  moyennes de chaque version (calculées sur le train) ;
-- `fingerprint_sim_only` : ces 10 canaux seuls, sans les activations cachées.
-
-| banc / méthode | exactitude version | écart vs baseline | graines meilleures |
-|---|---|---|---|
-| normal `baseline_mlp` | 0,545 ± 0,043 | — | — |
-| normal `version_channels_logits` | **0,649 ± 0,008** | **+0,104** | **3/3** |
-| normal `version_channels_probs` | 0,626 ± 0,013 | +0,081 | 3/3 |
-| normal `fingerprint_sim` | 0,563 ± 0,047 | +0,018 | 2/3 |
-| normal `fingerprint_sim_only` | 0,097 ± 0,017 | -0,448 | 0/3 |
-| dur `baseline_mlp` | 0,410 ± 0,047 | — | — |
-| dur `version_channels_logits` | **0,503 ± 0,038** | **+0,094** | **3/3** |
-| dur `version_channels_probs` | 0,445 ± 0,066 | +0,036 | 2/3 |
-| dur `fingerprint_sim` | 0,406 ± 0,051 | -0,004 | 1/3 |
-| dur `fingerprint_sim_only` | 0,117 ± 0,005 | -0,292 | 0/3 |
-
-- **Les canaux de version (logits de la sonde) sont le meilleur levier de la
-  partie** : +0,104 en normal et +0,094 en dur, sur 3 graines sur 3, avec un écart
-  entre graines faible (0,008 normal). C'est cohérent avec le diagnostic : donner
-  à la tête une représentation qui sépare les versions.
-- Les probabilités softmax sont moins bonnes que les logits (+0,081 / +0,036).
-  L'empreinte par similarité seule ne suffit pas (0,097 / 0,117 ≈ hasard) ;
-  ajoutée aux activations elle n'apporte presque rien en dur (-0,004).
-- **Tâches et routage clé inchangés** : 0,910 / 0,822 en normal, 0,801 / 0,694 en
-  dur (même modèle, seuls les canaux de la tête changent).
-- **Même avec les canaux de version, on reste à 0,649 (normal) / 0,503 (dur)** :
-  pas un niveau utilisable.
-
-### 12.3 Verdict final du sprint
-
-**Prêt pour l'intégration**
-- Clé `symbole + chiffre` avec chiffre **cumulatif** (10/10 clés distinctes, 0
-  collision) et tête de reconnaissance sur la clé (le seul signal de routage
-  retenu, 0,816 global sur le banc standard).
-- Grille d'espace de travail : `ws` 32 suffit pour saturer l'exactitude des tâches
-  (0,910 normal), le routage clé reste stable (0,82 / 0,69). ws 64 n'apporte que
-  +0,12 de version en dur pour ×8 de paramètres.
-- Canaux de version pour la tête (sonde de version entraînée sur le train) :
-  +0,10 de reconnaissance de version sur les deux bancs, 3/3 graines, sans coût
-  sur le modèle ni sur les tâches.
-- Changements multi-directions : le cas réaliste (plusieurs directions de
-  changement de poids) se reconnaît mieux que la translation simple (+0,09 à ws 32,
-  +0,12 en dur à ws 64).
-
-**Ce qui reste non résolu**
-- La reconnaissance fiable de 10 versions proches : plafond mesuré **0,682** (normal,
-  ws 64 × multi_dir) et **0,565** (dur) ; avec canaux de version à ws 32 : 0,649 /
-  0,503. Le seuil de 0,70 n'est atteint en moyenne sur aucun réglage.
-- Les leviers écartés : têtes plus profondes, portes (softmax, marge, énergie,
-  entraînement, vote), fusion apprise, perte contrastive, normalisation des marques,
-  capacité brute seule, kNN d'empreintes.
-- Aucun chiffre du vrai socle v6 / P14 : tout est mesuré sur des tâches synthétiques
-  à un seul étage caché, 3 graines.
-- Prochaine étape recommandée sur v6 : combiner `multi_dir` réel (plusieurs blocs
-  ou directions de changement) + canaux de version + ws 32, avec partage strict
-  entraînement / calibration / test, et mesurer version, tâches et routage clé
-  ensemble.
-
-### 12.4 Reproduire le suivi 6
-
-```bash
-cd agents/sprint-reconnaissance/code
-export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
-python -m pytest tests -q
-python run_followup6.py --exp cross --bench normal --seeds 0 1 2
-python run_followup6.py --exp cross --bench hard --seeds 0 1 2
-python run_followup6.py --exp rep --bench normal --seeds 0 1 2
-python run_followup6.py --exp rep --bench hard --seeds 0 1 2
-python aggregate_followup6.py
-```
