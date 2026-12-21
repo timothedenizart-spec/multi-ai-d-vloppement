@@ -106,7 +106,10 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
                    feedback_vec: torch.Tensor | None = None, signal: bool = False,
                    wrong_answer: str | None = None, wrong_weight: float = 1.0,
                    wrong_cap: float = 8.0,
-                   allowed_token_ids: list[int] | None = None) -> dict:
+                   allowed_token_ids: list[int] | None = None,
+                   anchor_alpha: float = 0.0,
+                   update_scope: str = "all",
+                   head_rows: list[int] | None = None) -> dict:
     """Applique like / dislike / correction et retourne la mesure avant/apres.
 
     kind : "like" (renforce target_answer), "dislike" (penalise target_answer),
@@ -117,6 +120,11 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
     allowed_token_ids (optionnel, correction seulement) : restreint la softmax de
     la perte aux lignes du vocabulaire listees (masque -inf ailleurs). Sans lui,
     comportement inchange.
+    anchor_alpha (optionnel, dans [0, 1]) : ancrage L2 decouple vers les poids de
+    depart apres chaque pas (p <- (1-alpha)*p + alpha*p_depart). 0 = inchange.
+    update_scope : "all" (defaut) ou "head" (seule la couche de sortie bouge).
+    head_rows : si fourni, seules ces lignes de la couche de sortie recoivent
+    une mise a jour (gradient nul sur les autres lignes).
     """
     if kind not in ("like", "dislike", "correction"):
         raise ValueError(f"retour inconnu : {kind}")
@@ -130,9 +138,23 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
     fb = feedback_vec.reshape(1, -1) if feedback_vec is not None else None
     direction = -1 if kind == "dislike" else 1
     losses = []
+    head_names = ("base.ctm.readout.weight", "base.ctm.readout.bias",
+                  "base.head.weight", "base.head.bias")
+    if update_scope not in ("all", "head"):
+        raise ValueError(f"update_scope inconnu : {update_scope}")
+    anchor_sd = None
+    if anchor_alpha > 0:
+        anchor_sd = {n: p.detach().clone() for n, p in model.named_parameters()}
+    if update_scope == "head" or head_rows is not None:
+        opt_params = [p for n, p in model.named_parameters() if n in head_names]
+    else:
+        opt_params = list(model.parameters())
+    rows_idx = None
+    if head_rows is not None:
+        rows_idx = torch.tensor(sorted(set(int(i) for i in head_rows)), dtype=torch.long)
     for _ in range(max(1, steps)):
         model.train()
-        opt = torch.optim.AdamW(model.parameters(), lr=lr)
+        opt = torch.optim.AdamW(opt_params, lr=lr)
         opt.zero_grad(set_to_none=True)
         ids, start = encode_qa(tok, question, target_answer)
         x = torch.tensor([ids[:-1]], dtype=torch.long)
@@ -171,8 +193,18 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
         else:
             obj = direction * weight * loss
         obj.backward()
-        torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        if rows_idx is not None:
+            for n, p in model.named_parameters():
+                if n in head_names and p.grad is not None:
+                    rm = torch.zeros(p.shape[0], dtype=torch.float32)
+                    rm[rows_idx] = 1.0
+                    p.grad.mul_(rm.view(-1, *([1] * (p.grad.dim() - 1))))
+        torch.nn.utils.clip_grad_norm_(opt_params, 1.0)
         opt.step()
+        if anchor_sd is not None:
+            with torch.no_grad():
+                for n, p in model.named_parameters():
+                    p.mul_(1.0 - anchor_alpha).add_(anchor_sd[n], alpha=anchor_alpha)
         losses.append(float(loss.detach()))
     after = float(answer_nll(model, tok, question, target_answer))
     prob_before = float(torch.exp(-torch.tensor(before)))

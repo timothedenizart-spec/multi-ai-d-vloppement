@@ -531,3 +531,109 @@ Moyenne des ecarts sur les 3 graines :
 - Echoue : la correction masquee aux tokens de la bonne et de la mauvaise reponse
   est moins efficace sur les deux reponses et degrade plus la retention que la
   correction pleine. A ne pas retenir.
+
+## 11. Reduire le degat de retention : ancrage aux poids v6 et mise a jour partielle
+
+Date : 21 decembre 2026. Branche : `freebuff/axone-boucle-mesures` (depuis
+`66173fd`). Poids `ref_v6_s{0,1,2}.pt`, tokenizer BPE 1024, banque 305 lecons.
+1 thread, pic RSS 0,443 Go (garde 5,80 Go respectee). Meme protocole que la
+section 10 : correction contrastive (1 ou 3 premieres lecons de test,
+`wrong_answer` = sortie gloutonne reelle avant correction, lr 1e-3, 1 pas,
+`wrong_weight=1.0`), 3 graines, memes fenetres (val_full 4085 fenetres, test40,
+test_large, test_ext). Baselines et correction pleine (`corr1`, `corr3`) repris
+de `mesures/mesures_retention.json` (memes poids, memes fenetres) ; nouvelles
+mesures dans `mesures/mesures_ancrage.json`. Script : `src/mesurer_ancrage.py`.
+Aucun temps machine annonce (la tranche lourde tourne en parallele).
+
+### 11.1 Reglages testes
+
+- **Ancrage L2 aux poids v6** (`anchor10`, `anchor30`, `anchor70`) : nouveau
+  parametre optionnel `anchor_alpha` dans `apply_feedback`. Apres chaque pas, les
+  poids sont ramenes vers leur valeur de depart : `p <- (1-alpha)*p + alpha*p_depart`
+  (ancrage L2 decouple, alpha = 0.1, 0.3, 0.7).
+- **Mise a jour partielle** : `update_scope="head"` (seules la couche de sortie
+  poids + biais, liee a `ctm.readout`, recoit la mise a jour) ; `vocab_anchor` =
+  seules les lignes de la couche de sortie des tokens de la bonne et de la
+  mauvaise reponse sont mises a jour (gradient nul sur les autres lignes, perte
+  inchangee), avec ancrage 0.3.
+- API compatible : sans ces parametres, `apply_feedback` ne change pas. Tous les
+  reglages gardent l'effet de correction sur la bonne et la mauvaise reponse
+  (30/30 executions : bonne monte, mauvaise baisse) et le rollback bit-exact
+  apres restauration (30/30, SHA256 des poids identique au depart).
+
+### 11.2 Compromis effet de correction / degat de retention (moyenne 3 graines)
+
+Ecarts vs baseline de la meme graine (delta positif = degradation du BPC).
+« effet garde » = part de l'effet de la correction pleine conservee sur la
+lecon 0 (bonne reponse qui monte, mauvaise qui baisse).
+
+Apres 1 lecon :
+
+| reglage | delta val_full | delta test40 | delta test_large | delta test_ext | bonne (lecon 0) | mauvaise (lecon 0) | effet garde (bonne / mauvaise) |
+|---|---|---|---|---|---|---|---|
+| correction pleine (corr1) | +0.00036 | -0.00272 | -0.00009 | +0.00032 | 0.01931 | 0.07638 | 100 % / 100 % |
+| anchor10 | +0.00025 | -0.00250 | -0.00015 | +0.00022 | 0.01847 | 0.08093 | 89 % / 92 % |
+| **anchor30** | **+0.00009** | -0.00203 | -0.00023 | **+0.00006** | 0.01687 | 0.09075 | 67 % / 75 % |
+| anchor70 | -0.00006 | -0.00094 | -0.00019 | -0.00007 | 0.01391 | 0.11327 | 27 % / 35 % |
+| head (derniere couche) | -0.00020 | -0.00189 | -0.00015 | -0.00013 | 0.01269 | 0.12348 | 10 % / 16 % |
+| vocab_anchor (lignes token + ancrage 0.3) | -0.00013 | -0.00129 | -0.00015 | -0.00014 | 0.01234 | 0.12835 | 6 % / 8 % |
+
+Apres 3 lecons :
+
+| reglage | delta val_full | delta test40 | delta test_large | delta test_ext | bonne (lecon 0) | mauvaise (lecon 0) | effet garde (bonne / mauvaise) |
+|---|---|---|---|---|---|---|---|
+| correction pleine (corr3) | +0.00156 | -0.00621 | +0.00121 | +0.00210 | 0.01931 | 0.07638 | 100 % / 100 % |
+| anchor10 | +0.00101 | -0.00603 | +0.00070 | +0.00151 | 0.01847 | 0.08093 | 89 % / 92 % |
+| **anchor30** | **+0.00018** | -0.00529 | **-0.00006** | **+0.00057** | 0.01687 | 0.09075 | 67 % / 75 % |
+| anchor70 | -0.00047 | -0.00274 | -0.00057 | -0.00030 | 0.01391 | 0.11327 | 27 % / 35 % |
+| head (derniere couche) | -0.00029 | -0.00500 | -0.00004 | +0.00013 | 0.01269 | 0.12348 | 10 % / 16 % |
+| vocab_anchor (lignes token + ancrage 0.3) | -0.00029 | -0.00410 | -0.00035 | -0.00032 | 0.01234 | 0.12835 | 6 % / 8 % |
+
+Baselines val_full : s0 1.90949, s1 1.91569, s2 1.90713 bpc. Top-1 val_full :
+perte au plus 0.0001 a 0.0015 selon reglage (contre 0.0005 a 0.0018 pour la
+correction pleine). Ecarts par graine (val_full / test_ext) dans le JSON.
+
+### 11.3 Lecture honnete
+
+- **L'ancrage L2 reduit vraiment le degat, avec un compromis reglable et plutot
+  favorable.** A 1 lecon, `anchor30` divise le degat val_full par 4 (+0.00009 au
+  lieu de +0.00036) et annule quasiment le degat test_ext (+0.00006 au lieu de
+  +0.00032) tout en gardant 67 % de la hausse de la bonne reponse et 75 % de la
+  baisse de la mauvaise. A 3 lecons, `anchor30` divise le degat val_full par
+  environ 9 (+0.00018 au lieu de +0.00156) et le degat test_ext par ~4 (+0.00057
+  au lieu de +0.00210), en gardant les deux tiers de l'effet de correction.
+  `anchor10` garde ~90 % de l'effet et coupe le degat d'environ 30-35 % ;
+  `anchor70` supprime le degat (val_full et test_ext legerement meilleurs que la
+  baseline) mais ne garde qu'environ 30 % de l'effet. Le compromis n'est pas
+  proportionnel : le rappel de 30 % retire beaucoup plus de degat que d'effet de
+  correction. Sur les 3 graines, `anchor30` est le meilleur compromis (val_full
+  entre -0.00016 et +0.00041 apres 3 lecons, contre +0.00082 a +0.00196 pour la
+  correction pleine).
+- **La mise a jour partielle supprime le degat mais casse presque l'effet de
+  correction.** `head` et `vocab_anchor` donnent des bancs legerement meilleurs
+  que la baseline (val_full -0.00029 a +0.00013) et gardent l'effet dans le bon
+  sens sur les 3 graines, mais seulement 6 a 16 % de l'effet de la correction
+  pleine : la bonne reponse ne monte que de ~0.0008 a 0.0014 (au lieu de 0.0074)
+  et la mauvaise ne baisse que de 0.004 a 0.009 (au lieu de 0.056). Ce n'est donc
+  pas une reduction du degat « sans casser la correction » : c'est une correction
+  tres affaiblie. `vocab_anchor` fait encore moins bien que `head`.
+- **Bilan** : oui, l'ancrage L2 vers les poids v6 (surtout `anchor30`) reduit
+  vraiment le degat de retention sans casser l'effet de correction, et mieux que
+  proportionnellement. Non, la mise a jour partielle seule (derniere couche ou
+  lignes du vocabulaire) n'est pas un bon compromis : elle protege la retention
+  mais ne corrige presque plus.
+
+### 11.4 Verdict
+
+**Reussi pour l'ancrage L2 (`anchor30` retenu comme meilleur compromis) ;
+partiel/insuffisant pour la mise a jour partielle.**
+- `anchor30` : val_full +0.00009 (1 lecon) et +0.00018 (3 lecons) au lieu de
+  +0.00036 et +0.00156 ; test_ext +0.00006 et +0.00057 au lieu de +0.00032 et
+  +0.00210 ; 67 % de l'effet sur la bonne reponse et 75 % sur la mauvaise
+  conserves ; 3/3 graines dans le bon sens ; rollback bit-exact 30/30.
+- `anchor10` / `anchor70` tracent la courbe de compromis (effet fort / degat
+  presque nul). `head` et `vocab_anchor` ne gardent que 6 a 16 % de l'effet :
+  a ecarter comme solution de correction.
+- Tests : `tests/test_axone_boucle.py` 11/11 OK ; `check_axone_boucle.py` verdict
+  `reussi` (10/10). Portes a zero inchangees (parametres optionnels ajoutes a
+  `apply_feedback`, comportement par defaut identique).
