@@ -1,0 +1,233 @@
+{
+  "experiment": "sae",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "wall_sec": 40.297176300009596,
+  "results": {
+    "0": {
+      "sae": {
+        "width": 256,
+        "k": 8,
+        "params": 33088,
+        "recon_mse": 1.047242283821106,
+        "active_feature_share_pre_topk": 0.99609375,
+        "mean_l0_pre_topk": 97.30599212646484,
+        "mean_l0_topk": 8.0
+      },
+      "purity": {
+        "raw_mean": 0.7428385416666666,
+        "raw_contrast": 0.3997395833333333,
+        "sae_mean": 0.876953125,
+        "sae_contrast": 0.677734375
+      },
+      "heads": {
+        "raw": {
+          "key_acc": 0.7513020833333334,
+          "global_acc": 0.7513020833333334,
+          "pair01_acc": 0.48828125
+        },
+        "sae": {
+          "key_acc": 0.6673177083333334,
+          "global_acc": 0.6673177083333334,
+          "pair01_acc": 0.5
+        },
+        "concat": {
+          "key_acc": 0.7884114583333334,
+          "global_acc": 0.7884114583333334,
+          "pair01_acc": 0.517578125
+        }
+      },
+      "time_s": {
+        "sae_train": 2.2176271000062115,
+        "raw_head": 0.018231599999126047,
+        "sae_head": 0.09188810001069214,
+        "concat_head": 0.1233349999965867
+      }
+    },
+    "1": {
+      "sae": {
+        "width": 256,
+        "k": 8,
+        "params": 33088,
+        "recon_mse": 1.8075450658798218,
+        "active_feature_share_pre_topk": 0.99609375,
+        "mean_l0_pre_topk": 110.11002349853516,
+        "mean_l0_topk": 8.0
+      },
+      "purity": {
+        "raw_mean": 0.7389322916666666,
+        "raw_contrast": 0.4654947916666667,
+        "sae_mean": 0.7486979166666666,
+        "sae_contrast": 0.517578125
+      },
+      "heads": {
+        "raw": {
+          "key_acc": 0.7903645833333334,
+          "global_acc": 0.7903645833333334,
+          "pair01_acc": 0.517578125
+        },
+        "sae": {
+          "key_acc": 0.6438802083333334,
+          "global_acc": 0.6438802083333334,
+          "pair01_acc": 0.44140625
+        },
+        "concat": {
+          "key_acc": 0.76171875,
+          "global_acc": 0.76171875,
+          "pair01_acc": 0.4921875
+        }
+      },
+      "time_s": {
+        "sae_train": 2.5620936999912374,
+        "raw_head": 0.024309300002641976,
+        "sae_head": 0.10199029999785125,
+        "concat_head": 0.12482250000175554
+      }
+    },
+    "2": {
+      "sae": {
+        "width": 256,
+        "k": 8,
+        "params": 33088,
+        "recon_mse": 1.8642736673355103,
+        "active_feature_share_pre_topk": 1.0,
+        "mean_l0_pre_topk": 103.88997650146484,
+        "mean_l0_topk": 8.0
+      },
+      "purity": {
+        "raw_mean": 0.7766927083333334,
+        "raw_contrast": 0.5091145833333334,
+        "sae_mean": 0.8658854166666666,
+        "sae_contrast": 0.6295572916666666
+      },
+      "heads": {
+        "raw": {
+          "key_acc": 0.763671875,
+          "global_acc": 0.763671875,
+          "pair01_acc": 0.509765625
+        },
+        "sae": {
+          "key_acc": 0.7278645833333334,
+          "global_acc": 0.7278645833333334,
+          "pair01_acc": 0.44140625
+        },
+        "concat": {
+          "key_acc": 0.8046875,
+          "global_acc": 0.8046875,
+          "pair01_acc": 0.50390625
+        }
+      },
+      "time_s": {
+        "sae_train": 2.4140887999965344,
+        "raw_head": 0.020525100000668317,
+        "sae_head": 0.11290130000270437,
+        "concat_head": 0.1290447000064887
+      }
+    },
+    "3": {
+      "sae": {
+        "width": 256,
+        "k": 8,
+        "params": 33088,
+        "recon_mse": 1.523618221282959,
+        "active_feature_share_pre_topk": 0.9921875,
+        "mean_l0_pre_topk": 104.14453125,
+        "mean_l0_topk": 8.0
+      },
+      "purity": {
+        "raw_mean": 0.7526041666666666,
+        "raw_contrast": 0.5201822916666666,
+        "sae_mean": 0.677734375,
+        "sae_contrast": 0.5123697916666666
+      },
+      "heads": {
+        "raw": {
+          "key_acc": 0.7584635416666666,
+          "global_acc": 0.7584635416666666,
+          "pair01_acc": 0.501953125
+        },
+        "sae": {
+          "key_acc": 0.673828125,
+          "global_acc": 0.673828125,
+          "pair01_acc": 0.4921875
+        },
+        "concat": {
+          "key_acc": 0.7643229166666666,
+          "global_acc": 0.7643229166666666,
+          "pair01_acc": 0.513671875
+        }
+      },
+      "time_s": {
+        "sae_train": 2.3747968999959994,
+        "raw_head": 0.023551000005682,
+        "sae_head": 0.1050039999972796,
+        "concat_head": 0.11921939998865128
+      }
+    },
+    "4": {
+      "sae": {
+        "width": 256,
+        "k": 8,
+        "params": 33088,
+        "recon_mse": 1.2560923099517822,
+        "active_feature_share_pre_topk": 0.9921875,
+        "mean_l0_pre_topk": 104.697265625,
+        "mean_l0_topk": 8.0
+      },
+      "purity": {
+        "raw_mean": 0.7975260416666666,
+        "raw_contrast": 0.4524739583333333,
+        "sae_mean": 0.8001302083333334,
+        "sae_contrast": 0.6569010416666666
+      },
+      "heads": {
+        "raw": {
+          "key_acc": 0.7571614583333334,
+          "global_acc": 0.7571614583333334,
+          "pair01_acc": 0.4765625
+        },
+        "sae": {
+          "key_acc": 0.7115885416666666,
+          "global_acc": 0.7115885416666666,
+          "pair01_acc": 0.47265625
+        },
+        "concat": {
+          "key_acc": 0.783203125,
+          "global_acc": 0.783203125,
+          "pair01_acc": 0.5
+        }
+      },
+      "time_s": {
+        "sae_train": 2.3739137000084156,
+        "raw_head": 0.01983190000464674,
+        "sae_head": 0.09105400000407826,
+        "concat_head": 0.11879480000061449
+      }
+    }
+  },
+  "summary": {
+    "raw_purity_mean": 0.76171875,
+    "sae_purity_mean": 0.7938802083333333,
+    "raw_purity_contrast": 0.4694010416666667,
+    "sae_purity_contrast": 0.5988281249999999,
+    "raw_key_acc": 0.7641927083333333,
+    "sae_key_acc": 0.6848958333333334,
+    "concat_key_acc": 0.78046875,
+    "raw_global": 0.7641927083333333,
+    "sae_global": 0.6848958333333334,
+    "concat_global": 0.78046875,
+    "raw_pair01": 0.498828125,
+    "sae_pair01": 0.46953125,
+    "concat_pair01": 0.50546875,
+    "recon_mse": 1.4997543096542358,
+    "active_feature_share_pre_topk": 0.9953125,
+    "mean_l0_topk": 8.0,
+    "mean_sae_train_s": 2.3885040399996798,
+    "params": 33088
+  }
+}

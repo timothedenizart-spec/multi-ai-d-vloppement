@@ -1,0 +1,320 @@
+{
+  "experiment": "faast",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "wall_sec": 47.253736900005606,
+  "results": {
+    "0": {
+      "adam": {
+        "key_acc": 0.8326822916666666,
+        "global_acc": 0.8326822916666666,
+        "pair01_acc": 0.568359375
+      },
+      "ridge": {
+        "key_acc": 0.7513020833333334,
+        "global_acc": 0.7513020833333334,
+        "pair01_acc": 0.48828125
+      },
+      "ridge_rff": {
+        "key_acc": 0.8001302083333334,
+        "global_acc": 0.8001302083333334,
+        "pair01_acc": 0.49609375
+      },
+      "delta_ridge_vs_adam": {
+        "key_acc": -0.08138020833333326,
+        "global_acc": -0.08138020833333326,
+        "pair01_acc": -0.080078125
+      },
+      "delta_rff_vs_adam": {
+        "key_acc": -0.03255208333333326,
+        "global_acc": -0.03255208333333326,
+        "pair01_acc": -0.072265625
+      },
+      "version": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10500",
+        "collision": false,
+        "adam_250": 0.73828125,
+        "ridge": 0.7890625,
+        "ridge_rff": 0.99609375
+      },
+      "time_s": {
+        "adam_key_head": 0.4143303000018932,
+        "ridge_fit": 0.017797499996959232,
+        "rff_fit": 0.10517329999129288,
+        "adam_version_head": 0.3195692000008421,
+        "ridge_version_fit": 0.007642399999895133
+      },
+      "ridge_lambda": {
+        "session": 0.01,
+        "version": 1.0,
+        "rff": 0.1
+      },
+      "ridge_val_acc": 0.7708333134651184,
+      "shapes": {
+        "H": [
+          1536,
+          64
+        ],
+        "Y": [
+          1536,
+          6
+        ]
+      }
+    },
+    "1": {
+      "adam": {
+        "key_acc": 0.81640625,
+        "global_acc": 0.81640625,
+        "pair01_acc": 0.53125
+      },
+      "ridge": {
+        "key_acc": 0.7903645833333334,
+        "global_acc": 0.7903645833333334,
+        "pair01_acc": 0.517578125
+      },
+      "ridge_rff": {
+        "key_acc": 0.8118489583333334,
+        "global_acc": 0.8118489583333334,
+        "pair01_acc": 0.541015625
+      },
+      "delta_ridge_vs_adam": {
+        "key_acc": -0.02604166666666663,
+        "global_acc": -0.02604166666666663,
+        "pair01_acc": -0.013671875
+      },
+      "delta_rff_vs_adam": {
+        "key_acc": -0.00455729166666663,
+        "global_acc": -0.00455729166666663,
+        "pair01_acc": 0.009765625
+      },
+      "version": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10350",
+        "collision": false,
+        "adam_250": 0.76171875,
+        "ridge": 0.8046875,
+        "ridge_rff": 1.0
+      },
+      "time_s": {
+        "adam_key_head": 0.3712926000007428,
+        "ridge_fit": 0.018704799993429333,
+        "rff_fit": 0.09743039999739267,
+        "adam_version_head": 0.28240340000775177,
+        "ridge_version_fit": 0.004317300001275726
+      },
+      "ridge_lambda": {
+        "session": 1.0,
+        "version": 0.01,
+        "rff": 0.01
+      },
+      "ridge_val_acc": 0.796875,
+      "shapes": {
+        "H": [
+          1536,
+          64
+        ],
+        "Y": [
+          1536,
+          7
+        ]
+      }
+    },
+    "2": {
+      "adam": {
+        "key_acc": 0.814453125,
+        "global_acc": 0.814453125,
+        "pair01_acc": 0.533203125
+      },
+      "ridge": {
+        "key_acc": 0.763671875,
+        "global_acc": 0.763671875,
+        "pair01_acc": 0.509765625
+      },
+      "ridge_rff": {
+        "key_acc": 0.798828125,
+        "global_acc": 0.798828125,
+        "pair01_acc": 0.494140625
+      },
+      "delta_ridge_vs_adam": {
+        "key_acc": -0.05078125,
+        "global_acc": -0.05078125,
+        "pair01_acc": -0.0234375
+      },
+      "delta_rff_vs_adam": {
+        "key_acc": -0.015625,
+        "global_acc": -0.015625,
+        "pair01_acc": -0.0390625
+      },
+      "version": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10500",
+        "collision": false,
+        "adam_250": 0.8125,
+        "ridge": 0.828125,
+        "ridge_rff": 1.0
+      },
+      "time_s": {
+        "adam_key_head": 0.58259530000214,
+        "ridge_fit": 0.021403100006864406,
+        "rff_fit": 0.166443199996138,
+        "adam_version_head": 0.3532432000065455,
+        "ridge_version_fit": 0.009907499988912605
+      },
+      "ridge_lambda": {
+        "session": 0.1,
+        "version": 0.01,
+        "rff": 1.0
+      },
+      "ridge_val_acc": 0.7708333134651184,
+      "shapes": {
+        "H": [
+          1536,
+          64
+        ],
+        "Y": [
+          1536,
+          6
+        ]
+      }
+    },
+    "3": {
+      "adam": {
+        "key_acc": 0.798828125,
+        "global_acc": 0.798828125,
+        "pair01_acc": 0.5078125
+      },
+      "ridge": {
+        "key_acc": 0.7584635416666666,
+        "global_acc": 0.7584635416666666,
+        "pair01_acc": 0.501953125
+      },
+      "ridge_rff": {
+        "key_acc": 0.7981770833333334,
+        "global_acc": 0.7981770833333334,
+        "pair01_acc": 0.466796875
+      },
+      "delta_ridge_vs_adam": {
+        "key_acc": -0.04036458333333337,
+        "global_acc": -0.04036458333333337,
+        "pair01_acc": -0.005859375
+      },
+      "delta_rff_vs_adam": {
+        "key_acc": -0.0006510416666666297,
+        "global_acc": -0.0006510416666666297,
+        "pair01_acc": -0.041015625
+      },
+      "version": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10345",
+        "collision": false,
+        "adam_250": 0.74609375,
+        "ridge": 0.79296875,
+        "ridge_rff": 0.98828125
+      },
+      "time_s": {
+        "adam_key_head": 0.43807059999380726,
+        "ridge_fit": 0.018717900005867705,
+        "rff_fit": 0.10048330000427086,
+        "adam_version_head": 0.3519384999963222,
+        "ridge_version_fit": 0.007317800002056174
+      },
+      "ridge_lambda": {
+        "session": 1.0,
+        "version": 0.1,
+        "rff": 1.0
+      },
+      "ridge_val_acc": 0.7864583134651184,
+      "shapes": {
+        "H": [
+          1536,
+          64
+        ],
+        "Y": [
+          1536,
+          8
+        ]
+      }
+    },
+    "4": {
+      "adam": {
+        "key_acc": 0.8157552083333334,
+        "global_acc": 0.8157552083333334,
+        "pair01_acc": 0.541015625
+      },
+      "ridge": {
+        "key_acc": 0.7571614583333334,
+        "global_acc": 0.7571614583333334,
+        "pair01_acc": 0.4765625
+      },
+      "ridge_rff": {
+        "key_acc": 0.80078125,
+        "global_acc": 0.80078125,
+        "pair01_acc": 0.486328125
+      },
+      "delta_ridge_vs_adam": {
+        "key_acc": -0.05859375,
+        "global_acc": -0.05859375,
+        "pair01_acc": -0.064453125
+      },
+      "delta_rff_vs_adam": {
+        "key_acc": -0.01497395833333337,
+        "global_acc": -0.01497395833333337,
+        "pair01_acc": -0.0546875
+      },
+      "version": {
+        "old_key": "T1-1500",
+        "new_key": "T1-10500",
+        "collision": false,
+        "adam_250": 0.734375,
+        "ridge": 0.7890625,
+        "ridge_rff": 1.0
+      },
+      "time_s": {
+        "adam_key_head": 0.4136943000048632,
+        "ridge_fit": 0.016911300001083873,
+        "rff_fit": 0.10656110000854824,
+        "adam_version_head": 0.36843850000877865,
+        "ridge_version_fit": 0.0072835000028135255
+      },
+      "ridge_lambda": {
+        "session": 1.0,
+        "version": 1.0,
+        "rff": 0.01
+      },
+      "ridge_val_acc": 0.7604166865348816,
+      "shapes": {
+        "H": [
+          1536,
+          64
+        ],
+        "Y": [
+          1536,
+          6
+        ]
+      }
+    }
+  },
+  "summary": {
+    "adam_key_acc": 0.815625,
+    "ridge_key_acc": 0.7641927083333333,
+    "adam_global": 0.815625,
+    "ridge_global": 0.7641927083333333,
+    "adam_pair01": 0.536328125,
+    "ridge_pair01": 0.498828125,
+    "rff_key_acc": 0.801953125,
+    "rff_global": 0.801953125,
+    "rff_pair01": 0.496875,
+    "adam_version": 0.75859375,
+    "ridge_version": 0.80078125,
+    "rff_version": 0.996875,
+    "collisions": 0,
+    "mean_t_adam_s": 0.4439966200006893,
+    "mean_t_ridge_s": 0.01870692000084091
+  }
+}
