@@ -422,3 +422,112 @@ graines). **Non** pour une vraie reprise pilotee par le modele : 0 reponse exact
 500 cas, et la ponderation apprise par le modele n'apporte rien de plus que l'ordre
 brut des mots de la question. Recommandation : garder `refine_question_seed` (simple,
 sans `expected`) ; ne pas retenir la piste 4 (plus couteuse, pas meilleure).
+
+## 10. Retention apres correction contrastive (1 lecon / 3 lecons, correction masquee)
+
+Date : 21 decembre 2026. Branche : `freebuff/axone-boucle-mesures` (depuis
+`aae30dd`). Poids `ref_v6_s{0,1,2}.pt` dans `PulseAxoneBoucle`, tokenizer BPE 1024,
+banque 305 lecons. 1 thread, pic RSS 0,437 Go (garde 5,80 Go respectee). Chaque
+execution = un couple (graine, mode) ; modes : `baseline` (aucune correction),
+`corr1` (1 lecon), `corr3` (3 lecons), `corr1_masked` (1 lecon, correction
+masquee). Lecons corrigees = 3 premieres lecons de test ; `wrong_answer` = sortie
+gloutonne reelle du modele avant correction ; `apply_feedback(kind="correction",
+lr=1e-3, steps=1, weight=1.0, wrong_weight=1.0)`. Aucune tranche lourde touchee.
+Resultats bruts : `mesures/mesures_retention.json`. Script : `src/mesurer_retention.py`.
+
+**Correction masquee (idee 3)** : nouveau parametre optionnel
+`allowed_token_ids` dans `apply_feedback` (API compatible : sans lui, comportement
+inchange). Quand il est fourni, la softmax de la perte de correction est restreinte
+aux tokens de la bonne et de la mauvaise reponse (logits des autres tokens a -1e9),
+donc le gradient de la perte ne pousse que les lignes du vocabulaire concerne.
+Mesure : `allowed_token_ids` = tokens de la bonne union tokens de la mauvaise
+reponse (47 a 54 tokens selon la graine).
+
+**Bancs mesures** : `val_full` = toutes les fenetres de `e10_tok.pt` (4085 fenetres,
+128 jetons), `test40` (40 phrases), `test_large` (275 phrases), `test_ext` (462
+phrases). Metrique : BPC (plus bas = mieux) et top-1 pour val_full. Ecarts = apres
+moins baseline de la meme graine (delta positif = degradation).
+
+### 10.1 Effet de la correction (avant/apres, lecon 0)
+
+Sur les 3 graines et les 3 modes avec correction, la bonne reponse monte et la
+mauvaise baisse (3/3 graines, toutes les lecons corrigees) :
+
+| graine | mode | bonne avant -> apres | mauvaise avant -> apres |
+|---|---|---|---|
+| s0 | corr1 / corr3 | 0.01128 -> 0.01858 | 0.14830 -> 0.08943 |
+| s0 | corr1_masked | 0.01128 -> 0.01777 | 0.14830 -> 0.10080 |
+| s1 | corr1 / corr3 | 0.01161 -> 0.01841 | 0.15288 -> 0.09515 |
+| s1 | corr1_masked | 0.01161 -> 0.01758 | 0.15288 -> 0.10894 |
+| s2 | corr1 / corr3 | 0.01288 -> 0.02093 | 0.09683 -> 0.04455 |
+| s2 | corr1_masked | 0.01288 -> 0.01938 | 0.09683 -> 0.05164 |
+
+### 10.2 Retention : val_full, test40, test_large, test_ext
+
+BPC absolu et ecart vs baseline de la meme graine :
+
+| graine | mode | val_full | delta val | top1 val | delta top1 | test40 | delta test40 | test_large | delta large | test_ext | delta ext |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| s0 | baseline | 1.90949 | 0 | 0.2689 | 0 | 2.15631 | 0 | 1.92691 | 0 | 1.89548 | 0 |
+| s0 | corr1 | 1.90988 | +0.00039 | 0.2683 | -0.0006 | 2.15442 | -0.00189 | 1.92694 | +0.00003 | 1.89594 | +0.00047 |
+| s0 | corr3 | 1.91138 | +0.00190 | 0.2664 | -0.0026 | 2.15264 | -0.00367 | 1.92842 | +0.00151 | 1.89831 | +0.00284 |
+| s0 | corr1_masked | 1.91024 | +0.00075 | 0.2687 | -0.0002 | 2.15363 | -0.00268 | 1.92729 | +0.00038 | 1.89616 | +0.00069 |
+| s1 | baseline | 1.91569 | 0 | 0.2679 | 0 | 2.15388 | 0 | 1.93752 | 0 | 1.90319 | 0 |
+| s1 | corr1 | 1.91618 | +0.00049 | 0.2677 | -0.0002 | 2.15064 | -0.00324 | 1.93745 | -0.00007 | 1.90336 | +0.00017 |
+| s1 | corr3 | 1.91765 | +0.00196 | 0.2668 | -0.0011 | 2.14754 | -0.00634 | 1.93910 | +0.00158 | 1.90527 | +0.00208 |
+| s1 | corr1_masked | 1.91690 | +0.00121 | 0.2678 | -0.0002 | 2.15366 | -0.00022 | 1.93816 | +0.00064 | 1.90400 | +0.00081 |
+| s2 | baseline | 1.90713 | 0 | 0.2683 | 0 | 2.13270 | 0 | 1.92525 | 0 | 1.89664 | 0 |
+| s2 | corr1 | 1.90731 | +0.00019 | 0.2676 | -0.0008 | 2.12966 | -0.00304 | 1.92502 | -0.00024 | 1.89697 | +0.00033 |
+| s2 | corr3 | 1.90794 | +0.00082 | 0.2666 | -0.0018 | 2.12408 | -0.00863 | 1.92580 | +0.00055 | 1.89802 | +0.00139 |
+| s2 | corr1_masked | 1.90773 | +0.00061 | 0.2677 | -0.0006 | 2.12869 | -0.00402 | 1.92542 | +0.00016 | 1.89719 | +0.00055 |
+
+Moyenne des ecarts sur les 3 graines :
+
+| mode | delta val_full | delta test40 | delta test_large | delta test_ext |
+|---|---|---|---|---|
+| corr1 | **+0.00036** | -0.00272 | -0.00009 | **+0.00032** |
+| corr3 | **+0.00156** | -0.00621 | **+0.00121** | **+0.00210** |
+| corr1_masked | **+0.00086** | -0.00231 | +0.00016 | +0.00055 |
+
+### 10.3 Lecture honnete
+
+- **La correction degrade legerement les bancs, et le degat grandit avec le nombre
+  de lecons** : sur val_full, +0.00036 bpc en moyenne apres 1 lecon (+0.00019 a
+  +0.00049), +0.00156 apres 3 lecons (+0.00082 a +0.00196), soit environ 4 fois plus.
+  Meme chose sur test_ext (+0.00032 -> +0.00210) et test_large (-0.00009 -> +0.00121).
+  L'ampleur reste faible : au pire +0.0020 bpc sur 1.91, environ 0.1 %, et le top-1
+  val_full perd au plus 0.0026.
+- **test40 s'ameliore** (-0.0027 apres 1 lecon, -0.0062 apres 3) : ce banc n'est pas
+  banque de test des lecons, et l'effet y est favorable. Le bilan est donc mixte
+  selon le banc, mais les 3 autres bancs se degradent un peu en moyenne.
+- **Correction masquee : echoue.** Sur les 3 graines, elle fait moins monter la
+  bonne reponse (ex. s0 0.01777 au lieu de 0.01858), fait moins baisser la mauvaise
+  (s0 0.10080 au lieu de 0.08943), et degrade davantage la retention sur val_full
+  (+0.00086 au lieu de +0.00036) et sur test_large/test_ext. Elle est strictement
+  dominee par la correction pleine. Raison probable : restreindre la softmax a ~50
+  tokens concentre le gradient sur ces lignes et abime davantage l'etat general.
+- **Rollback : reussi sur les 12 executions (3 graines x 4 modes).** Apres
+  `VersionStore.rollback` vers la version sauvegardee avant correction, le SHA256
+  des poids (`state_hash`, hash des tenseurs) est identique au depart, et
+  `torch.equal` est vrai sur tous les tenseurs (`sha256_after_rollback ==
+  sha256_initial`, `tensor_bytes_equal_initial = True`). Hashes de depart (16 premiers
+  hex, complets dans le JSON) : s0 `94324e7711d90450`, s1 `ab7018c67ed212ac`,
+  s2 `f29b40991379939d`. Les modes avec correction changent bien les poids
+  (`weights_changed_by_correction = True`), le mode baseline non.
+- Tests : `tests/test_axone_boucle.py` 11/11 OK ; `check_axone_boucle.py` verdict
+  `reussi` (10/10). Portes a zero et rollback inchanges (seul ajout : parametre
+  optionnel `allowed_token_ids`).
+
+### 10.4 Verdict
+
+**Partiel.**
+- Retenue : la correction contrastive est utile sur la lecon corrigee (bonne monte,
+  mauvaise baisse, 3/3 graines), mais elle **degrade legerement** val_full
+  (+0.00036 puis +0.00156 bpc) et test_ext (+0.00032 puis +0.00210), et **le degat
+  grandit avec le nombre de lecons** (environ 4x de 1 a 3 lecons). test40 s'ameliore.
+  Dégât faible en valeur absolue (~0.1 % au pire) mais non nul et croissant.
+- Reussi : identite du rollback bit-exact sur les 3 graines et les 4 modes (SHA256
+  des poids identique au depart apres restauration).
+- Echoue : la correction masquee aux tokens de la bonne et de la mauvaise reponse
+  est moins efficace sur les deux reponses et degrade plus la retention que la
+  correction pleine. A ne pas retenir.

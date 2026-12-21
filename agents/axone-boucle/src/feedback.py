@@ -105,7 +105,8 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
                    lr: float = 1e-3, steps: int = 1, weight: float = 1.0,
                    feedback_vec: torch.Tensor | None = None, signal: bool = False,
                    wrong_answer: str | None = None, wrong_weight: float = 1.0,
-                   wrong_cap: float = 8.0) -> dict:
+                   wrong_cap: float = 8.0,
+                   allowed_token_ids: list[int] | None = None) -> dict:
     """Applique like / dislike / correction et retourne la mesure avant/apres.
 
     kind : "like" (renforce target_answer), "dislike" (penalise target_answer),
@@ -113,9 +114,15 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
     correction avec wrong_answer : ajoute une penalite contrastive qui pousse
     aussi la probabilite de la mauvaise reponse vers le bas (NLL poussee vers le
     haut, plafonnee a wrong_cap pour eviter la divergence).
+    allowed_token_ids (optionnel, correction seulement) : restreint la softmax de
+    la perte aux lignes du vocabulaire listees (masque -inf ailleurs). Sans lui,
+    comportement inchange.
     """
     if kind not in ("like", "dislike", "correction"):
         raise ValueError(f"retour inconnu : {kind}")
+    allowed_ids = None
+    if allowed_token_ids is not None:
+        allowed_ids = torch.tensor(sorted(set(int(i) for i in allowed_token_ids)), dtype=torch.long)
     before = float(answer_nll(model, tok, question, target_answer))
     use_wrong = kind == "correction" and wrong_answer is not None and wrong_answer.strip() != ""
     wrong_before = float(answer_nll(model, tok, question, wrong_answer)) if use_wrong else None
@@ -135,13 +142,31 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
             out_kw["signal"] = sig
             out_kw["feedback_vec"] = fb
         logits = forward_logits(model, x, **out_kw)
+        if allowed_ids is not None:
+            mask = torch.full_like(logits, -1e9)
+            mask[..., allowed_ids] = 0.0
+            logits = logits + mask
         nll = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1), reduction="none")
         nll = nll.reshape(-1)
-        mask = torch.zeros_like(nll, dtype=torch.bool)
-        mask[max(0, start - 1):] = True
-        loss = nll[mask].mean()
+        mask_tok = torch.zeros_like(nll, dtype=torch.bool)
+        mask_tok[max(0, start - 1):] = True
+        loss = nll[mask_tok].mean()
         if use_wrong:
-            wrong_loss = answer_nll(model, tok, question, wrong_answer, grad=True)
+            if allowed_ids is None:
+                wrong_loss = answer_nll(model, tok, question, wrong_answer, grad=True)
+            else:
+                ids_w, start_w = encode_qa(tok, question, wrong_answer)
+                xw = torch.tensor([ids_w[:-1]], dtype=torch.long)
+                yw = torch.tensor([ids_w[1:]], dtype=torch.long)
+                logits_w = forward_logits(model, xw, **out_kw)
+                mask_w2 = torch.full_like(logits_w, -1e9)
+                mask_w2[..., allowed_ids] = 0.0
+                logits_w = logits_w + mask_w2
+                nll_w = F.cross_entropy(logits_w.reshape(-1, logits_w.shape[-1]),
+                                        yw.reshape(-1), reduction="none").reshape(-1)
+                mask_w = torch.zeros_like(nll_w, dtype=torch.bool)
+                mask_w[max(0, start_w - 1):] = True
+                wrong_loss = nll_w[mask_w].mean()
             obj = weight * loss - weight * wrong_weight * torch.clamp(wrong_loss, max=wrong_cap)
         else:
             obj = direction * weight * loss
