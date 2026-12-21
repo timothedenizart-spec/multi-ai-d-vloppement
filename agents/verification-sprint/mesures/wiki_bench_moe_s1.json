@@ -1,0 +1,31 @@
+{
+  "arm": "moe",
+  "seed": 1,
+  "params": {
+    "base": 605538,
+    "moe": 93700,
+    "total": 699238
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3633064316665156,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.1383644004292353,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "protocol": {
+    "base": "base_s1.pt (2800 pas)",
+    "checkpoint": "veille-couches-raisonnement\\agents\\veille-couches-raisonnement\\work\\proto_moe_s1.pt",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr_bridge": 0.003,
+    "batch_size": 16,
+    "threads": 1,
+    "bench": "wiki_ext (232 / 10 800 jetons), wiki_large (116 / 4 611 jetons)"
+  }
+}

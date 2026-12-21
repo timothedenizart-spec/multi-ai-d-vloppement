@@ -215,3 +215,162 @@ Aucune fuite **train → test** trouvée, mais un point à signaler sur le banc 
 - **Correction masquée (`allowed_token_ids`)** et **mise à jour partielle `head` / `vocab_anchor`** :
   ne gardent que 6–16 % de l'effet de correction.
 - **L'annonce « top-1 −1,1 % »** telle quelle (confond point absolu et pourcentage relatif).
+
+---
+
+# Mise à jour 2 — banc réellement indépendant et ancrage AXONE (même branche)
+
+## 7. Banc de test indépendant construit depuis Wikipédia
+
+**Constat confirmé** : `clean_ext` et `clean_large` sont des sous-chaînes de `val.txt`
+(232/232 et 116/116). Les gains des sections 1 et 2 sont donc mesurés sur un banc qui
+n'est pas indépendant de la validation du socle. Je construis un nouveau banc à partir
+des pages Wikipédia tenues à l'écart du corpus frwiki du projet.
+
+### Source et construction
+- Source : split **val** du corpus frwiki du projet,
+  `systeme-deux-phases/agents/systeme-deux-phases/work/shards/frwiki_livres_100m/shards/val/shard_000000`
+  (1 000 000 jetons, pages Wikipédia distinctes du train Wikipédia, `page_id % 50 == 0` ;
+  licence GFDL + CC BY-SA 4.0, Wikimedia Foundation). Ce texte n'est ni dans `train.txt`
+  ni dans `val.txt` du sprint (livres Gutenberg).
+- Script : `agents/verification-sprint/src/build_wiki_bench.py`
+  (commande : `cd verification-sprint && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/verification-sprint/src/build_wiki_bench.py`).
+- Découpage en phrases, filtrage des fragments de métadonnées (fichiers, vignettes,
+  portails), puis filtre strict contre `train.txt` + `val.txt` : phrase exacte absente,
+  **0 8-gramme de tokens BPE partagé**, **0 8-gramme de mots partagé**.
+- Deux bancs de tailles comparables, avec la distribution de longueurs des bancs d'origine :
+
+| banc | phrases | jetons évalués | min / moy / max tokens | sha256 |
+|---|---|---|---|---|
+| `bench/wiki_ext.csv` | 232 | 10 800 | 17 / 47,6 / 190 | `d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67` |
+| `bench/wiki_large.csv` | 116 | 4 611 | 23 / 40,8 / 129 | `cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1` |
+
+Contrôles finaux (dans `bench/meta.json`) :
+- `exact_in_train_or_val = 0` pour les deux bancs ;
+- `token8_overlap_train_val = 0` ; `word8_overlap_train_val = 0` ;
+- recouvrement croisé entre `wiki_ext` et `wiki_large` : 0 phrase, 0 8-gramme token.
+
+### Comparaisons refaites (6 graines, 400 pas, mêmes lots, même lr)
+J'ai réévalué les checkpoints 400 pas déjà produits par les rapports (mêmes socles
+`base_s0..5.pt`, lots 2801..3200, lr 3e-3, AdamW wd 0.01, clip 1.0), avec le même
+évaluateur `evaluate_phrases_batched` (batch 16, `model.eval()`, `torch.no_grad()`, 1 thread).
+Contrôle de fidélité : réévaluation de `base384` s0 sur l'ancien `clean_ext` =
+**2,0544981848821**, valeur identique au JSON commité. Les checkpoints sont bien ceux des
+rapports. Un réentraînement du MoE et de `mlp480` seed 0 avait déjà reproduit les JSON
+exactement (section 1 et 2).
+
+Commande :
+```bash
+cd verification-sprint
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/verification-sprint/src/eval_wiki_bench.py --arms base384,mlp480 --seeds 0,1,2,3,4,5
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/verification-sprint/src/eval_wiki_bench.py --arms moe,dense964 --seeds 0,1,2,3,4,5
+python agents/verification-sprint/src/aggregate_wiki_bench.py
+```
+
+Moyennes absolues sur le nouveau banc (bpc, plus bas = mieux) :
+
+| bras | wiki_ext | wiki_large |
+|---|---|---|
+| `base384` | 3,346672 | 3,113593 |
+| `mlp480` | 3,346933 | 3,113738 |
+| `moe` | 3,345131 | 3,112633 |
+| `dense964` | 3,344822 | 3,111854 |
+
+Écarts appariés (n = 6, delta = bras − contrôle, négatif = meilleur) :
+
+| comparaison | métrique | delta moyen | SE | gagnantes | t | p | deltas par graine s0..s5 |
+|---|---|---|---|---|---|---|---|
+| `moe − base384` | wiki_ext | **−0,001541** | 0,001223 | **3/6** | −1,26 | **0,263** | +0,001445 / −0,000513 / +0,000400 / −0,005745 / +0,000024 / −0,004858 |
+| | wiki_large | **−0,000960** | 0,001267 | **4/6** | −0,76 | **0,483** | +0,001517 / −0,001344 / +0,003107 / −0,002234 / −0,000977 / −0,005828 |
+| `moe − dense964` | wiki_ext | **+0,000309** | 0,000899 | 2/6 | +0,34 | 0,745 | +0,001961 / +0,003034 / +0,000153 / −0,003070 / +0,000964 / −0,001187 |
+| | wiki_large | **+0,000779** | 0,000481 | 2/6 | +1,62 | 0,166 | +0,002192 / −0,000165 / +0,001658 / +0,000426 / +0,001439 / −0,000874 |
+| `mlp480 − base384` | wiki_ext | **+0,000261** | 0,000405 | **2/6** | +0,64 | **0,548** | +0,000597 / −0,000914 / +0,000826 / −0,001077 / +0,001186 / +0,000948 |
+| | wiki_large | **+0,000145** | 0,000463 | **4/6** | +0,31 | **0,768** | −0,000518 / −0,000475 / +0,002284 / −0,000702 / −0,000266 / +0,000545 |
+
+### Verdict sur banc réellement indépendant
+- **MoE top-1 contre `base384` : le gain ne tient pas comme gain démontré.** Le signe
+  reste négatif en moyenne, mais l'ampleur tombe de −0,00249 à **−0,00154** sur `wiki_ext`
+  et de −0,00225 à **−0,00096** sur `wiki_large` ; ce n'est plus significatif (p = 0,26 et 0,48 ;
+  3/6 et 4/6). Sur un banc indépendant, l'effet est dans le bruit.
+- **MoE contre `dense964` : tombe.** Le delta change de signe (+0,00031 ext, +0,00078 large,
+  2/6). Il n'y a plus d'avantage de routage démontré.
+- **`mlp480` contre `base384` : tombe.** Le delta change de signe (+0,00026 ext, +0,00015 large,
+  2/6 et 4/6 ; p = 0,55 et 0,77). Aucun gain démontré sur le banc indépendant.
+- **Ce qui survit** : la correction du code MoE (top-1 dur, arithmétique) et la méthode
+  d'appariement, pas les gains de performance. Les chiffres des sections 1 et 2 sont
+  donc à considérer comme **gonflés par le recouvrement avec `val.txt`**.
+- Limite : le bpc absolu est plus élevé sur Wikipédia (~3,11–3,35 contre ~1,89–2,05 sur
+  les livres), donc le domaine diffère et la puissance est plus faible. Cela ne restaure
+  pas les gains ; il faudra un banc indépendant plus grand ou plusieurs domaines pour
+  trancher un effet de l'ordre de 0,001 bpc.
+
+---
+
+## 8. AXONE : ancrage recapturé par leçon — vérification empirique
+
+**Code confirmé** : dans `feedback.py`, `anchor_sd` est capturé au début de chaque appel à
+`apply_feedback`. Dans `mesurer_ancrage.py`, chaque leçon appelle `apply_feedback` séparément :
+l'ancrage ramène donc vers les poids de la leçon précédente, **pas vers les poids v6
+d'origine** au-delà de la 1re leçon.
+
+### Test : vrai ancrage aux poids v6 sur 10 leçons, 3 graines
+Script : `agents/verification-sprint/src/check_axone_anchor.py` (commande :
+`cd verification-sprint && OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 python agents/verification-sprint/src/check_axone_anchor.py`).
+Protocole section 13/14 reproduit : 10 premières leçons de test, mauvaises réponses
+préparées depuis le modèle initial, lr 1e-3, 1 pas, `wrong_weight=1.0`,
+`alpha = 0.1` ; après le pas AdamW, `p ← (1−alpha)·p + alpha·p_v6_origine` avec les poids
+v6 figés. Résultats dans `mesures/axone_anchor_fixed_v6.json`.
+
+Écarts moyens vs baseline (3 graines, delta positif = dégradation BPC) :
+
+| variante | Δ val_full | Δ test_ext | Δ test_large | Δ test40 | Δ top-1 val_full |
+|---|---|---|---|---|---|
+| **ancrage fixe v6 (`anchor10`)** | **−0,003509** | **−0,001512** | **−0,004682** | −0,012530 | **−0,006794** |
+| rapport actuel (ancrage recapturé, `anchor10` k10) | +0,002816 | +0,005418 | +0,001046 | −0,019118 | −0,011330 |
+
+- Effet sur la bonne et la mauvaise réponse : **30/30 leçons** (les 10 leçons des 3 graines :
+  la bonne monte et la mauvaise baisse) ; le rapport actuel compte 1 exception sur 30 pour
+  `anchor10` k10 (s0, leçon 9).
+- Rollback bit-exact : **3/3** graines, SHA256 identique au départ après restauration,
+  `torch.equal` vrai sur tous les paramètres.
+
+### Ce que ça change
+- **À 1 leçon : rien.** `anchor_sd` est alors déjà égal aux poids v6 ; les 89 % / 92 %
+  et les conclusions de courtes séries restent valables.
+- **Au-delà d'une leçon : la conclusion change.** Avec le vrai ancrage v6, la dégradation
+  BPC à 10 leçons disparaît (`val_full` −0,0035, `test_ext` −0,0015, `test_large` −0,0047 :
+  le modèle fait mieux que la baseline) et la perte de top-1 tombe à −0,0068
+  (−2,5 % relatif) au lieu de −0,0113 (−4,2 % relatif). Le constat du rapport (« le dégât
+  repart à 10 leçons », « il faut passer à `anchor30` au-delà de 5 ») est donc en partie
+  un artefact de la recapture. Le top-1 baisse encore de ~0,7 point : à surveiller, mais
+  la règle `anchor30` n'est plus justifiée en l'état.
+- **Action** : corriger `apply_feedback` pour accepter un `anchor_sd` ou des poids de
+  référence fixes, ou capturer les poids v6 une fois dans `mesurer_ancrage.py` / la boucle,
+  puis refaire k3, k5, k10 sur 3 graines.
+
+---
+
+## 9. Listes finales mises à jour
+
+### Survit sur un vrai banc / à intégrer
+- **`freebuff/accelerateur-integre`** : inchangé, tests bit-exacts PASS, `tout` = 3 leviers.
+- **Correction contrastive AXONE + ancrage** : l'effet sur la bonne et la mauvaise réponse
+  et le rollback bit-exact tiennent (89 %/92 % à 1 leçon). Pour les séries, intégrer
+  seulement après avoir figé l'ancrage aux poids v6 d'origine ; avec ce correctif,
+  `anchor_alpha=0.1` protège mieux que ce que le rapport mesurait.
+
+### Tombe / ne doit pas être présenté comme un gain
+- **Gain du MoE top-1** : −0,00154/−0,00096 non significatif sur le banc indépendant
+  (3/6, 4/6) ; contre `dense964`, delta positif (+0,00031/+0,00078). Le code et le routage
+  top-1 restent corrects, mais la performance n'est pas démontrée.
+- **Gain de `mlp480`** : delta positif sur le banc indépendant (+0,00026 ext, +0,00015 large),
+  2/6 et 4/6 ; il n'apporte rien démontrable.
+- **Les chiffres de `clean_ext` / `clean_large` comme preuve d'un gain** : ces bancs sont
+  dans `val.txt` ; à remplacer par le banc Wikipédia ou un autre holdout séparé.
+- **La règle `anchor30` au-delà de 5 leçons** tant que l'ancrage recapturé n'est pas corrigé.
+
+### À refaire
+- Banc indépendant plus grand ou multi-domaines pour trancher des effets < 0,001 bpc.
+- MoE / `mlp480` sur protocole complet et socle dégelé, avec le banc indépendant.
+- AXONE multi-leçons (k3, k5, k10) avec ancrage v6 fixe, 3 graines minimum, et mesure
+  du top-1 / de l'exactitude en aval.

@@ -1,0 +1,31 @@
+{
+  "arm": "base384",
+  "seed": 4,
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "total": 642978
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3328683794280316,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.0977730221045223,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "protocol": {
+    "base": "base_s4.pt (2800 pas)",
+    "checkpoint": "sprint-ponts\\agents\\sprint-ponts\\work\\full\\sprint_base384_s4.pt",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr_bridge": 0.003,
+    "batch_size": 16,
+    "threads": 1,
+    "bench": "wiki_ext (232 / 10 800 jetons), wiki_large (116 / 4 611 jetons)"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "arm": "mlp480",
+  "seed": 0,
+  "params": {
+    "base": 605538,
+    "mlp": 46752,
+    "total": 652290
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.374972612246539,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.1352547181013617,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "protocol": {
+    "base": "base_s0.pt (2800 pas)",
+    "checkpoint": "sprint-ponts\\agents\\sprint-ponts\\work\\full\\sprint_mlp480_s0.pt",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr_bridge": 0.003,
+    "batch_size": 16,
+    "threads": 1,
+    "bench": "wiki_ext (232 / 10 800 jetons), wiki_large (116 / 4 611 jetons)"
+  }
+}
