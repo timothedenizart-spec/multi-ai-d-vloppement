@@ -150,7 +150,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--mode", required=True, choices=MODES)
-    ap.add_argument("--lessons", type=int, default=1, choices=[1, 3, 5])
+    ap.add_argument("--lessons", type=int, default=1, choices=[1, 3, 5, 10])
     ap.add_argument("--out", default=str(ROOT / "mesures" / "mesures_ancrage.json"))
     args = ap.parse_args()
 
