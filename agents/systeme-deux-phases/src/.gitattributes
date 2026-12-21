@@ -1,0 +1,5 @@
+phase1_train.py -text
+accelerateur.py -text
+gru_fusion.py -text
+optimisations.py -text
+stats_fusion.py -text
