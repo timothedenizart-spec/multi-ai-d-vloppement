@@ -127,5 +127,6 @@ Note : la cible JEPA utilisée ici est la cible provisoire de smoke (code projet
 | tranche | pas cumulés | durée (s) | s/pas | jetons/s | pic RSS (Mo) | garde min (Go) | val_bpc_full | test40 | test_large | test_ext | écart val_loss | verdict |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | 20000 | 20000 | 15768.9 | 0.7656 | 1337.5 | 1089.5 | 2.88 | 1.836426 | 2.161799 | 2.053225 | 2.032691 | -2.970054 | reussi |
+| 40000 | 40000 | 54764.8 | 0.5755 | 1779.4 | 1089.5 | 2.64 | 1.802500 | 2.157289 | 2.026067 | 2.005255 | -0.047321 | reussi |
 
 <!-- ETAPE5_AUTO_FIN -->
