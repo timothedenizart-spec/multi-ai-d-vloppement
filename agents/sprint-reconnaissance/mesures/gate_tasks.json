@@ -1,0 +1,50 @@
+{
+  "experiment": "gate_tasks",
+  "bench": "normal",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": {
+    "0": {
+      "tau": 0.32,
+      "calib_acc": 0.83203125,
+      "router_global": 0.3326822817325592,
+      "key_global": 0.8326823115348816,
+      "gated_global": 0.83203125,
+      "router_pair01": 0.37890625,
+      "key_pair01": 0.568359375,
+      "gated_pair01": 0.568359375,
+      "abstention": 0.0006510416860692203,
+      "key_acc_accepted": 0.8325732946395874,
+      "router_acc_abstained": 0.0
+    },
+    "1": {
+      "tau": 0.37,
+      "calib_acc": 0.8203125,
+      "router_global": 0.3697916567325592,
+      "key_global": 0.81640625,
+      "gated_global": 0.8157551884651184,
+      "router_pair01": 0.48828125,
+      "key_pair01": 0.53125,
+      "gated_pair01": 0.53125,
+      "abstention": 0.005859375,
+      "key_acc_accepted": 0.8185985684394836,
+      "router_acc_abstained": 0.3333333432674408
+    },
+    "2": {
+      "tau": 0.39,
+      "calib_acc": 0.8251953125,
+      "router_global": 0.41015625,
+      "key_global": 0.814453125,
+      "gated_global": 0.8151041865348816,
+      "router_pair01": 0.482421875,
+      "key_pair01": 0.533203125,
+      "gated_pair01": 0.533203125,
+      "abstention": 0.001953125,
+      "key_acc_accepted": 0.8153946399688721,
+      "router_acc_abstained": 0.6666666865348816
+    }
+  }
+}

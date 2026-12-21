@@ -3,6 +3,7 @@ import torch
 from bench import N_OUT, N_TASKS, build_hard_tasks, build_tasks, shifted_variant
 from followup_lib import eval_marking, marking_groups
 from recon import ReconNet, tag_purity, train_key_head
+from versions_lib import gated_by_precision, make_versions
 
 
 def _trained(seed=0):
@@ -99,3 +100,26 @@ def test_hard_bench_shapes_and_classes():
     for t in hard:
         assert t.train_x.shape == (512, 16) and t.test_x.shape == (256, 16)
         assert int(t.train_y.max()) < 4 and int(t.test_y.max()) < 4
+
+
+def test_make_versions_has_ten_shifted_versions():
+    tasks = build_tasks(0)
+    for bench in ["normal", "hard"]:
+        src = tasks if bench == "normal" else build_hard_tasks(0)
+        vs = make_versions(src, 0, bench=bench, n_versions=10)
+        assert len(vs) == 10
+        assert all(v.train_x.shape == (512, 16) for v in vs)
+        means = [float(v.train_x.mean()) for v in vs]
+        assert len(set(round(m, 4) for m in means)) > 1
+
+
+def test_gate_abstains_on_low_confidence():
+    log_c = torch.tensor([[10.0, 0.0], [0.0, 10.0], [0.0, 1.0]])
+    y_c = torch.tensor([0, 1, 0])
+    log_t = torch.tensor([[10.0, 0.0], [0.0, 10.0], [0.2, 0.8]])
+    y_t = torch.tensor([0, 1, 0])
+    r = gated_by_precision(log_c, y_c, log_t, y_t, 0.9, [(0, 1)])
+    assert 0.0 <= r["tau"] <= 1.0
+    assert abs(r["abstention"] - 1 / 3) < 0.05
+    assert r["accepted_acc"] > 0.9
+    assert 0.0 <= r["gated_acc"] <= 1.0

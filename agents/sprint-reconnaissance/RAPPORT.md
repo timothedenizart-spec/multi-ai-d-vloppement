@@ -377,3 +377,112 @@ tâches (même jeu que l'entraînement du modèle, mais séparé du test) ; la
 reconnaissance de version utilise des instantanés des activations cachées de
 chaque version (pas un vrai flux en ligne) ; toujours aucun chiffre du vrai
 P.U.L.S.E. et un seul étage caché de 64 neurones.
+
+## 8. Suivi 2 — reconnaître 10 versions proches et porte de confiance
+
+Code : `code/versions_lib.py`, `code/run_followup2.py`,
+`code/aggregate_followup2.py`. Mesures : `mesures/versions_normal.json`,
+`versions_hard.json`, `gate_tasks.json`, `gate_versions_normal.json`,
+`gate_versions_hard.json`, `synthese_followup2.json`. 3 graines (0 à 2), 10 versions
+(translations 0 à 2,25), banc normal et banc dur. Aucun temps machine rapporté.
+
+### 8.1 Têtes et représentations pour 10 versions (3 graines)
+
+Même protocole que `keys10` : la tâche 0 est ré-entraînée séquentiellement sur 10
+versions ; les activations cachées et les entrées sont capturées à chaque version
+(instantané). Une tête est entraînée sur 128 exemples par version et testée sur 96
+exemples par version. Hasard = 0,10.
+
+| représentation / tête | banc normal | banc dur |
+|---|---|---|
+| `linear_hidden` (référence, linéaire sur caché) | 0,330 ± 0,050 | 0,264 ± 0,039 |
+| **`mlp_hidden` (2 étages sur caché)** | **0,464 ± 0,027** | **0,332 ± 0,049** |
+| `linear_input` (linéaire sur l'entrée brute) | 0,143 ± 0,009 | 0,139 ± 0,014 |
+| `linear_input_hidden` (entrée + caché) | 0,326 ± 0,047 | 0,275 ± 0,026 |
+| `knn_hidden` (plus proche empreinte de clé, caché) | 0,114 ± 0,018 | 0,140 ± 0,008 |
+| `knn_input_hidden` (plus proche empreinte, entrée + caché) | 0,117 ± 0,018 | 0,142 ± 0,008 |
+
+- **`mlp_hidden` (deux étages) est la seule amélioration nette** : 0,464 contre 0,330
+  en normal (+0,134, 3 graines sur 3), 0,332 contre 0,264 en dur (+0,068).
+- Les représentations avec l'entrée brute n'aident pas (0,143 seul, 0,326 avec le
+  caché) : le décalage de version ne se lit pas directement dans l'entrée.
+- Le plus proche voisin sur les empreintes de clé (moyennes par version) est au
+  niveau du hasard (0,11-0,14) : les empreintes se recouvrent trop.
+- **Même avec la meilleure tête, 10 versions ne sont reconnues qu'à 0,46 (normal)
+  et 0,33 (dur).** La clé distincte ne rend pas les versions séparables dans
+  l'étage caché.
+
+### 8.2 Porte de confiance sur la clé (3 graines)
+
+Seuil choisi sur un jeu séparé (entraînement pour les tâches, moitié entraînement
+pour les versions), puis évalué sur le test. Si la confiance (probabilité softmax
+maximale) est sous le seuil, on s'abstient et on tombe sur le routeur.
+
+**Paires de tâches proches (tâche 0 / tâche 1, toutes les 6 tâches, 3 graines) :**
+
+| bras | global | paire 01 |
+|---|---|---|
+| routeur seul | 0,371 | 0,450 |
+| clé seule | 0,821 | 0,544 |
+| porte de confiance (seuil 0,36) | 0,821 | 0,544 |
+
+- Taux d'abstention : **0,3 %** seulement. La clé est quasi toujours très
+  confiante, même quand elle se trompe : la porte ne change rien (0,821 et 0,544
+  identiques). Le routeur ne rattrape donc aucune erreur de la paire proche.
+
+**10 versions proches (meilleure tête `mlp_hidden`, seuil de précision visé sur
+calibration) :**
+
+| précision visée | banc | seuil moyen | abstention | exactitude acceptée |
+|---|---|---|---|---|
+| 0,50 | normal | — | 0,583 | 0,536 |
+| 0,50 | dur | — | 0,975 | 0,134 |
+| 0,80 | normal | 0,99 | **0,978** | 0,243 |
+| 0,80 | dur | 1,00 | **1,000** | 0,000 |
+| 0,95 | normal | 1,00 | 1,000 | — |
+| 0,95 | dur | 1,00 | 1,000 | — |
+
+- **La porte de confiance ne sauve pas la reconnaissance de version** : pour
+  viser 80 % de précision sur les versions, elle s'abstient sur 97,8 % (normal) à
+  100 % (dur) des entrées. À 50 % de précision visée, elle accepte 42 % des entrées
+  en normal avec seulement 0,54 d'exactitude acceptée, et 2,5 % en dur avec 0,13.
+  L'exactitude « porte » (abstention comptée comme erreur) tombe à 0,016 en normal.
+- Sur les paires de versions adjacentes (les plus proches), même constat : à
+  80 % de précision visée, abstention 97,8 % et exactitude acceptée 0,243.
+- Le repli sur le routeur ne peut pas donner la version : le routeur ne connaît que
+  la tâche (`T1` pour les 10 versions). Il peut au mieux confirmer la tâche, pas la
+  version.
+- Explication honnête : la tête est surconfiante (softmax) alors que son exactitude
+  est basse ; le seuil appris sur calibration doit monter près de 1 pour atteindre
+  la précision visée. Note : la tête de la porte est entraînée sur 64 exemples par
+  version (au lieu de 128), d'où une base `mlp_hidden` de 0,389 (normal) et 0,264
+  (dur) avant porte.
+
+### 8.3 Fiche de décision après suivi 2
+
+| brique | décision | preuve |
+|---|---|---|
+| Tête `mlp_hidden` (2 étages) pour versions | **retenue comme amélioration** | 0,464 contre 0,330 normal ; 0,332 contre 0,264 dur |
+| Entrée brute, entrée + caché, kNN d'empreintes | **écartés** | ≤ 0,33 normal ; kNN ≈ hasard (0,11-0,14) |
+| Reconnaissance fiable de 10 versions proches | **ne tient toujours pas** | 0,46 au mieux (normal), 0,33 en dur |
+| Porte de confiance sur la clé (tâches) | **écartée** | abstention 0,3 %, aucun gain (0,821 / 0,544 inchangés) |
+| Porte de confiance sur versions | **écartée** | abstention 97,8-100 % pour 80 % de précision ; exactitude acceptée 0,24 |
+
+### 8.4 Reproduire le suivi 2
+
+```bash
+cd agents/sprint-reconnaissance/code
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
+python -m pytest tests -q
+python run_followup2.py --exp versions --bench normal --seeds 0 1 2
+python run_followup2.py --exp versions --bench hard --seeds 0 1 2
+python run_followup2.py --exp gate_tasks --seeds 0 1 2
+python run_followup2.py --exp gate_versions --bench normal --seeds 0 1 2
+python run_followup2.py --exp gate_versions --bench hard --seeds 0 1 2
+python aggregate_followup2.py
+```
+
+Limites : 3 graines, reconnaissance de version évaluée sur des instantanés (pas un
+flux en ligne), le repli de la porte sur les versions ne peut pas identifier la
+version (le routeur est au niveau tâche), toujours un seul étage caché de 64
+neurones et aucun chiffre du vrai P.U.L.S.E.

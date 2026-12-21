@@ -1,0 +1,557 @@
+{
+  "experiment": "gate_versions",
+  "bench": "normal",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "results": {
+    "0": {
+      "linear_hidden": {
+        "key_acc_10way": 0.2958333194255829,
+        "gate_prec50": {
+          "tau": 0.57,
+          "abstention": 0.8333333134651184,
+          "accepted_acc": 0.4625000059604645,
+          "gated_acc": 0.07708333432674408,
+          "accepted_frac": 0.1666666716337204,
+          "close_abstention": 0.8333333134651184,
+          "close_accepted_acc": 0.4625000059604645
+        },
+        "gate_prec80": {
+          "tau": 0.82,
+          "abstention": 0.9854166507720947,
+          "accepted_acc": 0.7857142686843872,
+          "gated_acc": 0.01145833358168602,
+          "accepted_frac": 0.014583333395421505,
+          "close_abstention": 0.9854166507720947,
+          "close_accepted_acc": 0.7857142686843872
+        },
+        "gate_prec95": {
+          "tau": 0.92,
+          "abstention": 0.996874988079071,
+          "accepted_acc": 0.6666666865348816,
+          "gated_acc": 0.0020833334419876337,
+          "accepted_frac": 0.0031250000465661287,
+          "close_abstention": 0.996874988079071,
+          "close_accepted_acc": 0.6666666865348816
+        }
+      },
+      "mlp_hidden": {
+        "key_acc_10way": 0.39270833134651184,
+        "gate_prec50": {
+          "tau": 0.75,
+          "abstention": 0.5916666388511658,
+          "accepted_acc": 0.5102040767669678,
+          "gated_acc": 0.2083333283662796,
+          "accepted_frac": 0.40833333134651184,
+          "close_abstention": 0.5916666388511658,
+          "close_accepted_acc": 0.5102040767669678
+        },
+        "gate_prec80": {
+          "tau": 0.98,
+          "abstention": 0.934374988079071,
+          "accepted_acc": 0.7301587462425232,
+          "gated_acc": 0.04791666567325592,
+          "accepted_frac": 0.06562499701976776,
+          "close_abstention": 0.934374988079071,
+          "close_accepted_acc": 0.7301587462425232
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "linear_input": {
+        "key_acc_10way": 0.15625,
+        "gate_prec50": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "linear_input_hidden": {
+        "key_acc_10way": 0.29374998807907104,
+        "gate_prec50": {
+          "tau": 0.67,
+          "abstention": 0.8968750238418579,
+          "accepted_acc": 0.46464645862579346,
+          "gated_acc": 0.04791666567325592,
+          "accepted_frac": 0.10312499850988388,
+          "close_abstention": 0.8968750238418579,
+          "close_accepted_acc": 0.46464645862579346
+        },
+        "gate_prec80": {
+          "tau": 0.94,
+          "abstention": 0.996874988079071,
+          "accepted_acc": 1.0,
+          "gated_acc": 0.0031250000465661287,
+          "accepted_frac": 0.0031250000465661287,
+          "close_abstention": 0.996874988079071,
+          "close_accepted_acc": 1.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "knn_hidden": {
+        "key_acc_10way": 0.11145833134651184,
+        "gate_prec50": {
+          "tau": 0.24,
+          "abstention": 0.9791666865348816,
+          "accepted_acc": 0.4000000059604645,
+          "gated_acc": 0.008333333767950535,
+          "accepted_frac": 0.02083333395421505,
+          "close_abstention": 0.9791666865348816,
+          "close_accepted_acc": 0.4000000059604645
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "knn_input_hidden": {
+        "key_acc_10way": 0.11041666567325592,
+        "gate_prec50": {
+          "tau": 0.24,
+          "abstention": 0.9791666865348816,
+          "accepted_acc": 0.4000000059604645,
+          "gated_acc": 0.008333333767950535,
+          "accepted_frac": 0.02083333395421505,
+          "close_abstention": 0.9791666865348816,
+          "close_accepted_acc": 0.4000000059604645
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      }
+    },
+    "1": {
+      "linear_hidden": {
+        "key_acc_10way": 0.28958332538604736,
+        "gate_prec50": {
+          "tau": 0.6,
+          "abstention": 0.887499988079071,
+          "accepted_acc": 0.5,
+          "gated_acc": 0.05624999850988388,
+          "accepted_frac": 0.11249999701976776,
+          "close_abstention": 0.887499988079071,
+          "close_accepted_acc": 0.5
+        },
+        "gate_prec80": {
+          "tau": 0.87,
+          "abstention": 0.9937499761581421,
+          "accepted_acc": 0.8333333134651184,
+          "gated_acc": 0.0052083334885537624,
+          "accepted_frac": 0.0062500000931322575,
+          "close_abstention": 0.9937499761581421,
+          "close_accepted_acc": 0.8333333134651184
+        },
+        "gate_prec95": {
+          "tau": 0.95,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "mlp_hidden": {
+        "key_acc_10way": 0.3427083194255829,
+        "gate_prec50": {
+          "tau": 0.9,
+          "abstention": 0.7802083492279053,
+          "accepted_acc": 0.5876777172088623,
+          "gated_acc": 0.12916666269302368,
+          "accepted_frac": 0.21979166567325592,
+          "close_abstention": 0.7802083492279053,
+          "close_accepted_acc": 0.5876777172088623
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "linear_input": {
+        "key_acc_10way": 0.13854166865348816,
+        "gate_prec50": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "linear_input_hidden": {
+        "key_acc_10way": 0.2958333194255829,
+        "gate_prec50": {
+          "tau": 0.64,
+          "abstention": 0.8989583253860474,
+          "accepted_acc": 0.5051546096801758,
+          "gated_acc": 0.05104166641831398,
+          "accepted_frac": 0.10104166716337204,
+          "close_abstention": 0.8989583253860474,
+          "close_accepted_acc": 0.5051546096801758
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "knn_hidden": {
+        "key_acc_10way": 0.09583333134651184,
+        "gate_prec50": {
+          "tau": 0.26,
+          "abstention": 0.9927083253860474,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0072916666977107525,
+          "close_abstention": 0.9927083253860474,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "knn_input_hidden": {
+        "key_acc_10way": 0.09687499701976776,
+        "gate_prec50": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      }
+    },
+    "2": {
+      "linear_hidden": {
+        "key_acc_10way": 0.3177083432674408,
+        "gate_prec50": {
+          "tau": 0.56,
+          "abstention": 0.8374999761581421,
+          "accepted_acc": 0.5192307829856873,
+          "gated_acc": 0.08437500149011612,
+          "accepted_frac": 0.16249999403953552,
+          "close_abstention": 0.8374999761581421,
+          "close_accepted_acc": 0.5192307829856873
+        },
+        "gate_prec80": {
+          "tau": 0.94,
+          "abstention": 0.9989583492279053,
+          "accepted_acc": 1.0,
+          "gated_acc": 0.0010416667209938169,
+          "accepted_frac": 0.0010416667209938169,
+          "close_abstention": 0.9989583492279053,
+          "close_accepted_acc": 1.0
+        },
+        "gate_prec95": {
+          "tau": 0.94,
+          "abstention": 0.9989583492279053,
+          "accepted_acc": 1.0,
+          "gated_acc": 0.0010416667209938169,
+          "accepted_frac": 0.0010416667209938169,
+          "close_abstention": 0.9989583492279053,
+          "close_accepted_acc": 1.0
+        }
+      },
+      "mlp_hidden": {
+        "key_acc_10way": 0.4322916567325592,
+        "gate_prec50": {
+          "tau": 0.58,
+          "abstention": 0.37708333134651184,
+          "accepted_acc": 0.5100334286689758,
+          "gated_acc": 0.3177083432674408,
+          "accepted_frac": 0.6229166388511658,
+          "close_abstention": 0.37708333134651184,
+          "close_accepted_acc": 0.5100334286689758
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "linear_input": {
+        "key_acc_10way": 0.14374999701976776,
+        "gate_prec50": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "linear_input_hidden": {
+        "key_acc_10way": 0.33020833134651184,
+        "gate_prec50": {
+          "tau": 0.59,
+          "abstention": 0.8322916626930237,
+          "accepted_acc": 0.52173912525177,
+          "gated_acc": 0.08749999850988388,
+          "accepted_frac": 0.16770833730697632,
+          "close_abstention": 0.8322916626930237,
+          "close_accepted_acc": 0.52173912525177
+        },
+        "gate_prec80": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        },
+        "gate_prec95": {
+          "tau": 1.0,
+          "abstention": 1.0,
+          "accepted_acc": 0.0,
+          "gated_acc": 0.0,
+          "accepted_frac": 0.0,
+          "close_abstention": 1.0,
+          "close_accepted_acc": 0.0
+        }
+      },
+      "knn_hidden": {
+        "key_acc_10way": 0.1354166716337204,
+        "gate_prec50": {
+          "tau": 0.25,
+          "abstention": 0.9760416746139526,
+          "accepted_acc": 0.5652173757553101,
+          "gated_acc": 0.01354166679084301,
+          "accepted_frac": 0.02395833283662796,
+          "close_abstention": 0.9760416746139526,
+          "close_accepted_acc": 0.5652173757553101
+        },
+        "gate_prec80": {
+          "tau": 0.26,
+          "abstention": 0.9885416626930237,
+          "accepted_acc": 0.8181818127632141,
+          "gated_acc": 0.00937500037252903,
+          "accepted_frac": 0.01145833358168602,
+          "close_abstention": 0.9885416626930237,
+          "close_accepted_acc": 0.8181818127632141
+        },
+        "gate_prec95": {
+          "tau": 0.27,
+          "abstention": 0.9927083253860474,
+          "accepted_acc": 0.7142857313156128,
+          "gated_acc": 0.0052083334885537624,
+          "accepted_frac": 0.0072916666977107525,
+          "close_abstention": 0.9927083253860474,
+          "close_accepted_acc": 0.7142857313156128
+        }
+      },
+      "knn_input_hidden": {
+        "key_acc_10way": 0.140625,
+        "gate_prec50": {
+          "tau": 0.25,
+          "abstention": 0.9708333611488342,
+          "accepted_acc": 0.5,
+          "gated_acc": 0.014583333395421505,
+          "accepted_frac": 0.02916666679084301,
+          "close_abstention": 0.9708333611488342,
+          "close_accepted_acc": 0.5
+        },
+        "gate_prec80": {
+          "tau": 0.26,
+          "abstention": 0.984375,
+          "accepted_acc": 0.6666666865348816,
+          "gated_acc": 0.010416666977107525,
+          "accepted_frac": 0.015625,
+          "close_abstention": 0.984375,
+          "close_accepted_acc": 0.6666666865348816
+        },
+        "gate_prec95": {
+          "tau": 0.28,
+          "abstention": 0.9958333373069763,
+          "accepted_acc": 1.0,
+          "gated_acc": 0.004166666883975267,
+          "accepted_frac": 0.004166666883975267,
+          "close_abstention": 0.9958333373069763,
+          "close_accepted_acc": 1.0
+        }
+      }
+    }
+  }
+}
