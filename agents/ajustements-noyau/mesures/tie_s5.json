@@ -1,0 +1,42 @@
+{
+  "arm": "tie",
+  "seed": 5,
+  "params": {
+    "base": 605538,
+    "bridge": 19008,
+    "total": 624546
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3583607388019088,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.115006722402526,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "train_seconds": 981.8888964653015,
+  "totals": {
+    "seconds": 1047.9896829128265,
+    "peak_rss_gib": 0.4763374328613281,
+    "wall_guard_ok": false
+  },
+  "last_train_loss": 3.627945899963379,
+  "last_grad_norm": 0.06697911024093628,
+  "protocol": {
+    "base": "base_s5.pt (2800 pas)",
+    "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\sprint-ponts\\agents\\sprint-ponts\\work\\base\\base_s5.pt",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "bench": "wiki_ext (232 / 10 800 jetons), wiki_large (116 / 4 611 jetons)"
+  }
+}
