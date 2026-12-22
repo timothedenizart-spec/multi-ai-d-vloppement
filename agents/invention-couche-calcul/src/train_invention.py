@@ -4,8 +4,9 @@ Protocole identique à sprint-ponts / veille :
   - socle base_s{seed}.pt (2800 pas) gelé ;
   - 400 pas, lots 2801..3200, batch 8, séquence 128, lr pont 3e-3, AdamW wd 0.01, clip 1.0 ;
   - évaluation clean_large, clean_ext, val_sub256.
-Aucun chiffre de temps machine n'est écrit dans le JSON (une tranche lourde tourne sur le PC).
+Aucun chiffre de temps machine n'est écrit dans le JSON d'entraînement.
 Une garde interne vérifie que le run reste sous 5 min sans écrire de durée.
+Le chrono mural séparé est dans mesures/chrono_pas.json.
 """
 from __future__ import annotations
 
@@ -42,6 +43,9 @@ def main() -> int:
     ap.add_argument("--aux-weight", type=float, default=0.01)
     ap.add_argument("--work-root", default=None)
     ap.add_argument("--out-dir", default=str(AGENT_DIR / "mesures"))
+    ap.add_argument("--save-ckpt", action="store_true",
+                    help="sauvegarde le checkpoint du pont dans work/ckpt (hors depot)")
+    ap.add_argument("--ckpt-dir", default=str(AGENT_DIR / "work" / "ckpt"))
     args = ap.parse_args()
 
     torch.set_num_threads(1)
@@ -119,6 +123,20 @@ def main() -> int:
             msg += f" g {gnorm:.3f}"
             print(msg, flush=True)
             last = {"step": step, "ce": float(ce.detach()), "grad_norm": gnorm}
+
+    if args.save_ckpt:
+        ckpt_dir = Path(args.ckpt_dir)
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        torch.save({
+            "model": model.state_dict(), "seed": seed, "arm": arm,
+            "variant": args.variant,
+            "hidden": args.hidden if args.variant == "dense" else None,
+            "n_neurons": args.n_neurons if args.variant == "nab" else None,
+            "top_k": args.top_k if args.variant == "nab" else None,
+            "aux_weight": args.aux_weight if args.variant == "nab" else None,
+        }, ckpt_dir / f"{tag}.pt")
+        print(f"[{tag}] checkpoint sauvegardé (hors dépôt)", flush=True)
+
     if time.monotonic() - started > 270.0:
         print(f"[{tag}] abandon avant éval: garde de temps interne", flush=True)
         return 43
@@ -141,8 +159,8 @@ def main() -> int:
             "lr_bridge": args.lr, "weight_decay": 0.01, "clip": 1.0,
             "batch_size": 8, "seq_len": 128, "threads": 1,
             "control": "controles/arm_base384_s*.json (mêmes socles, mêmes lots, même lr)",
-            "criterion": "banc propre externe clean_ext (232 phrases, 10 818 jetons)",
-            "machine_time_figures": "omis (tranche lourde en cours sur le PC)",
+            "criterion": "clean_ext (ancien banc, dans val.txt : non indépendant ; voir RAPPORT §7)",
+            "machine_time_figures": "aucun chiffre de temps dans ce JSON ; chrono mural dans mesures/chrono_pas.json",
         },
         "params": params,
         "first_step_loss": first_loss,

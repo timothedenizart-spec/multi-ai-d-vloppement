@@ -1,0 +1,51 @@
+{
+  "arm": "base384",
+  "seed": 1,
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "total": 642978
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.363818940078512,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.139708739543424,
+      "tokens": 4611,
+      "phrases": 116
+    },
+    "clean_large": {
+      "bpc": 1.8998236086487965,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0573755895973664,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "val_sub256_bpc": 1.9284670837641638,
+  "protocol": {
+    "base": "base_s1.pt (2800 pas, gelé)",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "eval_batch_size": 16,
+    "wiki_bench": "assets/bench/wiki_ext.csv (232 phrases, 10 800 jetons), wiki_large.csv (116 phrases, 4 611 jetons)",
+    "old_bench": "assets/clean/ (banc non indépendant : phrases dans val.txt)",
+    "machine_time_figures": "aucun chiffre de temps dans ce JSON ; chrono mural dans mesures/chrono_pas.json"
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\sprint-ponts\\agents\\sprint-ponts\\work\\full\\sprint_base384_s1.pt",
+    "sha256": "07176d19f707131d51690250768df50ba92e107136e9bda4d3073eac2515b242"
+  }
+}

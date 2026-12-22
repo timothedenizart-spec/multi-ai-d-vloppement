@@ -1,0 +1,604 @@
+{
+  "base384_old_bench_vs_controles": {
+    "all_exact": true,
+    "max_abs_diff": 0.0,
+    "per_seed": {
+      "0": {
+        "clean_large": {
+          "observed": 1.896099879911355,
+          "reference": 1.896099879911355,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0544981848821,
+          "reference": 2.0544981848821,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.926893184173708,
+          "reference": 1.926893184173708,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "1": {
+        "clean_large": {
+          "observed": 1.8998236086487965,
+          "reference": 1.8998236086487965,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0573755895973664,
+          "reference": 2.0573755895973664,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9284670837641638,
+          "reference": 1.9284670837641638,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "2": {
+        "clean_large": {
+          "observed": 1.8914121623032785,
+          "reference": 1.8914121623032785,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0466049256680305,
+          "reference": 2.0466049256680305,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9236031141097067,
+          "reference": 1.9236031141097067,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "3": {
+        "clean_large": {
+          "observed": 1.902986180507291,
+          "reference": 1.902986180507291,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0548051483338723,
+          "reference": 2.0548051483338723,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9348774672543503,
+          "reference": 1.9348774672543503,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "4": {
+        "clean_large": {
+          "observed": 1.8810714704072102,
+          "reference": 1.8810714704072102,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.037032302253835,
+          "reference": 2.037032302253835,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9249246239994033,
+          "reference": 1.9249246239994033,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "5": {
+        "clean_large": {
+          "observed": 1.88410234857678,
+          "reference": 1.88410234857678,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0465193323438635,
+          "reference": 2.0465193323438635,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9304632252360014,
+          "reference": 1.9304632252360014,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      }
+    },
+    "s0_clean_ext_observed": 2.0544981848821,
+    "s0_clean_ext_reference": 2.0544981848821
+  },
+  "base384_wiki_vs_verification_sprint": {
+    "all_exact": true,
+    "max_abs_diff": 0.0,
+    "per_seed": {
+      "0": {
+        "wiki_ext": {
+          "observed": 3.37437512107676,
+          "reference": 3.37437512107676,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "wiki_large": {
+          "observed": 3.13577277285337,
+          "reference": 3.13577277285337,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "1": {
+        "wiki_ext": {
+          "observed": 3.363818940078512,
+          "reference": 3.363818940078512,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "wiki_large": {
+          "observed": 3.139708739543424,
+          "reference": 3.139708739543424,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "2": {
+        "wiki_ext": {
+          "observed": 3.3081067307447483,
+          "reference": 3.3081067307447483,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "wiki_large": {
+          "observed": 3.0826185871812544,
+          "reference": 3.0826185871812544,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "3": {
+        "wiki_ext": {
+          "observed": 3.363129191782301,
+          "reference": 3.363129191782301,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "wiki_large": {
+          "observed": 3.1276836906771446,
+          "reference": 3.1276836906771446,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "4": {
+        "wiki_ext": {
+          "observed": 3.3328683794280316,
+          "reference": 3.3328683794280316,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "wiki_large": {
+          "observed": 3.0977730221045223,
+          "reference": 3.0977730221045223,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "5": {
+        "wiki_ext": {
+          "observed": 3.3377348241261653,
+          "reference": 3.3377348241261653,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "wiki_large": {
+          "observed": 3.098002567286507,
+          "reference": 3.098002567286507,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      }
+    }
+  },
+  "nab_retrain_vs_old_results_s0_2": {
+    "all_exact": true,
+    "max_abs_diff": 0.0,
+    "per_seed": {
+      "0": {
+        "clean_large": {
+          "observed": 1.891774662112257,
+          "reference": 1.891774662112257,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.048926733020804,
+          "reference": 2.048926733020804,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9209091891227286,
+          "reference": 1.9209091891227286,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "1": {
+        "clean_large": {
+          "observed": 1.8937016962000295,
+          "reference": 1.8937016962000295,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0544510901478787,
+          "reference": 2.0544510901478787,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9230498218924919,
+          "reference": 1.9230498218924919,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "2": {
+        "clean_large": {
+          "observed": 1.8861584542933758,
+          "reference": 1.8861584542933758,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0404426909216107,
+          "reference": 2.0404426909216107,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9169558494271979,
+          "reference": 1.9169558494271979,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      }
+    }
+  },
+  "dense771_retrain_vs_old_results_s0_2": {
+    "all_exact": true,
+    "max_abs_diff": 0.0,
+    "per_seed": {
+      "0": {
+        "clean_large": {
+          "observed": 1.895060031384333,
+          "reference": 1.895060031384333,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0533379929975197,
+          "reference": 2.0533379929975197,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9259878816817018,
+          "reference": 1.9259878816817018,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "1": {
+        "clean_large": {
+          "observed": 1.8990382296138952,
+          "reference": 1.8990382296138952,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.056831530451947,
+          "reference": 2.056831530451947,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.927515477406159,
+          "reference": 1.927515477406159,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "2": {
+        "clean_large": {
+          "observed": 1.890147868312986,
+          "reference": 1.890147868312986,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0451852561919024,
+          "reference": 2.0451852561919024,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9221241573174515,
+          "reference": 1.9221241573174515,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      }
+    }
+  },
+  "nab_checkpoint_eval_vs_training_json": {
+    "all_exact": true,
+    "max_abs_diff": 0.0,
+    "per_seed": {
+      "0": {
+        "clean_large": {
+          "observed": 1.891774662112257,
+          "reference": 1.891774662112257,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.048926733020804,
+          "reference": 2.048926733020804,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9209091891227286,
+          "reference": 1.9209091891227286,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "1": {
+        "clean_large": {
+          "observed": 1.8937016962000295,
+          "reference": 1.8937016962000295,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0544510901478787,
+          "reference": 2.0544510901478787,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9230498218924919,
+          "reference": 1.9230498218924919,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "2": {
+        "clean_large": {
+          "observed": 1.8861584542933758,
+          "reference": 1.8861584542933758,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0404426909216107,
+          "reference": 2.0404426909216107,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9169558494271979,
+          "reference": 1.9169558494271979,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "3": {
+        "clean_large": {
+          "observed": 1.8958479172239464,
+          "reference": 1.8958479172239464,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0466989080697666,
+          "reference": 2.0466989080697666,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9275096416515056,
+          "reference": 1.9275096416515056,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "4": {
+        "clean_large": {
+          "observed": 1.87832210712715,
+          "reference": 1.87832210712715,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0311441548055273,
+          "reference": 2.0311441548055273,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9179260025549032,
+          "reference": 1.9179260025549032,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "5": {
+        "clean_large": {
+          "observed": 1.877522879436907,
+          "reference": 1.877522879436907,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.040339888053333,
+          "reference": 2.040339888053333,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9245302194702771,
+          "reference": 1.9245302194702771,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      }
+    }
+  },
+  "dense771_checkpoint_eval_vs_training_json": {
+    "all_exact": true,
+    "max_abs_diff": 0.0,
+    "per_seed": {
+      "0": {
+        "clean_large": {
+          "observed": 1.895060031384333,
+          "reference": 1.895060031384333,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0533379929975197,
+          "reference": 2.0533379929975197,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9259878816817018,
+          "reference": 1.9259878816817018,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "1": {
+        "clean_large": {
+          "observed": 1.8990382296138952,
+          "reference": 1.8990382296138952,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.056831530451947,
+          "reference": 2.056831530451947,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.927515477406159,
+          "reference": 1.927515477406159,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "2": {
+        "clean_large": {
+          "observed": 1.890147868312986,
+          "reference": 1.890147868312986,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0451852561919024,
+          "reference": 2.0451852561919024,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9221241573174515,
+          "reference": 1.9221241573174515,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "3": {
+        "clean_large": {
+          "observed": 1.9017028837847272,
+          "reference": 1.9017028837847272,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.0535151745146205,
+          "reference": 2.0535151745146205,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9334268866757827,
+          "reference": 1.9334268866757827,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "4": {
+        "clean_large": {
+          "observed": 1.880598718013403,
+          "reference": 1.880598718013403,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.036489987357831,
+          "reference": 2.036489987357831,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.923953939653691,
+          "reference": 1.923953939653691,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      },
+      "5": {
+        "clean_large": {
+          "observed": 1.8835137681186984,
+          "reference": 1.8835137681186984,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "clean_ext": {
+          "observed": 2.045161112789027,
+          "reference": 2.045161112789027,
+          "abs_diff": 0.0,
+          "exact": true
+        },
+        "val_sub256": {
+          "observed": 1.9295212151975347,
+          "reference": 1.9295212151975347,
+          "abs_diff": 0.0,
+          "exact": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "arm": "nab",
+  "seed": 1,
+  "params": {
+    "base": 605538,
+    "bridge": 74944,
+    "total": 680482
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3584459949780974,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.130873965824188,
+      "tokens": 4611,
+      "phrases": 116
+    },
+    "clean_large": {
+      "bpc": 1.8937016962000295,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0544510901478787,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "val_sub256_bpc": 1.9230498218924919,
+  "protocol": {
+    "base": "base_s1.pt (2800 pas, gelé)",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "eval_batch_size": 16,
+    "wiki_bench": "assets/bench/wiki_ext.csv (232 phrases, 10 800 jetons), wiki_large.csv (116 phrases, 4 611 jetons)",
+    "old_bench": "assets/clean/ (banc non indépendant : phrases dans val.txt)",
+    "machine_time_figures": "aucun chiffre de temps dans ce JSON ; chrono mural dans mesures/chrono_pas.json"
+  },
+  "checkpoint": {
+    "path": "agents/invention-couche-calcul/work/ckpt/nab_s1.pt",
+    "sha256": "1d20a75f3596d8938b4f87849e63bdcf6ed668054d4c6ff38cec85cd3b640f9a"
+  }
+}

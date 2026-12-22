@@ -1,0 +1,54 @@
+{
+  "arm": "dense771",
+  "seed": 4,
+  "variant": "dense",
+  "hidden": 771,
+  "protocol": {
+    "base": "base_s4.pt (2800 pas, gelé)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "control": "controles/arm_base384_s*.json (mêmes socles, mêmes lots, même lr)",
+    "criterion": "clean_ext (ancien banc, dans val.txt : non indépendant ; voir RAPPORT §7)",
+    "machine_time_figures": "aucun chiffre de temps dans ce JSON ; chrono mural dans mesures/chrono_pas.json"
+  },
+  "params": {
+    "base": 605538,
+    "mlp": 74979,
+    "total": 680517
+  },
+  "first_step_loss": 3.5932772159576416,
+  "first_step_ce": 3.5932772159576416,
+  "val_sub256_bpc": 1.923953939653691,
+  "eval": {
+    "clean_large": {
+      "bpc": 1.880598718013403,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.036489987357831,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "gates": {
+    "variant": "dense",
+    "mlp_gate_abs_mean": 0.1383618861436844
+  },
+  "totals": {
+    "peak_rss_gib": 0.5923728942871094,
+    "wall_guard_ok": true
+  },
+  "last_step": {
+    "step": 400,
+    "ce": 3.6580934524536133,
+    "grad_norm": 0.06896212697029114
+  }
+}

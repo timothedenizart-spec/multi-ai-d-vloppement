@@ -127,6 +127,13 @@ Prédictions :
 
 ## 7. Résultats mesurés (ajout après mesure — les prédictions du §5 sont inchangées)
 
+> **Avertissement (22/12/2026) :** les chiffres de ce §7 portent sur l'ancien banc `clean_*`,
+> qui est entièrement contenu dans `val.txt` (232/232 et 116/116). Ils sont gonflés en
+> significativité. La mesure qui fait foi est celle du banc indépendant Wikipédia, 6 graines,
+> dans `RAPPORT.md` §7 : NAB − base384 = −0,005782 sur `wiki_ext` (5/6, p = 0,101) et
+> −0,006879 sur `wiki_large` (5/6, p = 0,035) ; NAB − dense771 = −0,004534 (5/6, p = 0,105)
+> et −0,005718 (5/6, p = 0,021).
+
 Voir `RAPPORT.md` et `mesures/synthese_nab_vs_base384.json`, `synthese_nab_vs_dense771.json`,
 `synthese_dense771_vs_base384.json`.
 

@@ -15,8 +15,8 @@
     "seq_len": 128,
     "threads": 1,
     "control": "controles/arm_base384_s*.json (mêmes socles, mêmes lots, même lr)",
-    "criterion": "banc propre externe clean_ext (232 phrases, 10 818 jetons)",
-    "machine_time_figures": "omis (tranche lourde en cours sur le PC)"
+    "criterion": "clean_ext (ancien banc, dans val.txt : non indépendant ; voir RAPPORT §7)",
+    "machine_time_figures": "aucun chiffre de temps dans ce JSON ; chrono mural dans mesures/chrono_pas.json"
   },
   "params": {
     "base": 605538,
@@ -43,7 +43,7 @@
     "mlp_gate_abs_mean": 0.141334667801857
   },
   "totals": {
-    "peak_rss_gib": 0.5924720764160156,
+    "peak_rss_gib": 0.5928764343261719,
     "wall_guard_ok": true
   },
   "last_step": {

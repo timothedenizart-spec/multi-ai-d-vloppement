@@ -1,0 +1,51 @@
+{
+  "arm": "dense771",
+  "seed": 0,
+  "params": {
+    "base": 605538,
+    "mlp": 74979,
+    "total": 680517
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3751227189515474,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.1356751676257004,
+      "tokens": 4611,
+      "phrases": 116
+    },
+    "clean_large": {
+      "bpc": 1.895060031384333,
+      "tokens": 4207,
+      "phrases": 116
+    },
+    "clean_ext": {
+      "bpc": 2.0533379929975197,
+      "tokens": 10818,
+      "phrases": 232
+    }
+  },
+  "val_sub256_bpc": 1.9259878816817018,
+  "protocol": {
+    "base": "base_s0.pt (2800 pas, gelé)",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "eval_batch_size": 16,
+    "wiki_bench": "assets/bench/wiki_ext.csv (232 phrases, 10 800 jetons), wiki_large.csv (116 phrases, 4 611 jetons)",
+    "old_bench": "assets/clean/ (banc non indépendant : phrases dans val.txt)",
+    "machine_time_figures": "aucun chiffre de temps dans ce JSON ; chrono mural dans mesures/chrono_pas.json"
+  },
+  "checkpoint": {
+    "path": "agents/invention-couche-calcul/work/ckpt/dense771_s0.pt",
+    "sha256": "466d6a7d917af181a2e5b96de7bba0a4405d895df2e47e7a5690627e0118a19f"
+  }
+}

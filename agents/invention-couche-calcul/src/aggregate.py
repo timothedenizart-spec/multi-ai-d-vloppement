@@ -34,10 +34,12 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--comparison", required=True)
     ap.add_argument("--protocol", default="")
+    ap.add_argument("--metrics", default="clean_large,clean_ext,val_sub256")
+    ap.add_argument("--caveat", default=None)
     args = ap.parse_args()
     seeds = [int(s) for s in args.seeds.split(",") if s.strip()]
     arm_dir, ctrl_dir = Path(args.arm_dir), Path(args.ctrl_dir)
-    metrics = ["clean_large", "clean_ext", "val_sub256"]
+    metrics = [m.strip() for m in args.metrics.split(",") if m.strip()]
     rows = []
     for s in seeds:
         af = arm_dir / args.arm_pattern.format(seed=s)
@@ -82,7 +84,7 @@ def main() -> int:
         "seeds": seeds,
         "rows": rows,
         "aggregate": agg,
-        "caveat": "n=2-3 graines, 400 pas gelés, un seul lr ; signal préliminaire, pas une preuve.",
+        "caveat": args.caveat or "runs 400 pas gelés, un seul lr ; signal préliminaire, pas une preuve.",
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

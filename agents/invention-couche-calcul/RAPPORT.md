@@ -4,10 +4,17 @@ Branche : `freebuff/invention-couche-calcul`, créée depuis `freebuff/sprint-po
 Dossier : `agents/invention-couche-calcul/`.
 Machine : DESKTOP-K9A2S55, 1 thread (`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0`),
 torch 2.15.0+cpu, un seul processus à la fois. Une tranche d'entraînement `systeme-deux-phases`
-tournait sur le PC : elle n'a pas été touchée et **aucun chiffre de temps machine n'est rapporté**
-(les champs de durée des JSON de contrôle copiés ont été retirés pour la même raison). Tous les
-runs ont passé la garde mémoire 5,80 Go (pic maximal observé ≈ 0,63 GiB) et la garde interne des
-5 min par run (`wall_guard_ok=true` dans chaque JSON).
+tournait pendant les mesures des §1–§6 : elle n'a pas été touchée et **aucun chiffre de temps
+machine n'est rapporté pour ces runs** (les champs de durée des JSON de contrôle copiés ont été
+retirés pour la même raison). Cette tranche s'est terminée le 22/12/2026 à 01:16:28 ; la mise à
+jour du §7 (banc indépendant) a été refaite ensuite et inclut un chrono mural. Tous les runs ont
+passé la garde mémoire 5,80 Go (pic maximal observé ≈ 0,63 GiB) et la garde interne des 5 min
+par run (`wall_guard_ok=true` dans chaque JSON).
+
+> **Mise à jour du 22/12/2026 — banc indépendant.** `clean_ext` et `clean_large` sont des
+> sous-chaînes de `val.txt` (232/232 et 116/116, vérifié ici) : leurs chiffres des §3–§4 sont
+> gonflés en significativité par ce recouvrement. La mesure qui fait foi est celle du §7
+> (banc Wikipédia indépendant, 6 graines, NAB contre `base384` et `dense771`, chrono mural).
 
 ## 1. Ce qui a été lu et ce qui n'est pas refait
 
@@ -208,3 +215,150 @@ python src/aggregate.py --arm-dir mesures --arm-pattern "proto_dense771_s{seed}.
 ```
 
 Aucun poids, aucun `__pycache__`, aucun fichier de travail n'est versionné dans ce dossier.
+
+## 7. Mise à jour — banc indépendant Wikipédia (22/12/2026)
+
+### 7.1 Pourquoi : les anciens bancs vivent dans `val.txt`
+
+Notre contrôle (`src/check_recouvrement.py`, `mesures/recouvrement.json`) contre `train.txt` +
+`val.txt` du worktree `sprint-ponts` (4 603 786 jetons train + 527 089 jetons val ; 2 265 138 mots
+train + 251 602 mots val ; hachage 128 bits des 8-grammes) :
+
+| banc | phrases | dans train | dans val | 8-grammes jetons partagés (phrases / total) | 8-grammes mots partagés (phrases / total) |
+|---|---:|---:|---:|---:|---:|
+| `clean_ext` (ancien) | 232 | 0 | **232/232** | 229 / 9 405 | 180 / 3 862 |
+| `clean_large` (ancien) | 116 | 0 | **116/116** | 113 / 3 512 | 90 / 1 429 |
+| `wiki_ext` (nouveau) | 232 | 0 | 0 | 0 / 0 | 0 / 0 |
+| `wiki_large` (nouveau) | 116 | 0 | 0 | 0 / 0 | 0 / 0 |
+
+Les deux anciens bancs sont donc intégralement des sous-chaînes de `val.txt` ; leurs chiffres ne
+sont pas un test indépendant.
+
+### 7.2 Banc récupéré et contrôle de recouvrement
+
+- Source : branche `freebuff/verification-sprint`, fichiers
+  `agents/verification-sprint/bench/wiki_ext.csv`, `wiki_large.csv`, `meta.json`, copiés dans
+  `assets/bench/` avec SHA-256 vérifiés (`src/common.py`). Source amont : split val du corpus
+  frwiki du projet (1 M jetons, licence GFDL + CC BY-SA 4.0, Wikimedia Foundation), sélection
+  seed 20261221.
+- `wiki_ext.csv` : 232 phrases, **10 800 jetons évalués** (11 032 totaux), 24 938 caractères,
+  SHA-256 `d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67` (recalculé, identique).
+- `wiki_large.csv` : 116 phrases, **4 611 jetons évalués** (4 727 totaux), 11 024 caractères,
+  SHA-256 `cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1` (recalculé, identique).
+- Notre contrôle de recouvrement indépendant (`check_recouvrement.py`) contre `train.txt` +
+  `val.txt` :
+  - `wiki_ext` : **0 phrase exacte** (brute et espaces normalisés), **0 8-gramme de jetons BPE**,
+    **0 8-gramme de mots** avec train+val ; 0 dans train, 0 dans val.
+  - `wiki_large` : **0 phrase exacte**, **0 8-gramme de jetons**, **0 8-gramme de mots** ; 0 dans
+    train, 0 dans val.
+  - Croisé `wiki_ext` / `wiki_large` : 0 phrase, 0 8-gramme de jetons, 0 8-gramme de mots.
+  - `meta.json` cohérent sur phrases, jetons évalués/totaux, caractères, SHA-256 et zéros.
+
+### 7.3 Protocole et contrôle de fidélité
+
+6 graines 0–5, socle `base_s{seed}.pt` (2800 pas) gelé, 400 pas, lots 2801..3200, batch 8,
+séquence 128, lr 3e-3, AdamW wd 0,01, clip 1,0, 1 thread. NAB et `dense771` réentraînés ici
+(checkpoints dans `work/ckpt`, non versionnés) ; `base384` réévalué depuis les checkpoints 400 pas
+de `sprint-ponts/work/full` avec le même évaluateur (`src/eval_wiki.py`). Évaluation :
+`evaluate_phrases_batched` batch 16, `model.eval()`, `torch.no_grad()` ; `val_sub256` = 256 fenêtres.
+Δ = bras − contrôle (bpc plus bas = mieux) ; SE = écart-type apparié(ddof=1)/√6 ; p bilatéral
+Student df = 5 ; graines gagnantes = Δ < 0.
+
+**Contrôle de fidélité** (`mesures/fidelity_check.json`) :
+- `base384` s0 réévalué sur l'ancien `clean_ext` = **2,0544981848821**, exactement la valeur du
+  contrôle commité `arm_base384_s0.json` ; sur les 6 graines × 3 métriques anciennes, écart
+  maximal **0,0** (égalité exacte).
+- `base384` réévalué sur `wiki_ext` / `wiki_large` : identique aux JSON publiés par
+  `freebuff/verification-sprint` pour les 6 graines (écart maximal **0,0**).
+- NAB s0–2 et `dense771` s0–2 réentraînés : métriques anciennes identiques aux JSON de la
+  première campagne (écart maximal **0,0**).
+- Évaluation du checkpoint vs JSON d'entraînement : identique pour NAB et `dense771` (écart
+  maximal **0,0**).
+
+### 7.4 Résultats — deux bancs côte à côte (n = 6)
+
+Bancs anciens (`clean_*`, dans `val.txt`, non indépendants) et bancs indépendants (`wiki_*`) :
+
+| comparaison | banc | Δ moyen | SE | gagnantes | t | p | contrôle | bras |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| **NAB − base384** | clean_ext (ancien) | −0,005805 | 0,000681 | 6/6 | −8,52 | 0,0004 | 2,049473 | 2,043667 |
+| | **wiki_ext** | **−0,005782** | 0,002884 | **5/6** | −2,00 | **0,1013** | 3,346672 | 3,340890 |
+| | clean_large (ancien) | −0,005361 | 0,000661 | 6/6 | −8,10 | 0,0005 | 1,892583 | 1,887221 |
+| | **wiki_large** | **−0,006879** | 0,002395 | **5/6** | −2,87 | **0,0349** | 3,113593 | 3,106714 |
+| **NAB − dense771** | clean_ext (ancien) | −0,004753 | 0,000588 | 6/6 | −8,09 | 0,0005 | 2,048420 | 2,043667 |
+| | **wiki_ext** | **−0,004534** | 0,002292 | **5/6** | −1,98 | **0,1048** | 3,345424 | 3,340890 |
+| | clean_large (ancien) | −0,004456 | 0,000617 | 6/6 | −7,22 | 0,0008 | 1,891677 | 1,887221 |
+| | **wiki_large** | **−0,005718** | 0,001718 | **5/6** | −3,33 | **0,0208** | 3,112432 | 3,106714 |
+| **dense771 − base384** | clean_ext (ancien) | −0,001052 | 0,000165 | 6/6 | −6,38 | 0,0014 | 2,049473 | 2,048420 |
+| (capacité seule) | **wiki_ext** | **−0,001248** | 0,000691 | **5/6** | −1,81 | **0,1306** | 3,346672 | 3,345424 |
+| | clean_large (ancien) | −0,000906 | 0,000140 | 6/6 | −6,45 | 0,0013 | 1,892583 | 1,891677 |
+| | **wiki_large** | **−0,001161** | 0,000729 | **5/6** | −1,59 | **0,1720** | 3,113593 | 3,112432 |
+
+Deltas par graine sur les bancs wiki (s0..s5) :
+- NAB − base384 `wiki_ext` : +0,002221 / −0,005373 / −0,001331 / −0,017805 / −0,009415 / −0,002992
+  (seule s0 perd) ; `wiki_large` : −0,005092 / −0,008835 / +0,002619 / −0,014937 / −0,009644 /
+  −0,005387 (seule s2 perd).
+- NAB − dense771 `wiki_ext` : +0,001474 / −0,002811 / −0,001130 / −0,013918 / −0,008360 /
+  −0,002461 (seule s0 perd) ; `wiki_large` : −0,004994 / −0,007276 / +0,000771 / −0,011750 /
+  −0,007398 / −0,003659 (seule s2 perd).
+
+Pour mémoire, `val_sub256` (non concerné par la fuite) sur 6 graines : NAB − base384 −0,006391
+(SE 0,000301 ; 6/6) ; NAB − dense771 −0,005275 (SE 0,000243 ; 6/6) ; dense771 − base384
+−0,001117 (SE 0,000111 ; 6/6).
+
+### 7.5 Verdict sur le banc indépendant
+
+- **Le gain moyen de NAB tient ; il ne disparaît pas.** Contre `base384` : −0,005782 bpc sur
+  `wiki_ext` (5/6, p = 0,101) et −0,006879 sur `wiki_large` (5/6, p = 0,035). Contre `dense771` :
+  −0,004534 (5/6, p = 0,105) et −0,005718 (5/6, p = 0,021). La graine perdante est s0 sur
+  `wiki_ext` et s2 sur `wiki_large`.
+- **L'ancien banc ne gonfle pas la moyenne ici, mais il gonfle la certitude.** Les écarts moyens
+  sur `clean_*` (−0,005805 / −0,005361 vs base384) sont du même ordre que sur `wiki_*`
+  (−0,005782 / −0,006879) ; en revanche l'erreur-type est ~4× plus faible sur `clean_ext`
+  (0,000681 vs 0,002884), ce qui transforme 5/6 et p = 0,10 en 6/6 et p = 0,0004. Sur le vrai
+  banc, le gain n'est **statistiquement significatif à 5 % que sur `wiki_large`** ; sur
+  `wiki_ext` (10 800 jetons), p = 0,101 : signal moyen cohérent (5/6), pas preuve forte.
+- **La part capacité seule n'est pas significative sur le banc indépendant** : dense771 − base384
+  = −0,001248 / −0,001161 (5/6, p = 0,13 / 0,17). Elle représente 17–22 % du gain moyen de NAB
+  vs base384 ; 78–83 % viennent de l'écart NAB − dense771 à paramètres égaux (routage et
+  granularité).
+- **Ampleur** : ~0,006 bpc, soit 0,17 % relatif sur `wiki_ext` (3,3467 → 3,3409) et 0,22 % sur
+  `wiki_large` (3,1136 → 3,1067). C'est petit en absolu et cela reste 400 pas gelés, un seul lr,
+  6 graines, un seul domaine (Wikipédia).
+
+### 7.6 Coût mural par pas (200 pas chronométrés par bras)
+
+La tranche lourde `systeme-deux-phases` s'est terminée le 22/12/2026 à 01:16:28 (journal
+orchestrateur : « toutes les tranches sont terminées »). Le chrono a donc été fait après :
+1 thread, socle `base_s0.pt` gelé, seed 0, lots 2801..3000, batch 8, séquence 128, lr 3e-3,
+AdamW wd 0,01, clip 1,0, 5 pas d'échauffement, puis **200 pas chronométrés** par bras
+(`token_batch` + forward + backward + clip + `opt.step`), dans `src/chrono_pas.py` et
+`mesures/chrono_pas.json` (détail par pas dans `chrono_pas_{base384,dense771,nab}.json`).
+
+| bras | moyenne 200 pas | médiane 200 pas | total 200 pas | jetons/s | 50 premiers pas (moyenne / médiane) | ratio vs base384 | ratio vs dense771 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `base384` | 272,7 ms | 258,2 ms | 54,55 s | 3 754,6 | 252,3 / 250,6 ms | ×1,00 | ×0,65 |
+| `dense771` | 418,5 ms | 396,3 ms | 83,71 s | 2 446,6 | 380,0 / 377,2 ms | ×1,53 | ×1,00 |
+| **NAB** | **793,4 ms\*** | **589,0 ms\*** | **158,68 s\*** | **1 290,6\*** | **531,1 / 523,7 ms** | **×2,91\*** (×2,11 aux 50 premiers pas ; ×2,28 en médiane) | **×1,90\*** (×1,40 aux 50 premiers pas ; ×1,49 en médiane) |
+
+\* **Réserve de charge externe** : `base384` et `dense771` ont été chronométrés avant l'arrivée
+d'autres processus Python d'autres worktrees (vers 11:15:31). Pendant le chrono NAB
+(11:15:32–11:18:27), d'autres worktrees ont lancé 3 `mesurer_ancrage` (11:15:32), 4
+`mesurer.py` (11:17:01) puis d'autres processus : les 50 derniers pas de NAB montent à
+1 208 ms/pas en moyenne (1 165 ms en médiane), contre 531 ms pour les 50 premiers. La moyenne
+NAB sur 200 pas est donc polluée par cette charge externe. Même la borne la plus favorable
+(50 premiers pas, médiane 524 ms) reste ~2,0× `base384` et ~1,4× `dense771`.
+
+**Verdict chrono** : oui, le temps par pas augmente nettement. NAB est ~2× plus lent que
+`base384` (même nombre de MACs) et ~1,4× plus lent que `dense771` sur les pas les moins chargés ;
+le ramassage `gather`/`scatter` des poids sélectionnés coûte cher en temps réel malgré un MACs
+identique à `base384`. Le coût « iso-MACs » n'est pas un coût « iso-temps ».
+
+### 7.7 Recommandation mise à jour
+
+NAB reste le meilleur candidat testé, mais avec deux réserves nettes : le gain sur `wiki_ext`
+n'est pas significatif à 5 % à 6 graines (p = 0,10), et le `gather` coûte plus cher en temps mural
+que le pont dense. Avant toute intégration : (1) agrandir le banc indépendant ou ajouter un autre
+domaine pour trancher un effet < 0,01 bpc ; (2) mesurer sur 6–10 graines le protocole complet
+(socle dégelé) ; (3) optimiser ou remplacer le ramassage (`gather`/`scatter`) si le temps par pas
+compte. Voir aussi `CONCEPT_NAB.md` §7 et `README.md`.

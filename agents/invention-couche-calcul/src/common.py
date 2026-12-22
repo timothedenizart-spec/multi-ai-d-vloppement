@@ -41,6 +41,13 @@ CLEAN_SHA = {
     "test_ext_v6_clean.csv": "c56cb312385b208fed10873f75f9ff4b1c33c1d85ca733526ddf6a530248bf26",
 }
 
+# Banc independant issu de la branche freebuff/verification-sprint (bench/).
+WIKI_SHA = {
+    "wiki_ext.csv": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+    "wiki_large.csv": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+}
+WIKI_PHRASES = {"wiki_ext.csv": 232, "wiki_large.csv": 116}
+
 
 def resolve_work_root(cli_value: str | None = None) -> Path:
     """Trouve le dossier de travail local (work/) sans le versionner."""
@@ -119,9 +126,13 @@ class MemoryGuard:
         self.stop()
 
 
-def load_inputs(work_root: Path) -> tuple[BPECharFallback, TokenizedCorpus]:
+def load_tokenizer() -> BPECharFallback:
     bpe = BPETokenizer.load(ROOT / "assets" / "e10_bpe1024.json")
-    tok = BPECharFallback.load(ROOT / "assets" / "e10_bpe1024_oov.json", bpe)
+    return BPECharFallback.load(ROOT / "assets" / "e10_bpe1024_oov.json", bpe)
+
+
+def load_inputs(work_root: Path) -> tuple[BPECharFallback, TokenizedCorpus]:
+    tok = load_tokenizer()
     data = TokenizedCorpus.load(Path(work_root) / "e10_tok.pt")
     return tok, data
 
@@ -133,6 +144,19 @@ def load_clean_rows(name: str) -> list[dict]:
     if got != expected:
         raise RuntimeError(f"sha256 mismatch {path}: {got} != {expected}")
     return list(csv.DictReader(path.open(encoding="utf-8")))
+
+
+def load_wiki_rows(name: str) -> list[dict]:
+    """Banc independant (wiki_ext.csv ou wiki_large.csv), SHA-256 verifie."""
+    path = ROOT / "assets" / "bench" / name
+    got = hashlib.sha256(path.read_bytes()).hexdigest()
+    expected = WIKI_SHA[name]
+    if got != expected:
+        raise RuntimeError(f"sha256 mismatch {path}: {got} != {expected}")
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    if len(rows) != WIKI_PHRASES[name]:
+        raise RuntimeError(f"nombre de phrases inattendu {path}: {len(rows)}")
+    return rows
 
 
 def make_cfg(seed: int, *, max_steps: int = 2800, lr: float = 3e-3) -> LangueConfig:

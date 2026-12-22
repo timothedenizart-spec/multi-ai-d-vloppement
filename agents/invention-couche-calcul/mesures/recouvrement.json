@@ -1,0 +1,125 @@
+{
+  "reference": {
+    "train_txt": {
+      "bytes": 13251160,
+      "sha256": "dc00c9b6cbd122a5a537f6209f3aaa9e56b2d09c06b263a7938981f1ffd57fde"
+    },
+    "val_txt": {
+      "bytes": 1474533,
+      "sha256": "50ea0a1d87b076b1eb4622e501a38b3f02c768e415b79fdf16ebf7135b704ea3"
+    },
+    "train_tokens": 4603786,
+    "val_tokens": 527089,
+    "train_token8_unique": 4508653,
+    "val_token8_unique": 520606,
+    "train_word8_unique": 2263528,
+    "val_word8_unique": 251482
+  },
+  "benchmarks": {
+    "wiki_ext": {
+      "phrases": 232,
+      "chars": 24938,
+      "tokens_total": 11032,
+      "tokens_eval": 10800,
+      "exact_raw_in_ref": 0,
+      "exact_norm_in_ref": 0,
+      "exact_raw_in_train": 0,
+      "exact_raw_in_val": 0,
+      "token8_grams_total": 9351,
+      "token8_grams_overlap_train_val": 0,
+      "token8_phrases_overlap_train_val": 0,
+      "word8_grams_total": 2606,
+      "word8_grams_overlap_train_val": 0,
+      "word8_phrases_overlap_train_val": 0,
+      "sha256": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67"
+    },
+    "wiki_large": {
+      "phrases": 116,
+      "chars": 11024,
+      "tokens_total": 4727,
+      "tokens_eval": 4611,
+      "exact_raw_in_ref": 0,
+      "exact_norm_in_ref": 0,
+      "exact_raw_in_train": 0,
+      "exact_raw_in_val": 0,
+      "token8_grams_total": 3914,
+      "token8_grams_overlap_train_val": 0,
+      "token8_phrases_overlap_train_val": 0,
+      "word8_grams_total": 1031,
+      "word8_grams_overlap_train_val": 0,
+      "word8_phrases_overlap_train_val": 0,
+      "sha256": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1"
+    },
+    "old_clean_ext": {
+      "phrases": 232,
+      "chars": 31061,
+      "tokens_total": 11050,
+      "tokens_eval": 10818,
+      "exact_raw_in_ref": 232,
+      "exact_norm_in_ref": 232,
+      "exact_raw_in_train": 0,
+      "exact_raw_in_val": 232,
+      "token8_grams_total": 9405,
+      "token8_grams_overlap_train_val": 9405,
+      "token8_phrases_overlap_train_val": 229,
+      "word8_grams_total": 3862,
+      "word8_grams_overlap_train_val": 3862,
+      "word8_phrases_overlap_train_val": 180,
+      "token8_grams_overlap_val_only": 9405,
+      "token8_phrases_overlap_val_only": 229,
+      "word8_grams_overlap_val_only": 3862,
+      "word8_phrases_overlap_val_only": 180
+    },
+    "old_clean_large": {
+      "phrases": 116,
+      "chars": 12454,
+      "tokens_total": 4323,
+      "tokens_eval": 4207,
+      "exact_raw_in_ref": 116,
+      "exact_norm_in_ref": 116,
+      "exact_raw_in_train": 0,
+      "exact_raw_in_val": 116,
+      "token8_grams_total": 3512,
+      "token8_grams_overlap_train_val": 3512,
+      "token8_phrases_overlap_train_val": 113,
+      "word8_grams_total": 1429,
+      "word8_grams_overlap_train_val": 1429,
+      "word8_phrases_overlap_train_val": 90,
+      "token8_grams_overlap_val_only": 3512,
+      "token8_phrases_overlap_val_only": 113,
+      "word8_grams_overlap_val_only": 1429,
+      "word8_phrases_overlap_val_only": 90
+    }
+  },
+  "meta_consistency": {
+    "wiki_ext": {
+      "phrases_match": true,
+      "tokens_eval_match": true,
+      "tokens_total_match": true,
+      "chars_match": true,
+      "sha256_match": true,
+      "meta_exact_zero": true,
+      "meta_token8_zero": true,
+      "meta_word8_zero": true
+    },
+    "wiki_large": {
+      "phrases_match": true,
+      "tokens_eval_match": true,
+      "tokens_total_match": true,
+      "chars_match": true,
+      "sha256_match": true,
+      "meta_exact_zero": true,
+      "meta_token8_zero": true,
+      "meta_word8_zero": true
+    },
+    "cross": {
+      "exact_match": true,
+      "token8_match": true
+    }
+  },
+  "cross_overlap": {
+    "exact_phrases": 0,
+    "token8_grams": 0,
+    "word8_grams": 0
+  }
+}

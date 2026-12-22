@@ -1,0 +1,99 @@
+{
+  "protocol": {
+    "base": "base_s0.pt (2800 pas, gele)",
+    "start_batch": 2800,
+    "steps_timed_per_arm": 200,
+    "warmup_steps_per_arm": 5,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "timed": "token_batch + forward + backward + clip + opt.step",
+    "machine": "machine locale, 8 coeurs logiques"
+  },
+  "heavy_slice_state": "tranche lourde systeme-deux-phases terminee le 2026-12-22T01:16:28 (derniere tranche 97656 ; journal orchestrateur : 'toutes les tranches sont terminees')",
+  "other_load_note": "base384 et dense771 chronometres avant l'arrivee d'autres processus Python d'autres worktrees (vers 11:15:31). Pendant le chrono NAB (11:15:32-11:18:27), d'autres worktrees ont lance 3 mesurer_ancrage (11:15:32), 4 mesurer.py (11:17:01) puis d'autres processus : les pas de fin de NAB sont ralentis par cette charge externe. La moyenne NAB sur 200 pas est donc polluee ; la mediane, les 50 premiers pas (531 ms) et la p10 servent de bornes plus prudentes.",
+  "arms": {
+    "base384": {
+      "params": {
+        "base": 605538,
+        "mlp": 37440,
+        "total": 642978
+      },
+      "mean_ms_per_step": 272.7329169999979,
+      "median_ms_per_step": 258.23545000002923,
+      "total_s": 54.54658339999958,
+      "tokens_per_second": 3754.5889629450485,
+      "min_ms_per_step": 237.85789999999452,
+      "max_ms_per_step": 391.32889999996223,
+      "p10_ms_per_step": 245.59599999997772,
+      "p90_ms_per_step": 331.7117999999937,
+      "first50_mean_ms": 252.3016780000012,
+      "first50_median_ms": 250.64469999995254,
+      "last50_mean_ms": 316.3427539999975,
+      "last50_median_ms": 320.99025000002257,
+      "peak_rss_gib": 0.4812049865722656
+    },
+    "dense771": {
+      "params": {
+        "base": 605538,
+        "mlp": 74979,
+        "total": 680517
+      },
+      "mean_ms_per_step": 418.5373814999997,
+      "median_ms_per_step": 396.25730000000203,
+      "total_s": 83.70747629999994,
+      "tokens_per_second": 2446.615392704178,
+      "min_ms_per_step": 323.84780000006685,
+      "max_ms_per_step": 1346.6706000000386,
+      "p10_ms_per_step": 357.64800000004016,
+      "p90_ms_per_step": 476.4372000000776,
+      "first50_mean_ms": 380.00415200000134,
+      "first50_median_ms": 377.2230999999806,
+      "last50_mean_ms": 479.8594319999893,
+      "last50_median_ms": 415.37439999996195,
+      "peak_rss_gib": 0.4824066162109375
+    },
+    "nab": {
+      "params": {
+        "base": 605538,
+        "bridge": 74944,
+        "total": 680482
+      },
+      "mean_ms_per_step": 793.4204270000055,
+      "median_ms_per_step": 588.9618500000324,
+      "total_s": 158.6840854000011,
+      "tokens_per_second": 1290.6146163539509,
+      "min_ms_per_step": 456.3506999999163,
+      "max_ms_per_step": 1863.5672999999997,
+      "p10_ms_per_step": 498.3657000000221,
+      "p90_ms_per_step": 1377.102900000068,
+      "first50_mean_ms": 531.0938000000124,
+      "first50_median_ms": 523.667649999993,
+      "last50_mean_ms": 1208.3925060000001,
+      "last50_median_ms": 1165.2474499999812,
+      "peak_rss_gib": 0.5344505310058594
+    }
+  },
+  "ratios_vs_base384": {
+    "dense771_mean": 1.5346053058201365,
+    "dense771_median": 1.534480645472793,
+    "nab_mean_all_200_pollue": 2.9091480255755546,
+    "nab_median_all_200": 2.2807164934170183,
+    "nab_first50_mean": 2.104995116203745,
+    "nab_first50_median": 2.0892827576250053
+  },
+  "ratios_vs_dense771": {
+    "nab_mean_all_200_pollue": 1.8956978804532565,
+    "nab_median_all_200": 1.486311671734576,
+    "nab_first50_mean": 1.3975999925390565,
+    "nab_first50_median": 1.3882173440598415
+  },
+  "source_files": [
+    "mesures/chrono_pas_base384.json",
+    "mesures/chrono_pas_dense771.json",
+    "mesures/chrono_pas_nab.json"
+  ]
+}
