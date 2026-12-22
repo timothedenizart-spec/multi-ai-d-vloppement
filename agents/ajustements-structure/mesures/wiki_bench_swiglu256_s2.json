@@ -1,0 +1,46 @@
+{
+  "arm": "swiglu256",
+  "seed": 2,
+  "params": {
+    "base": 605538,
+    "bridge": 37568,
+    "total": 643106
+  },
+  "macs_per_token": {
+    "mlp": 36864,
+    "extra": 0,
+    "total": 36864
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.307748840441463,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.084278528493,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "protocol": {
+    "base": "base_s2.pt (2800 pas, fige)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "eval_batch": 16,
+    "bench": "wiki_ext (232 phrases / 10 800 jetons), wiki_large (116 / 4 611)"
+  },
+  "train_seconds": 1196.786451101303,
+  "eval_seconds": 17.087228536605835,
+  "totals": {
+    "seconds": 1274.1412093639374,
+    "peak_rss_gib": 0.5128936767578125
+  }
+}
