@@ -1,0 +1,52 @@
+{
+  "arm": "ema099",
+  "seed": 3,
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "total": 642978
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3646990451472143,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.1302291417156547,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "train_seconds": 928.1142029762268,
+  "totals": {
+    "seconds": 988.3108174800873,
+    "peak_rss_gib": 0.47733306884765625
+  },
+  "last_train_loss": 3.604642868041992,
+  "last_grad_norm": 0.061362557113170624,
+  "protocol": {
+    "base": "base_s3.pt (2800 pas)",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "criterion": "wiki_ext / wiki_large"
+  },
+  "eval_raw": {
+    "wiki_ext": {
+      "bpc": 3.363129191782301,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.1276836906771446,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "arm": "ls005",
+  "seed": 0,
+  "params": {
+    "base": 605538,
+    "mlp": 37440,
+    "total": 642978
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3664878922650585,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.1291907323558394,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "train_seconds": 1077.0189170837402,
+  "totals": {
+    "seconds": 1150.8646857738495,
+    "peak_rss_gib": 0.5003623962402344
+  },
+  "last_train_loss": 3.829723834991455,
+  "last_grad_norm": 0.0616837814450264,
+  "protocol": {
+    "base": "base_s0.pt (2800 pas)",
+    "steps": 400,
+    "start_batch": 2800,
+    "lr": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "criterion": "wiki_ext / wiki_large"
+  }
+}
