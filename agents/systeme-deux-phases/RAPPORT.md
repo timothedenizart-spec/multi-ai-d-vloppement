@@ -130,5 +130,22 @@ Note : la cible JEPA utilisée ici est la cible provisoire de smoke (code projet
 | 40000 | 40000 | 54764.8 | 0.5755 | 1779.4 | 1089.5 | 2.64 | 1.802500 | 2.157289 | 2.026067 | 2.005255 | -0.047321 | reussi |
 | 60000 | 60000 | 14600.8 | 0.7121 | 1438.0 | 1089.5 | -1.05 | 1.785133 | 2.149668 | 2.024675 | 2.004795 | -0.024223 | reussi |
 | 80000 | 80000 | 12491.9 | 0.6106 | 1677.1 | 1105.9 | 1.54 | 1.786970 | 2.128292 | 1.996663 | 1.976334 | 0.002562 | reussi |
+| 97656 | 97656 | 11151.9 | 0.6176 | 1658.1 | 1189.1 | 3.04 | 1.775480 | 2.112467 | 1.996051 | 1.971726 | -0.016027 | reussi |
+
+**Verdict étape 5 : echoue.**
+
+- baisse_val_loss_nat_par_jeton : 3.055063
+- baisse_val_loss_min_requise : 0.1
+- baisse_val_loss_ok : True
+- seuil_partiel_baisse : 0.03
+- ecart_gardes_v6_final_moins_baseline_bpc : {'test40_bpc': -0.043841, 'test_large_bpc': 0.06914, 'test_ext_bpc': 0.076249}
+- gardes_v6_seuil_degradation_max_bpc : 0.02
+- gardes_v6_ok : False
+- ecart_gardes_v6_max_par_tranche_bpc : {'test40_bpc': 0.005491, 'test_large_bpc': 0.126313, 'test_ext_bpc': 0.137215}
+- tranches_toutes_reussies : True
+- garde_memoire_non_depassee : False
+
+Baseline (pas 0) : val_loss=5.531541, val_bpc_full=3.965770, test40=2.1563087673541186, test_large=1.926911423475642, test_ext=1.895476605806751.
+Final (pas 97656) : val_loss=2.476477, val_bpc_full=1.775480, test40=2.1124674561772077, test_large=1.9960513204593655, test_ext=1.9717260921349835.
 
 <!-- ETAPE5_AUTO_FIN -->

@@ -1,0 +1,321 @@
+{
+  "etape": 5,
+  "verdict": "echoue",
+  "date": "2026-12-22T01:16:24",
+  "final_step": 97656,
+  "criteres": {
+    "baisse_val_loss_nat_par_jeton": 3.055063,
+    "baisse_val_loss_min_requise": 0.1,
+    "baisse_val_loss_ok": true,
+    "seuil_partiel_baisse": 0.03,
+    "ecart_gardes_v6_final_moins_baseline_bpc": {
+      "test40_bpc": -0.043841,
+      "test_large_bpc": 0.06914,
+      "test_ext_bpc": 0.076249
+    },
+    "gardes_v6_seuil_degradation_max_bpc": 0.02,
+    "gardes_v6_ok": false,
+    "ecart_gardes_v6_max_par_tranche_bpc": {
+      "test40_bpc": 0.005491,
+      "test_large_bpc": 0.126313,
+      "test_ext_bpc": 0.137215
+    },
+    "tranches_toutes_reussies": true,
+    "garde_memoire_non_depassee": false
+  },
+  "baseline": {
+    "step": 0,
+    "date": "2026-12-20T18:51:39",
+    "validation": {
+      "val_loss": 5.5315408319092585,
+      "val_bpc_full": 3.965770128368323,
+      "val_top1": 0.1327530318668559,
+      "val_tokens": 992128,
+      "val_chars": 1996461,
+      "fenetres": 7751,
+      "duree_s": 134.406
+    },
+    "val_bpc_full": 3.965770128368323,
+    "val_loss": 5.5315408319092585,
+    "test40": {
+      "bpc": 2.1563087673541186,
+      "nll": 2421.3157348632812,
+      "chars": 1620,
+      "tokens": 550,
+      "phrases": 40,
+      "top1": 0.17454545454545456,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\wiki-couches\\agents\\wiki-couches\\assets\\e10_test_phrases.csv"
+    },
+    "test40_bpc": 2.1563087673541186,
+    "test_large": {
+      "bpc": 1.926911423475642,
+      "nll": 93468.94839477539,
+      "chars": 69981,
+      "tokens": 24827,
+      "phrases": 275,
+      "top1": 0.2609658839167036,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\assemblage-v6\\agents\\assemblage-v3\\assets\\test_large_v3.csv"
+    },
+    "test_large_bpc": 1.926911423475642,
+    "test_ext": {
+      "bpc": 1.895476605806751,
+      "nll": 151893.53549194336,
+      "chars": 115610,
+      "tokens": 40620,
+      "phrases": 462,
+      "top1": 0.26258000984736585,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\test_ext_v6.csv"
+    },
+    "test_ext_bpc": 1.895476605806751,
+    "duree_eval_s": 146.778
+  },
+  "final": {
+    "step": 97656,
+    "date": "2026-12-22T01:16:10",
+    "validation": {
+      "val_loss": 2.47647740434576,
+      "val_bpc_full": 1.775479999547194,
+      "val_top1": 0.4195184492323571,
+      "val_tokens": 992128,
+      "val_chars": 1996461,
+      "fenetres": 7751,
+      "duree_s": 133.988
+    },
+    "val_bpc_full": 1.775479999547194,
+    "val_loss": 2.47647740434576,
+    "test40": {
+      "bpc": 2.1124674561772077,
+      "nll": 2372.086395263672,
+      "chars": 1620,
+      "tokens": 550,
+      "phrases": 40,
+      "top1": 0.18727272727272729,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\wiki-couches\\agents\\wiki-couches\\assets\\e10_test_phrases.csv"
+    },
+    "test40_bpc": 2.1124674561772077,
+    "test_large": {
+      "bpc": 1.9960513204593655,
+      "nll": 96822.7265625,
+      "chars": 69981,
+      "tokens": 24827,
+      "phrases": 275,
+      "top1": 0.21899544850364522,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\assemblage-v6\\agents\\assemblage-v3\\assets\\test_large_v3.csv"
+    },
+    "test_large_bpc": 1.9960513204593655,
+    "test_ext": {
+      "bpc": 1.9717260921349835,
+      "nll": 158003.7686767578,
+      "chars": 115610,
+      "tokens": 40620,
+      "phrases": 462,
+      "top1": 0.22577548005908418,
+      "fichier": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\pulse-essaim-axone-couche\\work\\test_ext_v6.csv"
+    },
+    "test_ext_bpc": 1.9717260921349835,
+    "duree_eval_s": 146.019
+  },
+  "tranches": [
+    {
+      "tranche": 20000,
+      "pas_tranche": 20000,
+      "pas_cumules": 20000,
+      "date": "2026-12-20T23:14:41",
+      "verdict": "reussi",
+      "reprise": false,
+      "duree_s": 15768.901,
+      "duree_pas_s": 15312.265,
+      "secondes_par_pas": 0.7656,
+      "jetons_par_seconde": 1337.5,
+      "rss_mo": 1089.5,
+      "garde_min_go": 2.877,
+      "val_loss": 2.561486566194395,
+      "val_bpc_full": 1.8364262720129407,
+      "test40_bpc": 2.161799330044206,
+      "test_large_bpc": 2.0532245287715147,
+      "test_ext_bpc": 2.0326913751188767,
+      "ecart_tranche": {
+        "val_bpc_full": -2.129344,
+        "test40_bpc": 0.005491,
+        "test_large_bpc": 0.126313,
+        "test_ext_bpc": 0.137215,
+        "val_loss": -2.970054
+      },
+      "ecart_cumule": {
+        "val_bpc_full": -2.129344,
+        "test40_bpc": 0.005491,
+        "test_large_bpc": 0.126313,
+        "test_ext_bpc": 0.137215,
+        "val_loss": -2.970054
+      },
+      "pertes_fin": {
+        "l_lm": 2.2390356063842773,
+        "l_rec": 1.5958436727523804,
+        "l_jepa": 0.0060892472974956036,
+        "total": 2.399228811264038
+      },
+      "checkpoint_sha256": "30398db9bc270ad1a11661598efa8c0247868e3333bc8cf4496201afbed96440"
+    },
+    {
+      "tranche": 40000,
+      "pas_tranche": 20000,
+      "pas_cumules": 40000,
+      "date": "2026-12-21T14:30:26",
+      "verdict": "reussi",
+      "reprise": true,
+      "duree_s": 54764.773,
+      "duree_pas_s": 11509.645,
+      "secondes_par_pas": 0.5755,
+      "jetons_par_seconde": 1779.4,
+      "rss_mo": 1089.5,
+      "garde_min_go": 2.641,
+      "val_loss": 2.514165737539426,
+      "val_bpc_full": 1.8025001862382584,
+      "test40_bpc": 2.157288706663497,
+      "test_large_bpc": 2.0260674981415487,
+      "test_ext_bpc": 2.0052553786084837,
+      "ecart_tranche": {
+        "val_bpc_full": -0.033926,
+        "test40_bpc": -0.004511,
+        "test_large_bpc": -0.027157,
+        "test_ext_bpc": -0.027436,
+        "val_loss": -0.047321
+      },
+      "ecart_cumule": {
+        "val_bpc_full": -2.16327,
+        "test40_bpc": 0.00098,
+        "test_large_bpc": 0.099156,
+        "test_ext_bpc": 0.109779,
+        "val_loss": -3.017375
+      },
+      "pertes_fin": {
+        "l_lm": 2.4457921981811523,
+        "l_rec": 1.6121025085449219,
+        "l_jepa": 0.00595217477530241,
+        "total": 2.607597827911377
+      },
+      "checkpoint_sha256": "ef340c0e881f07260817ef97693c488b88e719b003c7b54158ad38ceb3cbbcee"
+    },
+    {
+      "tranche": 60000,
+      "pas_tranche": 20000,
+      "pas_cumules": 60000,
+      "date": "2026-12-21T18:36:33",
+      "verdict": "reussi",
+      "reprise": true,
+      "duree_s": 14600.819,
+      "duree_pas_s": 14242.441,
+      "secondes_par_pas": 0.7121,
+      "jetons_par_seconde": 1438.0,
+      "rss_mo": 1089.5,
+      "garde_min_go": -1.054,
+      "val_loss": 2.4899423048275082,
+      "val_bpc_full": 1.7851334942486947,
+      "test40_bpc": 2.1496675906212332,
+      "test_large_bpc": 2.0246749071103802,
+      "test_ext_bpc": 2.004794998335183,
+      "ecart_tranche": {
+        "val_bpc_full": -0.017367,
+        "test40_bpc": -0.007621,
+        "test_large_bpc": -0.001393,
+        "test_ext_bpc": -0.00046,
+        "val_loss": -0.024223
+      },
+      "ecart_cumule": {
+        "val_bpc_full": -2.180637,
+        "test40_bpc": -0.006641,
+        "test_large_bpc": 0.097763,
+        "test_ext_bpc": 0.109318,
+        "val_loss": -3.041599
+      },
+      "pertes_fin": {
+        "l_lm": 2.3301498889923096,
+        "l_rec": 1.696925401687622,
+        "l_jepa": 0.005919872783124447,
+        "total": 2.500434398651123
+      },
+      "checkpoint_sha256": "266c6b11c09d870d4c16ce2053805210369a6a664960ddd26bafe2379d695716"
+    },
+    {
+      "tranche": 80000,
+      "pas_tranche": 20000,
+      "pas_cumules": 80000,
+      "date": "2026-12-21T22:07:47",
+      "verdict": "reussi",
+      "reprise": true,
+      "duree_s": 12491.863,
+      "duree_pas_s": 12211.667,
+      "secondes_par_pas": 0.6106,
+      "jetons_par_seconde": 1677.1,
+      "rss_mo": 1105.9,
+      "garde_min_go": 1.545,
+      "val_loss": 2.492504404092847,
+      "val_bpc_full": 1.7869703597878193,
+      "test40_bpc": 2.1282924011533337,
+      "test_large_bpc": 1.9966628896156946,
+      "test_ext_bpc": 1.9763341662380942,
+      "ecart_tranche": {
+        "val_bpc_full": 0.001837,
+        "test40_bpc": -0.021375,
+        "test_large_bpc": -0.028012,
+        "test_ext_bpc": -0.028461,
+        "val_loss": 0.002562
+      },
+      "ecart_cumule": {
+        "val_bpc_full": -2.1788,
+        "test40_bpc": -0.028016,
+        "test_large_bpc": 0.069751,
+        "test_ext_bpc": 0.080858,
+        "val_loss": -3.039036
+      },
+      "pertes_fin": {
+        "l_lm": 2.481327772140503,
+        "l_rec": 1.6936882734298706,
+        "l_jepa": 0.006029002368450165,
+        "total": 2.651299476623535
+      },
+      "checkpoint_sha256": "31f291bc1e5ab486c87088932ea2364070d27ad4dcc03fd9cb6f25ea09bb47ac"
+    },
+    {
+      "tranche": 97656,
+      "pas_tranche": 17656,
+      "pas_cumules": 97656,
+      "date": "2026-12-22T01:16:22",
+      "verdict": "reussi",
+      "reprise": true,
+      "duree_s": 11151.939,
+      "duree_pas_s": 10903.96,
+      "secondes_par_pas": 0.6176,
+      "jetons_par_seconde": 1658.1,
+      "rss_mo": 1189.1,
+      "garde_min_go": 3.038,
+      "val_loss": 2.47647740434576,
+      "val_bpc_full": 1.775479999547194,
+      "test40_bpc": 2.1124674561772077,
+      "test_large_bpc": 1.9960513204593655,
+      "test_ext_bpc": 1.9717260921349835,
+      "ecart_tranche": {
+        "val_bpc_full": -0.01149,
+        "test40_bpc": -0.015825,
+        "test_large_bpc": -0.000612,
+        "test_ext_bpc": -0.004608,
+        "val_loss": -0.016027
+      },
+      "ecart_cumule": {
+        "val_bpc_full": -2.19029,
+        "test40_bpc": -0.043841,
+        "test_large_bpc": 0.06914,
+        "test_ext_bpc": 0.076249,
+        "val_loss": -3.055063
+      },
+      "pertes_fin": {
+        "l_lm": 2.719989776611328,
+        "l_rec": 1.7362706661224365,
+        "l_jepa": 0.006223504897207022,
+        "total": 2.8942391872406006
+      },
+      "checkpoint_sha256": "73fbd5a05e1fa00f09282e2bc4e3690cfbcb00eff5c2699369c0467985243b43"
+    }
+  ],
+  "final_verdict": "echoue"
+}
