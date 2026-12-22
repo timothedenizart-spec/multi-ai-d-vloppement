@@ -1039,3 +1039,197 @@ Regle simple, un seul parametre `anchor_alpha` dans `apply_feedback` :
   Un seul parametre a passer a `apply_feedback`, donc usage simple.
 - Rollback bit-exact 54/54 ; tests 11/11 OK ; `check_axone_boucle.py` verdict
   `reussi` (10/10). Portes a zero inchangees.
+## 15. Correction de l'ancrage : ancre figee aux poids v6 d'origine (grille complete, 1 a 10 lecons)
+
+Date : 22 decembre 2026. Branche : `freebuff/axone-boucle-mesures` (depuis
+`c2da6a6`). Poids `ref_v6_s{0,1,2}.pt`, tokenizer BPE 1024, banque 305 lecons.
+1 thread, pic RSS 0,5054 Go (garde 5,80 Go respectee). Aucune mesure de temps
+machine annoncee (la tranche lourde tourne en parallele). 24 nouveaux runs
+(2 ancrages x 4 longueurs x 3 graines) ; `mesures/mesures_ancrage.json` contient
+maintenant 78 executions (54 des sections 11 a 14 + 24 de cette section).
+Protocole inchange : correction contrastive (1 pas, lr 1e-3, `wrong_weight=1.0`,
+`wrong_answer` = sortie gloutonne reelle avant correction), memes fenetres
+(val_full 4085 fenetres, test40, test_large, test_ext), baselines de
+`mesures_retention.json`.
+
+### 15.1 Defaut corrige et mecanisme
+
+- **Defaut** : dans `apply_feedback`, `anchor_sd` etait recapture a chaque appel.
+  Sur une serie, la lecon 2 ancrait donc vers les poids apres la lecon 1, la
+  lecon 3 vers les poids apres la lecon 2, etc. L'ancre n'etait plus les poids
+  v6 d'origine.
+- **Correction** : nouvelle fonction `capture_anchor_state(model)` (copies
+  detachees des parametres) ; nouveaux parametres optionnels de `apply_feedback` :
+  `anchor_to="original"` + `anchor_state` (ancre figee, capturee une seule fois
+  au debut de la serie et identique pour toutes les lecons). Avec
+  `anchor_to="original"`, `anchor_state` est obligatoire (sinon `ValueError` :
+  pas de recapture silencieuse). Sans `anchor_to` (defaut `None`), le
+  comportement historique est inchange (recapture au debut de l'appel ; API et
+  tests compatibles).
+- `run_boucle` transmet aussi `anchor_alpha`, `anchor_to`, `anchor_state` a
+  `apply_feedback` (parametres optionnels, defauts inchanges).
+- `mesurer_ancrage.py` : modes `fixed10` (alpha 0,1) et `fixed30` (alpha 0,3)
+  qui capturent l'ancre une seule fois aux poids v6 d'origine avant la premiere
+  lecon. Le `VersionStore` est isole par run pour les nouveaux modes
+  (`versions/ancrage_fixe/s{seed}_{mode}_k{k}`) afin que des runs paralleles ne
+  melangent pas leurs journaux de versions.
+- Test ajoute : `test_ancrage_ancre_figee` (l'ancre ne bouge pas sur 3 lecons,
+  alpha = 1 restaure exactement les poids d'origine, absence d'`anchor_state`
+  refusee, comportement historique inchange). `tests/test_axone_boucle.py`
+  passe a 12 tests.
+
+### 15.2 Grille complete avec ancre figee
+
+Ecarts moyens sur 3 graines vs baseline de la meme graine (delta positif =
+degradation du BPC ; delta top-1 negatif = baisse de la precision). « Effet
+garde » = part de l'effet de la correction pleine conservee sur la lecon 0
+(hausse de la bonne reponse / baisse de la mauvaise).
+
+| ancrage | lecons | delta val_full | delta test40 | delta test_large | delta test_ext | delta top1 val_full | effet garde (lecon 0) bonne / mauvaise |
+|---|---|---|---|---|---|---|---|
+| ancre figee alpha 0,1 (`fixed10`) | 1 | +0.000251 | -0.002503 | -0.000153 | +0.000222 | -0.000468 | 89 % / 92 % |
+| `fixed10` | 3 | +0.000678 | -0.005528 | +0.000445 | +0.001136 | -0.001286 | 89 % / 92 % |
+| `fixed10` | 5 | -0.003793 | -0.013340 | -0.004499 | -0.002710 | -0.002450 | 89 % / 92 % |
+| `fixed10` | 10 | **-0.003509** | **-0.012530** | **-0.004682** | **-0.001512** | **-0.006794** | **89 % / 92 %** |
+| ancre figee alpha 0,3 (`fixed30`) | 1 | +0.000087 | -0.002027 | -0.000225 | +0.000064 | -0.000284 | 67 % / 75 % |
+| `fixed30` | 3 | -0.000121 | -0.003803 | -0.000198 | +0.000180 | -0.000772 | 67 % / 75 % |
+| `fixed30` | 5 | -0.004854 | -0.010458 | -0.005260 | -0.004192 | -0.000956 | 67 % / 75 % |
+| `fixed30` | 10 | **-0.006636** | **-0.009325** | **-0.007095** | **-0.005764** | **-0.001128** | 67 % / 75 % |
+
+Baselines val_full : s0 1.90949, s1 1.91569, s2 1.90713 bpc ; top1 val_full
+moyen 0.2684. Top-1 test40 (moyenne) : +0.0036, -0.0024, +0.0024, +0.0006 pour
+`fixed10` et +0.0024, -0.0006, -0.0018, +0.0012 pour `fixed30` : bruite, signes
+opposes selon la graine, sans tendance.
+
+- **Comparaison directe a 10 lecons (alpha 0,1)** : l'ancre recapturee de la
+  section 13 donnait val_full +0.002816, test_ext +0.005418, test_large
+  +0.001050, top1 -0.011330. Avec l'ancre figee : val_full **-0.003509**,
+  test_ext **-0.001512**, test_large **-0.004682**, top1 **-0.006794**. Les
+  valeurs reproduisent la verification independante (-0.003509 / -0.001512 /
+  -0.004682 / -0.006794).
+- **Comparaison a 10 lecons (alpha 0,3)** : l'ancien `anchor30` donnait val_full
+  -0.00086, test_ext +0.00133, test_large -0.00230, top1 -0.0088. Avec l'ancre
+  figee : val_full -0.006636, test_ext -0.005764, test_large -0.007095, top1
+  -0.001128 (-0,4 % relatif).
+- **Par graine a 10 lecons avec `fixed10`** (delta val_full / test_ext /
+  test_large / test40 / top1 val) :
+  - s0 : +0.000377 / +0.003636 / -0.000523 / +0.012768 / -0.007380 ;
+  - s1 : -0.005765 / -0.004647 / -0.007631 / -0.028064 / -0.006935 ;
+  - s2 : -0.005138 / -0.003525 / -0.005893 / -0.022294 / -0.006066.
+  La moyenne est tiree par s1 et s2 ; s0 reste legerement degrade sur val_full,
+  test_ext et test40. Avec `fixed30`, les 3 graines sont meilleures que la
+  baseline sur val_full, test_large, test_ext et test40 (top1 : -0.0017, -0.0006,
+  -0.0011).
+- **Effet de correction** : sur les 24 nouveaux runs, **114/114 lecons** ont la
+  bonne reponse qui monte ET la mauvaise qui baisse (dont 30/30 a 10 lecons pour
+  chaque alpha ; l'exception s0/lecon 9 de l'ancien `anchor10` disparait). Sur la
+  derniere lecon a 10 lecons : `fixed10` bonne x1.29 a x1.34, mauvaise x0.48 a
+  x0.56 ; `fixed30` bonne x1.23 a x1.27, mauvaise x0.66 (s0), x0.84, x0.91
+  (baisse faible sur s1/s2). L'effet garde sur la lecon 0 est identique a
+  l'ancien reglage (l'ancre est la meme au premier appel) : 89 % / 92 % pour
+  alpha 0,1 ; 67 % / 75 % pour alpha 0,3.
+- **Rollback bit-exact 24/24** sur les nouveaux runs (SHA256 des poids identique
+  au depart apres `VersionStore.rollback` et `torch.equal` vrai sur tous les
+  tenseurs), soit **78/78** avec les 54 executions des sections 11 a 14. Les
+  poids changent bien a chaque run (24/24).
+
+### 15.3 Regle finale simple
+
+**Une seule valeur : `anchor_alpha = 0.1` avec une ancre figee capturee une fois
+aux poids v6 d'origine au debut de la serie.** La regle par nombre de lecons de
+la section 14 (`0.1` jusqu'a 5, `0.3` au-dela) est abandonnee : elle corrigeait
+un defaut d'ancre, pas un besoin de changer d'alpha avec la longueur.
+
+Pourquoi :
+
+- Avec l'ancre figee, alpha 0,1 ne degrade plus les bancs a 10 lecons : val_full
+  -0.003509, test_ext -0.001512, test_large -0.004682 (-0.00015 a +0.00068 de 1
+  a 3 lecons, puis -0.0027 a -0.0038 a 5 lecons). Il n'y a plus de « degat de 10
+  lecons » a compenser par un alpha plus fort.
+- C'est le seul reglage qui garde au moins 80 % de l'effet de correction (89 %
+  sur la bonne reponse, 92 % sur la mauvaise), avec 114/114 lecons dans le bon
+  sens sur toute la grille.
+- alpha 0,3 reste utile seulement si la retention et le top-1 priment : il
+  ameliore encore val_full (-0.006636) et divise la perte de top-1 par ~6
+  (-0.001128 au lieu de -0.006794), mais ne garde que 67 % / 75 % de l'effet et
+  affaiblit la correction sur les dernieres lecons (mauvaise x0.66 a x0.91 a 10
+  lecons). Ce n'est pas un reglage lie a la longueur.
+
+Utilisation (une fois par serie, puis le meme `anchor_state` a chaque lecon) :
+
+```python
+from feedback import capture_anchor_state
+anchor = capture_anchor_state(model)            # une seule fois, aux poids v6
+apply_feedback(model, tok, q, "correction", bonne,
+               wrong_answer=mauvaise, anchor_alpha=0.1,
+               anchor_to="original", anchor_state=anchor)
+```
+
+Ou via `run_boucle(..., anchor_alpha=0.1, anchor_to="original",
+anchor_state=anchor)`. Les defauts du code restent `anchor_alpha=0.0` et
+`anchor_to=None` (API et tests inchanges) ; la boucle doit passer l'ancre figee
+explicitement.
+
+### 15.4 Ce qui reste incertain
+
+- **s0 a 10 lecons avec alpha 0,1** reste degrade sur val_full (+0.000377),
+  test_ext (+0.003636) et test40 (+0.012768) ; la moyenne (-0.003509 /
+  -0.001512) vient de s1 et s2.
+- **Top-1 val_full** baisse encore avec le nombre de lecons : -0.0005 (1),
+  -0.0013 (3), -0.0025 (5), -0.0068 (10, soit -2,5 % relatif), stable sur les 3
+  graines a 10 lecons. Le BPC s'ameliore mais la precision du prochain jeton
+  continue de perdre un peu ; aucune mesure de qualite en aval (generation,
+  exactitude) n'est faite ici.
+- Toujours 3 graines (`ref_v6_s0/s1/s2.pt`), 4 bancs, 10 lecons maximum, lecons
+  du split test de la banque. Restent a verifier : autres bancs du projet et
+  textes hors distribution, series de plus de 10 lecons, interaction avec
+  like/dislike et distillation, plus de 3 graines.
+- La nouvelle ancre est testee sur les modes `fixed10`/`fixed30` seulement ; les
+  anciennes entrees `anchor*` de `mesures_ancrage.json` gardent le comportement
+  historique (ancre recapturee) et servent de comparaison.
+
+### 15.5 Liste d'integration mise a jour
+
+- `src/feedback.py` : ajout de `capture_anchor_state(model)` ; `apply_feedback`
+  accepte `anchor_to` et `anchor_state` (`anchor_to="original"` exige
+  `anchor_state` ; defaut inchange).
+- `src/boucle.py` : `run_boucle` transmet `anchor_alpha`, `anchor_to`,
+  `anchor_state` a la correction (optionnels, defauts inchanges).
+- `src/mesurer_ancrage.py` : modes `fixed10`/`fixed30`, ancre capturee une fois,
+  `VersionStore` isole par run, meta mise a jour.
+- `tests/test_axone_boucle.py` : 12 tests (dont `test_ancrage_ancre_figee`).
+- `mesures/mesures_ancrage.json` : 78 executions (54 anciennes + 24 avec ancre
+  figee), pic RSS 0,5054 Go.
+- `RAPPORT.md` : sections 6 a 15 (la section 15 remplace la regle de la
+  section 14.3).
+- Commits de la branche `freebuff/axone-boucle-mesures` : `4e1c6ee`, `f153d71`,
+  `6567dc2`, `aae30dd`, `66173fd`, `10e475d`, `71c9727`, `3bda9cd`, `c2da6a6`,
+  plus le commit de cette section 15.
+- **Reglage par defaut recommande** : correction contrastive `lr=1e-3, steps=1,
+  weight=1.0, wrong_weight=1.0` avec **`anchor_alpha = 0.1` et ancre figee**
+  (`capture_anchor_state` une fois au debut de la serie,
+  `anchor_to="original"`, meme `anchor_state` a chaque lecon). `anchor_alpha=0.3`
+  seulement si la retention/le top-1 priment, au prix de l'effet. Raffinage
+  autonome : `refine_question_seed` seul.
+- Verifications encore attendues sur les vrais bancs complets : autres bancs du
+  projet et textes hors distribution ; qualite en aval (top-1 et exactitude) ;
+  series au-dela de 10 lecons ; interaction avec like/dislike et distillation ;
+  plus de 3 graines.
+
+### 15.6 Verdict
+
+- **Reussi sur le defaut et la regle.** L'ancre figee aux poids v6 d'origine
+  supprime le faux « degat de 10 lecons » : avec alpha 0,1 on passe de +0.002816
+  a -0.003509 (val_full), +0.005418 a -0.001512 (test_ext), -0.011330 a
+  -0.006794 (top1), avec 114/114 lecons ayant les deux effets dans le bon sens
+  et un rollback bit-exact 24/24 (78/78 au total). Une seule valeur d'alpha
+  suffit : `anchor_alpha = 0.1` avec ancre figee, qui garde 89 % / 92 % de
+  l'effet.
+- **Partiel sur la retention par graine et le top-1.** A 10 lecons, s0 reste
+  legerement degrade (+0.000377 val_full, +0.003636 test_ext, +0.012768 test40)
+  et le top1 val_full perd encore 0.0068 (-2,5 % relatif) sur les 3 graines.
+  alpha 0,3 corrige ces deux points (val_full -0.006636, top1 -0.001128) mais ne
+  garde que 67 % / 75 % de l'effet de correction : c'est un choix de priorite,
+  pas une regle de longueur.
+- Rollback bit-exact 78/78 ; tests 12/12 OK ; `check_axone_boucle.py` verdict
+  `reussi` (10/10). Portes a zero inchangees.

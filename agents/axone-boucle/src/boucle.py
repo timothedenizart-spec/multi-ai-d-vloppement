@@ -56,7 +56,9 @@ def run_boucle(model, tok, store: VersionStore, question: str, expected: str | N
                feedback: str | None = None, correction: str | None = None,
                verifier: Verifier | None = None, refine_fn=None,
                lr: float = 1e-3, steps: int = 1, max_new_tokens: int = 24,
-               eval_rows: list[dict] | None = None, journal_path: Path | None = None) -> dict:
+               eval_rows: list[dict] | None = None, journal_path: Path | None = None,
+               anchor_alpha: float = 0.0, anchor_to: str | None = None,
+               anchor_state: dict | None = None) -> dict:
     """Un cycle complet sur une question. Retourne le journal du cycle."""
     t0 = time.time()
     verifier = verifier or Verifier()
@@ -93,7 +95,9 @@ def run_boucle(model, tok, store: VersionStore, question: str, expected: str | N
     if correction is not None:
         wrong_for_penalty = answer if answer.strip() and answer != correction else None
         fb_result = apply_feedback(model, tok, question, "correction", correction,
-                                   lr=lr, steps=steps, wrong_answer=wrong_for_penalty)
+                                   lr=lr, steps=steps, wrong_answer=wrong_for_penalty,
+                                   anchor_alpha=anchor_alpha, anchor_to=anchor_to,
+                                   anchor_state=anchor_state)
         fb_result["kind"] = "correction"
         fb_result["corrected_prob_before"] = fb_result["prob_before"]
         fb_result["corrected_prob_after"] = fb_result["prob_after"]

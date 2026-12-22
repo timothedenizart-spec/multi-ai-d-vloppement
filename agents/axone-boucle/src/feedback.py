@@ -90,6 +90,11 @@ def answer_nll(model, tok, question: str, answer: str, grad: bool = False) -> fl
     return loss
 
 
+def capture_anchor_state(model: torch.nn.Module) -> dict[str, torch.Tensor]:
+    """Capture une ancre figee (copies detachees des parametres) a appeler une fois."""
+    return {n: p.detach().clone() for n, p in model.named_parameters()}
+
+
 def _step(model, tok, question: str, answer: str, direction: int, lr: float) -> float:
     model.train()
     opt = torch.optim.AdamW(model.parameters(), lr=lr)
@@ -108,6 +113,8 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
                    wrong_cap: float = 8.0,
                    allowed_token_ids: list[int] | None = None,
                    anchor_alpha: float = 0.0,
+                   anchor_to: str | None = None,
+                   anchor_state: dict[str, torch.Tensor] | None = None,
                    update_scope: str = "all",
                    head_rows: list[int] | None = None) -> dict:
     """Applique like / dislike / correction et retourne la mesure avant/apres.
@@ -122,6 +129,11 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
     comportement inchange.
     anchor_alpha (optionnel, dans [0, 1]) : ancrage L2 decouple vers les poids de
     depart apres chaque pas (p <- (1-alpha)*p + alpha*p_depart). 0 = inchange.
+    anchor_to (optionnel) : None = ancre recapturee au debut de cet appel
+    (comportement historique) ; "original" = ancre figee fournie par anchor_state
+    (capturee une seule fois avec capture_anchor_state au debut d'une serie), donc
+    identique pour toutes les lecons de la serie. anchor_state est obligatoire
+    avec anchor_to="original".
     update_scope : "all" (defaut) ou "head" (seule la couche de sortie bouge).
     head_rows : si fourni, seules ces lignes de la couche de sortie recoivent
     une mise a jour (gradient nul sur les autres lignes).
@@ -144,7 +156,16 @@ def apply_feedback(model, tok, question: str, kind: str, target_answer: str,
         raise ValueError(f"update_scope inconnu : {update_scope}")
     anchor_sd = None
     if anchor_alpha > 0:
-        anchor_sd = {n: p.detach().clone() for n, p in model.named_parameters()}
+        if anchor_to == "original":
+            if anchor_state is None:
+                raise ValueError("anchor_to='original' exige anchor_state")
+            anchor_sd = anchor_state
+        elif anchor_to is None:
+            anchor_sd = capture_anchor_state(model)
+        else:
+            raise ValueError(f"anchor_to inconnu : {anchor_to}")
+    elif anchor_to is not None:
+        raise ValueError("anchor_to exige anchor_alpha > 0")
     if update_scope == "head" or head_rows is not None:
         opt_params = [p for n, p in model.named_parameters() if n in head_names]
     else:

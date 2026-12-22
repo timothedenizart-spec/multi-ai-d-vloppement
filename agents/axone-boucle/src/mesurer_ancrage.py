@@ -7,7 +7,10 @@ test40, test_large, test_ext, plus effet sur la bonne et la mauvaise reponse.
 
 Modes :
 - `anchor10`, `anchor20`, `anchor30`, `anchor50`, `anchor70` : ancrage L2 decouple
-  vers les poids v6 d'origine apres chaque pas (rappel 10 a 70 %).
+  apres chaque pas (rappel 10 a 70 %). Les modes historiques recapturaient l'ancre
+  a chaque lecon ; les modes `fixed10`, `fixed30` figent l'ancre une seule fois aux
+  poids v6 d'origine au debut de la serie (`anchor_to="original"` +
+  `capture_anchor_state`, meme ancre pour toutes les lecons).
 - `head` : mise a jour de la seule couche de sortie (poids + biais, poids lies).
 - `vocab_anchor` : mise a jour des seules lignes de la couche de sortie des tokens
   de la bonne et de la mauvaise reponse, avec ancrage 30 %.
@@ -37,16 +40,17 @@ from boucle import generate_greedy  # noqa: E402
 from common import (WORK, evaluate_phrases_batched, evaluate_val_batched,  # noqa: E402
                     load_bench_rows, load_boucle_model, load_json, load_tokenizer,
                     load_val_corpus, save_json)
-from feedback import (VersionStore, answer_nll, apply_feedback, encode_qa,  # noqa: E402
-                      state_hash)
+from feedback import (VersionStore, answer_nll, apply_feedback, capture_anchor_state,  # noqa: E402
+                      encode_qa, state_hash)
 from predifinies import build_bank  # noqa: E402
 from verification import normalize_answer  # noqa: E402
 
 MEMORY_GUARD_GO = 5.80
 ANCHOR_ALPHA = {"anchor10": 0.1, "anchor20": 0.2, "anchor30": 0.3,
                "anchor50": 0.5, "anchor70": 0.7}
+FIXED_ALPHA = {"fixed10": 0.1, "fixed30": 0.3}
 MODES = ["anchor10", "anchor20", "anchor30", "anchor50", "anchor70",
-         "head", "vocab_anchor"]
+         "fixed10", "fixed30", "head", "vocab_anchor"]
 
 
 def rss_go() -> float | None:
@@ -87,8 +91,12 @@ def run_entry(seed: int, mode: str, k: int, bank: dict, tok, data, benches) -> d
     model = load_boucle_model(seed)
     model.eval()
     init_sd = {kk: v.detach().clone() for kk, v in model.state_dict().items()}
+    # Ancre figee: capturee une seule fois aux poids v6 d'origine, avant toute lecon.
+    anchor_sd = capture_anchor_state(model) if mode in FIXED_ALPHA else None
     h0 = state_hash(model)
-    store = VersionStore(WORK / "versions" / "ancrage")
+    # Magasin isole par run : evite toute collision de journal/version entre
+    # processus lances en parallele (rollback bit-exact par construction).
+    store = VersionStore(WORK / "versions" / "ancrage_fixe" / f"s{seed}_{mode}_k{k}")
     v_init = store.save(model, f"s{seed}_{mode}_k{k}_avant")
 
     prepared = []
@@ -104,6 +112,10 @@ def run_entry(seed: int, mode: str, k: int, bank: dict, tok, data, benches) -> d
         kwargs = {}
         if mode in ANCHOR_ALPHA:
             kwargs["anchor_alpha"] = ANCHOR_ALPHA[mode]
+        elif mode in FIXED_ALPHA:
+            kwargs["anchor_alpha"] = FIXED_ALPHA[mode]
+            kwargs["anchor_to"] = "original"
+            kwargs["anchor_state"] = anchor_sd
         elif mode == "head":
             kwargs["update_scope"] = "head"
         elif mode == "vocab_anchor":
@@ -165,9 +177,12 @@ def main() -> int:
     existing["threads"] = torch.get_num_threads()
     existing["meta"] = {
         "lr": 1e-3, "steps": 1, "weight": 1.0, "wrong_weight": 1.0,
-        "anchor_alpha": ANCHOR_ALPHA,
-        "anchor_definition": "ancrage L2 decouple vers les poids v6 de depart apres "
-                             "chaque pas : p <- (1-alpha)*p + alpha*p_depart",
+        "anchor_alpha": {**ANCHOR_ALPHA, **FIXED_ALPHA},
+        "anchor_definition": "ancrage L2 decouple (p <- (1-alpha)*p + alpha*p_depart) "
+                             "apres chaque pas ; modes fixed10/fixed30 : ancre figee une "
+                             "seule fois aux poids v6 d'origine via anchor_to='original' "
+                             "+ capture_anchor_state ; modes anchor* : ancre recapturee a "
+                             "chaque appel (historique, defaut de la section 11 a 14)",
         "head": "seule la couche de sortie (poids + biais, lies a ctm.readout) est mise a jour",
         "vocab_anchor": "seules les lignes de la couche de sortie des tokens de la bonne "
                         "et de la mauvaise reponse sont mises a jour, avec ancrage 0.3",

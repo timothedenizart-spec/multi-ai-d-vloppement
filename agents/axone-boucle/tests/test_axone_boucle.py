@@ -21,7 +21,8 @@ from common import load_tokenizer, make_cfg  # noqa: E402
 from couches import (AxoneLatentAdapter, ExpertRouter, FeedbackInjector,  # noqa: E402
                      PulseAxoneBoucle, signal_tensor)
 from distillation import distill_answer, distill_distribution, distill_text  # noqa: E402
-from feedback import VersionStore, answer_nll, apply_feedback, state_hash  # noqa: E402
+from feedback import (VersionStore, answer_nll, apply_feedback, capture_anchor_state,  # noqa: E402
+                      state_hash)
 from predifinies import build_bank  # noqa: E402
 from verification import Verifier, evaluate_verifier, refine_if_error, similarity  # noqa: E402
 from pulse.langue import build_model  # noqa: E402
@@ -132,6 +133,54 @@ def test_correction_contrastive_deux_effets():
     model2 = tiny_model(with_bridge=False)
     r2 = apply_feedback(model2, tok, q, "correction", good, lr=5e-3, steps=2)
     assert r2["effect_ok"] and "wrong_decreased" not in r2
+
+
+def test_ancrage_ancre_figee():
+    """anchor_to='original' garde la meme ancre sur toute une serie de lecons."""
+    tok = ToyTok()
+    model = tiny_model(with_bridge=False)
+    q, good, bad = "question test", "le chat dort", "xyz abc"
+    anchor = capture_anchor_state(model)
+    h_anchor = {k: state_hash_tensor(v) for k, v in anchor.items()}
+    h0 = state_hash(model)
+    r0 = apply_feedback(model, tok, q, "correction", good, lr=5e-3, steps=1,
+                        wrong_answer=bad, anchor_alpha=0.3,
+                        anchor_to="original", anchor_state=anchor)
+    assert r0["effect_ok"], r0
+    for _ in range(2):
+        r = apply_feedback(model, tok, q, "correction", good, lr=5e-3, steps=1,
+                           wrong_answer=bad, anchor_alpha=0.3,
+                           anchor_to="original", anchor_state=anchor)
+        assert r["steps"] == 1
+    # l'ancre n'a pas bouge : elle reste egale aux poids d'origine
+    assert {k: state_hash_tensor(v) for k, v in anchor.items()} == h_anchor
+    assert h_anchor != {k: state_hash_tensor(v) for k, v in model.named_parameters()}
+    # avec ancre figee a alpha=1, le modele revient exactement aux poids d'origine
+    model2 = tiny_model(with_bridge=False)
+    anchor2 = capture_anchor_state(model2)
+    apply_feedback(model2, tok, q, "correction", good, lr=5e-3, steps=1,
+                   wrong_answer=bad, anchor_alpha=1.0,
+                   anchor_to="original", anchor_state=anchor2)
+    assert all(torch.equal(dict(model2.named_parameters())[k], v)
+               for k, v in anchor2.items())
+    # sans anchor_state : erreur explicite (pas de recapture silencieuse)
+    model3 = tiny_model(with_bridge=False)
+    try:
+        apply_feedback(model3, tok, q, "correction", good, lr=5e-3, steps=1,
+                       anchor_alpha=0.3, anchor_to="original")
+        raise AssertionError("anchor_to='original' sans anchor_state doit echouer")
+    except ValueError:
+        pass
+    # comportement historique inchange : ancre recapturee a chaque appel
+    r_hist = apply_feedback(model3, tok, q, "correction", good, lr=5e-3, steps=1,
+                            anchor_alpha=0.3)
+    assert r_hist["effect_ok"]
+    assert state_hash(model3) != h0
+
+
+def state_hash_tensor(t: torch.Tensor) -> str:
+    import hashlib
+    return hashlib.sha256(t.detach().cpu().contiguous().numpy().tobytes()).hexdigest()
 
 
 def test_distillation():
@@ -252,7 +301,7 @@ def test_sanitize_et_encodage_reel():
 
 TESTS = [test_predefinies_bank, test_router, test_gates_zero_bitexact, test_gates_trainable,
          test_feedback_and_versions, test_correction_contrastive_deux_effets,
-         test_distillation, test_verification, test_boucle_complete,
+         test_ancrage_ancre_figee, test_distillation, test_verification, test_boucle_complete,
          test_chargement_vrai_v6, test_sanitize_et_encodage_reel]
 
 
