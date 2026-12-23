@@ -162,7 +162,8 @@ donc pas de gain visible a `ls005` sur ce protocole.
 - `src/v7_arms.py` : bras (`base384`, `relu2`, `swiglu256`, `ls005`, `all3`) et couts.
 - `src/mesurer_v7.py` : entrainement v7, evaluation wiki, evaluation des checkpoints de
   controle, agregation (`resume.json`, stats appariées, additivite).
-- `src/test_fidelite.py` : test d'identite `base384` = `PulseV7(d_mlp384)`.
+- `src/test_fidelite.py` : test d'identite `base384` = `PulseV7(d_mlp384)` et test
+  `defaut` = bras `ls005` au bit près.
 - `mesures/v7_<bras>_s<graine>.json` (24 runs), `mesures/v7_base384_s0.json` (reproduction),
   `mesures/base384_eval_s0..9.json` (controle), `mesures/resume.json`.
 - `bench/` : bancs wiki copies de `freebuff/verification-sprint` ; `assets/` : tokenizer.
@@ -171,14 +172,52 @@ donc pas de gain visible a `ls005` sur ce protocole.
 cd agents/confirmation-v7
 python src/test_fidelite.py
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 python src/mesurer_v7.py --aggregate-only
+# controler le chemin par defaut (ls005) sur la graine 0 : ... --default-control --seed 0
 # reproduire un run : ... --single --arm ls005 --seed 0
 ```
 
-## 7. Ce qu'il reste a decider
+## 7. Decision prise et integration du defaut
 
-1. Valider `ls005` (lissage 0,05) comme réglage d'apprentissage par defaut du pont v7 :
-   gain ~2 % relatif, 6/6 graines, cout nul. C'est le seul bras pleinement confirme.
-2. Trancher `swiglu256` (p = 0,039 / 0,050 ; candidat secondaire) et `relu2` (non
-   significatif) : lancer eventuellement les graines 6..9 pour augmenter la puissance.
-3. Confirmer que `all3` n'est pas retenu comme nouveau defaut : pas d'additivite visible, et
-   `ls005` seul suffit. Ne combiner que si un test ulterieur montre un gain propre.
+**Decision de Timothée Denizart : on adopte `ls005` (lissage 0,05) comme reglage par defaut
+du pont v7.** C'est le seul bras pleinement confirme (6/6 graines, p < 1e-5, ~2 % de mieux
+sur les deux bancs, cout nul en parametres et en MACs).
+
+Code v7 (branche `freebuff/assemblage-v7`, commit
+`8b81dc49bbe324e6afd5c9a2f1bd82dc01a1086b`) :
+- `v7_model.py` : constante `LABEL_SMOOTHING = 0.05` ; `PulseV7` prend et expose
+  `label_smoothing` avec 0,05 par defaut. L'architecture, les poids et l'init RNG sont inchanges.
+- `train_v7.py` : `compute_losses` passe `label_smoothing=model.label_smoothing` a la CE_LM
+  (les deux phases, incluant la phase gelée qui importe `compute_losses`) ; le lissage est
+  enregistre dans les metadonnees (`"label_smoothing"`). `extend_v7.py` enregistre aussi ce
+  champ. L'evaluation reste en CE non lissee (inchangee).
+- Aucune autre difference : le defaut est exactement le bras `ls005` mesure.
+
+Harnais de confirmation (branche `freebuff/confirmation-v7`, ce commit) :
+- `v7_arms.py` : `DEFAULT_ARM = "ls005"` ; `PulseConfirm(base)` sans argument construit le
+  bras `ls005` (DenseBridgeMLP 48->384->48 GELU + lissage 0,05).
+- `v7_model.py` : `LABEL_SMOOTHING = 0.05` et `PulseV7(..., label_smoothing=0.05)` par defaut.
+- `mesurer_v7.py` : `--arm` vaut `ls005` par defaut ; `build_model_arm(sprint, seed)` sans
+  bras utilise le chemin par defaut ; nouveau mode `--default-control --seed N` qui entraine
+  par le chemin par defaut et compare au JSON du bras `ls005` mesure.
+
+### Verification du defaut
+
+1. Test de fidelite (`python src/test_fidelite.py`, RC = 0) :
+   - `base384` vs `PulseV7(d_mlp384)` : ecart max des logits 0,0 ; init identique (meme RNG).
+   - defaut (`PulseConfirm(base)`) vs bras `ls005` : `arm=ls005`, `label_smoothing=0.05`,
+     init identique (meme RNG), memes clés d'etat, ecart max des logits 0,0.
+   - `PulseV7` par defaut : `label_smoothing=0.05`, logits identiques au defaut (ecart 0,0).
+   - CE d'entrainement par defaut = CE lissee 0,05 (valeur differente de la CE sans lissage).
+2. Controle d'entrainement graine 0 par le chemin par defaut (`--default-control --seed 0`,
+   protocole v7 complet 600 + 800 pas, 1 thread, `mesures/defaut_s0.json`, RC = 0) :
+   comparaison au bras `ls005` deja mesure (`mesures/v7_ls005_s0.json`) :
+   - `wiki_ext` 3,2754093142874403 et `wiki_large` 3,0343013244751886 : **identiques au bit près** ;
+     `last_loss` joint 3,9589076042175293 et gele 4,007864475250244 : identiques ;
+     `max_abs_diff = 0.0`, `bit_exact = True`.
+   - temps mural 473,3 s, RSS max 0,543 GiB, `wall_guard_ok_300s = false` (temps reel).
+
+### Reste ouvert (non retenu comme defaut)
+
+1. `swiglu256` (p = 0,039 / 0,050 ; candidat secondaire) et `relu2` (non significatif) :
+   graines 6..9 optionnelles, non lancees, pour augmenter la puissance.
+2. `all3` non retenu : pas d'additivite visible, `ls005` seul suffit.

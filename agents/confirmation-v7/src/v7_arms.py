@@ -27,6 +27,8 @@ import torch.nn.functional as F
 from v7_model import DenseBridgeMLP
 
 ARMS = ("base384", "relu2", "swiglu256", "ls005", "all3")
+# Reglage par defaut adopte apres la confirmation v7 : lissage 0,05 (= bras ls005).
+DEFAULT_ARM = "ls005"
 
 ARM_SPEC = {
     "base384": {"bridge": "dense384", "act": "gelu", "ls": 0.0},
@@ -79,7 +81,7 @@ class SwiGLUBridge(nn.Module):
 class PulseConfirm(nn.Module):
     """Socle PULSE + un bloc-pont v7 modifie (bras de confirmation)."""
 
-    def __init__(self, base: nn.Module, arm: str = "base384"):
+    def __init__(self, base: nn.Module, arm: str = DEFAULT_ARM):
         super().__init__()
         if arm not in ARM_SPEC:
             raise ValueError(f"bras inconnu {arm!r} (choix : {ARMS})")

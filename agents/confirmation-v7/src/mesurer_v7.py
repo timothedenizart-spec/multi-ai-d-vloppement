@@ -49,7 +49,7 @@ from common import (  # noqa: E402
 )
 from pulse.langue import build_model  # noqa: E402
 from pulse.tokenizer import BPETokenizer, BPECharFallback, TokenizedCorpus, token_batch  # noqa: E402
-from v7_arms import ARMS, PulseConfirm  # noqa: E402
+from v7_arms import ARMS, DEFAULT_ARM, PulseConfirm  # noqa: E402
 
 LR_BASE = 1.5e-3
 LR_BRIDGE = 3e-3
@@ -138,14 +138,18 @@ def load_tok():
     return BPECharFallback.load(AGENT / "assets" / "e10_bpe1024_oov.json", bpe)
 
 
-def build_model_arm(sprint: Path, seed: int, arm: str) -> PulseConfirm:
+def build_model_arm(sprint: Path, seed: int, arm: str | None = DEFAULT_ARM) -> PulseConfirm:
+    """Construit le pont v7. arm=None utilise le reglage par defaut (ls005)."""
     payload = torch.load(sprint / "work" / "base" / f"base_s{seed}.pt",
                          map_location="cpu", weights_only=False)
     cfg = make_cfg(seed, max_steps=2800)
     base = build_model(cfg)
     base.load_state_dict(payload["model"], strict=True)
     base.eval()
-    model = PulseConfirm(base, arm=arm)
+    if arm is None:
+        model = PulseConfirm(base)
+    else:
+        model = PulseConfirm(base, arm=arm)
     model.eval()
     return model
 
@@ -160,19 +164,19 @@ def eval_wiki(model, tok, benches) -> dict:
     return ev
 
 
-def run_single(arm: str, seed: int) -> int:
+def run_single(arm: str, seed: int, use_default: bool = False) -> int:
     torch.set_num_threads(1)
     sprint = find_sprint_dir()
     out_dir = AGENT / "mesures"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_path = out_dir / f"v7_{arm}_s{seed}.json"
+    out_path = out_dir / (f"defaut_s{seed}.json" if use_default else f"v7_{arm}_s{seed}.json")
     if out_path.exists():
         print(f"[skip] {out_path.name} existe deja", flush=True)
         return 0
-    tag = f"{arm}_s{seed}"
+    tag = f"defaut_s{seed}" if use_default else f"{arm}_s{seed}"
     guard = MemoryGuard(f"confirm_{tag}").start()
     t0 = time.time()
-    model = build_model_arm(sprint, seed, arm)
+    model = build_model_arm(sprint, seed, None if use_default else arm)
     tok = load_tok()
     data = TokenizedCorpus.load(sprint / "work" / "e10_tok.pt")
     benches = {m: load_rows(AGENT / "bench" / f"{m}.csv") for m in METRICS}
@@ -255,8 +259,37 @@ def run_single(arm: str, seed: int) -> int:
               f"bit_exact={max_diff == 0.0}", flush=True)
     eval_seconds = time.time() - eval_t0
 
+    controle_defaut = None
+    if use_default:
+        ref_path = out_dir / f"v7_{arm}_s{seed}.json"
+        if ref_path.exists():
+            ref = json.loads(ref_path.read_text(encoding="utf-8"))
+            pairs = {}
+            max_diff = 0.0
+            for m in METRICS:
+                for field in ("bpc", "tokens", "phrases"):
+                    a = ev[m][field]
+                    b = ref["eval"][m][field]
+                    d = abs(a - b) if isinstance(a, float) else (0.0 if a == b else float("inf"))
+                    max_diff = max(max_diff, float(d))
+                    pairs[f"eval.{m}.{field}"] = {"got": a, "ref": b, "abs_diff": float(d)}
+            for phase in stage_log:
+                a = stage_log[phase]["last_loss"]
+                b = ref["stages"][phase]["last_loss"]
+                d = abs(a - b)
+                max_diff = max(max_diff, float(d))
+                pairs[f"stages.{phase}.last_loss"] = {"got": a, "ref": b, "abs_diff": float(d)}
+            controle_defaut = {
+                "reference": str(ref_path), "arm_reference": ref["arm"],
+                "pairs": pairs, "max_abs_diff": max_diff,
+                "bit_exact": bool(max_diff == 0.0),
+            }
+            print(f"[{tag}] controle defaut vs {ref_path.name} : "
+                  f"max_abs_diff={max_diff!r} bit_exact={max_diff == 0.0}", flush=True)
+
     rec = {
-        "arm": arm, "seed": seed,
+        "arm": arm, "seed": seed, "default_path": bool(use_default),
+        "controle_defaut": controle_defaut,
         "protocol": {
             "name": "v7 ordre B",
             "joint": {"steps": JOINT_STEPS, "batches": [3601, 4200],
@@ -485,8 +518,10 @@ def aggregate() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--single", action="store_true")
+    ap.add_argument("--default-control", action="store_true",
+                    help="un run par le chemin par defaut (ls005), compare au bras ls005 mesure")
     ap.add_argument("--eval-ckpt", action="store_true")
-    ap.add_argument("--arm", default=None)
+    ap.add_argument("--arm", default=DEFAULT_ARM)
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--arms", default="relu2,swiglu256,ls005,all3")
     ap.add_argument("--seeds", default="0,1,2,3,4,5")
@@ -502,6 +537,13 @@ def main() -> int:
         if args.arm != "base384" or args.seed is None:
             raise SystemExit("--eval-ckpt exige --arm base384 --seed N")
         return eval_existing_ckpt(args.arm, args.seed, args.force)
+    if args.default_control:
+        if args.seed is None:
+            raise SystemExit("--default-control exige --seed N")
+        arm = args.arm or DEFAULT_ARM
+        if arm != DEFAULT_ARM:
+            raise SystemExit(f"--default-control exige le bras par defaut {DEFAULT_ARM!r}")
+        return run_single(arm, args.seed, use_default=True)
     if args.single:
         if args.arm not in ARMS or args.seed is None:
             raise SystemExit("--single exige --arm <bras> --seed N")
