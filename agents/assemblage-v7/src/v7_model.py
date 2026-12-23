@@ -18,6 +18,10 @@ import torch.nn.functional as F
 
 from v3_model import KeyBridge
 
+# Reglage par defaut adopte apres la confirmation v7 : lissage des etiquettes 0,05 dans
+# la CE d'entrainement (2 phases), identique au bras ls005. L'evaluation reste en CE non lissee.
+LABEL_SMOOTHING = 0.05
+
 
 class DenseBridgeMLP(nn.Module):
     """MLP résiduelle : 48 -> hidden -> 48, porte vectorielle par canal (48), identique v6."""
@@ -46,12 +50,14 @@ SPECS = {
 
 
 class PulseV7(nn.Module):
-    def __init__(self, base: nn.Module, seed: int = 0, variant: str = "d_mlp384"):
+    def __init__(self, base: nn.Module, seed: int = 0, variant: str = "d_mlp384",
+                 label_smoothing: float = LABEL_SMOOTHING):
         super().__init__()
         if variant not in SPECS:
             raise ValueError(f"unknown arm {variant!r}")
         spec = SPECS[variant]
         self.variant = variant
+        self.label_smoothing = float(label_smoothing)
         self.base = base
         self.d_model = base.d_model
         self.key_loss = bool(spec["key_loss"]) and variant != "ctrl"

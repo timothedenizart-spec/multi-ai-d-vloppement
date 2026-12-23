@@ -142,6 +142,7 @@ def run_one(arm, seed, extra_steps, points, snapshots_at, args):
         "batches": [START_BATCH + 1, START_BATCH + extra_steps],
         "lr_bridges": LR_BRIDGE,
         "loss": f"CE_LM + 1.0 * CE_key" if model.key_loss else "CE_LM",
+        "label_smoothing": model.label_smoothing,
         "extension_curve": curve, "grad_events": grad_events,
         "snapshots": snapshots,
         "final": snapshots.get(str(FROZEN_BEFORE + extra_steps)),

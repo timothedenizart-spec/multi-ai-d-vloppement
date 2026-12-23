@@ -4,6 +4,7 @@ Ordre B : conjoint 600 pas (batchs 3601..4200, lr socle 1,5e-3, ponts 3e-3) puis
 seuls 800 pas (batchs 2801..3600, socle figé, lr ponts 3e-3).
 Contrôle ctrl : socle seul 600 pas (batchs 3601..4200, lr 1,5e-3, CE_LM), aucun pont.
 Perte CE_key (poids 1) uniquement pour k_ce et ce_nokey ; CE_LM seule sinon.
+CE_LM avec lissage des etiquettes 0,05 par defaut (PulseV7.label_smoothing, = bras ls005).
 Évaluations finales : val_full (toutes fenêtres), val_sub256, test40, test élargi,
 test externe v6. val_full intermédiaire optionnel (--val-every).
 """
@@ -57,7 +58,8 @@ def grad_norm_dict(groups: dict) -> dict:
 
 def compute_losses(model, out, y, task_labels):
     logits = out["logits"]
-    lm = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1))
+    lm = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1),
+                         label_smoothing=float(getattr(model, "label_smoothing", 0.0)))
     if model.key_loss:
         tgt = task_labels[y]
         key_ce = F.cross_entropy(out["key_task_logits"].reshape(-1, 10), tgt.reshape(-1))
@@ -130,6 +132,7 @@ def run_one(arm, seed, args, tok, data, rows40, rows_large, rows_ext, task_label
         "arm": arm, "seed": seed, "variant": arm,
         "params": model.param_groups_counts(),
         "loss": f"CE_LM + {AUX_WEIGHT} * CE_key" if model.key_loss else "CE_LM",
+        "label_smoothing": model.label_smoothing,
         "lr": {"socle_joint": LR_BASE, "ponts": LR_BRIDGE},
         "order": "B : joint 600 (3601..4200) puis frozen 800 (2801..3600)",
         "stages": {},
