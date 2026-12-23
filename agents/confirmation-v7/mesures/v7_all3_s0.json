@@ -1,0 +1,85 @@
+{
+  "arm": "all3",
+  "seed": 0,
+  "protocol": {
+    "name": "v7 ordre B",
+    "joint": {
+      "steps": 600,
+      "batches": [
+        3601,
+        4200
+      ],
+      "lr_socle": 0.0015,
+      "lr_bridge": 0.003,
+      "socle_degèle": true
+    },
+    "frozen": {
+      "steps": 800,
+      "batches": [
+        2801,
+        3600
+      ],
+      "lr_bridge": 0.003,
+      "socle_degèle": false
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05,
+    "base": "base_s0.pt (2800 pas)",
+    "benches": {
+      "wiki_ext": "232 phrases / 10 800 jetons",
+      "wiki_large": "116 phrases / 4 611 jetons"
+    }
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37568,
+    "total": 643106
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "square_mults": 256,
+    "total_added_mults": 256,
+    "pct_total_macs": 0.040326423495182485
+  },
+  "stages": {
+    "joint": {
+      "steps": 600,
+      "start_batch": 3600,
+      "train_seconds": 307.5266571044922,
+      "seconds_per_step": 0.5125444285074869,
+      "last_loss": 3.958994150161743
+    },
+    "frozen": {
+      "steps": 800,
+      "start_batch": 2800,
+      "train_seconds": 224.3491563796997,
+      "seconds_per_step": 0.28043644547462465,
+      "last_loss": 4.008202075958252
+    }
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.2736335984483156,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.033811699855505,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "extra_eval": {},
+  "train_seconds": 531.8758134841919,
+  "eval_seconds": 2.489055871963501,
+  "totals": {
+    "seconds": 537.7861309051514,
+    "peak_rss_gib": 0.5281944274902344,
+    "mem_guard_limit_gib": 5.644744873046875,
+    "wall_guard_ok_300s": false
+  }
+}
