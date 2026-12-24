@@ -1,0 +1,134 @@
+{
+  "comparison": "sursaut - base384 (ls005)",
+  "protocol": "protocole apparié : socle base_s{seed}.pt (2800 pas) gelé, 400 pas, lots 2801..3200, batch 8, séquence 128, lr pont 3e-3, AdamW wd 0.01, clip 1.0, 1 thread, lissage d'entraînement 0,05 ; éval CE non lissée sur wiki_ext (232 phrases, 10 800 jetons) et wiki_large (116 phrases, 4 611 jetons).",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "ctrl": {
+        "wiki_ext": 3.3664878922650585,
+        "wiki_large": 3.1291907323558394
+      },
+      "arm": {
+        "wiki_ext": 3.3656812144288657,
+        "wiki_large": 3.128573000874839
+      },
+      "delta": {
+        "wiki_ext": -0.0008066778361928151,
+        "wiki_large": -0.0006177314810003054
+      },
+      "params_total_arm": 645426,
+      "params_total_ctrl": 642978,
+      "gates": {
+        "gate1_abs_mean": 0.1835709810256958,
+        "g2_abs_mean": 0.20434021949768066,
+        "e_step_abs_mean": 0.11217571049928665
+      },
+      "diagnostics": {
+        "sursaut_selection_wiki_ext": {
+          "nll_selected_mean": 5.834243568893003,
+          "nll_unselected_mean": 5.104926475061716,
+          "selected_token_fraction": 0.24962962962962962,
+          "relative_gap": 0.14286534730600006,
+          "tokens_selected": 2696,
+          "tokens_unselected": 8104
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "ctrl": {
+        "wiki_ext": 3.3555860744252564,
+        "wiki_large": 3.133805140195575
+      },
+      "arm": {
+        "wiki_ext": 3.354860580270044,
+        "wiki_large": 3.1332574319836897
+      },
+      "delta": {
+        "wiki_ext": -0.0007254941552123917,
+        "wiki_large": -0.0005477082118852117
+      },
+      "params_total_arm": 645426,
+      "params_total_ctrl": 642978,
+      "gates": {
+        "gate1_abs_mean": 0.19025486707687378,
+        "g2_abs_mean": 0.15787266194820404,
+        "e_step_abs_mean": 0.08095691353082657
+      },
+      "diagnostics": {
+        "sursaut_selection_wiki_ext": {
+          "nll_selected_mean": 5.3707078691759875,
+          "nll_unselected_mean": 5.237004437310086,
+          "selected_token_fraction": 0.24962962962962962,
+          "relative_gap": 0.025530517200511815,
+          "tokens_selected": 2696,
+          "tokens_unselected": 8104
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "ctrl": {
+        "wiki_ext": 3.295420721095229,
+        "wiki_large": 3.073107884211579
+      },
+      "arm": {
+        "wiki_ext": 3.2955856571511637,
+        "wiki_large": 3.0735079612544065
+      },
+      "delta": {
+        "wiki_ext": 0.00016493605593481675,
+        "wiki_large": 0.000400077042827629
+      },
+      "params_total_arm": 645426,
+      "params_total_ctrl": 642978,
+      "gates": {
+        "gate1_abs_mean": 0.18937794864177704,
+        "g2_abs_mean": 0.18552954494953156,
+        "e_step_abs_mean": 0.087787926197052
+      },
+      "diagnostics": {
+        "sursaut_selection_wiki_ext": {
+          "nll_selected_mean": 5.080566241585537,
+          "nll_unselected_mean": 5.208546673792607,
+          "selected_token_fraction": 0.24962962962962962,
+          "relative_gap": -0.02457123651229203,
+          "tokens_selected": 2696,
+          "tokens_unselected": 8104
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "wiki_ext": {
+      "n": 3,
+      "delta_mean": -0.00045574531182346334,
+      "sd": 0.0005390563214786558,
+      "se": 0.0003112243123140714,
+      "wins": 2,
+      "losses": 1,
+      "t": -1.4643628206126418,
+      "p": 0.2806834754130287,
+      "ctrl_mean": 3.3391648959285143,
+      "arm_mean": 3.338709150616691
+    },
+    "wiki_large": {
+      "n": 3,
+      "delta_mean": -0.00025512088335262934,
+      "sd": 0.0005684971912046484,
+      "se": 0.0003282220063755499,
+      "wins": 2,
+      "losses": 1,
+      "t": -0.7772814692404304,
+      "p": 0.5183362732519827,
+      "ctrl_mean": 3.1120345855876645,
+      "arm_mean": 3.1117794647043113
+    }
+  },
+  "caveat": "runs 400 pas gelés, un seul lr ; signal préliminaire, pas une preuve."
+}

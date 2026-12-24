@@ -1,0 +1,124 @@
+{
+  "convention": "MACs = multiplications-addition linéaires par jeton en forward, hors biais/LayerNorm/GELU/softmax/topk/porte ; backward ≈ 2× forward.",
+  "reference_v7_macs_per_token": 634819.5,
+  "reference_socle_params": 605538,
+  "rows": {
+    "base384": {
+      "params_bridge": 37440,
+      "params_total": 642978,
+      "macs_bridge_per_token": 36864,
+      "macs_total_per_token": 634819.5,
+      "ratio_vs_v7_macs": 1.0,
+      "delta_params_vs_base384": 0,
+      "delta_macs_vs_base384": 0
+    },
+    "nab": {
+      "params_bridge": 74944,
+      "params_total": 680482,
+      "macs_bridge_per_token": 36864,
+      "macs_total_per_token": 634819.5,
+      "ratio_vs_v7_macs": 1.0,
+      "delta_params_vs_base384": 37504,
+      "delta_macs_vs_base384": 0
+    },
+    "nab_mask": {
+      "params_bridge": 74944,
+      "params_total": 680482,
+      "macs_bridge_per_token": 73728,
+      "macs_total_per_token": 671683.5,
+      "ratio_vs_v7_macs": 1.0580700498330629,
+      "delta_params_vs_base384": 37504,
+      "delta_macs_vs_base384": 36864
+    },
+    "nab_256_64": {
+      "params_bridge": 37568,
+      "params_total": 643106,
+      "macs_bridge_per_token": 18432,
+      "macs_total_per_token": 616387.5,
+      "ratio_vs_v7_macs": 0.9709649750834686,
+      "delta_params_vs_base384": 128,
+      "delta_macs_vs_base384": -18432
+    },
+    "nab_384_96": {
+      "params_bridge": 56256,
+      "params_total": 661794,
+      "macs_bridge_per_token": 27648,
+      "macs_total_per_token": 625603.5,
+      "ratio_vs_v7_macs": 0.9854824875417343,
+      "delta_params_vs_base384": 18816,
+      "delta_macs_vs_base384": -9216
+    },
+    "nab_tied": {
+      "params_bridge": 49856,
+      "params_total": 655394,
+      "macs_bridge_per_token": 30720,
+      "macs_total_per_token": 628675.5,
+      "ratio_vs_v7_macs": 0.9903216583611562,
+      "delta_params_vs_base384": 12416,
+      "delta_macs_vs_base384": -6144
+    },
+    "nab_block": {
+      "params_bridge": 50640,
+      "params_total": 656178,
+      "macs_bridge_per_token": 13056,
+      "macs_total_per_token": 611011.5,
+      "ratio_vs_v7_macs": 0.9624964261494803,
+      "delta_params_vs_base384": 13200,
+      "delta_macs_vs_base384": -23808
+    },
+    "nab_wide": {
+      "params_bridge": 149696,
+      "params_total": 755234,
+      "macs_bridge_per_token": 61440,
+      "macs_total_per_token": 659395.5,
+      "ratio_vs_v7_macs": 1.0387133665553752,
+      "delta_params_vs_base384": 112256,
+      "delta_macs_vs_base384": 24576
+    },
+    "nab_512_256": {
+      "params_bridge": 74944,
+      "params_total": 680482,
+      "macs_bridge_per_token": 49152,
+      "macs_total_per_token": 647107.5,
+      "ratio_vs_v7_macs": 1.0193566832776877,
+      "delta_params_vs_base384": 37504,
+      "delta_macs_vs_base384": 12288
+    },
+    "nab_hybrid": {
+      "params_bridge": 75008,
+      "params_total": 680546,
+      "macs_bridge_per_token": 55296,
+      "macs_total_per_token": 653251.5,
+      "ratio_vs_v7_macs": 1.0290350249165314,
+      "delta_params_vs_base384": 37568,
+      "delta_macs_vs_base384": 18432
+    },
+    "nab_late": {
+      "params_bridge": 74944,
+      "params_total": 680482,
+      "macs_bridge_per_token": 36864,
+      "macs_total_per_token": 634819.5,
+      "ratio_vs_v7_macs": 1.0,
+      "delta_params_vs_base384": 37504,
+      "delta_macs_vs_base384": 0
+    },
+    "sursaut": {
+      "params_bridge": 39888,
+      "params_total": 645426,
+      "macs_bridge_per_token": 50688,
+      "macs_total_per_token": 648643.5,
+      "ratio_vs_v7_macs": 1.0217762686873986,
+      "delta_params_vs_base384": 2448,
+      "delta_macs_vs_base384": 13824
+    },
+    "vital": {
+      "params_bridge": 74945,
+      "params_total": 680483,
+      "macs_bridge_per_token": 36864,
+      "macs_total_per_token": 634819.5,
+      "ratio_vs_v7_macs": 1.0,
+      "delta_params_vs_base384": 37505,
+      "delta_macs_vs_base384": 0
+    }
+  }
+}

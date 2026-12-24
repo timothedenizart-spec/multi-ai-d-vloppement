@@ -1,0 +1,197 @@
+{
+  "base384": {
+    "params": {
+      "base": 605538,
+      "bridge": 37440,
+      "total": 642978
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": null,
+    "grads_ok": true,
+    "n_params_grad": 7
+  },
+  "nab": {
+    "params": {
+      "base": 605538,
+      "bridge": 74944,
+      "total": 680482
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.031652569770813,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "nab_mask": {
+    "params": {
+      "base": 605538,
+      "bridge": 74944,
+      "total": 680482
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.031652569770813,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "nab_256_64": {
+    "params": {
+      "base": 605538,
+      "bridge": 37568,
+      "total": 643106
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.0322394371032715,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "nab_384_96": {
+    "params": {
+      "base": 605538,
+      "bridge": 56256,
+      "total": 661794
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.0316276550292969,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "nab_tied": {
+    "params": {
+      "base": 605538,
+      "bridge": 49856,
+      "total": 655394
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.031652569770813,
+    "grads_ok": true,
+    "n_params_grad": 7
+  },
+  "nab_block": {
+    "params": {
+      "base": 605538,
+      "bridge": 50640,
+      "total": 656178
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.0217454433441162,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "nab_wide": {
+    "params": {
+      "base": 605538,
+      "bridge": 149696,
+      "total": 755234
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.044607162475586,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "nab_512_256": {
+    "params": {
+      "base": 605538,
+      "bridge": 74944,
+      "total": 680482
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.0175607204437256,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "nab_hybrid": {
+    "params": {
+      "base": 605538,
+      "bridge": 75008,
+      "total": 680546
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.0305378437042236,
+    "grads_ok": true,
+    "n_params_grad": 16
+  },
+  "nab_late": {
+    "params": {
+      "base": 605538,
+      "bridge": 74944,
+      "total": 680482
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.0320065021514893,
+    "grads_ok": true,
+    "n_params_grad": 9
+  },
+  "sursaut": {
+    "params": {
+      "base": 605538,
+      "bridge": 39888,
+      "total": 645426
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 249.81521606445312,
+    "grads_ok": true,
+    "n_params_grad": 11
+  },
+  "vital": {
+    "params": {
+      "base": 605538,
+      "bridge": 74945,
+      "total": 680483
+    },
+    "logits_shape": [
+      2,
+      32,
+      1024
+    ],
+    "aux": 1.0261144638061523,
+    "grads_ok": true,
+    "n_params_grad": 10
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "comparison": "nab_512_256 - base384 (ls005, 6 graines)",
+  "protocol": "protocole apparié : socle base_s{seed}.pt (2800 pas) gelé, 400 pas, lots 2801..3200, batch 8, séquence 128, lr pont 3e-3, AdamW wd 0.01, clip 1.0, 1 thread, lissage d'entraînement 0,05 ; éval CE non lissée sur wiki_ext (232 phrases, 10 800 jetons) et wiki_large (116 phrases, 4 611 jetons).",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "ctrl": {
+        "wiki_ext": 3.3664878922650585,
+        "wiki_large": 3.1291907323558394
+      },
+      "arm": {
+        "wiki_ext": 3.3640769175399914,
+        "wiki_large": 3.1216893204248866
+      },
+      "delta": {
+        "wiki_ext": -0.0024109747250671276,
+        "wiki_large": -0.007501411930952884
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.999476969242096,
+        "aux_mean": 1.0087675336003303,
+        "load_min": 0.0014062309637665749,
+        "load_max": 0.002415351802483201
+      },
+      "gates": {
+        "gate_abs_mean": 0.14115266501903534
+      }
+    },
+    {
+      "seed": 1,
+      "ctrl": {
+        "wiki_ext": 3.3555860744252564,
+        "wiki_large": 3.133805140195575
+      },
+      "arm": {
+        "wiki_ext": 3.3509743189725065,
+        "wiki_large": 3.126930659168818
+      },
+      "delta": {
+        "wiki_ext": -0.004611755452749833,
+        "wiki_large": -0.006874481026756918
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.999331533908844,
+        "aux_mean": 1.011149959564209,
+        "load_min": 0.0013346194755285978,
+        "load_max": 0.002630634233355522
+      },
+      "gates": {
+        "gate_abs_mean": 0.1476091593503952
+      }
+    },
+    {
+      "seed": 2,
+      "ctrl": {
+        "wiki_ext": 3.295420721095229,
+        "wiki_large": 3.073107884211579
+      },
+      "arm": {
+        "wiki_ext": 3.2939104513572057,
+        "wiki_large": 3.072083910116885
+      },
+      "delta": {
+        "wiki_ext": -0.0015102697380231511,
+        "wiki_large": -0.0010239740946937914
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9993336200714111,
+        "aux_mean": 1.011075396835804,
+        "load_min": 0.001502942992374301,
+        "load_max": 0.0026211165823042393
+      },
+      "gates": {
+        "gate_abs_mean": 0.14641235768795013
+      }
+    },
+    {
+      "seed": 3,
+      "ctrl": {
+        "wiki_ext": 3.35660411188467,
+        "wiki_large": 3.122120404743416
+      },
+      "arm": {
+        "wiki_ext": 3.3428721473174186,
+        "wiki_large": 3.1094387552020293
+      },
+      "delta": {
+        "wiki_ext": -0.013731964567251342,
+        "wiki_large": -0.01268164954138662
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.999378502368927,
+        "aux_mean": 1.0101087421178818,
+        "load_min": 0.0015124701894819736,
+        "load_max": 0.0025392246898263693
+      },
+      "gates": {
+        "gate_abs_mean": 0.144717738032341
+      }
+    },
+    {
+      "seed": 4,
+      "ctrl": {
+        "wiki_ext": 3.3277732058426617,
+        "wiki_large": 3.0944895130869305
+      },
+      "arm": {
+        "wiki_ext": 3.3190475898548684,
+        "wiki_large": 3.0844625332679567
+      },
+      "delta": {
+        "wiki_ext": -0.008725615987793311,
+        "wiki_large": -0.010026979818973825
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9995108246803284,
+        "aux_mean": 1.0088979491591454,
+        "load_min": 0.001424388843588531,
+        "load_max": 0.002572011901065707
+      },
+      "gates": {
+        "gate_abs_mean": 0.14118865132331848
+      }
+    },
+    {
+      "seed": 5,
+      "ctrl": {
+        "wiki_ext": 3.3274195319390087,
+        "wiki_large": 3.0914278993763604
+      },
+      "arm": {
+        "wiki_ext": 3.3113241026923803,
+        "wiki_large": 3.0743960644355828
+      },
+      "delta": {
+        "wiki_ext": -0.016095429246628434,
+        "wiki_large": -0.017031834940777646
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9993669390678406,
+        "aux_mean": 1.0112027806043624,
+        "load_min": 0.001458501792512834,
+        "load_max": 0.002417383249849081
+      },
+      "gates": {
+        "gate_abs_mean": 0.14455263316631317
+      }
+    }
+  ],
+  "aggregate": {
+    "wiki_ext": {
+      "n": 6,
+      "delta_mean": -0.0078476682862522,
+      "sd": 0.006059912290653721,
+      "se": 0.0024739488330203343,
+      "wins": 6,
+      "losses": 0,
+      "t": -3.172122309688729,
+      "p": 0.02475590983343263,
+      "ctrl_mean": 3.3382152562419805,
+      "arm_mean": 3.330367587955729
+    },
+    "wiki_large": {
+      "n": 6,
+      "delta_mean": -0.00919005522559028,
+      "sd": 0.0054641278137658135,
+      "se": 0.0022307208388459387,
+      "wins": 6,
+      "losses": 0,
+      "t": -4.119769298584553,
+      "p": 0.00917598211334365,
+      "ctrl_mean": 3.10735692899495,
+      "arm_mean": 3.09816687376936
+    }
+  },
+  "caveat": "runs 400 pas gelés, un seul lr ; signal préliminaire, pas une preuve."
+}

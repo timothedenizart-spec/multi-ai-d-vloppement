@@ -1,0 +1,91 @@
+{
+  "comparison": "nab_512_256 - base384 (ls005, screen 2 graines)",
+  "protocol": "protocole apparié : socle base_s{seed}.pt (2800 pas) gelé, 400 pas, lots 2801..3200, batch 8, séquence 128, lr pont 3e-3, AdamW wd 0.01, clip 1.0, 1 thread, lissage d'entraînement 0,05 ; éval CE non lissée sur wiki_ext (232 phrases, 10 800 jetons) et wiki_large (116 phrases, 4 611 jetons).",
+  "seeds": [
+    0,
+    1
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "ctrl": {
+        "wiki_ext": 3.3664878922650585,
+        "wiki_large": 3.1291907323558394
+      },
+      "arm": {
+        "wiki_ext": 3.3640769175399914,
+        "wiki_large": 3.1216893204248866
+      },
+      "delta": {
+        "wiki_ext": -0.0024109747250671276,
+        "wiki_large": -0.007501411930952884
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.999476969242096,
+        "aux_mean": 1.0087675336003303,
+        "load_min": 0.0014062309637665749,
+        "load_max": 0.002415351802483201
+      },
+      "gates": {
+        "gate_abs_mean": 0.14115266501903534
+      }
+    },
+    {
+      "seed": 1,
+      "ctrl": {
+        "wiki_ext": 3.3555860744252564,
+        "wiki_large": 3.133805140195575
+      },
+      "arm": {
+        "wiki_ext": 3.3509743189725065,
+        "wiki_large": 3.126930659168818
+      },
+      "delta": {
+        "wiki_ext": -0.004611755452749833,
+        "wiki_large": -0.006874481026756918
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.999331533908844,
+        "aux_mean": 1.011149959564209,
+        "load_min": 0.0013346194755285978,
+        "load_max": 0.002630634233355522
+      },
+      "gates": {
+        "gate_abs_mean": 0.1476091593503952
+      }
+    }
+  ],
+  "aggregate": {
+    "wiki_ext": {
+      "n": 2,
+      "delta_mean": -0.00351136508890848,
+      "sd": 0.0015561869764491054,
+      "se": 0.0011003903638413524,
+      "wins": 2,
+      "losses": 0,
+      "t": -3.1910176645410244,
+      "p": 0.19333254861117924,
+      "ctrl_mean": 3.3610369833451577,
+      "arm_mean": 3.3575256182562487
+    },
+    "wiki_large": {
+      "n": 2,
+      "delta_mean": -0.007187946478854901,
+      "sd": 0.00044330709369238126,
+      "se": 0.00031346545209798293,
+      "wins": 2,
+      "losses": 0,
+      "t": -22.930585909059268,
+      "p": 0.027745329133001054,
+      "ctrl_mean": 3.131497936275707,
+      "arm_mean": 3.1243099897968523
+    }
+  },
+  "caveat": "runs 400 pas gelés, un seul lr ; signal préliminaire, pas une preuve."
+}

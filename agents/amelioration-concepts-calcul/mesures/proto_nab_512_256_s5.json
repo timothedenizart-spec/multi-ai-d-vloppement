@@ -1,0 +1,70 @@
+{
+  "arm": "nab_512_256",
+  "seed": 5,
+  "protocol": {
+    "base": "base_s5.pt (2800 pas, gelé)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing_train": 0.05,
+    "eval_loss": "CE non lissée",
+    "benches": "wiki_ext (232 phrases, 10800 jetons), wiki_large (116, 4611)",
+    "machine_time_note": "temps muraux indicatifs, machine partagée ; chrono dédié dans chrono.json"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 74944,
+    "total": 680482
+  },
+  "first_step_loss": 3.9248945713043213,
+  "first_step_ce_norm": 3.5489706993103027,
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3113241026923803,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.0743960644355828,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "gates": {
+    "gate_abs_mean": 0.14455263316631317
+  },
+  "q_variants": {
+    "aux_weight": 0.01,
+    "label_smoothing": 0.05,
+    "readdress_every": null
+  },
+  "totals": {
+    "peak_rss_gib": 0.750762939453125,
+    "wall_train_s": 221.21900000000005,
+    "wall_eval_s": 4.719000000000051,
+    "wall_total_s": 226.10900000000038,
+    "wall_guard_5min_ok": true
+  },
+  "last_step": {
+    "step": 400,
+    "ce_norm": 3.6018030643463135,
+    "loss_train": 3.9613354206085205,
+    "grad_norm": 0.11504989862442017
+  },
+  "router": {
+    "n_neurons": 512,
+    "dead_neurons": 0,
+    "dead_fraction": 0.0,
+    "load_entropy_norm": 0.9993669390678406,
+    "load_min": 0.001458501792512834,
+    "load_max": 0.002417383249849081,
+    "aux_mean": 1.0112027806043624,
+    "selections_total": 104857600
+  }
+}

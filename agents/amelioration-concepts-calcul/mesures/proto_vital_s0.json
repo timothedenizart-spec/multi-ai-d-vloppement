@@ -1,0 +1,93 @@
+{
+  "arm": "vital",
+  "seed": 0,
+  "protocol": {
+    "base": "base_s0.pt (2800 pas, gelé)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing_train": 0.05,
+    "eval_loss": "CE non lissée",
+    "benches": "wiki_ext (232 phrases, 10800 jetons), wiki_large (116, 4611)",
+    "machine_time_note": "temps muraux indicatifs, machine partagée ; chrono dédié dans chrono.json"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 74945,
+    "total": 680483
+  },
+  "first_step_loss": 3.9663937091827393,
+  "first_step_ce_norm": 3.5887296199798584,
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3641396670642165,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.121621645944672,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "gates": {
+    "gate_abs_mean": 0.16476964950561523,
+    "beta": 0.26717397570610046
+  },
+  "q_variants": {
+    "aux_weight": 0.01,
+    "label_smoothing": 0.05,
+    "readdress_every": 100
+  },
+  "totals": {
+    "peak_rss_gib": 0.5990753173828125,
+    "wall_train_s": 173.32900000000018,
+    "wall_eval_s": 3.936999999999898,
+    "wall_total_s": 177.42200000000003,
+    "wall_guard_5min_ok": true
+  },
+  "last_step": {
+    "step": 400,
+    "ce_norm": 3.450547933578491,
+    "loss_train": 3.82149076461792,
+    "grad_norm": 0.08741559833288193
+  },
+  "readdress_events": [
+    {
+      "step": 100,
+      "dormant": 0,
+      "readdressed": 0
+    },
+    {
+      "step": 200,
+      "dormant": 0,
+      "readdressed": 0
+    },
+    {
+      "step": 300,
+      "dormant": 0,
+      "readdressed": 0
+    },
+    {
+      "step": 400,
+      "dormant": 0,
+      "readdressed": 0
+    }
+  ],
+  "router": {
+    "n_neurons": 512,
+    "dead_neurons": 0,
+    "dead_fraction": 0.0,
+    "load_entropy_norm": 0.9991743564605713,
+    "load_min": 0.001333103165961802,
+    "load_max": 0.002520275069400668,
+    "aux_mean": 1.0166572773456573,
+    "selections_total": 52428800
+  }
+}

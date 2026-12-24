@@ -1,0 +1,60 @@
+{
+  "arm": "base384",
+  "seed": 2,
+  "protocol": {
+    "base": "base_s2.pt (2800 pas, gelé)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing_train": 0.05,
+    "eval_loss": "CE non lissée",
+    "benches": "wiki_ext (232 phrases, 10800 jetons), wiki_large (116, 4611)",
+    "machine_time_note": "temps muraux indicatifs, machine partagée ; chrono dédié dans chrono.json"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "first_step_loss": 3.8968217372894287,
+  "first_step_ce_norm": 3.530225992202759,
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.295420721095229,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.073107884211579,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "gates": {
+    "gate_abs_mean": 0.1920342594385147
+  },
+  "q_variants": {
+    "aux_weight": 0.01,
+    "label_smoothing": 0.05,
+    "readdress_every": null
+  },
+  "totals": {
+    "peak_rss_gib": 0.5227851867675781,
+    "wall_train_s": 115.90599999999995,
+    "wall_eval_s": 2.3600000000001273,
+    "wall_total_s": 118.42200000000003,
+    "wall_guard_5min_ok": true
+  },
+  "last_step": {
+    "step": 400,
+    "ce_norm": 3.7526533603668213,
+    "loss_train": 4.0960307121276855,
+    "grad_norm": 0.06967409700155258
+  }
+}
