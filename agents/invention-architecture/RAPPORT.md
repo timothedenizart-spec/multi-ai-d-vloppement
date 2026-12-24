@@ -387,14 +387,14 @@ teacher-forced et génération libre), calibration sur `wiki_ext` / `wiki_large`
 | graine | ctrl ls005 | ANTI λ=0,20 | Δ (ANTI − ctrl) |
 |---:|---:|---:|---:|
 | 0 | 1,916991 | 1,934098 | **+0,017107** (ANTI moins bon) |
-| 1 | **non fini** | 1,937984 | — |
+| 1 | 1,922079 | 1,937984 | **+0,015905** (ANTI moins bon) |
 | 2 | **non fini** | 1,932257 | — |
 
-**Verdict provisoire** : sur la seule graine appariée disponible (s0), ANTI est
-**moins bon** que le contrôle sur le domaine livres Gutenberg (+0,0171 bpc, soit
-~+0,89 %). Les graines 1 et 2 du contrôle n'étaient **pas finies** à l'heure de ce
-commit (protocole complet en cours). Aucune conclusion sur 3 graines ; le gain
-Wikipédia ne se transporte pas nécessairement à Gutenberg.
+**Verdict provisoire (n=2 appariées, s0 et s1)** : ANTI est **moins bon** que le
+contrôle sur le domaine livres Gutenberg sur les deux graines : +0,017107 (s0) et
++0,015905 (s1), soit +0,86 % en moyenne. La graine 2 du contrôle n'était **pas finie**
+à l'heure de ce commit (protocole complet en cours). Le gain Wikipédia ne se transporte
+pas ici à Gutenberg ; le test est pour l'instant **défavorable** à ANTI.
 
 ### 9.3 Calibration sur les bancs Wikipédia (entropie des logits, ECE)
 
@@ -404,15 +404,15 @@ Wikipédia ne se transporte pas nécessairement à Gutenberg.
 | ANTI λ=0,20 | 0 | 4,2579 | 0,0462 | 4,2361 | 0,0405 |
 | ANTI λ=0,20 | 1 | 4,2328 | 0,0437 | 4,2157 | 0,0344 |
 | ANTI λ=0,20 | 2 | 4,2642 | 0,0420 | 4,2535 | 0,0357 |
-| ctrl ls005 | 1 | **non fini** | **non fini** | **non fini** | **non fini** |
+| ctrl ls005 | 1 | 3,9573 | 0,0908 | 3,9387 | 0,0784 |
 | ctrl ls005 | 2 | **non fini** | **non fini** | **non fini** | **non fini** |
 
-Sur la graine 0 appariée : ANTI augmente l'entropie moyenne des logits de +0,279 nats
-sur `wiki_ext` et +0,280 sur `wiki_large`, et divise l'ECE par ~2 (−0,0425 et −0,0338).
+Sur les 2 graines appariées (s0, s1) : ANTI augmente l'entropie moyenne des logits de
++0,279 et +0,276 nats sur `wiki_ext`, +0,280 et +0,277 sur `wiki_large`, et divise
+l'ECE par ~2 (−0,0425/−0,0471 sur `wiki_ext`, −0,0338/−0,0440 sur `wiki_large`).
 ANTI est donc **mieux calibré** (moins de surconfiance) tout en ayant un meilleur bpc
 Wikipédia. Les 3 graines ANTI sont stables (entropie 4,23–4,26 ; ECE 0,034–0,046).
-**Verdict provisoire** : favorable sur la calibration, à confirmer sur les graines 1–2
-du contrôle (non finies à ce commit).
+**Verdict provisoire (n=2)** : favorable sur la calibration, graine 2 du contrôle non finie.
 
 ### 9.4 Banc E1 copie (exactitude)
 
@@ -422,6 +422,7 @@ longueur 33, 4 lots tenus à l'écart. Cibles = 16 jetons répétés par séquen
 | modèle | graine | teacher_acc | free_acc |
 |---|---:|---:|---:|
 | ctrl ls005 | 0 | 0,0117 | 0,0049 |
+| ctrl ls005 | 1 | 0,0166 | 0,0146 |
 | ANTI λ=0,20 | 0 | 0,0117 | 0,0098 |
 | ANTI λ=0,20 | 1 | 0,0137 | 0,0156 |
 | ANTI λ=0,20 | 2 | 0,0107 | 0,0039 |
