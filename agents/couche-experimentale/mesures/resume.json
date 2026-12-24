@@ -1,0 +1,131 @@
+{
+  "comparison": "nab - none (v7 défaut ls005)",
+  "delta": "bras - contrôle (bpc, négatif = meilleur)",
+  "protocol": "v7 ordre B réduit : 200 pas joints + 200 pas gelés, 400 pas, graines appariées, mêmes lots, même lr ; bancs wiki_ext/wiki_large",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rows": {
+    "0": {
+      "control": {
+        "wiki_ext": 3.288152015084921,
+        "wiki_large": 3.0432963541038256
+      },
+      "arm": {
+        "wiki_ext": 3.2882902640653655,
+        "wiki_large": 3.0424534161758943
+      },
+      "delta": {
+        "wiki_ext": 0.00013824898044445533,
+        "wiki_large": -0.0008429379279313309
+      },
+      "router": {
+        "dead_neurons": 0,
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9998836517333984,
+        "load_min": 0.0017505454597994685,
+        "load_max": 0.0022289466578513384,
+        "aux_mean": 1.006651645898819,
+        "selections_total": 52428800
+      },
+      "seconds_arm": 206.17199999999866,
+      "seconds_ctrl": 151.92200000000048
+    },
+    "1": {
+      "control": {
+        "wiki_ext": 3.2913722723162606,
+        "wiki_large": 3.069306940261272
+      },
+      "arm": {
+        "wiki_ext": 3.2906863518777367,
+        "wiki_large": 3.06856128134033
+      },
+      "delta": {
+        "wiki_ext": -0.0006859204385238904,
+        "wiki_large": -0.0007456589209420272
+      },
+      "router": {
+        "dead_neurons": 0,
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9999098181724548,
+        "load_min": 0.0016961097717285156,
+        "load_max": 0.0022031974513083696,
+        "aux_mean": 1.0060261699557305,
+        "selections_total": 52428800
+      },
+      "seconds_arm": 206.82800000000134,
+      "seconds_ctrl": 151.20300000000043
+    },
+    "2": {
+      "control": {
+        "wiki_ext": 3.2515375058071645,
+        "wiki_large": 3.028471369446011
+      },
+      "arm": {
+        "wiki_ext": 3.248200786725222,
+        "wiki_large": 3.0250086347864347
+      },
+      "delta": {
+        "wiki_ext": -0.003336719081942441,
+        "wiki_large": -0.003462734659576139
+      },
+      "router": {
+        "dead_neurons": 0,
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9998944401741028,
+        "load_min": 0.0016873169224709272,
+        "load_max": 0.0022348593920469284,
+        "aux_mean": 1.006585665345192,
+        "selections_total": 52428800
+      },
+      "seconds_arm": 204.98499999999876,
+      "seconds_ctrl": 161.5630000000001
+    }
+  },
+  "comparisons": {
+    "wiki_ext": {
+      "n": 3,
+      "mean_delta": -0.0012947968466739586,
+      "se": 0.0010483158905205262,
+      "t": -1.2351208813891448,
+      "p": 0.3421942710307728,
+      "wins": 2,
+      "deltas": [
+        0.00013824898044445533,
+        -0.0006859204385238904,
+        -0.003336719081942441
+      ],
+      "rel_pct": -0.03951140397373307,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "base_mean": 3.277020597736115,
+      "arm_mean": 3.2757258008894414
+    },
+    "wiki_large": {
+      "n": 3,
+      "mean_delta": -0.0016837771694831656,
+      "se": 0.0008899219282177931,
+      "t": -1.8920504328454868,
+      "p": 0.1990207639508318,
+      "wins": 3,
+      "deltas": [
+        -0.0008429379279313309,
+        -0.0007456589209420272,
+        -0.003462734659576139
+      ],
+      "rel_pct": -0.05525971173222524,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "base_mean": 3.0470248879370363,
+      "arm_mean": 3.0453411107675534
+    }
+  }
+}

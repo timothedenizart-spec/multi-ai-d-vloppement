@@ -1,0 +1,101 @@
+{
+  "layer": "none",
+  "seed": 0,
+  "arm": "ls005",
+  "protocol": {
+    "name": "v7 ordre B réduit 400 pas",
+    "joint": {
+      "steps": 200,
+      "batches": [
+        3601,
+        3800
+      ],
+      "lr_socle": 0.0015,
+      "lr_pont": 0.003,
+      "lr_couche": 0.003,
+      "socle_degèle": true
+    },
+    "frozen": {
+      "steps": 200,
+      "batches": [
+        2801,
+        3000
+      ],
+      "lr_pont": 0.003,
+      "lr_couche": 0.003,
+      "socle_degèle": false
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05,
+    "aux_weight": 0.0,
+    "base": "base_s0.pt (2800 pas)",
+    "benches": {
+      "wiki_ext": "232 phrases / 10 800 jetons",
+      "wiki_large": "116 phrases / 4 611 jetons"
+    },
+    "control": "même protocole avec layer='none' (v7 par défaut), mêmes graines/lots/pas/lr"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "layer": 0,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "layer_enabled": false,
+    "layer_name": "none",
+    "socle_macs": 597955.5,
+    "bridge_macs": 36864.0,
+    "layer_macs": 0.0,
+    "v7_extra_mults": 0.0,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7": 1.0,
+    "layer_cost": {
+      "name": "none",
+      "params": 0,
+      "macs_per_token": 0,
+      "macs_detail": {}
+    },
+    "convention": "MACs linéaires forward / jeton, hors biais/norm/activation/softmax/top-k ; backward ~2x"
+  },
+  "stages": {
+    "joint": {
+      "steps": 200,
+      "start_batch": 3600,
+      "train_seconds": 94.92200000000048,
+      "seconds_per_step": 0.4746100000000024,
+      "last_loss": 3.9707295894622803
+    },
+    "frozen": {
+      "steps": 200,
+      "start_batch": 2800,
+      "train_seconds": 51.21900000000005,
+      "seconds_per_step": 0.25609500000000024,
+      "last_loss": 3.7627182006835938
+    }
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.288152015084921,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.0432963541038256,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "train_seconds": 146.14100000000053,
+  "eval_seconds": 2.344000000000051,
+  "totals": {
+    "seconds": 151.92200000000048,
+    "peak_rss_gib": 0.5683555603027344,
+    "mem_guard_limit_gib": 5.8,
+    "wall_guard_ok_300s": true
+  }
+}

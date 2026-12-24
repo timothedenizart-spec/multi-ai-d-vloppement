@@ -1,0 +1,122 @@
+{
+  "layer": "nab",
+  "seed": 0,
+  "arm": "ls005",
+  "protocol": {
+    "name": "v7 ordre B réduit 400 pas",
+    "joint": {
+      "steps": 200,
+      "batches": [
+        3601,
+        3800
+      ],
+      "lr_socle": 0.0015,
+      "lr_pont": 0.003,
+      "lr_couche": 0.003,
+      "socle_degèle": true
+    },
+    "frozen": {
+      "steps": 200,
+      "batches": [
+        2801,
+        3000
+      ],
+      "lr_pont": 0.003,
+      "lr_couche": 0.003,
+      "socle_degèle": false
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05,
+    "aux_weight": 0.01,
+    "base": "base_s0.pt (2800 pas)",
+    "benches": {
+      "wiki_ext": "232 phrases / 10 800 jetons",
+      "wiki_large": "116 phrases / 4 611 jetons"
+    },
+    "control": "même protocole avec layer='none' (v7 par défaut), mêmes graines/lots/pas/lr"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "layer": 74944,
+    "total": 717922
+  },
+  "macs_per_token": {
+    "layer_enabled": true,
+    "layer_name": "nab",
+    "socle_macs": 597955.5,
+    "bridge_macs": 36864.0,
+    "layer_macs": 36864.0,
+    "v7_extra_mults": 0.0,
+    "total_macs_per_token": 671683.5,
+    "ratio_vs_v7": 1.0580700498330629,
+    "layer_cost": {
+      "name": "nab",
+      "params": 74944,
+      "params_detail": {
+        "norm": 96,
+        "router": 25088,
+        "u_in": 25088,
+        "v_out": 24624,
+        "gate": 48
+      },
+      "macs_per_token": 36864,
+      "macs_detail": {
+        "router": 24576,
+        "selected_input": 6144,
+        "selected_output": 6144
+      },
+      "state_values_per_token": 0
+    },
+    "convention": "MACs linéaires forward / jeton, hors biais/norm/activation/softmax/top-k ; backward ~2x"
+  },
+  "stages": {
+    "joint": {
+      "steps": 200,
+      "start_batch": 3600,
+      "train_seconds": 123.82799999999952,
+      "seconds_per_step": 0.6191399999999976,
+      "last_loss": 3.9808189868927
+    },
+    "frozen": {
+      "steps": 200,
+      "start_batch": 2800,
+      "train_seconds": 75.04700000000048,
+      "seconds_per_step": 0.3752350000000024,
+      "last_loss": 3.7655022144317627
+    }
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.2882902640653655,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.0424534161758943,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "train_seconds": 198.875,
+  "eval_seconds": 3.6719999999986612,
+  "totals": {
+    "seconds": 206.17199999999866,
+    "peak_rss_gib": 0.6037178039550781,
+    "mem_guard_limit_gib": 5.8,
+    "wall_guard_ok_300s": true
+  },
+  "router": {
+    "dead_neurons": 0,
+    "dead_fraction": 0.0,
+    "load_entropy_norm": 0.9998836517333984,
+    "load_min": 0.0017505454597994685,
+    "load_max": 0.0022289466578513384,
+    "aux_mean": 1.006651645898819,
+    "selections_total": 52428800
+  }
+}

@@ -77,7 +77,7 @@ hors biais, LayerNorm, GELU, softmax, top-k et multiplication par la porte ; bac
 ≈ 2× forward. Activé, NAB ajoute 74 944 p (+11,7 % des paramètres totaux) et
 +5,81 % de MACs totaux ; désactivé, coût nul.
 
-## 3. Ce qui est mesuré (commandes exécutées)
+## 3. Ce qui est mesuré — tests unitaires et essai de fumée
 
 ### Tests unitaires — 8/8 OK
 
@@ -124,83 +124,132 @@ Ce que ces tests vérifient :
 
 ### Essai de fumée du script de mesure (2 pas, non une mesure)
 
-Machine occupée pendant ce travail (un processus Python d'entraînement d'un autre
-agent tournait ; il n'a pas été touché). Pour vérifier le script de bout en bout,
-essai très court sur 2 pas (1 joint + 1 gelé), sortie dans `work/` non versionné :
+Le script de mesure a été essayé avant la campagne sur 2 pas (1 joint + 1 gelé), sortie
+dans `work/` non versionné : RC = 0, ~7–8 s par bras, RSS ≈ 0,54–0,60 GiB.
 
-```bash
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 python src/mesurer_couche.py \
-  --single --layer none --seed 0 --steps 2 \
-  --work-root ../../../sprint-ponts/agents/sprint-ponts/work --out-dir work/smoke
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 python src/mesurer_couche.py \
-  --single --layer nab --seed 0 --steps 2 \
-  --work-root ../../../sprint-ponts/agents/sprint-ponts/work --out-dir work/smoke
-python src/mesurer_couche.py --aggregate-only --seeds 0 --layer nab --out-dir work/smoke
-```
+## 4. Mesure appariée 400 pas — contrôle `none` contre NAB
 
-Le script a produit les deux JSON et l'agrégat (RC = 0, ~7–8 s par bras, dont ~1 s
-d'entraînement, RSS ≈ 0,54–0,60 GiB, bien sous la garde 5,80 Go). **Ces chiffres de
-2 pas ne sont pas un résultat** : ils servent uniquement à prouver que le protocole
-tourne (phases, perte lissée, `aux`, évaluation wiki, agrégat).
+### Protocole exécuté (décision de Timothée du 24/12/2026)
 
-## 4. Ce qui n'est pas mesuré
+- Socle `base_s{seed}.pt` (605 538 p, 2800 pas), graines 0, 1, 2.
+- 400 pas en ordre B réduit : 200 pas joints (batchs 3601..3800, socle dégelé
+  lr 1,5e-3, pont et couche lr 3e-3) puis 200 pas gelés (batchs 2801..3000, socle
+  gelé, pont et couche lr 3e-3).
+- AdamW wd 0,01, clip 1,0, batch 8, séquence 128, lissage 0,05 (défaut v7), évaluation
+  en CE non lissée sur `wiki_ext` (232 phrases, 10 800 jetons) et `wiki_large`
+  (116 phrases, 4 611 jetons).
+- Contrôle `layer="none"` (v7 par défaut) et bras `layer="nab"` : mêmes socles, mêmes
+  graines, mêmes lots, mêmes pas, même lr. Seule différence : le bras ajoute la couche
+  NAB et sa perte d'équilibrage (poids 0,01).
+- Avant chaque run, vérification par `tasklist` qu'aucun processus Python externe ne
+  tourne ; attente sinon, sans jamais tuer de processus. La machine a été occupée par
+  d'autres agents entre 14:16 et 16:02 ; les runs ont été lancés dans les créneaux
+  libres : `none` s0 15:52:29, `none` s1 15:55:06, `none` s2 15:57:43, `nab` s0
+  16:02:55, `nab` s1 16:06:27, `nab` s2 16:10:00. Un lanceur externe léger (27 Mo) est
+  apparu pendant `nab` s1 ; aucun entraînement externe lourd n'a été observé pendant
+  les runs. Aucun processus externe n'a été touché.
+- Tous les runs : RC = 0, durée totale 151,2–206,8 s (sous 5 min), garde 5,80 Go
+  respectée (RSS max 0,613 GiB), `wall_guard_ok_300s = true` pour les 6 runs.
 
-- **Aucune mesure appariée 400 pas** de NAB contre contrôle sur les bancs wiki n'a
-  été exécutée : la machine était occupée par un autre entraînement. Aucun chiffre
-  de bpc de cette couche n'est donc revendiqué dans ce rapport.
+### Résultats par graine (bpc, plus bas = mieux)
+
+| graine | contrôle `wiki_ext` | NAB `wiki_ext` | Δ `wiki_ext` | contrôle `wiki_large` | NAB `wiki_large` | Δ `wiki_large` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3,288152 | 3,288290 | **+0,000138** | 3,043296 | 3,042453 | **−0,000843** |
+| 1 | 3,291372 | 3,290686 | **−0,000686** | 3,069307 | 3,068561 | **−0,000746** |
+| 2 | 3,251538 | 3,248201 | **−0,003337** | 3,028471 | 3,025009 | **−0,003463** |
+| moyenne | 3,277021 | 3,275726 | **−0,001295** | 3,047025 | 3,045341 | **−0,001684** |
+
+Δ = NAB − contrôle (négatif = NAB meilleur).
+
+### Écart apparié (n = 3, Student df = 2)
+
+| banc | Δ moyen | SE | t | p bilatéral | graines gagnantes | % relatif |
+|---|---:|---:|---:|---:|---:|---:|
+| `wiki_ext` | −0,001295 | 0,001048 | −1,24 | 0,3422 | 2/3 | −0,040 % |
+| `wiki_large` | −0,001684 | 0,000890 | −1,89 | 0,1990 | 3/3 | −0,055 % |
+
+### Santé du routeur NAB (512 neurones, top-128, 400 pas, 52 428 800 sélections)
+
+| graine | neurones morts | entropie normalisée | charge min | charge max | `aux` moyen |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 (0,0 %) | 0,99988 | 0,00175 | 0,00223 | 1,00665 |
+| 1 | 0 (0,0 %) | 0,99991 | 0,00170 | 0,00220 | 1,00603 |
+| 2 | 0 (0,0 %) | 0,99989 | 0,00169 | 0,00223 | 1,00659 |
+
+Charge uniforme attendue : 1/512 = 0,001953. Le routeur est sain : aucun neurone mort,
+entropie quasi maximale, équilibrage `aux` ≈ 1,007 (≤ 1,05).
+
+### Temps par pas (indicatif, machine partagée)
+
+| graine | contrôle total (s) | NAB total (s) | contrôle joint / gelé (s/pas) | NAB joint / gelé (s/pas) |
+|---:|---:|---:|---:|---:|
+| 0 | 151,9 | 206,2 | 0,4746 / 0,2561 | 0,6191 / 0,3752 |
+| 1 | 151,2 | 206,8 | 0,4729 / 0,2547 | 0,6202 / 0,3788 |
+| 2 | 161,6 | 205,0 | 0,5073 / 0,2698 | 0,6210 / 0,3694 |
+
+Les temps par pas sont homogènes entre graines et proches des ordres de grandeur des
+rapports v7 (le run `none` s2 est un peu plus lent, 0,507 s/pas joint). Aucune
+conclusion de vitesse n'est tirée : la machine était partagée et aucun chronométrage
+au calme n'a été fait. Observation à titre indicatif seulement : le bras NAB prend
+≈ 1,3× à 1,5× le temps par pas du contrôle, cohérent avec le ramassage `gather` déjà
+signalé dans le rapport NAB.
+
+### Lecture
+
+- La direction moyenne est favorable à NAB sur les deux bancs (−0,0013 bpc sur
+  `wiki_ext`, −0,0017 sur `wiki_large`), avec 2/3 et 3/3 graines gagnantes.
+- Mais l'effet est **petit en absolu** (~0,04–0,055 % relatif) et **non significatif**
+  à n = 3 (p = 0,342 sur `wiki_ext`, p = 0,199 sur `wiki_large`). L'erreur-type est du
+  même ordre que l'écart moyen. La graine 0 perd légèrement sur `wiki_ext`
+  (+0,000138).
+- Le gain n'est donc pas démontré sur ce protocole. Il n'y a pas non plus de
+  dégradation claire : le résultat est dans le bruit à cette puissance.
+
+## 5. Ce qui n'est pas mesuré
+
 - SURSAUT, VITAL, tête et mémoire rapide : emplacements déclarés, non branchés,
-  non testés.
-- Pas de test de run long (socle dégelé plus longtemps), pas de balayage de
-  `n_neurons`, `top_k`, `aux_weight`, ni de l'init de la porte à une valeur non nulle.
-
-## 5. Protocole prêt à lancer (quand la machine est libre)
-
-Protocole apparié (défauts de `src/mesurer_couche.py`) : 400 pas en ordre B réduit,
-200 pas joints (batchs 3601..3800, socle dégelé lr 1,5e-3, pont et couche lr 3e-3)
-puis 200 pas gelés (batchs 2801..3000, socle gelé, pont et couche lr 3e-3) ; AdamW
-wd 0,01, clip 1,0, batch 8, séquence 128, lissage 0,05, évaluation en CE non lissée ;
-graines 0, 1, 2 ; contrôle `layer=none` = v7 par défaut. Chaque run démarre par
-vérifier qu'aucun Python d'entraînement ne tourne ; le script s'arrête seul (code 43)
-s'il approche 5 min et enregistre `wall_guard_ok_300s`.
-
-Avant de lancer :
-
-```bash
-powershell.exe -NoProfile -Command 'Get-Process python -ErrorAction SilentlyContinue'
-```
-
-Puis, depuis `agents/couche-experimentale/` (séquentiel, 1 thread par run) :
-
-```bash
-export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0
-python src/mesurer_couche.py --layers none,nab --seeds 0,1,2 --steps 400
-# agrégat seul (déjà écrit par la commande ci-dessus) :
-python src/mesurer_couche.py --aggregate-only --seeds 0,1,2 --layer nab
-```
-
-Sorties : `mesures/couche_none_s{0,1,2}.json` (contrôle), `mesures/couche_nab_s{0,1,2}.json`
-(bras), `mesures/resume.json` (écarts appariés, SE, t, p, graines gagnantes, santé du
-routeur : neurones morts, entropie de charge, `aux` moyen). Les poids ne sont pas
-sauvegardés (non nécessaires au rapport) ; les JSON de mesure sont légers et peuvent
-être commités. Estimation à partir de l'essai de fumée : ordre de 2–4 min par run à
-1 thread sur machine calme, sous la limite de 5 min.
+  non testés (décision de Timothée : garder NAB seul d'abord).
+- Le protocole complet 600 + 800 pas (non demandé : le protocole qui compte est le
+  réduit 400 pas).
+- Graines 3–5, autres lr, balayage de `n_neurons`, `top_k`, `aux_weight`, et porte
+  initialisée à une valeur non nulle.
+- Aucun chronométrage au calme de la couche ; aucun test de génération ou de long run.
 
 ## 6. Verdict honnête
 
-**Partiel.** Le code de la couche, le mécanisme NAB, le drapeau, les emplacements,
-les coûts et les tests sont faits et vérifiés (8/8, identité au bit près et deux
-phases comprises). La mesure appariée 400 pas contre contrôle sur `wiki_ext` /
-`wiki_large` **n'est pas faite** : la machine était occupée. Le protocole est prêt à
-lancer tel quel ; aucun gain ni perte de NAB dans cette configuration n'est affirmé
-avant l'exécution de ces runs.
+**Partiel.** Le protocole apparié demandé a été exécuté proprement : 6 runs sur 6
+réussis (RC = 0), sous 5 min, garde mémoire respectée, contrôle et bras appariés au
+bit près au départ, routeur NAB sain (0 neurone mort, entropie 0,9999, `aux` 1,007).
+Mais l'effet mesuré de NAB comme couche ajoutée sur v7 est **non démontré** :
+−0,0013 bpc sur `wiki_ext` (2/3, p = 0,342) et −0,0017 bpc sur `wiki_large`
+(3/3, p = 0,199), dans le bruit à 3 graines et très petit en absolu, pour +74 944 p
+(+11,7 %), +5,81 % de MACs et un temps par pas plus élevé. Ce n'est pas un succès
+pour l'hypothèse de gain de NAB dans cette configuration, et ce n'est pas un échec
+franc (la moyenne va dans le bon sens sur les deux bancs). Rien n'est maquillé :
+tous les chiffres viennent des JSON commités dans `mesures/`.
 
-## 7. Ce qu'il faut de Timothée
+## 7. Ce qu'il reste à décider (Timothée)
 
-1. Confirmer le choix du protocole réduit à 400 pas (200 joints + 200 gelés, graines
-   0–2) pour cette couche, ou demander le protocole complet 600 + 800 pas (~8–9 min
-   par run, au-delà de la limite de 5 min actuelle ; nécessiterait d'assouplir ou de
-   découper en deux runs avec checkpoint).
-2. Dire s'il faut brancher SURSAUT ou VITAL dans un second temps comme second
-   mécanisme (un seul à la fois), et si la porte doit rester strictement à 0 à
-   l'initialisation pour tous les mécanismes (ici c'est le cas).
-3. Autoriser le lancement des 6 runs de mesure dès que la machine est libre.
+1. Accepter ce résultat comme « NAB ajouté à v7 : pas de gain établi à 3 graines » et
+   arrêter là, ou financer plus de puissance (graines 3–5, voire 6–10) pour trancher
+   un effet de l'ordre de 0,001–0,002 bpc.
+2. Si l'on continue : garder le protocole réduit 400 pas (rapide, 2,5–3,5 min/run) ou
+   passer au protocole complet 600 + 800 pas (plus lent, > 5 min/run).
+3. Décider ensuite si SURSAUT ou VITAL doit être branché dans le même cadre, ou si la
+   couche expérimentale s'arrête avec NAB comme seul mécanisme testé.
+
+## 8. Repro
+
+Depuis `agents/couche-experimentale/` :
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 python tests/test_couche.py
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONHASHSEED=0 python src/mesurer_couche.py \
+  --layers none,nab --seeds 0,1,2 --steps 400
+python src/mesurer_couche.py --aggregate-only --seeds 0,1,2 --layer nab
+```
+
+Fichiers produits (versionnés, légers) : `mesures/couche_none_s{0,1,2}.json`,
+`mesures/couche_nab_s{0,1,2}.json`, `mesures/resume.json`. Logs de run dans `work/`
+(non versionné).
