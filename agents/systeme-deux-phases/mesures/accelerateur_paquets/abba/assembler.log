@@ -1,0 +1,17 @@
+{
+  "gain_median_s_pas": 0.0335,
+  "intervalle_ic95_gain_s_pas": [
+    0.0221,
+    0.0475
+  ],
+  "ratio_median": 1.0599,
+  "ratio_ic95": [
+    1.0416,
+    1.082
+  ],
+  "blocs_gagnants": 9,
+  "blocs_total": 10,
+  "identite_bits_ok": true,
+  "significatif": true,
+  "verdict": "PROUVE"
+}

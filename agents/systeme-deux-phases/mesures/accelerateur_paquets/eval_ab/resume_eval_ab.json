@@ -1,0 +1,285 @@
+{
+  "protocole": "3 passages alternes A/B (A=origine, B=eval-paquets), validation=512 fenetres, jeux de phrases=['test40', 'test_large', 'test_ext'], 1 thread, batch 16, meme garde",
+  "fenetres_validation": 512,
+  "passes": 3,
+  "passages": [
+    {
+      "passage": 1,
+      "A": {
+        "mode": "A",
+        "duree_totale_s": 21.494,
+        "duree_val_s": 8.853,
+        "duree_phrases_s": 12.641,
+        "val": {
+          "val_loss": 5.524936676025391,
+          "val_bpc_full": 3.976540501727398,
+          "val_top1": 0.13543701171875,
+          "val_tokens": 65536,
+          "val_chars": 131364,
+          "fenetres": 512
+        },
+        "phrases": {
+          "test40": {
+            "bpc": 2.1563087673541186,
+            "nll": 2421.3157348632812,
+            "chars": 1620,
+            "tokens": 550,
+            "phrases": 40,
+            "top1": 0.17454545454545456
+          },
+          "test_large": {
+            "bpc": 1.926911423475642,
+            "nll": 93468.94839477539,
+            "chars": 69981,
+            "tokens": 24827,
+            "phrases": 275,
+            "top1": 0.2609658839167036
+          },
+          "test_ext": {
+            "bpc": 1.895476605806751,
+            "nll": 151893.53549194336,
+            "chars": 115610,
+            "tokens": 40620,
+            "phrases": 462,
+            "top1": 0.26258000984736585
+          }
+        },
+        "rss_mo": 1026.1
+      },
+      "B": {
+        "mode": "B",
+        "duree_totale_s": 20.9743,
+        "duree_val_s": 8.883,
+        "duree_phrases_s": 12.0913,
+        "val": {
+          "val_loss": 5.524936676025391,
+          "val_bpc_full": 3.976540501727398,
+          "val_top1": 0.13543701171875,
+          "val_tokens": 65536,
+          "val_chars": 131364,
+          "fenetres": 512
+        },
+        "phrases": {
+          "test40": {
+            "bpc": 2.1563087673541186,
+            "nll": 2421.3157348632812,
+            "chars": 1620,
+            "tokens": 550,
+            "phrases": 40,
+            "top1": 0.17454545454545456
+          },
+          "test_large": {
+            "bpc": 1.926911423475642,
+            "nll": 93468.94839477539,
+            "chars": 69981,
+            "tokens": 24827,
+            "phrases": 275,
+            "top1": 0.2609658839167036
+          },
+          "test_ext": {
+            "bpc": 1.895476605806751,
+            "nll": 151893.53549194336,
+            "chars": 115610,
+            "tokens": 40620,
+            "phrases": 462,
+            "top1": 0.26258000984736585
+          }
+        },
+        "rss_mo": 1026.1
+      },
+      "ratio_A_sur_B": 1.0248,
+      "val_et_phrases_identiques": true
+    },
+    {
+      "passage": 2,
+      "A": {
+        "mode": "A",
+        "duree_totale_s": 21.1356,
+        "duree_val_s": 9.14,
+        "duree_phrases_s": 11.9956,
+        "val": {
+          "val_loss": 5.524936676025391,
+          "val_bpc_full": 3.976540501727398,
+          "val_top1": 0.13543701171875,
+          "val_tokens": 65536,
+          "val_chars": 131364,
+          "fenetres": 512
+        },
+        "phrases": {
+          "test40": {
+            "bpc": 2.1563087673541186,
+            "nll": 2421.3157348632812,
+            "chars": 1620,
+            "tokens": 550,
+            "phrases": 40,
+            "top1": 0.17454545454545456
+          },
+          "test_large": {
+            "bpc": 1.926911423475642,
+            "nll": 93468.94839477539,
+            "chars": 69981,
+            "tokens": 24827,
+            "phrases": 275,
+            "top1": 0.2609658839167036
+          },
+          "test_ext": {
+            "bpc": 1.895476605806751,
+            "nll": 151893.53549194336,
+            "chars": 115610,
+            "tokens": 40620,
+            "phrases": 462,
+            "top1": 0.26258000984736585
+          }
+        },
+        "rss_mo": 1026.1
+      },
+      "B": {
+        "mode": "B",
+        "duree_totale_s": 20.9268,
+        "duree_val_s": 8.929,
+        "duree_phrases_s": 11.9978,
+        "val": {
+          "val_loss": 5.524936676025391,
+          "val_bpc_full": 3.976540501727398,
+          "val_top1": 0.13543701171875,
+          "val_tokens": 65536,
+          "val_chars": 131364,
+          "fenetres": 512
+        },
+        "phrases": {
+          "test40": {
+            "bpc": 2.1563087673541186,
+            "nll": 2421.3157348632812,
+            "chars": 1620,
+            "tokens": 550,
+            "phrases": 40,
+            "top1": 0.17454545454545456
+          },
+          "test_large": {
+            "bpc": 1.926911423475642,
+            "nll": 93468.94839477539,
+            "chars": 69981,
+            "tokens": 24827,
+            "phrases": 275,
+            "top1": 0.2609658839167036
+          },
+          "test_ext": {
+            "bpc": 1.895476605806751,
+            "nll": 151893.53549194336,
+            "chars": 115610,
+            "tokens": 40620,
+            "phrases": 462,
+            "top1": 0.26258000984736585
+          }
+        },
+        "rss_mo": 1026.1
+      },
+      "ratio_A_sur_B": 1.01,
+      "val_et_phrases_identiques": true
+    },
+    {
+      "passage": 3,
+      "A": {
+        "mode": "A",
+        "duree_totale_s": 20.4574,
+        "duree_val_s": 9.011,
+        "duree_phrases_s": 11.4464,
+        "val": {
+          "val_loss": 5.524936676025391,
+          "val_bpc_full": 3.976540501727398,
+          "val_top1": 0.13543701171875,
+          "val_tokens": 65536,
+          "val_chars": 131364,
+          "fenetres": 512
+        },
+        "phrases": {
+          "test40": {
+            "bpc": 2.1563087673541186,
+            "nll": 2421.3157348632812,
+            "chars": 1620,
+            "tokens": 550,
+            "phrases": 40,
+            "top1": 0.17454545454545456
+          },
+          "test_large": {
+            "bpc": 1.926911423475642,
+            "nll": 93468.94839477539,
+            "chars": 69981,
+            "tokens": 24827,
+            "phrases": 275,
+            "top1": 0.2609658839167036
+          },
+          "test_ext": {
+            "bpc": 1.895476605806751,
+            "nll": 151893.53549194336,
+            "chars": 115610,
+            "tokens": 40620,
+            "phrases": 462,
+            "top1": 0.26258000984736585
+          }
+        },
+        "rss_mo": 1026.1
+      },
+      "B": {
+        "mode": "B",
+        "duree_totale_s": 19.8169,
+        "duree_val_s": 8.498,
+        "duree_phrases_s": 11.3189,
+        "val": {
+          "val_loss": 5.524936676025391,
+          "val_bpc_full": 3.976540501727398,
+          "val_top1": 0.13543701171875,
+          "val_tokens": 65536,
+          "val_chars": 131364,
+          "fenetres": 512
+        },
+        "phrases": {
+          "test40": {
+            "bpc": 2.1563087673541186,
+            "nll": 2421.3157348632812,
+            "chars": 1620,
+            "tokens": 550,
+            "phrases": 40,
+            "top1": 0.17454545454545456
+          },
+          "test_large": {
+            "bpc": 1.926911423475642,
+            "nll": 93468.94839477539,
+            "chars": 69981,
+            "tokens": 24827,
+            "phrases": 275,
+            "top1": 0.2609658839167036
+          },
+          "test_ext": {
+            "bpc": 1.895476605806751,
+            "nll": 151893.53549194336,
+            "chars": 115610,
+            "tokens": 40620,
+            "phrases": 462,
+            "top1": 0.26258000984736585
+          }
+        },
+        "rss_mo": 1026.1
+      },
+      "ratio_A_sur_B": 1.0323,
+      "val_et_phrases_identiques": true
+    }
+  ],
+  "secondes_A_median": 21.136,
+  "secondes_B_median": 20.927,
+  "gain_s_median_paire": 0.52,
+  "ratio_A_sur_B_median": 1.0248,
+  "ratio_A_sur_B_min_max": [
+    1.01,
+    1.0323
+  ],
+  "val_et_phrases_identiques": true,
+  "garde_avant": {
+    "garde_octets": 9316851968
+  },
+  "garde_apres": {
+    "garde_octets": 9675366656
+  },
+  "rss_mo_max": 1026.1,
+  "date": "2026-12-24T14:33:22"
+}

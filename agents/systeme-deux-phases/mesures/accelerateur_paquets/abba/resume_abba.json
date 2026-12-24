@@ -1,0 +1,93 @@
+{
+  "protocole": "10 blocs ABBA, 20 pas chronometres apres 5 d'echauffement, 1 thread, lot 8x128",
+  "avant": "delta-ctm,gru-fusion,stats",
+  "apres": "delta-ctm,gru-fusion,stats,paquets",
+  "blocs": [
+    {
+      "bloc": 1,
+      "moyenne_A": 0.599,
+      "moyenne_B": 0.5666,
+      "gain_s_pas": 0.0324,
+      "ratio": 1.0572
+    },
+    {
+      "bloc": 2,
+      "moyenne_A": 0.5891,
+      "moyenne_B": 0.5544,
+      "gain_s_pas": 0.0347,
+      "ratio": 1.0626
+    },
+    {
+      "bloc": 3,
+      "moyenne_A": 0.5808,
+      "moyenne_B": 0.5655,
+      "gain_s_pas": 0.0153,
+      "ratio": 1.0271
+    },
+    {
+      "bloc": 4,
+      "moyenne_A": 0.5887,
+      "moyenne_B": 0.5514,
+      "gain_s_pas": 0.0373,
+      "ratio": 1.0676
+    },
+    {
+      "bloc": 5,
+      "moyenne_A": 0.5735,
+      "moyenne_B": 0.5446,
+      "gain_s_pas": 0.0289,
+      "ratio": 1.0531
+    },
+    {
+      "bloc": 6,
+      "moyenne_A": 0.5979,
+      "moyenne_B": 0.5402,
+      "gain_s_pas": 0.0577,
+      "ratio": 1.1068
+    },
+    {
+      "bloc": 7,
+      "moyenne_A": 0.5395,
+      "moyenne_B": 0.5109,
+      "gain_s_pas": 0.0286,
+      "ratio": 1.0561
+    },
+    {
+      "bloc": 8,
+      "moyenne_A": 0.6793,
+      "moyenne_B": 0.6327,
+      "gain_s_pas": 0.0465,
+      "ratio": 1.0735
+    },
+    {
+      "bloc": 9,
+      "moyenne_A": 0.6271,
+      "moyenne_B": 0.6411,
+      "gain_s_pas": -0.014,
+      "ratio": 0.9782
+    },
+    {
+      "bloc": 10,
+      "moyenne_A": 0.6714,
+      "moyenne_B": 0.6123,
+      "gain_s_pas": 0.059,
+      "ratio": 1.0964
+    }
+  ],
+  "gain_median_s_pas": 0.0335,
+  "intervalle_ic95_gain_s_pas": [
+    0.0221,
+    0.0475
+  ],
+  "ratio_median": 1.0599,
+  "ratio_ic95": [
+    1.0416,
+    1.082
+  ],
+  "blocs_gagnants": 9,
+  "blocs_total": 10,
+  "identite_bits_ok": true,
+  "significatif": true,
+  "verdict": "PROUVE",
+  "date": "2026-12-24T14:30:04"
+}

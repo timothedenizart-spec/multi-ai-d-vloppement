@@ -1,0 +1,120 @@
+{
+  "protocole": "banc reel, lot 8x128, 1 thread, 3 pas chronometres apres 2 pas d'echauffement, mediane par run, 5 paires alternees avant/apres, machine partagee avec la tranche 2/5 en cours",
+  "avant": "delta-ctm,gru-fusion,stats",
+  "apres": "tout = delta-ctm,gru-fusion,stats,paquets",
+  "paires": [
+    {
+      "paire": 1,
+      "avant_s_pas_median": 0.6147,
+      "apres_s_pas_median": 0.5525,
+      "avant_jetons_s": 1665.8,
+      "apres_jetons_s": 1853.6,
+      "avant_rss_mo": 460.2,
+      "apres_rss_mo": 456.9,
+      "gain_s_pas": 0.0622,
+      "ratio": 1.1126
+    },
+    {
+      "paire": 2,
+      "avant_s_pas_median": 0.5828,
+      "apres_s_pas_median": 0.5955,
+      "avant_jetons_s": 1757.1,
+      "apres_jetons_s": 1719.6,
+      "avant_rss_mo": 463.7,
+      "apres_rss_mo": 455.3,
+      "gain_s_pas": -0.0127,
+      "ratio": 0.9787
+    },
+    {
+      "paire": 3,
+      "avant_s_pas_median": 0.6313,
+      "apres_s_pas_median": 0.5523,
+      "avant_jetons_s": 1622.1,
+      "apres_jetons_s": 1854.2,
+      "avant_rss_mo": 462.8,
+      "apres_rss_mo": 463.4,
+      "gain_s_pas": 0.079,
+      "ratio": 1.143
+    },
+    {
+      "paire": 4,
+      "avant_s_pas_median": 0.5674,
+      "apres_s_pas_median": 0.5912,
+      "avant_jetons_s": 1804.7,
+      "apres_jetons_s": 1732.2,
+      "avant_rss_mo": 461.9,
+      "apres_rss_mo": 462.0,
+      "gain_s_pas": -0.0238,
+      "ratio": 0.9597
+    },
+    {
+      "paire": 5,
+      "avant_s_pas_median": 0.5799,
+      "apres_s_pas_median": 0.5552,
+      "avant_jetons_s": 1765.8,
+      "apres_jetons_s": 1844.3,
+      "avant_rss_mo": 464.6,
+      "apres_rss_mo": 461.8,
+      "gain_s_pas": 0.0247,
+      "ratio": 1.0445
+    }
+  ],
+  "s_pas_median_avant": 0.5828,
+  "s_pas_median_apres": 0.5552,
+  "gain_s_pas_median_paire": 0.0247,
+  "gain_moyen_s_pas": 0.0259,
+  "ratio_median_paire": 1.0445,
+  "jetons_s_avant": 1757.0,
+  "jetons_s_apres": 1844.4,
+  "rss_mo_max_avant": 464.6,
+  "rss_mo_max_apres": 463.4,
+  "projection_20000_pas": {
+    "avant_s": 11656.0,
+    "apres_s": 11104.0,
+    "gain_s": 494.0,
+    "gain_h": 0.14
+  },
+  "projection_97656_pas": {
+    "avant_s": 56913.9,
+    "apres_s": 54218.6,
+    "gain_s": 2412.1,
+    "gain_h": 0.67
+  },
+  "identite_bits": [
+    {
+      "paire": 1,
+      "hash_identique": true,
+      "model_sha256": "b6d160e358314437c52f156b96c21e3d693a0f2268da52561f3b40a0603bc67d",
+      "optimizers_sha256": "e33f5dec33f93296ab90f918c8c759f9d6b2cc8e69043b00ba757b4cd00ddd6e",
+      "pertes_sha256": "858eaf43892e2ee7ede81d107b35aa50addf6e5f790c7075a6a96de32fcb7f00"
+    },
+    {
+      "paire": 2,
+      "hash_identique": true,
+      "model_sha256": "a3bc67ce83dd37129c0d1950de7978d3c197be953ff4badb523075918455b73a",
+      "optimizers_sha256": "3ac56b339c588aee592f755df7ff6d0f99646f54eedad73349477bab3d9560a2",
+      "pertes_sha256": "723cca4e13631f87d6e8329fae8151ebdd4d6e17c2b89b3aa0e4d7bfc0afd761"
+    },
+    {
+      "paire": 3,
+      "hash_identique": true,
+      "model_sha256": "015c3f1bc0e45e1093d84d1294d4049d3c5e49836071b01d6ace12cb6feb5ae6",
+      "optimizers_sha256": "e6ca8b7fb9e48f0c4fedd378c717e2f28fb2c7a2b249b365beac287d6afb24b4",
+      "pertes_sha256": "6f09813abbb26da093b6e87fdf50f091785cbe8f50cedf90b6df924f90fa992e"
+    },
+    {
+      "paire": 4,
+      "hash_identique": true,
+      "model_sha256": "6a76845e3cd876dd85cc5c1579a32908f5c94cfadcec567965b51c6a5b8c9bae",
+      "optimizers_sha256": "ee9d69866f6ddab13cdf653d3c96974d929762d40b59c18155a5d2ef563d0927",
+      "pertes_sha256": "31f368de9a668b90717c881392e3b5f95f003ac8de93418c54a0894ed6d57107"
+    },
+    {
+      "paire": 5,
+      "hash_identique": true,
+      "model_sha256": "11109d11488e5644e7f43abf05f78d3b2e342027973657fdd86c55f79942d310",
+      "optimizers_sha256": "cb9b77e6ab43901e900958750d446602760ebeef8bba12dcc70f15a03b90cecf",
+      "pertes_sha256": "f6d515cc5fa1af19872d38396e2d9da1d1faa7d3a1bc418cffe83d4e8ed0ec8c"
+    }
+  ]
+}

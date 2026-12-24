@@ -1,0 +1,738 @@
+{
+  "test": "verification_independante_paquets",
+  "date": "2026-12-24T14:35:20",
+  "corpus": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\shards\\frwiki_livres_100m",
+  "threads": 1,
+  "checkpoint_source": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\systeme-deux-phases\\agents\\systeme-deux-phases\\work\\phase1_100m\\checkpoint.pt",
+  "checkpoint_snapshot_sha256": "645f03f319c79a4c5524645667e36b83a84f3c4d9a3908bb66423d70d505b6b1",
+  "checkpoint_step": 97656,
+  "checkpoint_model_sha256": "73fbd5a05e1fa00f09282e2bc4e3690cfbcb00eff5c2699369c0467985243b43",
+  "leviers": [
+    "delta-ctm",
+    "gru-fusion",
+    "stats",
+    "paquets",
+    "eval-paquets",
+    "mots"
+  ],
+  "parser": {
+    "tout": [
+      "delta-ctm",
+      "gru-fusion",
+      "stats"
+    ],
+    "paquets_seul_option": [
+      "paquets"
+    ],
+    "paquets_explicite": [
+      "delta-ctm",
+      "gru-fusion",
+      "stats",
+      "paquets"
+    ],
+    "aucune": []
+  },
+  "activation": {
+    "modules_delta_ctm": 2,
+    "forme_delta_memoire": {
+      "n_heads": 2,
+      "d_head": 24,
+      "forme_valide_b8": true
+    },
+    "pendant": {
+      "paquets": [
+        "gru-fusion",
+        "delta-ctm",
+        "paquets"
+      ],
+      "delta_classe_remplacee": true,
+      "gru_classe_remplacee": true,
+      "delta_forward_installe": true,
+      "gp_forward_installe": true,
+      "stats_inactif": true
+    },
+    "apres": {
+      "delta_classe_restauree": true,
+      "gru_classe_restauree": true,
+      "forwards_restaures": true,
+      "gp_forward_restaure": true,
+      "gp_fusion_flag_off": true,
+      "aucun_orig_forward_residuel": true
+    },
+    "brut_sans_deps_pendant": {
+      "delta_classe_remplacee": true,
+      "gru_classe_remplacee": true,
+      "modules_delta_forward_original": true,
+      "gp_forward_original": true
+    },
+    "brut_sans_deps_apres": {
+      "delta_classe_restauree": true,
+      "gru_classe_restauree": true
+    },
+    "ok": true
+  },
+  "executions": {
+    "N=1": {
+      "aucune": {
+        "leveaux_demandes": "aucune",
+        "leveaux_effectifs": [],
+        "brut_sans_deps": false,
+        "n_pas": 1,
+        "step_depart": 97656,
+        "model_sha256": "93804602191abe72e6e0b5fd39d5a249ee72b258fd79a165dc04f2b3961fb45e",
+        "optimizers_sha256": "80c23a221702d8081becce7be90002f7dd0a574c1ba14e65650b21508e3142e2",
+        "pertes_sha256": "d7112274c33eaecb1fc5c6d925b989fb1dddb31e60373bcdca16b2199d8ad788",
+        "durees_s_totales": 0.9495,
+        "durees_s_par_pas": [
+          0.9495
+        ]
+      },
+      "paquets_explicite": {
+        "leveaux_demandes": "delta-ctm,gru-fusion,stats,paquets",
+        "leveaux_effectifs": [
+          "delta-ctm",
+          "gru-fusion",
+          "stats",
+          "paquets"
+        ],
+        "brut_sans_deps": false,
+        "n_pas": 1,
+        "step_depart": 97656,
+        "model_sha256": "93804602191abe72e6e0b5fd39d5a249ee72b258fd79a165dc04f2b3961fb45e",
+        "optimizers_sha256": "80c23a221702d8081becce7be90002f7dd0a574c1ba14e65650b21508e3142e2",
+        "pertes_sha256": "d7112274c33eaecb1fc5c6d925b989fb1dddb31e60373bcdca16b2199d8ad788",
+        "durees_s_totales": 0.558,
+        "durees_s_par_pas": [
+          0.558
+        ]
+      },
+      "comparaison": {
+        "modele": {
+          "sha256_egal": true,
+          "sha256_a": "93804602191abe72e6e0b5fd39d5a249ee72b258fd79a165dc04f2b3961fb45e",
+          "sha256_b": "93804602191abe72e6e0b5fd39d5a249ee72b258fd79a165dc04f2b3961fb45e",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "optimiseurs": {
+          "sha256_egal": true,
+          "sha256_a": "80c23a221702d8081becce7be90002f7dd0a574c1ba14e65650b21508e3142e2",
+          "sha256_b": "80c23a221702d8081becce7be90002f7dd0a574c1ba14e65650b21508e3142e2",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "pertes": {
+          "sha256_egal": true,
+          "sha256_a": "d7112274c33eaecb1fc5c6d925b989fb1dddb31e60373bcdca16b2199d8ad788",
+          "sha256_b": "d7112274c33eaecb1fc5c6d925b989fb1dddb31e60373bcdca16b2199d8ad788",
+          "ecart_max_abs": 0.0,
+          "champs_differents": 0,
+          "valeurs": [
+            {
+              "step": 97656,
+              "l_lm": 2.524718999862671,
+              "l_rec": 1.6855993270874023,
+              "l_jepa": 0.00622556172311306,
+              "total": 2.693901538848877
+            },
+            {
+              "step": 97656,
+              "l_lm": 2.524718999862671,
+              "l_rec": 1.6855993270874023,
+              "l_jepa": 0.00622556172311306,
+              "total": 2.693901538848877
+            }
+          ]
+        },
+        "gradients": {
+          "sha256_egal_chaque_pas": [
+            true
+          ],
+          "pas_differents": 0,
+          "ecart_max_abs": 0.0
+        },
+        "tout_identique": true
+      }
+    },
+    "N=5": {
+      "aucune": {
+        "leveaux_demandes": "aucune",
+        "leveaux_effectifs": [],
+        "brut_sans_deps": false,
+        "n_pas": 5,
+        "step_depart": 97656,
+        "model_sha256": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+        "optimizers_sha256": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+        "pertes_sha256": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+        "durees_s_totales": 4.3198,
+        "durees_s_par_pas": [
+          0.9046,
+          0.9363,
+          0.8195,
+          0.8696,
+          0.7898
+        ]
+      },
+      "paquets_explicite": {
+        "leveaux_demandes": "delta-ctm,gru-fusion,stats,paquets",
+        "leveaux_effectifs": [
+          "delta-ctm",
+          "gru-fusion",
+          "stats",
+          "paquets"
+        ],
+        "brut_sans_deps": false,
+        "n_pas": 5,
+        "step_depart": 97656,
+        "model_sha256": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+        "optimizers_sha256": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+        "pertes_sha256": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+        "durees_s_totales": 3.232,
+        "durees_s_par_pas": [
+          0.5689,
+          0.5822,
+          0.6583,
+          0.7419,
+          0.6807
+        ]
+      },
+      "comparaison": {
+        "modele": {
+          "sha256_egal": true,
+          "sha256_a": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "sha256_b": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "optimiseurs": {
+          "sha256_egal": true,
+          "sha256_a": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "sha256_b": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "pertes": {
+          "sha256_egal": true,
+          "sha256_a": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "sha256_b": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "ecart_max_abs": 0.0,
+          "champs_differents": 0,
+          "valeurs": [
+            {
+              "step": 97656,
+              "l_lm": 2.524718999862671,
+              "l_rec": 1.6855993270874023,
+              "l_jepa": 0.00622556172311306,
+              "total": 2.693901538848877
+            },
+            {
+              "step": 97660,
+              "l_lm": 2.6865100860595703,
+              "l_rec": 1.7298526763916016,
+              "l_jepa": 0.006299927365034819,
+              "total": 2.8601253032684326
+            }
+          ]
+        },
+        "gradients": {
+          "sha256_egal_chaque_pas": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pas_differents": 0,
+          "ecart_max_abs": 0.0
+        },
+        "tout_identique": true
+      }
+    },
+    "N=5_delta-ctm,gru-fusion,stats": {
+      "leveaux": {
+        "leveaux_demandes": "delta-ctm,gru-fusion,stats",
+        "leveaux_effectifs": [
+          "delta-ctm",
+          "gru-fusion",
+          "stats"
+        ],
+        "brut_sans_deps": false,
+        "n_pas": 5,
+        "step_depart": 97656,
+        "model_sha256": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+        "optimizers_sha256": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+        "pertes_sha256": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+        "durees_s_totales": 3.2035,
+        "durees_s_par_pas": [
+          0.611,
+          0.5964,
+          0.6529,
+          0.7121,
+          0.6311
+        ]
+      },
+      "comparaison": {
+        "modele": {
+          "sha256_egal": true,
+          "sha256_a": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "sha256_b": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "optimiseurs": {
+          "sha256_egal": true,
+          "sha256_a": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "sha256_b": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "pertes": {
+          "sha256_egal": true,
+          "sha256_a": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "sha256_b": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "ecart_max_abs": 0.0,
+          "champs_differents": 0,
+          "valeurs": [
+            {
+              "step": 97656,
+              "l_lm": 2.524718999862671,
+              "l_rec": 1.6855993270874023,
+              "l_jepa": 0.00622556172311306,
+              "total": 2.693901538848877
+            },
+            {
+              "step": 97660,
+              "l_lm": 2.6865100860595703,
+              "l_rec": 1.7298526763916016,
+              "l_jepa": 0.006299927365034819,
+              "total": 2.8601253032684326
+            }
+          ]
+        },
+        "gradients": {
+          "sha256_egal_chaque_pas": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pas_differents": 0,
+          "ecart_max_abs": 0.0
+        },
+        "tout_identique": true
+      }
+    },
+    "N=5_paquets_seul_option": {
+      "leveaux": {
+        "leveaux_demandes": "paquets",
+        "leveaux_effectifs": [
+          "gru-fusion",
+          "delta-ctm",
+          "paquets"
+        ],
+        "brut_sans_deps": false,
+        "n_pas": 5,
+        "step_depart": 97656,
+        "model_sha256": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+        "optimizers_sha256": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+        "pertes_sha256": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+        "durees_s_totales": 3.1142,
+        "durees_s_par_pas": [
+          0.6217,
+          0.5881,
+          0.6789,
+          0.6494,
+          0.5761
+        ]
+      },
+      "comparaison": {
+        "modele": {
+          "sha256_egal": true,
+          "sha256_a": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "sha256_b": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "optimiseurs": {
+          "sha256_egal": true,
+          "sha256_a": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "sha256_b": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "pertes": {
+          "sha256_egal": true,
+          "sha256_a": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "sha256_b": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "ecart_max_abs": 0.0,
+          "champs_differents": 0,
+          "valeurs": [
+            {
+              "step": 97656,
+              "l_lm": 2.524718999862671,
+              "l_rec": 1.6855993270874023,
+              "l_jepa": 0.00622556172311306,
+              "total": 2.693901538848877
+            },
+            {
+              "step": 97660,
+              "l_lm": 2.6865100860595703,
+              "l_rec": 1.7298526763916016,
+              "l_jepa": 0.006299927365034819,
+              "total": 2.8601253032684326
+            }
+          ]
+        },
+        "gradients": {
+          "sha256_egal_chaque_pas": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pas_differents": 0,
+          "ecart_max_abs": 0.0
+        },
+        "tout_identique": true
+      }
+    },
+    "N=5_paquets_brut_sans_deps": {
+      "leveaux": {
+        "leveaux_demandes": "paquets",
+        "leveaux_effectifs": [
+          "paquets-brut-sans-deps"
+        ],
+        "brut_sans_deps": true,
+        "n_pas": 5,
+        "step_depart": 97656,
+        "model_sha256": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+        "optimizers_sha256": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+        "pertes_sha256": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+        "durees_s_totales": 4.3814,
+        "durees_s_par_pas": [
+          0.7883,
+          0.8068,
+          0.9096,
+          0.9669,
+          0.9098
+        ]
+      },
+      "comparaison": {
+        "modele": {
+          "sha256_egal": true,
+          "sha256_a": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "sha256_b": "08ef2b55635433bb469af8f04b9366a6ec8f78f2a40c934ed7b573ed5fc88141",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "optimiseurs": {
+          "sha256_egal": true,
+          "sha256_a": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "sha256_b": "59e2c493e3c151147d01388afe3ce966b7b62ec414c3aa6525716070d366bd57",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "pertes": {
+          "sha256_egal": true,
+          "sha256_a": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "sha256_b": "acf10b0bd2ee8817a104f7e4ba5eba6a4f848c9960ffb0a31496702097c66538",
+          "ecart_max_abs": 0.0,
+          "champs_differents": 0,
+          "valeurs": [
+            {
+              "step": 97656,
+              "l_lm": 2.524718999862671,
+              "l_rec": 1.6855993270874023,
+              "l_jepa": 0.00622556172311306,
+              "total": 2.693901538848877
+            },
+            {
+              "step": 97660,
+              "l_lm": 2.6865100860595703,
+              "l_rec": 1.7298526763916016,
+              "l_jepa": 0.006299927365034819,
+              "total": 2.8601253032684326
+            }
+          ]
+        },
+        "gradients": {
+          "sha256_egal_chaque_pas": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pas_differents": 0,
+          "ecart_max_abs": 0.0
+        },
+        "tout_identique": true
+      }
+    },
+    "N=20": {
+      "aucune": {
+        "leveaux_demandes": "aucune",
+        "leveaux_effectifs": [],
+        "brut_sans_deps": false,
+        "n_pas": 20,
+        "step_depart": 97656,
+        "model_sha256": "5da4ff7ad901af307340f8056d8753b2d340d1fd7346c57bd4d5b22cf4abe65a",
+        "optimizers_sha256": "343fcaacc92f52b4ffa3b07816782318d2cb20a9255b892a6ae7c396e35bcfff",
+        "pertes_sha256": "046ecfe38334c5d8eaa925a45a65a5f9e3c6d143c2389791a92e678b0bab08c0",
+        "durees_s_totales": 17.0082,
+        "durees_s_par_pas": [
+          0.7883,
+          0.7877,
+          0.8279,
+          0.8357,
+          0.8047,
+          0.9406,
+          0.9436,
+          0.7728,
+          0.9061,
+          0.8044,
+          0.8581,
+          0.7976,
+          0.8707,
+          0.973,
+          0.9436,
+          0.8421,
+          0.7982,
+          0.8086,
+          0.8208,
+          0.8836
+        ]
+      },
+      "paquets_explicite": {
+        "leveaux_demandes": "delta-ctm,gru-fusion,stats,paquets",
+        "leveaux_effectifs": [
+          "delta-ctm",
+          "gru-fusion",
+          "stats",
+          "paquets"
+        ],
+        "brut_sans_deps": false,
+        "n_pas": 20,
+        "step_depart": 97656,
+        "model_sha256": "5da4ff7ad901af307340f8056d8753b2d340d1fd7346c57bd4d5b22cf4abe65a",
+        "optimizers_sha256": "343fcaacc92f52b4ffa3b07816782318d2cb20a9255b892a6ae7c396e35bcfff",
+        "pertes_sha256": "046ecfe38334c5d8eaa925a45a65a5f9e3c6d143c2389791a92e678b0bab08c0",
+        "durees_s_totales": 12.8985,
+        "durees_s_par_pas": [
+          0.6785,
+          0.5847,
+          0.5938,
+          0.6649,
+          0.6144,
+          0.6468,
+          0.6195,
+          0.5817,
+          0.7056,
+          0.6325,
+          0.7228,
+          0.6834,
+          0.6021,
+          0.6389,
+          0.6593,
+          0.6213,
+          0.5936,
+          0.67,
+          0.684,
+          0.7006
+        ]
+      },
+      "comparaison": {
+        "modele": {
+          "sha256_egal": true,
+          "sha256_a": "5da4ff7ad901af307340f8056d8753b2d340d1fd7346c57bd4d5b22cf4abe65a",
+          "sha256_b": "5da4ff7ad901af307340f8056d8753b2d340d1fd7346c57bd4d5b22cf4abe65a",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "optimiseurs": {
+          "sha256_egal": true,
+          "sha256_a": "343fcaacc92f52b4ffa3b07816782318d2cb20a9255b892a6ae7c396e35bcfff",
+          "sha256_b": "343fcaacc92f52b4ffa3b07816782318d2cb20a9255b892a6ae7c396e35bcfff",
+          "tensors_en_plus_ou_manquant": [],
+          "tensors_forme_ou_dtype_different": 0,
+          "tensors_differents": 0,
+          "ecart_max_abs": 0.0,
+          "scalaires_egaux": true
+        },
+        "pertes": {
+          "sha256_egal": true,
+          "sha256_a": "046ecfe38334c5d8eaa925a45a65a5f9e3c6d143c2389791a92e678b0bab08c0",
+          "sha256_b": "046ecfe38334c5d8eaa925a45a65a5f9e3c6d143c2389791a92e678b0bab08c0",
+          "ecart_max_abs": 0.0,
+          "champs_differents": 0,
+          "valeurs": [
+            {
+              "step": 97656,
+              "l_lm": 2.524718999862671,
+              "l_rec": 1.6855993270874023,
+              "l_jepa": 0.00622556172311306,
+              "total": 2.693901538848877
+            },
+            {
+              "step": 97675,
+              "l_lm": 2.617899179458618,
+              "l_rec": 1.713600516319275,
+              "l_jepa": 0.006337092723697424,
+              "total": 2.7898929119110107
+            }
+          ]
+        },
+        "gradients": {
+          "sha256_egal_chaque_pas": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "pas_differents": 0,
+          "ecart_max_abs": 0.0
+        },
+        "tout_identique": true
+      }
+    }
+  },
+  "reprise_cli": {
+    "step_depart": 97656,
+    "checks": {
+      "reprise_effective": true,
+      "records_identiques": true,
+      "modele_sha_egal": true,
+      "optimiseurs_sha_egal": true,
+      "checkpoint_sha_resultat_egal": true,
+      "ecart_max_pertes": 0.0,
+      "ecart_pertes_zero": true,
+      "verdict_reussi": true,
+      "optimisations_attendues": true
+    },
+    "modele": {
+      "sha256_egal": true,
+      "ecart_max_abs": 0.0,
+      "sha256_b": "68a0d707cd5961a8fff181bff2425f3fbdf363cfcee4c3bc89695d460f7d12df"
+    },
+    "optimiseurs": {
+      "sha256_egal": true,
+      "ecart_max_abs": 0.0,
+      "sha256_b": "9b3f9a679dd2f0849c2a9823ce4f91bbfc9618572751b776b2aabd700fcce655"
+    },
+    "optimisations_activees": [
+      "delta-ctm",
+      "gru-fusion",
+      "stats",
+      "paquets"
+    ],
+    "ok": true
+  },
+  "mesures_agent": {
+    "recalcul_bruts": {
+      "mediane_avant": 0.5828,
+      "mediane_apres": 0.5552,
+      "gain_median_paire": 0.024699999999999944,
+      "gain_moyen_paire": 0.025879999999999993,
+      "ratio_median_paire": 1.0444884726224783,
+      "paires_gain_positif": 3,
+      "paires_gain_negatif": 2,
+      "gains_par_paire": [
+        0.0622,
+        -0.0127,
+        0.079,
+        -0.0238,
+        0.0247
+      ],
+      "ratios_par_paire": [
+        1.1126,
+        0.9787,
+        1.143,
+        0.9597,
+        1.0445
+      ],
+      "hash_et_records_identiques_chaque_paire": true,
+      "bruts_leveaux_paquets_inclus": true,
+      "bruts_leveaux_avant_3": true
+    },
+    "coherence": {
+      "resume_correspond_aux_bruts": true,
+      "rss_max_avant_correspond": true,
+      "rss_max_apres_correspond": true,
+      "projections": {
+        "20000": {
+          "avant_calcule": 11656.0,
+          "avant_annonce": 11656.0,
+          "apres_calcule": 11104.0,
+          "apres_annonce": 11104.0,
+          "difference_calculee": 552.0,
+          "gain_annonce": 494.0,
+          "gain_annonce_egal_difference": false,
+          "gain_annonce_egal_n_x_gain_median": true
+        },
+        "97656": {
+          "avant_calcule": 56913.9,
+          "avant_annonce": 56913.9,
+          "apres_calcule": 54218.6,
+          "apres_annonce": 54218.6,
+          "difference_calculee": 2695.3,
+          "gain_annonce": 2412.1,
+          "gain_annonce_egal_difference": false,
+          "gain_annonce_egal_n_x_gain_median": true
+        }
+      }
+    }
+  },
+  "verdict_identite": "PASS",
+  "mesure_temps": "Aucune mesure propre refaite : phase1_train.py (tranche 2/5) etait actif."
+}
