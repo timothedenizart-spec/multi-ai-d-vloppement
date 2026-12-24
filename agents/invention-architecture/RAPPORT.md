@@ -361,101 +361,124 @@ architecture, même perte seulement ; surcoût ANTI ≈ ×1,002, non profilé). 
 
 ---
 
-## 9. Validation avant intégration — ANTI λ=0,20 / marge=0,5 (en cours)
+## 9. Validation avant intégration — ANTI λ=0,20 / marge=0,5 (terminé, 3 graines)
 
-Protocole de validation : réglage retenu λ=0,20 / marge=0,5 (meilleur du §8), graines
-0,1,2, contrôle apparié ls005 (mêmes socles `base_s{seed}.pt`, mêmes lots, mêmes pas,
-mêmes lr, même lissage 0,05). Évaluations (harnais `src/eval_extra.py`) :
-Gutenberg `val.txt` (toutes les fenêtres, seq 128, batch 32, mêmes fenêtres que
-`evaluate_val_batched`), banc E1 copie (`pulse/tasks.py copy_task`, graines tenues à
-l'écart 9 000 000+i, batch 16, longueur 33, 28 symboles, 4 lots ; exactitude
-teacher-forced et génération libre), calibration sur `wiki_ext` / `wiki_large`
-(entropie des logits en nats, ECE 15 bins, exactitude top-1).
+Réglage testé : λ=0,20 / marge=0,5 (meilleur du §8), graines 0,1,2, contrôle apparié
+ls005 (mêmes socles `base_s{seed}.pt`, mêmes lots, mêmes pas, mêmes lr, même lissage
+0,05). Harnais `src/eval_extra.py` :
+- Gutenberg `val.txt` : toutes les fenêtres (4101), seq 128, batch 32, mêmes fenêtres
+  que `evaluate_val_batched` de confirmation-v7 ; bpc non lissé.
+- Banc E1 copie (`pulse/tasks.py copy_task`, protocole `experiments/e1_generation.py` de
+  socle-e1) : graines tenues à l'écart 9 000 000+i, batch 16, longueur 33, 28 symboles,
+  4 lots ; exactitude teacher-forced et en génération libre.
+- Calibration sur `wiki_ext` / `wiki_large` : entropie moyenne des logits (nats),
+  exactitude top-1, confiance top-1 moyenne, ECE 15 bins.
 
 ### 9.1 Contrôles de fidélité
 
-- Contrôle ls005 s0 (état final rejoué depuis le joint, phase gelée) :
-  `wiki_ext` 3,275409 / `wiki_large` 3,034301 — **écart 0,0** avec `v7_ls005_s0.json`.
-- ANTI λ=0,20 s0, s1, s2 (phase gelée rejouée depuis les joints déjà sauvés) :
-  `wiki_ext` 3,229460 / 3,252014 / 3,203840 et `wiki_large` 2,997212 / 3,037209 /
-  2,990350 — **identiques** aux JSON du §8.
-- Les bpc non lissés recalculés par `eval_extra` sur `wiki_ext` / `wiki_large` sont
-  identiques aux JSON d'entraînement (ex. ANTI s0 3,229460 / 2,997212).
+- Contrôle ls005 s0, s1, s2 (état final rejoué depuis le joint) : `wiki_ext` 3,275409 /
+  3,306287 / 3,245433 et `wiki_large` 3,034301 / 3,084358 / 3,022488 — **écart 0,0**
+  avec `v7_ls005_s0..2.json`.
+- ANTI λ=0,20 s0, s1, s2 (phase gelée rejouée depuis les joints) : `wiki_ext` 3,229460 /
+  3,252014 / 3,203840 et `wiki_large` 2,997212 / 3,037209 / 2,990350 — **identiques**
+  aux JSON du §8.
+- Les bpc recalculés par `eval_extra` sur `wiki_ext` / `wiki_large` sont identiques aux
+  JSON d'entraînement (écart 0,0).
 
-### 9.2 Gutenberg `val.txt` (bpc, plus bas = mieux)
+### 9.2 Tableau par graine (apparié, Δ = ANTI − ctrl ; négatif = ANTI meilleur)
 
-| graine | ctrl ls005 | ANTI λ=0,20 | Δ (ANTI − ctrl) |
-|---:|---:|---:|---:|
-| 0 | 1,916991 | 1,934098 | **+0,017107** (ANTI moins bon) |
-| 1 | 1,922079 | 1,937984 | **+0,015905** (ANTI moins bon) |
-| 2 | **non fini** | 1,932257 | — |
+| graine | ctrl val.txt | ANTI val.txt | Δ val | ctrl ent. ext / large | ANTI ent. ext / large | ctrl ECE ext / large | ANTI ECE ext / large | train ctrl / ANTI (s) | RSS ctrl / ANTI (GiB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 1,916991 | 1,934098 | +0,017107 | 3,9788 / 3,9564 | 4,2579 / 4,2361 | 0,0888 / 0,0743 | 0,0462 / 0,0405 | 561,5 / 508,3 | 0,558 / 0,557 |
+| 1 | 1,922079 | 1,937984 | +0,015905 | 3,9573 / 3,9387 | 4,2328 / 4,2157 | 0,0908 / 0,0784 | 0,0437 / 0,0344 | 514,5 / 511,0 | 0,558 / 0,557 |
+| 2 | 1,914704 | 1,932257 | +0,017554 | 3,9874 / 3,9765 | 4,2642 / 4,2535 | 0,0838 / 0,0746 | 0,0420 / 0,0357 | 480,9 / 484,5 | 0,557 / 0,557 |
 
-**Verdict provisoire (n=2 appariées, s0 et s1)** : ANTI est **moins bon** que le
-contrôle sur le domaine livres Gutenberg sur les deux graines : +0,017107 (s0) et
-+0,015905 (s1), soit +0,86 % en moyenne. La graine 2 du contrôle n'était **pas finie**
-à l'heure de ce commit (protocole complet en cours). Le gain Wikipédia ne se transporte
-pas ici à Gutenberg ; le test est pour l'instant **défavorable** à ANTI.
+Évaluation `eval_extra` (val.txt + calibration + E1) : 63,5–68,9 s par modèle, RSS max
+0,558 GiB. Entraînements ANTI λ=0,20 : 484,5–511,0 s ; contrôle ls005 rejoué :
+480,9–561,5 s (dont s0 561,5 s sous charge machine et reprise depuis le joint déjà
+sauvé). Garde 5,80 Go jamais déclenchée.
 
-### 9.3 Calibration sur les bancs Wikipédia (entropie des logits, ECE)
+### 9.3 Agrégats appariés (n=3, contrôle ls005)
 
-| modèle | graine | entropie `wiki_ext` (nats) | ECE `wiki_ext` | entropie `wiki_large` (nats) | ECE `wiki_large` |
-|---|---:|---:|---:|---:|---:|
-| ctrl ls005 | 0 | 3,9788 | 0,0888 | 3,9564 | 0,0743 |
-| ANTI λ=0,20 | 0 | 4,2579 | 0,0462 | 4,2361 | 0,0405 |
-| ANTI λ=0,20 | 1 | 4,2328 | 0,0437 | 4,2157 | 0,0344 |
-| ANTI λ=0,20 | 2 | 4,2642 | 0,0420 | 4,2535 | 0,0357 |
-| ctrl ls005 | 1 | 3,9573 | 0,0908 | 3,9387 | 0,0784 |
-| ctrl ls005 | 2 | **non fini** | **non fini** | **non fini** | **non fini** |
+| test | ctrl moyen | ANTI moyen | Δ moyen | SE | t | p | gagnantes | verdict |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Gutenberg `val.txt` bpc | 1,917924 | 1,934780 | **+0,016855** | 0,000492 | +34,23 | 0,00085 | 0/3 | **ÉCHOUE** (ANTI moins bon, +0,88 %) |
+| entropie `wiki_ext` (nats) | 3,974500 | 4,251657 | **+0,277157** | 0,001038 | +267,0 | ~1e−5 | 3/3 | réussi pour la calibration (moins surconfiant) |
+| ECE `wiki_ext` | 0,087808 | 0,043991 | **−0,043817** | 0,001653 | −26,51 | 0,00142 | 3/3 | **RÉUSSI** (ECE ÷ 2) |
+| entropie `wiki_large` (nats) | 3,957194 | 4,235095 | **+0,277901** | 0,000894 | +310,9 | ~1e-5 | 3/3 | réussi pour la calibration |
+| ECE `wiki_large` | 0,075757 | 0,036869 | **−0,038888** | 0,002930 | −13,27 | 0,00563 | 3/3 | **RÉUSSI** (ECE ÷ 2) |
+| E1 teacher_acc | 0,013346 | 0,012044 | −0,001302 | 0,000861 | −1,51 | 0,2697 | 2/3 | non discriminant |
+| E1 free_acc | 0,009115 | 0,009766 | +0,000651 | 0,002542 | +0,26 | 0,8218 | 1/3 | non discriminant |
 
-Sur les 2 graines appariées (s0, s1) : ANTI augmente l'entropie moyenne des logits de
-+0,279 et +0,276 nats sur `wiki_ext`, +0,280 et +0,277 sur `wiki_large`, et divise
-l'ECE par ~2 (−0,0425/−0,0471 sur `wiki_ext`, −0,0338/−0,0440 sur `wiki_large`).
-ANTI est donc **mieux calibré** (moins de surconfiance) tout en ayant un meilleur bpc
-Wikipédia. Les 3 graines ANTI sont stables (entropie 4,23–4,26 ; ECE 0,034–0,046).
-**Verdict provisoire (n=2)** : favorable sur la calibration, graine 2 du contrôle non finie.
+Sur les trois mêmes graines que la validation, ANTI garde son gain Wikipédia :
+`wiki_ext` Δ −0,047272 (p=0,0061) et `wiki_large` Δ −0,038793 (p=0,0127), 3/3 (§8).
 
-### 9.4 Banc E1 copie (exactitude)
-
-Protocole E1 (`experiments/e1_generation.py` de socle-e1) : `copy_task`, 28 symboles,
-longueur 33, 4 lots tenus à l'écart. Cibles = 16 jetons répétés par séquence.
+### 9.4 Banc E1 copie — détail
 
 | modèle | graine | teacher_acc | free_acc |
 |---|---:|---:|---:|
 | ctrl ls005 | 0 | 0,0117 | 0,0049 |
 | ctrl ls005 | 1 | 0,0166 | 0,0146 |
+| ctrl ls005 | 2 | 0,0117 | 0,0078 |
 | ANTI λ=0,20 | 0 | 0,0117 | 0,0098 |
 | ANTI λ=0,20 | 1 | 0,0137 | 0,0156 |
 | ANTI λ=0,20 | 2 | 0,0107 | 0,0039 |
 
-**Verdict** : le banc E1 copie **n'est pas informatif ici**. Les deux modèles sont au
+**Verdict E1** : **non discriminant / non informatif**. Les deux modèles sont au
 voisinage du hasard (~1 % ; hasard uniforme sur 1024 sorties ≈ 0,1 %, sur 28 symboles
-≈ 3,6 %) et aucune différence nette n'apparaît (s0 : teacher identique 0,0117, free
-0,0098 vs 0,0049 sur 64 × 16 = 1024 positions, soit 5 prédictions utiles d'écart).
-Ce banc sert au modèle jouet entraîné directement sur la copie ; notre modèle de langue
-n'est pas entraîné sur cette tâche. **Test non discriminant** (ni réussi ni échoue pour
-ANTI) ; ne pas l'utiliser comme critère d'intégration.
+≈ 3,6 %) et l'écart moyen n'est pas significatif (p=0,27 et 0,82). Ce banc de la
+socle-e1 sert au modèle jouet entraîné directement sur la copie ; notre modèle de
+langue BPE n'est pas entraîné sur cette tâche. Il ne peut pas servir de critère
+d'intégration ici. Aucun test de copie/rappel adapté au modèle de langue n'existe dans
+le dépôt à ce jour.
 
 ### 9.5 Terme d'entraînement seul, coût nul à l'inférence
 
 Vérifié dans le code (`src/models_arch.py`, `src/train_v7full.py`, `src/eval_extra.py`) :
-- `anti_loss` n'est appelée que dans la boucle d'entraînement (`train_v7full.py`,
-  phase `joint` et phase `frozen`), jamais dans `forward` ni dans l'évaluation.
+- `anti_loss` n'est appelée que dans la boucle d'entraînement de `train_v7full.py`
+  (phases `joint` et `frozen`), jamais dans `forward` ni dans l'évaluation.
 - Le `argmax` du jeton faux est calculé sous `torch.no_grad()` sur `logits.detach()` ;
-  le gradient ne passe que par `z_y` et `z_ŷ` du terme hinge (testé par `test_arch.py`,
-  gradient dans le bon sens, marge nulle quand le bon jeton dépasse déjà).
+  seul le hinge dépend des logits, avec gradient vers `z_y` et `z_ŷ`. `test_arch.py`
+  vérifie la marge nulle quand le bon jeton dépasse et le gradient dans le bon sens.
 - À l'inférence, `PulseArch(arm="anti")` a exactement le même `forward` que le contrôle :
   mêmes 642 978 paramètres, mêmes 634 819,5 MACs par jeton, aucun état ni paramètre
-  ajouté. `eval_extra` charge le modèle ANTI sans terme anti et retrouve les bpc des JSON
-  d'entraînement (écart 0,0), ce qui confirme que le terme n'agit pas à l'évaluation.
+  ajouté. `eval_extra` recharge les poids ANTI sans terme anti et retrouve les bpc des
+  JSON d'entraînement (écart 0,0) : le terme n'agit pas à l'évaluation.
 - Le surcoût d'entraînement (argmax détaché + hinge) reste l'estimation arithmétique
   ≈ +1 100 ops par jeton (≈ ×1,002), non profilée.
 
-### 9.6 État à la fin du tour
+### 9.6 Verdict honnête par test
 
-- Terminés : balayage complet 4 bras × 3 graines ; ANTI λ=0,20 3 graines (entraînement
-  + val.txt + calibration + E1) ; contrôle ls005 graine 0 (entraînement + toutes évals).
-- **Non finis** : contrôle ls005 graines 1 et 2 (entraînement protocole complet en cours
-  au moment du commit ; `run_validation.sh` continue en arrière-plan) et donc leurs
-  évaluations val.txt / calibration / E1. Leurs lignes restent marquées « non fini ».
-- Dès que les graines 1–2 du contrôle seront finies, agréger les Δ appariés (val.txt,
-  entropie, ECE) sur 3 graines et mettre à jour ce §9.
+| test | verdict | chiffre clé |
+|---|---|---|
+| Wikipédia `wiki_ext` / `wiki_large` (6 graines, §7 ; 3 graines λ=0,20, §8) | **RÉUSSI** | −0,047272 / −0,038793 (3/3, p=0,006 / 0,013) ; −0,028060 / −0,024005 (6/6, p<1e−5) pour λ=0,1 |
+| Gutenberg `val.txt` (3 graines appariées) | **ÉCHOUE** | +0,016855 bpc (0/3, p=0,00085) : ANTI dégrade de ~0,88 % sur livres |
+| Calibration entropie / ECE (3 graines appariées) | **RÉUSSI** | entropie +0,277/+0,278 nats ; ECE 0,088→0,044 (ext) et 0,076→0,037 (large), 3/3 |
+| Banc E1 copie (3 graines) | **NON DISCRIMINANT** | ~1 % pour les deux, p=0,27 / 0,82 |
+| Terme d'entraînement seul, coût nul à l'inférence | **CONFIRMÉ** | code + écart bpc 0,0 au rechargement ; 0 paramètre, 0 MAC à l'inférence |
+
+**Verdict global de la validation** : **PARTIEL / MITIGÉ**. ANTI λ=0,20 gagne sur le
+domaine Wikipédia et améliore la calibration, mais **régresse sur Gutenberg val.txt**
+(3/3 graines, significatif) et le banc E1 n'apporte aucune information. Le gain
+Wikipédia n'est donc pas universel : il s'accompagne d'une perte sur un autre domaine.
+
+### 9.7 Recommandation pour l'intégration dans le pont v7
+
+- Meilleur réglage mesuré sur Wikipédia : **λ=0,20, marge=0,5** (il tient sur les
+  3 graines, ~1,7× λ=0,1). Marge peu sensible (0,25 et 1,0 au niveau de 0,5).
+- **Recommandation conditionnelle** : intégrer ANTI λ=0,20 / marge 0,5 comme terme
+  d'entraînement du pont v7 **seulement si** Timothée accepte le compromis mesuré :
+  −1,44 % / −1,27 % bpc sur Wikipédia, meilleure calibration, mais +0,88 % bpc sur
+  Gutenberg. Si Gutenberg est un domaine de référence à ne pas dégrader, **ne pas
+  intégrer ANTI en l'état**. λ=0,1 reste le repli conservateur (gain Wikipédia plus
+  faible : −0,0280 / −0,0232, ~40 % de moins que λ=0,20) mais son effet sur val.txt
+  n'a **pas** été mesuré ici.
+- Ce qui reste à décider par Timothée :
+  1. Accepter ou non la régression Gutenberg (+0,017 bpc) contre le gain Wikipédia
+     (−0,047 bpc) et la meilleure calibration.
+  2. Mesurer λ=0,1 sur val.txt (non fait) et/ou tester λ=0,20 sur d'autres domaines
+     avant d'intégrer.
+  3. Remplacer le banc E1 copie (non discriminant) par un banc de copie/rappel adapté
+     au modèle de langue, ou l'abandonner comme critère.
+  4. Trancher l'intégration dans le défaut v7 (code de perte dans `train_v7.py` et le
+     harnais de confirmation) : rien n'est intégré dans le défaut à ce commit.

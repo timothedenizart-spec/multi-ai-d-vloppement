@@ -1,0 +1,62 @@
+{
+  "arm": "ctrl",
+  "label": "ctrl_val",
+  "seed": 2,
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\invention-architecture\\agents\\invention-architecture\\work\\ckpt\\v7full_ctrl_val_s2_final.pt",
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7": 1.0
+  },
+  "gutenberg_val": {
+    "val_bpc": 1.9147038562039091,
+    "val_loss": 3.7129127549132925,
+    "val_tokens": 522880,
+    "val_chars": 1462816,
+    "windows": 4085,
+    "seconds": 58.06027030944824
+  },
+  "calibration": {
+    "wiki_ext": {
+      "bpc": 3.2454329937848314,
+      "entropy_nats": 3.9874148898654513,
+      "entropy_bits": 5.752623687575699,
+      "top1_acc": 0.1399074074074074,
+      "mean_max_prob": 0.2233888852154767,
+      "ece_15": 0.0838253981978805,
+      "tokens": 10800,
+      "phrases": 232,
+      "seconds": 1.4767279624938965
+    },
+    "wiki_large": {
+      "bpc": 3.02248846585068,
+      "entropy_nats": 3.976465076718716,
+      "entropy_bits": 5.736826446450243,
+      "top1_acc": 0.15202775970505314,
+      "mean_max_prob": 0.22404833735522053,
+      "ece_15": 0.07457728985461928,
+      "tokens": 4611,
+      "phrases": 116,
+      "seconds": 0.6914248466491699
+    }
+  },
+  "e1_copy": {
+    "teacher_acc": 0.01171875,
+    "free_acc": 0.0078125,
+    "gap": 0.00390625,
+    "loss_masked": 8.190955400466919,
+    "batches": 4,
+    "batch_size": 16,
+    "length": 33,
+    "symbols": 28,
+    "seed_base": 9000000,
+    "seconds": 2.8593802452087402
+  },
+  "wall_seconds": 63.4529999999977,
+  "peak_rss_gib": 0.5569000244140625
+}
