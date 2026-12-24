@@ -322,8 +322,11 @@ retenu λ=0,1 reste meilleur.
 
 ### 8.2 Bras non finis à l'heure de ce commit
 
-- λ=0,20, marge=0,5 (`anti_lam020_m050`) : phase jointe s0 lancée à 18:08:53 ; graines
-  non finies (phase gelée et graines 1–2 non commencées). Aucun chiffre dans ce rapport.
+- λ=0,20, marge=0,5 (`anti_lam020_m050`) : **graine 0 terminée** (1/3 seulement, non
+  conclusif) — `wiki_ext` 3,229460 vs 3,275409 → Δ = −0,045950 ; `wiki_large` 2,997212
+  vs 3,034301 → Δ = −0,037089 ; train 508,3 s, RSS 0,528 GiB, params 642 978. La graine 1
+  (phase jointe) était en cours à la fin du tour ; graines 1–2 **non finies**. Signal
+  fort sur cette seule graine, à confirmer sur les 3 graines avant toute conclusion.
 - λ=0,1, marge=0,25 (`anti_lam010_m025`) : non lancé.
 - λ=0,1, marge=1,00 (`anti_lam010_m100`) : non lancé.
 
@@ -333,6 +336,8 @@ non finie ; les JSON terminés seront agrégés et ajoutés ici dans un commit u
 
 ### 8.3 Verdict provisoire du balayage
 
-Sur les données disponibles, **λ=0,1 / marge=0,5 reste le meilleur réglage mesuré**
-(comparé à λ=0,05 sur les 3 mêmes graines). Les autres valeurs ne sont pas mesurées à
-ce commit : aucune conclusion sur elles.
+Sur les 3 graines complètes, λ=0,05 est plus faible que λ=0,1 (−0,0155 vs −0,0280 ext).
+Mais sur la seule graine 0, λ=0,20 donne −0,0459 ext / −0,0371 large, soit bien mieux que
+λ=0,1 sur la même graine (−0,0264 / −0,0219). C'est un signal intéressant mais **une seule
+graine** : λ=0,20 doit être mesuré sur les 3 graines avant de conclure quoi que ce soit.
+Les bras marge=0,25 et marge=1,0 ne sont pas mesurés à ce commit.
