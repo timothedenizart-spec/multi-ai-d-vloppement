@@ -1,0 +1,103 @@
+{
+  "arm": "nab",
+  "seed": 0,
+  "protocol_name": "v7 ordre B",
+  "protocol": {
+    "joint": {
+      "steps": 600,
+      "batches": [
+        3601,
+        4200
+      ],
+      "lr_socle": 0.0015,
+      "lr_bridge": 0.003,
+      "socle_degèle": true
+    },
+    "frozen": {
+      "steps": 800,
+      "batches": [
+        2801,
+        3600
+      ],
+      "lr_bridge": 0.003,
+      "socle_degèle": false
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing_train": 0.05,
+    "aux_weight_nab": 0.01,
+    "eval_loss": "CE non lissée",
+    "base": "base_s0.pt (2800 pas)",
+    "benches": "wiki_ext (232 phrases, 10800 jetons), wiki_large (116, 4611)"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 74944,
+    "total": 680482
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7_macs": 1.0
+  },
+  "stages": {
+    "joint": {
+      "steps": 600,
+      "start_batch": 3601,
+      "end_batch": 4200,
+      "train_seconds": 384.65699999999924,
+      "seconds_per_step": 0.6410949999999987,
+      "last_loss": 3.9691593647003174,
+      "last_ce_nonsmooth": 3.6557602882385254
+    },
+    "frozen": {
+      "steps": 800,
+      "start_batch": 2801,
+      "end_batch": 3600,
+      "train_seconds": 297.75,
+      "seconds_per_step": 0.3721875,
+      "last_loss": 4.017064094543457,
+      "last_ce_nonsmooth": 3.7079923152923584
+    }
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.2702948359235475,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.032395967345342,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "gates": {
+    "gate_abs_mean": 0.11613938212394714
+  },
+  "q_variants": {
+    "label_smoothing": 0.05,
+    "aux_weight": 0.01
+  },
+  "totals": {
+    "train_seconds": 682.4069999999992,
+    "eval_seconds": 3.3430000000007567,
+    "seconds": 689.2180000000008,
+    "peak_rss_gib": 0.6126518249511719,
+    "time_guard_limit_s": 1500.0,
+    "wall_guard_ok": true
+  },
+  "router": {
+    "n_neurons": 512,
+    "dead_neurons": 0,
+    "dead_fraction": 0.0,
+    "load_entropy_norm": 0.9998385906219482,
+    "load_min": 0.0016886084340512753,
+    "load_max": 0.0022505568340420723,
+    "aux_mean": 1.007856610587665,
+    "selections_total": 183500800
+  }
+}

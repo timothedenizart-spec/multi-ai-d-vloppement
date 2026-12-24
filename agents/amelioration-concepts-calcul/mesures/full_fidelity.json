@@ -1,0 +1,19 @@
+{
+  "fidelity_s0_base384": {
+    "ours_wiki_ext": 3.2754093142874403,
+    "ref_wiki_ext": 3.2754093142874403,
+    "ours_wiki_large": 3.0343013244751886,
+    "ref_wiki_large": 3.0343013244751886,
+    "delta_wiki_ext": 0.0,
+    "delta_wiki_large": 0.0,
+    "exact": true,
+    "ours_last_loss": {
+      "joint": 3.9589076042175293,
+      "frozen": 4.007864475250244
+    },
+    "ref_last_loss": {
+      "joint": 3.9589076042175293,
+      "frozen": 4.007864475250244
+    }
+  }
+}

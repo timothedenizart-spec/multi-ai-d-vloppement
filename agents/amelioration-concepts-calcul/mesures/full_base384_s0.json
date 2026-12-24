@@ -1,0 +1,93 @@
+{
+  "arm": "base384",
+  "seed": 0,
+  "protocol_name": "v7 ordre B",
+  "protocol": {
+    "joint": {
+      "steps": 600,
+      "batches": [
+        3601,
+        4200
+      ],
+      "lr_socle": 0.0015,
+      "lr_bridge": 0.003,
+      "socle_degèle": true
+    },
+    "frozen": {
+      "steps": 800,
+      "batches": [
+        2801,
+        3600
+      ],
+      "lr_bridge": 0.003,
+      "socle_degèle": false
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing_train": 0.05,
+    "aux_weight_nab": null,
+    "eval_loss": "CE non lissée",
+    "base": "base_s0.pt (2800 pas)",
+    "benches": "wiki_ext (232 phrases, 10800 jetons), wiki_large (116, 4611)"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7_macs": 1.0
+  },
+  "stages": {
+    "joint": {
+      "steps": 600,
+      "start_batch": 3601,
+      "end_batch": 4200,
+      "train_seconds": 292.59399999999914,
+      "seconds_per_step": 0.48765666666666524,
+      "last_loss": 3.9589076042175293,
+      "last_ce_nonsmooth": 3.6555159091949463
+    },
+    "frozen": {
+      "steps": 800,
+      "start_batch": 2801,
+      "end_batch": 3600,
+      "train_seconds": 204.34300000000076,
+      "seconds_per_step": 0.2554287500000009,
+      "last_loss": 4.007864475250244,
+      "last_ce_nonsmooth": 3.70900297164917
+    }
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.2754093142874403,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.0343013244751886,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "gates": {
+    "gate_abs_mean": 0.13281984627246857
+  },
+  "q_variants": {
+    "label_smoothing": 0.05,
+    "aux_weight": null
+  },
+  "totals": {
+    "train_seconds": 496.9369999999999,
+    "eval_seconds": 2.25,
+    "seconds": 502.75,
+    "peak_rss_gib": 0.5595741271972656,
+    "time_guard_limit_s": 1500.0,
+    "wall_guard_ok": true
+  }
+}

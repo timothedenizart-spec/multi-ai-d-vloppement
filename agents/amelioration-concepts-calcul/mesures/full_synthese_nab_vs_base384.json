@@ -1,0 +1,119 @@
+{
+  "comparison": "NAB - base384 (protocole complet v7 ordre B, ls005, graines 0-2)",
+  "protocol": "v7 ordre B : 600 pas conjoints (socle dégelé, lr 1,5e-3 / pont 3e-3) + 800 pas gelés (lr pont 3e-3), AdamW wd 0,01, clip 1,0, batch 8, seq 128, 1 thread, CE entraînement lissée 0,05, éval CE non lissée; NAB ajoute 0,01*L_aux; contrôle ls005 = base384 + pont dense GELU 48->384->48",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "rows": [
+    {
+      "seed": 0,
+      "ctrl": {
+        "wiki_ext": 3.2754093142874403,
+        "wiki_large": 3.0343013244751886
+      },
+      "arm": {
+        "wiki_ext": 3.2702948359235475,
+        "wiki_large": 3.032395967345342
+      },
+      "delta": {
+        "wiki_ext": -0.005114478363892783,
+        "wiki_large": -0.001905357129846852
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9998385906219482,
+        "aux_mean": 1.007856610587665,
+        "load_min": 0.0016886084340512753,
+        "load_max": 0.0022505568340420723
+      },
+      "gates": {
+        "gate_abs_mean": 0.11613938212394714
+      }
+    },
+    {
+      "seed": 1,
+      "ctrl": {
+        "wiki_ext": 3.306286872223463,
+        "wiki_large": 3.084358452559775
+      },
+      "arm": {
+        "wiki_ext": 3.30429472413016,
+        "wiki_large": 3.0817110575585414
+      },
+      "delta": {
+        "wiki_ext": -0.001992148093302948,
+        "wiki_large": -0.0026473950012335656
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.9998356699943542,
+        "aux_mean": 1.0083414498397283,
+        "load_min": 0.0016353171085938811,
+        "load_max": 0.002283962909132242
+      },
+      "gates": {
+        "gate_abs_mean": 0.11687930673360825
+      }
+    },
+    {
+      "seed": 2,
+      "ctrl": {
+        "wiki_ext": 3.2454329937848314,
+        "wiki_large": 3.02248846585068
+      },
+      "arm": {
+        "wiki_ext": 3.242069932998017,
+        "wiki_large": 3.0238470771196497
+      },
+      "delta": {
+        "wiki_ext": -0.0033630607868144757,
+        "wiki_large": 0.001358611268969856
+      },
+      "params_total_arm": 680482,
+      "params_total_ctrl": 642978,
+      "router": {
+        "dead_fraction": 0.0,
+        "load_entropy_norm": 0.999836266040802,
+        "aux_mean": 1.0080293604305812,
+        "load_min": 0.0016293007647618651,
+        "load_max": 0.0021871731150895357
+      },
+      "gates": {
+        "gate_abs_mean": 0.11407360434532166
+      }
+    }
+  ],
+  "aggregate": {
+    "wiki_ext": {
+      "n": 3,
+      "delta_mean": -0.003489895748003402,
+      "sd": 0.0015650245717544644,
+      "se": 0.0009035673577908189,
+      "wins": 3,
+      "losses": 0,
+      "t": -3.8623526158979877,
+      "p": 0.06096800183213273,
+      "ctrl_mean": 3.275709726765245,
+      "arm_mean": 3.272219831017241
+    },
+    "wiki_large": {
+      "n": 3,
+      "delta_mean": -0.0010647136207035206,
+      "sd": 0.0021312045165412666,
+      "se": 0.0012304515013232466,
+      "wins": 2,
+      "losses": 1,
+      "t": -0.8653031993203398,
+      "p": 0.4780838715999563,
+      "ctrl_mean": 3.0470494142952145,
+      "arm_mean": 3.045984700674511
+    }
+  },
+  "caveat": "Trois graines (0-2), p Student df=2. Contrôle graines 1-2 repris de confirmation-v7 (v7_ls005_s1/s2, commit 9e54ea4) après reproduction exacte de la graine 0 par notre harnais."
+}
