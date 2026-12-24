@@ -2,9 +2,9 @@
 
 Branche `freebuff/veille-concepts`, dossier `agents/veille-concepts/`.
 Décision proposée le 24 décembre 2026, à partir de l'état réel du dépôt
-(voir `CONCEPTS.md` §0) et des sources (`SOURCES.md`). Aucun entraînement
-lancé ici : tout ce qui suit est un **plan** avec prédictions écrites avant
-mesure.
+(voir `CONCEPTS.md` §0) et des sources (`SOURCES.md`). Les plans ci-dessous
+ont été écrits avant mesure ; la mesure LAWA du 24 décembre 2026 est
+ajoutée en §3.5, et le sort de GatedV en §3.6.
 
 ## 1. Synthèse de la sélection
 
@@ -144,6 +144,85 @@ Deux cadres, du moins coûteux au plus long :
 - Point de vigilance : si un jour `cosine` ou une décroissance de lr est
   adoptée, LAWA redevient pertinent (la littérature montre averaging +
   annealing comme optimum, Ajroldi 2025).
+
+### 3.5 Mesure LAWA — résultats réels (24 décembre 2026)
+
+Protocole : v7 ordre B réduit 400 pas (200 joints batchs 3601..3800, socle
+lr 1,5e-3, pont lr 3e-3 ; 200 gelés batchs 2801..3000, socle gelé, pont
+lr 3e-3), ls005, AdamW wd 0,01, clip 1,0, batch 8, seq 128, lissage 0,05,
+1 thread, garde 5,80 Go, graines 0..2. Checkpoints du pont (37 440 p)
+sauvegardés tous les 5 pas pendant la phase gelée (40 checkpoints : pas 5 à
+200, dossier temporaire hors dépôt `%TEMP%/pulse_lawa_ckpts/seed{N}/`).
+Mécanisme `average_state_dicts` (accumulation float64, un seul arrondi
+float32) : **tests bit-exact 4/4**. Contrôle apparié = dernier checkpoint seul
+(pas 200 gelé, même run). Éval CE non lissée via `evaluate_phrases_batched`
+batch 16, `eval()`, `no_grad()`, bancs `bench/wiki_ext.csv` (232 phrases,
+10 800 jetons) et `bench/wiki_large.csv` (116 phrases, 4 611 jetons), SHA
+vérifiés. Commandes : `python src/mesurer_lawa.py --single --seed {0,1,2}`
+puis `--aggregate-only --seeds 0,1,2` (JSON : `mesures/lawa_s0..2.json`,
+`mesures/resume_lawa.json`). Aucun run n'a été lancé pendant qu'un autre
+processus Python tournait (attente jusqu'à la fin du balayage ANTI).
+
+Valeurs (bpc) :
+
+| graine | contrôle ext | contrôle large | k2 ν10 ext | k4 ν10 ext | k8 ν10 ext | k4 ν25 ext | k8 ν25 ext |
+|---|---|---|---|---|---|---|---|
+| 0 | 3,288152 | 3,043296 | 3,288252 (+0,000100) | 3,287696 (−0,000456) | 3,286774 (−0,001378) | 3,286630 (−0,001522) | 3,286809 (−0,001343) |
+| 1 | 3,291372 | 3,069307 | 3,290693 (−0,000679) | 3,290774 (−0,000598) | 3,291274 (−0,000098) | 3,291559 (+0,000187) | 3,294104 (+0,002732) |
+| 2 | 3,251538 | 3,028471 | 3,251798 (+0,000260) | 3,251639 (+0,000102) | 3,250299 (−0,001238) | 3,250249 (−0,001288) | 3,252270 (+0,000733) |
+
+Valeurs `wiki_large` (bpc) :
+
+| graine | contrôle large | k2 ν10 large | k4 ν10 large | k8 ν10 large | k4 ν25 large | k8 ν25 large |
+|---|---|---|---|---|---|---|
+| 0 | 3,043296 | 3,043671 (+0,000374) | 3,043531 (+0,000234) | 3,042273 (−0,001023) | 3,042073 (−0,001224) | 3,041749 (−0,001547) |
+| 1 | 3,069307 | 3,068927 (−0,000380) | 3,069135 (−0,000172) | 3,069869 (+0,000562) | 3,070006 (+0,000699) | 3,072322 (+0,003015) |
+| 2 | 3,028471 | 3,028927 (+0,000456) | 3,029079 (+0,000608) | 3,028069 (−0,000403) | 3,028003 (−0,000469) | 3,030086 (+0,001615) |
+
+Écarts appariés LAWA − dernier checkpoint (n=3 graines, SE appariée, t de
+Student bilatéral df=2) :
+
+| variante | banc | Δ moyen (bpc) | SE | t | p | gagnantes | relatif |
+|---|---|---|---|---|---|---|---|
+| k2 ν10 | wiki_ext | −0,000106 | 0,000290 | −0,37 | 0,749 | 1/3 | −0,003 % |
+| k2 ν10 | wiki_large | +0,000150 | 0,000266 | +0,56 | 0,630 | 1/3 | +0,005 % |
+| k4 ν10 | wiki_ext | −0,000317 | 0,000214 | −1,49 | 0,276 | 2/3 | −0,010 % |
+| k4 ν10 | wiki_large | +0,000223 | 0,000225 | +0,99 | 0,425 | 1/3 | +0,007 % |
+| **k8 ν10** | wiki_ext | **−0,000905** | 0,000405 | −2,23 | 0,155 | **3/3** | −0,028 % |
+| **k8 ν10** | wiki_large | **−0,000288** | 0,000461 | −0,62 | 0,596 | 2/3 | −0,009 % |
+| k4 ν25 | wiki_ext | −0,000874 | 0,000535 | −1,63 | 0,244 | 2/3 | −0,027 % |
+| k4 ν25 | wiki_large | −0,000331 | 0,000559 | −0,59 | 0,614 | 2/3 | −0,011 % |
+| k8 ν25 | wiki_ext | +0,000707 | 0,001177 | +0,60 | 0,609 | 1/3 | +0,022 % |
+| k8 ν25 | wiki_large | +0,001027 | 0,001349 | +0,76 | 0,526 | 1/3 | +0,034 % |
+
+Coût et contraintes par run : 157,4 s / 154,9 s / 154,3 s au total (dont
+entraînement 141,9 / 139,0 / 138,7 s ; éval 12,3 / 12,5 / 12,5 s ; RSS pic
+max 0,592 GiB) ; garde 5,80 Go respectée ; garde 300 s respectée sur les
+3 runs ; 1 thread.
+
+Comparaison à la prédiction prudente (−0,004 à +0,002 bpc) : **confirmée**.
+Tous les écarts moyens tombent dans la bande, avec un maximum de −0,000905
+bpc (k8 ν10, `wiki_ext`), soit ~4,4× moins que l'extrémité favorable de la
+prédiction et 3,3× sous le seuil de rétention −0,003.
+
+**Verdict : LAWA échoue comme concept à adopter sur ce protocole.** La
+seule fenêtre au signe cohérent sur les deux bancs est k=8, ν=10
+(−0,0009 bpc ext, 3/3 ; −0,0003 large, 2/3), mais p = 0,155 / 0,596 et la
+taille est négligeable. Seuil de rétention (§3.4 : Δ ≤ −0,003 bpc et ≥ 2/3
+pour n=3) **non atteint**. On ne retient ni LAWA ni EMA ; k=8 ν=10 est la
+fenêtre la moins mauvaise (à revoir si une décroissance de lr est adoptée un
+jour).
+
+**Ce qu'il reste à décider** : (1) confirmer l'abandon de LAWA/EMA pour v7
+(toute moyenne de checkpoints retarde ici des poids qui progressent encore) ;
+(2) si Timothée veut réessayer la piste, elle demande un lr décroissant ou un
+run plus long, pas une nouvelle fenêtre sur les mêmes 400 pas.
+
+### 3.6 GatedV — statut
+
+**GatedV rejeté (+0,0023 ext / +0,0025 large, 0/3, p non significatif,
+commit 86bc813), écarté de l'intégration.** Le chiffre vient du chantier
+`gatedv-wt` ; il n'a pas été refait ici.
 
 ---
 

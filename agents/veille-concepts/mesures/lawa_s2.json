@@ -1,0 +1,288 @@
+{
+  "seed": 2,
+  "arm": "ls005",
+  "protocol": {
+    "name": "v7 ordre B réduit 400 pas (200 joint + 200 gelé)",
+    "joint": {
+      "steps": 200,
+      "batches": [
+        3601,
+        3800
+      ],
+      "lr_socle": 0.0015,
+      "lr_pont": 0.003
+    },
+    "frozen": {
+      "steps": 200,
+      "batches": [
+        2801,
+        3000
+      ],
+      "lr_pont": 0.003
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05,
+    "ckpt_save_every": 5,
+    "checkpoint_steps": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110,
+      115,
+      120,
+      125,
+      130,
+      135,
+      140,
+      145,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      180,
+      185,
+      190,
+      195,
+      200
+    ],
+    "checkpoint_dir": "C:\\Users\\Camille\\AppData\\Local\\Temp\\pulse_lawa_ckpts\\seed2",
+    "variants": [
+      {
+        "name": "k2_nu10",
+        "k": 2,
+        "nu": 10
+      },
+      {
+        "name": "k4_nu10",
+        "k": 4,
+        "nu": 10
+      },
+      {
+        "name": "k8_nu10",
+        "k": 8,
+        "nu": 10
+      },
+      {
+        "name": "k4_nu25",
+        "k": 4,
+        "nu": 25
+      },
+      {
+        "name": "k8_nu25",
+        "k": 8,
+        "nu": 25
+      }
+    ],
+    "control": "dernier checkpoint seul (step 200 de la phase gelée), même run",
+    "benches": {
+      "wiki_ext": "232 phrases / 10 800 jetons",
+      "wiki_large": "116 phrases / 4 611 jetons"
+    },
+    "params": {
+      "base": 605538,
+      "bridge": 37440,
+      "total": 642978
+    }
+  },
+  "stages": {
+    "joint": {
+      "steps": 200,
+      "start_batch": 3600,
+      "train_seconds": 89.2029999999977,
+      "seconds_per_step": 0.4460149999999885,
+      "last_loss": 4.010819911956787
+    },
+    "frozen": {
+      "steps": 200,
+      "start_batch": 2800,
+      "train_seconds": 49.45400000000154,
+      "seconds_per_step": 0.2472700000000077,
+      "last_loss": 3.8423852920532227
+    }
+  },
+  "eval": {
+    "final": {
+      "wiki_ext": {
+        "bpc": 3.2515375058071645,
+        "tokens": 10800,
+        "phrases": 232
+      },
+      "wiki_large": {
+        "bpc": 3.028471369446011,
+        "tokens": 4611,
+        "phrases": 116
+      }
+    },
+    "k2_nu10": {
+      "wiki_ext": {
+        "bpc": 3.251797706592,
+        "tokens": 10800,
+        "phrases": 232
+      },
+      "wiki_large": {
+        "bpc": 3.0289270508038664,
+        "tokens": 4611,
+        "phrases": 116
+      }
+    },
+    "k4_nu10": {
+      "wiki_ext": {
+        "bpc": 3.25163925343038,
+        "tokens": 10800,
+        "phrases": 232
+      },
+      "wiki_large": {
+        "bpc": 3.0290789228417725,
+        "tokens": 4611,
+        "phrases": 116
+      }
+    },
+    "k8_nu10": {
+      "wiki_ext": {
+        "bpc": 3.2502993377498677,
+        "tokens": 10800,
+        "phrases": 232
+      },
+      "wiki_large": {
+        "bpc": 3.0280685358384307,
+        "tokens": 4611,
+        "phrases": 116
+      }
+    },
+    "k4_nu25": {
+      "wiki_ext": {
+        "bpc": 3.250249223034098,
+        "tokens": 10800,
+        "phrases": 232
+      },
+      "wiki_large": {
+        "bpc": 3.0280025740167904,
+        "tokens": 4611,
+        "phrases": 116
+      }
+    },
+    "k8_nu25": {
+      "wiki_ext": {
+        "bpc": 3.252270274331026,
+        "tokens": 10800,
+        "phrases": 232
+      },
+      "wiki_large": {
+        "bpc": 3.0300861618155457,
+        "tokens": 4611,
+        "phrases": 116
+      }
+    }
+  },
+  "variant_meta": {
+    "final": {
+      "steps": [
+        200
+      ],
+      "digest": "0bb096adef12532a"
+    },
+    "k2_nu10": {
+      "k": 2,
+      "nu": 10,
+      "steps": [
+        190,
+        200
+      ],
+      "digest": "f64d9db7cf438eb2",
+      "max_abs_diff_vs_final": 0.01993822306394577,
+      "bitwise_equal_to_final": false
+    },
+    "k4_nu10": {
+      "k": 4,
+      "nu": 10,
+      "steps": [
+        170,
+        180,
+        190,
+        200
+      ],
+      "digest": "6f5b76e64bf30569",
+      "max_abs_diff_vs_final": 0.05568303167819977,
+      "bitwise_equal_to_final": false
+    },
+    "k8_nu10": {
+      "k": 8,
+      "nu": 10,
+      "steps": [
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        190,
+        200
+      ],
+      "digest": "ec5091dbcf57beb0",
+      "max_abs_diff_vs_final": 0.09192687273025513,
+      "bitwise_equal_to_final": false
+    },
+    "k4_nu25": {
+      "k": 4,
+      "nu": 25,
+      "steps": [
+        125,
+        150,
+        175,
+        200
+      ],
+      "digest": "1018e86dfa3bef04",
+      "max_abs_diff_vs_final": 0.08933636546134949,
+      "bitwise_equal_to_final": false
+    },
+    "k8_nu25": {
+      "k": 8,
+      "nu": 25,
+      "steps": [
+        25,
+        50,
+        75,
+        100,
+        125,
+        150,
+        175,
+        200
+      ],
+      "digest": "7427b464966779bc",
+      "max_abs_diff_vs_final": 0.1423713117837906,
+      "bitwise_equal_to_final": false
+    }
+  },
+  "train_seconds": 138.65699999999924,
+  "eval_seconds": 12.468000000000757,
+  "totals": {
+    "seconds": 154.28099999999904,
+    "peak_rss_gib": 0.5693931579589844,
+    "mem_guard_limit_gib": 5.8,
+    "wall_guard_ok_300s": true
+  }
+}

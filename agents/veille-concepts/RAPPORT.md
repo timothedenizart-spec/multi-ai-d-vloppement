@@ -2,13 +2,15 @@
 
 Branche `freebuff/veille-concepts` (créée depuis `freebuff/couche-experimentale`,
 `d3a46a1`). Dossier `agents/veille-concepts/`. Machine DESKTOP-K9A2S55,
-24 décembre 2026. **Aucun entraînement ni processus d'un autre agent touché** ;
-livrable entièrement écrit, sourcé et chiffré. Aucun poids ni `__pycache__`
-dans le commit.
+24 décembre 2026. **Aucun processus d'un autre agent touché** ; la mesure
+LAWA (§6) a tourné seule, machine libre, 1 thread. Aucun poids ni
+`__pycache__` dans le commit.
 
 Fichiers : `CONCEPTS.md` (état réel + candidats), `SELECTION.md` (3 retenus,
-plans, protocole apparié), `SOURCES.md` (27 références + sources internes),
-`RAPPORT.md` (ce document).
+plans, protocole apparié, résultats LAWA), `SOURCES.md` (27 références +
+sources internes), `RAPPORT.md` (ce document), `src/lawa.py`,
+`src/mesurer_lawa.py`, `src/run_lawa_seeds.sh`, `tests/test_lawa.py` (4/4 OK),
+`mesures/lawa_s0..2.json`, `mesures/resume_lawa.json`.
 
 ## 1. Ce qui a été vérifié dans le code réel
 
@@ -79,7 +81,6 @@ Muon (C8), `dropout10`/`init025` (C9), G1/G2 (C10).
   −0,003 (LAWA) et ≥5/6.
 
 ## 4. Sourcé / hypothèse / mesuré ici
-
 - **Sourcé** : mécanismes et gains publiés (`SOURCES.md`) — GatedV
   (arXiv:2611.02145, préprint récent non répliqué), Gated Attention
   (arXiv:2505.06708), value-state gate (arXiv:2510.09017), LAWA (arXiv:2209.14981),
@@ -92,20 +93,54 @@ Muon (C8), `dropout10`/`init025` (C9), G1/G2 (C10).
 - **Mesuré ici (dépôt)** : socle/bridge/params/MACs ; `ls005` retenu ;
   `ema099` et `cosine` écartés ; NAB ; ANTI/BOURGEON/CONSOLIDE ; adaptateur
   étroit écarté ; `tie` dégrade ; attention ajoutée nulle ; `softcap` non
-  mesuré.
+  mesuré ; **LAWA mesuré ici le 24 décembre 2026 (§6)** : écarté.
+- **Mesuré ailleurs** : GatedV (`gatedv-wt`, commit 86bc813) : rejeté, écarté
+  de l'intégration.
 
 ## 5. Limites et ce qu'il faut de Timothée
 
-- Aucun nouveau chiffre de bpc n'a été produit ; ce dossier est une veille
-  écrite. La machine était partagée et la consigne excluait tout entraînement.
+- La veille initiale ne contenait aucun chiffre nouveau. La mesure LAWA a été
+  faite après (voir §6).
 - Les liens 2026 (`GatedV`, `Review Residuals`, `GateSkip`, Muon OptML) sont
   des préprints/résultats très récents, non répliqués.
-- **À demander à Timothée** : (1) valider la sélection GatedV / LAWA /
-  PORTE-DELTA et la branche de départ `freebuff/couche-experimentale`
-  (`d3a46a1`) ; (2) dire si GatedV doit être mesuré ici ou attendre le résultat
-  de `gatedv-wt` (ne pas doubler le run) ; (3) accorder une fenêtre machine
-  pour l'écran apparié (3 graines × 400 pas par concept) et sauvegarder les
-  checkpoints pour LAWA ; (4) confirmer que `ema099` écarté ne ferme pas la
-  porte à LAWA (recette différente, fenêtre plus courte) ; (5) autoriser
-  l'ajout du slot `porte_delta` à `agents/couche-experimentale/src/couche.py`
-  et le protocole complet 600+800 avant toute adoption.
+- **Ce qui reste à décider** : confirmer l'abandon de LAWA/EMA pour v7 après
+  le résultat mitigé du §6 ; si la piste est réessayée, elle demande un lr
+  décroissant ou un run plus long.
+
+## 6. Mesure LAWA (24 décembre 2026)
+
+Protocole réduit 400 pas (200 joints + 200 gelés), ls005, graines 0..2,
+1 thread, garde 5,80 Go ; checkpoints du pont tous les 5 pas pendant la phase
+gelée (40 checkpoints, dossier temporaire hors dépôt) ; moyenne uniforme en
+float64 (un seul arrondi float32, tests bit-exact 4/4) ; éval CE non lissée,
+`evaluate_phrases_batched` batch 16, `wiki_ext` et `wiki_large` (SHA
+vérifiés). Contrôle apparié = dernier checkpoint seul, même run.
+Référence donnée : 3,275409 / 3,034301 (protocole complet v7, graine 0,
+`confirmation-v7`) ; sur le protocole réduit, la moyenne des 3 contrôles est
+3,277021 / 3,047025, et la comparaison valable reste l'écart apparié.
+
+| variante | banc | Δ moyen (bpc) | SE | t | p | gagnantes |
+|---|---|---|---|---|---|---|
+| k2 ν10 | wiki_ext | −0,000106 | 0,000290 | −0,37 | 0,749 | 1/3 |
+| k2 ν10 | wiki_large | +0,000150 | 0,000266 | +0,56 | 0,630 | 1/3 |
+| k4 ν10 | wiki_ext | −0,000317 | 0,000214 | −1,49 | 0,276 | 2/3 |
+| k4 ν10 | wiki_large | +0,000223 | 0,000225 | +0,99 | 0,425 | 1/3 |
+| **k8 ν10** | wiki_ext | **−0,000905** | 0,000405 | −2,23 | 0,155 | **3/3** |
+| **k8 ν10** | wiki_large | **−0,000288** | 0,000461 | −0,62 | 0,596 | 2/3 |
+| k4 ν25 | wiki_ext | −0,000874 | 0,000535 | −1,63 | 0,244 | 2/3 |
+| k4 ν25 | wiki_large | −0,000331 | 0,000559 | −0,59 | 0,614 | 2/3 |
+| k8 ν25 | wiki_ext | +0,000707 | 0,001177 | +0,60 | 0,609 | 1/3 |
+| k8 ν25 | wiki_large | +0,001027 | 0,001349 | +0,76 | 0,526 | 1/3 |
+
+Détail par graine dans `SELECTION.md` §3.5 et `mesures/resume_lawa.json`.
+Temps : 157,4 / 154,9 / 154,3 s par run (entraînement ~139 s, éval ~12,4 s),
+RSS pic max 0,592 GiB, garde 300 s et garde 5,80 Go respectées.
+
+**Prédiction prudente (−0,004 à +0,002 bpc) : confirmée.** **Verdict : LAWA
+échoue** comme concept à adopter — meilleur écart −0,0009 bpc (k8 ν10,
+`wiki_ext`, 3/3), p = 0,155 / 0,596, très loin du seuil −0,003 bpc ; les
+autres fenêtres sont nulles ou positives. Aucune rétention, ni LAWA ni EMA.
+
+**GatedV rejeté (+0,0023 ext / +0,0025 large, 0/3, p non significatif, commit
+86bc813), écarté de l'intégration.** (chiffre repris de `gatedv-wt`, non
+refait ici).
