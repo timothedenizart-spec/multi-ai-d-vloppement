@@ -1,0 +1,536 @@
+{
+  "condition": "impulsif",
+  "protocole": {
+    "n_ech": 1024,
+    "tailles": {
+      "train": 2000,
+      "val": 400,
+      "test": 400
+    },
+    "graines_test": [
+      0,
+      1,
+      2
+    ],
+    "duree_calage_s": 52.11972559999958
+  },
+  "snr_entree_db_moyen_par_graine": [
+    4.253598390691052,
+    4.375201386863459,
+    4.417836605703602
+  ],
+  "calage": {
+    "condition": "impulsif",
+    "wiener": {},
+    "soustraction_spectrale": {
+      "alpha": 1.5,
+      "beta": 0.05,
+      "gain_val": 7.884967002103127
+    },
+    "ondelettes_dur": {
+      "k": 0.05,
+      "niveaux": 4,
+      "gain_val": -0.0286310846270628
+    },
+    "ondelettes_doux": {
+      "k": 0.05,
+      "niveaux": 4,
+      "gain_val": -0.17352419497102736
+    },
+    "savgol": {
+      "fenetre": 7,
+      "ordre": 4,
+      "gain_val": 2.3915907419046722
+    },
+    "lms": {
+      "ordre": 64,
+      "mu": 0.05,
+      "gain_val": -0.5476022293185124
+    },
+    "kalman_scalaire": {
+      "q": 0.3420137426994717,
+      "r": 0.3833584780971354
+    },
+    "etape1": {
+      "fenetre": 9,
+      "k": 3.5,
+      "snr_val_etape1": 17.280040653334467
+    },
+    "etape2": {
+      "mode": "local",
+      "ordre": 16,
+      "a": [
+        2.487175406534626,
+        -3.276654640095443,
+        2.2689597194609457,
+        -0.0995977544129813,
+        -1.2681998832129584,
+        0.8186603926523859,
+        0.44559200813610755,
+        -0.8340332671222068,
+        0.11040064294815707,
+        0.5994080785786914,
+        -0.4313920087407569,
+        -0.2071441472517611,
+        0.505972358882325,
+        -0.28224145321060357,
+        0.0019074027605431587,
+        0.06603646638250632
+      ],
+      "q": 0.04694346193622545,
+      "r": 0.028393815807897058,
+      "snr_val_etape2": 18.178016862599655
+    },
+    "etape3": {
+      "lam": 0.0,
+      "snr_val_etape3": 18.178016862599655
+    }
+  },
+  "journal_calage": [
+    "wiener: SNR_val=8.104 gain=3.707 (aucun param)",
+    "soustraction_spectrale: {'alpha': 1.5, 'beta': 0.05, 'gain_val': 7.884967002103127}",
+    "ondelettes_dur: {'k': 0.05, 'niveaux': 4, 'gain_val': -0.0286310846270628}",
+    "ondelettes_doux: {'k': 0.05, 'niveaux': 4, 'gain_val': -0.17352419497102736}",
+    "savgol: {'fenetre': 7, 'ordre': 4, 'gain_val': 2.3915907419046722}",
+    "lms: {'ordre': 64, 'mu': 0.05, 'gain_val': -0.5476022293185124}",
+    "kalman_scalaire: SNR_val=5.302 gain=0.905 q=0.34201 r=0.38336",
+    "etape1: {'fenetre': 9, 'k': 3.5, 'snr_val_etape1': 17.280040653334467}",
+    "etape2: mode=local ordre=16 r=0.028394 SNR_val=18.178",
+    "etape3: {'lam': 0.0, 'snr_val_etape3': 18.178016862599655}"
+  ],
+  "temps_ms_par_segment": {
+    "wiener": 0.03841133333329102,
+    "kalman_scalaire": 0.04543891666647445,
+    "soustraction_spectrale": 0.05546083333229035,
+    "ondelettes_dur": 0.2553502500010533,
+    "ondelettes_doux": 0.30273183333368553,
+    "savgol": 0.0221985833331928,
+    "lms": 0.8660523333340583,
+    "etape1": 0.22418066666584005,
+    "etape2": 21.43860025000019,
+    "etape3": 0.10903500000040367,
+    "systeme_total": 21.77181591666643
+  },
+  "resultats": {
+    "wiener": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 7.9920731760419494,
+          "snr_sortie_db_ecart_type": 1.186312056475023,
+          "gain_snr_db_moy": 3.7384747853508964,
+          "gain_snr_db_ecart_type": 0.46270813210269357,
+          "rmse_moy": 0.40214438598192687,
+          "rmse_ecart_type": 0.053798791225735276,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.04453275000287249
+        },
+        {
+          "snr_sortie_db_moy": 8.104734819095729,
+          "snr_sortie_db_ecart_type": 1.2264618833694119,
+          "gain_snr_db_moy": 3.7295334322322695,
+          "gain_snr_db_ecart_type": 0.4810482006145242,
+          "rmse_moy": 0.3971900404778883,
+          "rmse_ecart_type": 0.05446369057785382,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.0281627499998649
+        },
+        {
+          "snr_sortie_db_moy": 8.120386843111664,
+          "snr_sortie_db_ecart_type": 1.2583863574559753,
+          "gain_snr_db_moy": 3.7025502374080603,
+          "gain_snr_db_ecart_type": 0.4588853701943282,
+          "rmse_moy": 0.3967037818638721,
+          "rmse_ecart_type": 0.05635608693781377,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.04253849999713566
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": 3.7235194849970754,
+      "gain_snr_db_ecart_type_entre_graines": 0.01527020971772721,
+      "snr_sortie_db_moy_sur_graines": 8.072398279416447,
+      "rmse_moy_sur_graines": 0.39867940277456243,
+      "temps_ms_par_segment_moy": 0.03841133333329102
+    },
+    "kalman_scalaire": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 5.230229596855454,
+          "snr_sortie_db_ecart_type": 1.1203149279874576,
+          "gain_snr_db_moy": 0.9766312061644008,
+          "gain_snr_db_ecart_type": 1.093024341086761,
+          "rmse_moy": 0.5520908159537302,
+          "rmse_ecart_type": 0.0687906590229702,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.03716749999966851
+        },
+        {
+          "snr_sortie_db_moy": 5.295730691970948,
+          "snr_sortie_db_ecart_type": 1.1502819570823895,
+          "gain_snr_db_moy": 0.9205293051074892,
+          "gain_snr_db_ecart_type": 1.1447529661916573,
+          "rmse_moy": 0.5481586065519894,
+          "rmse_ecart_type": 0.06960874009748237,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.04926350000005186
+        },
+        {
+          "snr_sortie_db_moy": 5.284301990880731,
+          "snr_sortie_db_ecart_type": 1.1722230894190981,
+          "gain_snr_db_moy": 0.866465385177129,
+          "gain_snr_db_ecart_type": 1.1255336111524796,
+          "rmse_moy": 0.5490586105602779,
+          "rmse_ecart_type": 0.07108825881728785,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.049885749999702966
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": 0.9212086321496731,
+      "gain_snr_db_ecart_type_entre_graines": 0.044977573243951886,
+      "snr_sortie_db_moy_sur_graines": 5.270087426569044,
+      "rmse_moy_sur_graines": 0.5497693443553325,
+      "temps_ms_par_segment_moy": 0.04543891666647445
+    },
+    "soustraction_spectrale": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 12.196523631777216,
+          "snr_sortie_db_ecart_type": 1.5878565935558244,
+          "gain_snr_db_moy": 7.942925241086163,
+          "gain_snr_db_ecart_type": 1.4931527989847444,
+          "rmse_moy": 0.2495463754057188,
+          "rmse_ecart_type": 0.04349181917353878,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.05884449999939534
+        },
+        {
+          "snr_sortie_db_moy": 12.32311348657626,
+          "snr_sortie_db_ecart_type": 1.694385559316094,
+          "gain_snr_db_moy": 7.947912099712802,
+          "gain_snr_db_ecart_type": 1.5973583674629641,
+          "rmse_moy": 0.24640331839426607,
+          "rmse_ecart_type": 0.04465408510796492,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.04859199999827979
+        },
+        {
+          "snr_sortie_db_moy": 12.263223504596665,
+          "snr_sortie_db_ecart_type": 1.61636668656325,
+          "gain_snr_db_moy": 7.845386898893062,
+          "gain_snr_db_ecart_type": 1.5250426616610087,
+          "rmse_moy": 0.24781363849661847,
+          "rmse_ecart_type": 0.04439889339102838,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.05894599999919592
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": 7.912074746564009,
+      "gain_snr_db_ecart_type_entre_graines": 0.04719935705761343,
+      "snr_sortie_db_moy_sur_graines": 12.26095354098338,
+      "rmse_moy_sur_graines": 0.24792111076553444,
+      "temps_ms_par_segment_moy": 0.05546083333229035
+    },
+    "ondelettes_dur": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 4.225019620297616,
+          "snr_sortie_db_ecart_type": 1.4578962232947867,
+          "gain_snr_db_moy": -0.02857877039343732,
+          "gain_snr_db_ecart_type": 0.034364606338336746,
+          "rmse_moy": 0.6232874109370857,
+          "rmse_ecart_type": 0.10067333567724256,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.24130950000198936
+        },
+        {
+          "snr_sortie_db_moy": 4.3428936142842804,
+          "snr_sortie_db_ecart_type": 1.5268742432942088,
+          "gain_snr_db_moy": -0.03230777257917912,
+          "gain_snr_db_ecart_type": 0.04990747649652689,
+          "rmse_moy": 0.6156362682031394,
+          "rmse_ecart_type": 0.10298817407113818,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.24443549999887182
+        },
+        {
+          "snr_sortie_db_moy": 4.387017366414498,
+          "snr_sortie_db_ecart_type": 1.5475733691354452,
+          "gain_snr_db_moy": -0.03081923928910397,
+          "gain_snr_db_ecart_type": 0.03574366446590093,
+          "rmse_moy": 0.6128130636938741,
+          "rmse_ecart_type": 0.10496392130000086,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.28030575000229874
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": -0.030568594087240136,
+      "gain_snr_db_ecart_type_entre_graines": 0.0015326407685712048,
+      "snr_sortie_db_moy_sur_graines": 4.318310200332132,
+      "rmse_moy_sur_graines": 0.6172455809446998,
+      "temps_ms_par_segment_moy": 0.2553502500010533
+    },
+    "ondelettes_doux": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 4.093336490809208,
+          "snr_sortie_db_ecart_type": 1.3133936346111643,
+          "gain_snr_db_moy": -0.16026189988184472,
+          "gain_snr_db_ecart_type": 0.2883172992276322,
+          "rmse_moy": 0.6312295378698038,
+          "rmse_ecart_type": 0.09272613281321024,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.30104299999948125
+        },
+        {
+          "snr_sortie_db_moy": 4.197827160966927,
+          "snr_sortie_db_ecart_type": 1.3646379341669295,
+          "gain_snr_db_moy": -0.17737422589653215,
+          "gain_snr_db_ecart_type": 0.33053937166857555,
+          "rmse_moy": 0.6241947324930901,
+          "rmse_ecart_type": 0.09438291816846654,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.3313879999996061
+        },
+        {
+          "snr_sortie_db_moy": 4.232468662385327,
+          "snr_sortie_db_ecart_type": 1.4004996027807206,
+          "gain_snr_db_moy": -0.18536794331827508,
+          "gain_snr_db_ecart_type": 0.29460839170508624,
+          "rmse_moy": 0.6221399526365718,
+          "rmse_ecart_type": 0.09733306590522506,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.2757645000019693
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": -0.174334689698884,
+      "gain_snr_db_ecart_type_entre_graines": 0.010472422180202378,
+      "snr_sortie_db_moy_sur_graines": 4.1745441047204865,
+      "rmse_moy_sur_graines": 0.625854740999822,
+      "temps_ms_par_segment_moy": 0.30273183333368553
+    },
+    "savgol": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 6.645010680220178,
+          "snr_sortie_db_ecart_type": 1.4471433153565005,
+          "gain_snr_db_moy": 2.3914122895291245,
+          "gain_snr_db_ecart_type": 0.18953885295558473,
+          "rmse_moy": 0.4716370814376787,
+          "rmse_ecart_type": 0.0757394895851957,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.018267000000378175
+        },
+        {
+          "snr_sortie_db_moy": 6.760801998852537,
+          "snr_sortie_db_ecart_type": 1.514711381949377,
+          "gain_snr_db_moy": 2.385600611989078,
+          "gain_snr_db_ecart_type": 0.1976801122434924,
+          "rmse_moy": 0.46594444057778567,
+          "rmse_ecart_type": 0.07749418225712137,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.02965449999919656
+        },
+        {
+          "snr_sortie_db_moy": 6.800890839608339,
+          "snr_sortie_db_ecart_type": 1.542929083872343,
+          "gain_snr_db_moy": 2.3830542339047365,
+          "gain_snr_db_ecart_type": 0.18730533802128485,
+          "rmse_moy": 0.4641032799068431,
+          "rmse_ecart_type": 0.07954412222690428,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.018674250000003667
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": 2.3866890451409795,
+      "gain_snr_db_ecart_type_entre_graines": 0.0034978839793709995,
+      "snr_sortie_db_moy_sur_graines": 6.735567839560351,
+      "rmse_moy_sur_graines": 0.4672282673074359,
+      "temps_ms_par_segment_moy": 0.0221985833331928
+    },
+    "lms": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 3.714667255504652,
+          "snr_sortie_db_ecart_type": 1.2105499292791064,
+          "gain_snr_db_moy": -0.538931135186401,
+          "gain_snr_db_ecart_type": 0.44303021182072133,
+          "rmse_moy": 0.6582373745605117,
+          "rmse_ecart_type": 0.0887842753427969,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.8695692499986762
+        },
+        {
+          "snr_sortie_db_moy": 3.831796145312362,
+          "snr_sortie_db_ecart_type": 1.2762172502488274,
+          "gain_snr_db_moy": -0.5434052415510976,
+          "gain_snr_db_ecart_type": 0.47763958479488217,
+          "rmse_moy": 0.6500763376217134,
+          "rmse_ecart_type": 0.0918492519707871,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.8612807500003328
+        },
+        {
+          "snr_sortie_db_moy": 3.8370972252101434,
+          "snr_sortie_db_ecart_type": 1.3007745224117029,
+          "gain_snr_db_moy": -0.5807393804934591,
+          "gain_snr_db_ecart_type": 0.4618005876470619,
+          "rmse_moy": 0.6499659599902755,
+          "rmse_ecart_type": 0.09412933541206706,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.8673070000031657
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": -0.5543585857436526,
+      "gain_snr_db_ecart_type_entre_graines": 0.018743250441411684,
+      "snr_sortie_db_moy_sur_graines": 3.7945202086757193,
+      "rmse_moy_sur_graines": 0.6527598907241668,
+      "temps_ms_par_segment_moy": 0.8660523333340583
+    },
+    "etape1": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 17.38932462426262,
+          "snr_sortie_db_ecart_type": 4.7720751299201964,
+          "gain_snr_db_moy": 13.135726233571567,
+          "gain_snr_db_ecart_type": 4.8449472742405,
+          "rmse_moy": 0.1550316908946253,
+          "rmse_ecart_type": 0.07726078441155948,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.21935849999863422
+        },
+        {
+          "snr_sortie_db_moy": 17.4665978250787,
+          "snr_sortie_db_ecart_type": 4.908207197818308,
+          "gain_snr_db_moy": 13.091396438215243,
+          "gain_snr_db_ecart_type": 4.95116265850978,
+          "rmse_moy": 0.1548587275094238,
+          "rmse_ecart_type": 0.08016803080965038,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.20831524999721296
+        },
+        {
+          "snr_sortie_db_moy": 17.690998175625158,
+          "snr_sortie_db_ecart_type": 4.974892005951487,
+          "gain_snr_db_moy": 13.273161569921553,
+          "gain_snr_db_ecart_type": 4.944667886643156,
+          "rmse_moy": 0.15164775991056842,
+          "rmse_ecart_type": 0.07960356457161052,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 0.244868250001673
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": 13.166761413902789,
+      "gain_snr_db_ecart_type_entre_graines": 0.07738228733457726,
+      "snr_sortie_db_moy_sur_graines": 17.515640208322157,
+      "rmse_moy_sur_graines": 0.15384605943820584,
+      "temps_ms_par_segment_moy": 0.22418066666584005
+    },
+    "etape1+2": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 18.19147369189531,
+          "snr_sortie_db_ecart_type": 3.7977336796496415,
+          "gain_snr_db_moy": 13.937875301204253,
+          "gain_snr_db_ecart_type": 3.973262488205606,
+          "rmse_moy": 0.1359384200424326,
+          "rmse_ecart_type": 0.06396274848508197,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 21.99587149999843
+        },
+        {
+          "snr_sortie_db_moy": 18.125494166635793,
+          "snr_sortie_db_ecart_type": 4.090316969612564,
+          "gain_snr_db_moy": 13.750292779772336,
+          "gain_snr_db_ecart_type": 4.339076842402664,
+          "rmse_moy": 0.13999219595667556,
+          "rmse_ecart_type": 0.08004356819545667,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 21.191065250000065
+        },
+        {
+          "snr_sortie_db_moy": 18.316184226608367,
+          "snr_sortie_db_ecart_type": 4.17345329299634,
+          "gain_snr_db_moy": 13.898347620904767,
+          "gain_snr_db_ecart_type": 4.333116917227245,
+          "rmse_moy": 0.13783736123990195,
+          "rmse_ecart_type": 0.08344473211957956,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 21.801405999999588
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": 13.862171900627118,
+      "gain_snr_db_ecart_type_entre_graines": 0.0807395509850198,
+      "snr_sortie_db_moy_sur_graines": 18.21105069504649,
+      "rmse_moy_sur_graines": 0.13792265907967005,
+      "temps_ms_par_segment_moy": 21.662780916666026
+    },
+    "systeme_3_etapes": {
+      "par_graine": [
+        {
+          "snr_sortie_db_moy": 18.19147369189531,
+          "snr_sortie_db_ecart_type": 3.7977336796496415,
+          "gain_snr_db_moy": 13.937875301204253,
+          "gain_snr_db_ecart_type": 3.973262488205606,
+          "rmse_moy": 0.1359384200424326,
+          "rmse_ecart_type": 0.06396274848508197,
+          "graine_test": 0,
+          "n_segments": 400,
+          "temps_ms_par_segment": 22.102888250001342
+        },
+        {
+          "snr_sortie_db_moy": 18.125494166635793,
+          "snr_sortie_db_ecart_type": 4.090316969612564,
+          "gain_snr_db_moy": 13.750292779772336,
+          "gain_snr_db_ecart_type": 4.339076842402664,
+          "rmse_moy": 0.13999219595667556,
+          "rmse_ecart_type": 0.08004356819545667,
+          "graine_test": 1,
+          "n_segments": 400,
+          "temps_ms_par_segment": 21.28878474999965
+        },
+        {
+          "snr_sortie_db_moy": 18.316184226608367,
+          "snr_sortie_db_ecart_type": 4.17345329299634,
+          "gain_snr_db_moy": 13.898347620904767,
+          "gain_snr_db_ecart_type": 4.333116917227245,
+          "rmse_moy": 0.13783736123990195,
+          "rmse_ecart_type": 0.08344473211957956,
+          "graine_test": 2,
+          "n_segments": 400,
+          "temps_ms_par_segment": 21.9237747499983
+        }
+      ],
+      "gain_snr_db_moy_sur_graines": 13.862171900627118,
+      "gain_snr_db_ecart_type_entre_graines": 0.0807395509850198,
+      "snr_sortie_db_moy_sur_graines": 18.21105069504649,
+      "rmse_moy_sur_graines": 0.13792265907967005,
+      "temps_ms_par_segment_moy": 21.77181591666643
+    }
+  }
+}

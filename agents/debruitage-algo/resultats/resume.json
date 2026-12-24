@@ -1,0 +1,47 @@
+{
+  "gauss_0db": {
+    "gain_snr_db_moy_sur_graines": 3.045871657935873,
+    "gain_etape1": 0.6815557935582173,
+    "gain_etape1_2": 3.045871657935873,
+    "gain_etape1_2_3": 3.045871657935873,
+    "meilleur_classique": "soustraction_spectrale",
+    "meilleur_classique_gain": 9.553417401050543,
+    "temps_systeme_ms_par_segment": 24.497444583334982
+  },
+  "gauss_5db": {
+    "gain_snr_db_moy_sur_graines": 3.075368169237754,
+    "gain_etape1": 0.009947329377163229,
+    "gain_etape1_2": 3.0753681692377537,
+    "gain_etape1_2_3": 3.075368169237754,
+    "meilleur_classique": "soustraction_spectrale",
+    "meilleur_classique_gain": 7.776786977960609,
+    "temps_systeme_ms_par_segment": 24.98083558332989
+  },
+  "gauss_10db": {
+    "gain_snr_db_moy_sur_graines": 2.6549777917713864,
+    "gain_etape1": -0.0007039785905040176,
+    "gain_etape1_2": 2.6549777917713864,
+    "gain_etape1_2_3": 2.6549777917713864,
+    "meilleur_classique": "soustraction_spectrale",
+    "meilleur_classique_gain": 5.8000962990010505,
+    "temps_systeme_ms_par_segment": 24.75337975000154
+  },
+  "impulsif": {
+    "gain_snr_db_moy_sur_graines": 13.862171900627118,
+    "gain_etape1": 13.166761413902789,
+    "gain_etape1_2": 13.862171900627118,
+    "gain_etape1_2_3": 13.862171900627118,
+    "meilleur_classique": "soustraction_spectrale",
+    "meilleur_classique_gain": 7.912074746564009,
+    "temps_systeme_ms_par_segment": 21.77181591666643
+  },
+  "mixte": {
+    "gain_snr_db_moy_sur_graines": 4.167496509895081,
+    "gain_etape1": 1.2596475291134575,
+    "gain_etape1_2": 4.167496509895081,
+    "gain_etape1_2_3": 4.167496509895081,
+    "meilleur_classique": "soustraction_spectrale",
+    "meilleur_classique_gain": 8.331272951820106,
+    "temps_systeme_ms_par_segment": 20.698735166665756
+  }
+}
