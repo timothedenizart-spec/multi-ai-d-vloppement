@@ -343,7 +343,7 @@ def main() -> int:
     ap.add_argument("--mesures-tag", default=None)
     ap.add_argument("--pas-de-mesure", action="store_true", help="ne pas ecrire dans mesures/ (tests)")
     ap.add_argument("--optimisations", default="tout",
-                    help="leviers bit-exacts : tout, aucune, ou liste (delta-ctm,gru-fusion,stats)")
+                    help="leviers bit-exacts : tout (delta-ctm,gru-fusion,stats,paquets,eval-paquets), aucune, ou liste nommee")
     args = ap.parse_args()
 
     if args.threads != 1:

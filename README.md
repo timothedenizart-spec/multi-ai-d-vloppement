@@ -46,16 +46,18 @@ ajoutées) et y ajoute les modules, tests et outils de la branche
 - `agents/systeme-deux-phases/src/stats_fusion.py` : identique à la source
   figée (levier `stats` : statistiques de gradients sans allocations inutiles).
 - `agents/systeme-deux-phases/src/optimisations.py` : version étendue depuis
-  `freebuff/accelerateur-paquets` ; ajoute `LEVIERS_PROUVES =
-  (delta-ctm, gru-fusion, stats)` et les leviers optionnels `paquets`,
-  `eval-paquets`, `mots`. `tout` renvoie toujours les 3 leviers prouvés ;
-  `paquets`, `eval-paquets` et `mots` ne s'activent que par leur nom. Pour les
-  3 leviers de la tranche, les appels d'activation sont inchangés (même
-  ordre, mêmes fonctions) ; seule la copie figée de référence conserve
-  l'ancien fichier octet pour octet.
+  `freebuff/accelerateur-paquets` ; `LEVIERS_PROUVES = (delta-ctm, gru-fusion,
+  stats, paquets, eval-paquets)` (décisions Timothée Denizart du 24/12/2026
+  après bancs ABBA : paquets +6,0 %, 9/10 blocs ; eval-paquets +4,6 %, 3/3
+  blocs sur validation complète, identité bits) et levier optionnel `mots`.
+  `tout` renvoie les 5 leviers prouvés ; `mots` ne s'active que par son nom.
+  Pour les 3 leviers
+  de la tranche, les appels d'activation sont inchangés (même ordre, mêmes
+  fonctions) ; seule la copie figée de référence conserve l'ancien fichier
+  octet pour octet.
 - `agents/systeme-deux-phases/src/paquets.py` : levier `paquets` (boucles
-  DeltaLoop et GRUPredictor par paquet de pas), bit-exact, non prouvé en
-  vitesse.
+  DeltaLoop et GRUPredictor par paquet de pas), bit-exact et prouvé en vitesse
+  par banc ABBA (+6,0 %, 9 blocs sur 10, IC 95 % > 0) le 24/12/2026.
 - `agents/systeme-deux-phases/src/paquets_eval.py` : levier `eval-paquets`
   (préparation et cache des lots d'évaluation par paquets), bit-exact.
 - `agents/systeme-deux-phases/src/mots_fusion.py` : candidat `mots`
@@ -86,10 +88,10 @@ ajoutées) et y ajoute les modules, tests et outils de la branche
 
 ### Par défaut
 
-`--optimisations tout` (défaut de `phase1_train.py`) active seulement
-`delta-ctm, gru-fusion, stats` (les 3 leviers prouvés de la tranche 3).
-`paquets`, `eval-paquets` et `mots` sont activables uniquement en les nommant
-explicitement ; leur gain de vitesse n'est pas prouvé à ce jour.
+`--optimisations tout` (défaut de `phase1_train.py`) active les 5 leviers
+prouvés : `delta-ctm, gru-fusion, stats, paquets, eval-paquets`. `mots` est
+activable uniquement en le nommant explicitement ; il n'a pas de chiffre de
+vitesse.
 
 ### Commande unique de validation de la branche
 

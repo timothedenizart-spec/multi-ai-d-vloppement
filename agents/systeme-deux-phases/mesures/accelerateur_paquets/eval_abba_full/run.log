@@ -1,0 +1,32 @@
+bloc 1/3 pos 1 A total=164.18s val=149.97s
+bloc 1/3 pos 2 B total=160.86s val=147.24s
+bloc 1/3 pos 3 B total=161.10s val=148.04s
+bloc 1/3 pos 4 A total=165.72s val=152.53s
+bloc 1: A=164.95s B=160.98s ratio=1.0247
+bloc 2/3 pos 1 A total=163.81s val=150.65s
+bloc 2/3 pos 2 B total=160.41s val=147.43s
+bloc 2/3 pos 3 B total=157.24s val=145.00s
+bloc 2/3 pos 4 A total=168.38s val=154.12s
+bloc 2: A=166.09s B=158.83s ratio=1.0458
+bloc 3/3 pos 1 A total=168.55s val=155.49s
+bloc 3/3 pos 2 B total=155.09s val=142.97s
+bloc 3/3 pos 3 B total=152.01s val=139.90s
+bloc 3/3 pos 4 A total=160.23s val=146.85s
+bloc 3: A=164.39s B=153.55s ratio=1.0706
+{
+  "gain_median_s": 7.2669,
+  "intervalle_ic95_gain_s": [
+    3.9697,
+    10.8415
+  ],
+  "ratio_median": 1.0458,
+  "ratio_ic95": [
+    1.0247,
+    1.0706
+  ],
+  "blocs_gagnants": 3,
+  "blocs_total": 3,
+  "identite_bits_ok": true,
+  "significatif": true,
+  "verdict": "PROUVE"
+}

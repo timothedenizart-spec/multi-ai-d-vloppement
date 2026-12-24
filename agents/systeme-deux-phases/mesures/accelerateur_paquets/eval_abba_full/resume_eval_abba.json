@@ -1,0 +1,45 @@
+{
+  "protocole": "3 blocs ABBA (A,B,B,A), evaluation complete (toute la validation), phrases test40+test_large+test_ext, 1 thread, lot 16, meme garde",
+  "evaluation_complete": true,
+  "avant": "chemin d'origine (phase1_train)",
+  "apres": "eval-paquets (lots en cache)",
+  "blocs": [
+    {
+      "bloc": 1,
+      "moyenne_A_s": 164.9491,
+      "moyenne_B_s": 160.9794,
+      "gain_s": 3.9697,
+      "ratio": 1.0247
+    },
+    {
+      "bloc": 2,
+      "moyenne_A_s": 166.0943,
+      "moyenne_B_s": 158.8274,
+      "gain_s": 7.2669,
+      "ratio": 1.0458
+    },
+    {
+      "bloc": 3,
+      "moyenne_A_s": 164.3929,
+      "moyenne_B_s": 153.5514,
+      "gain_s": 10.8415,
+      "ratio": 1.0706
+    }
+  ],
+  "gain_median_s": 7.2669,
+  "intervalle_ic95_gain_s": [
+    3.9697,
+    10.8415
+  ],
+  "ratio_median": 1.0458,
+  "ratio_ic95": [
+    1.0247,
+    1.0706
+  ],
+  "blocs_gagnants": 3,
+  "blocs_total": 3,
+  "identite_bits_ok": true,
+  "significatif": true,
+  "verdict": "PROUVE",
+  "date": "2026-12-24T15:38:58"
+}

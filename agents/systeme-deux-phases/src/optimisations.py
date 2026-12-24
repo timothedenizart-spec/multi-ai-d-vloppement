@@ -16,19 +16,26 @@ Leviers :
   - paquets : boucles recurrentes de DeltaNet et du GRUPredictor executees par
     paquet de pas (vues pre-decoupees par unbind, sorties preallouees,
     accumulateurs locaux) ; inclut delta-ctm et gru-fusion dont il remplace
-    les deux noeuds de boucle, sans changer aucune operation ;
+    les deux noeuds de boucle, sans changer aucune operation.  Prouve bit-exact
+    (N=1, 5, 20, reprise CLI, checkpoint reel pas 97656) et PROUVE en vitesse
+    par banc ABBA 10 blocs du 24/12/2026 : +6,0 % (ratio median 1,0599,
+    IC 95 % [1,0416 ; 1,0820], 9 blocs gagnants sur 10) ;
   - eval-paquets : lots d'evaluation (fenetres de validation, phrases de test)
     prepares par paquets dans la limite de la garde et mis en cache ; memes
-    lots, meme ordre, meme moyenne, pertes identiques au bit pres ;
+    lots, meme ordre, meme moyenne, pertes identiques au bit pres.  Banc ABBA
+    sur la validation complete du 24/12/2026 : 3 blocs sur 3 gagnants, gain
+    median 7,27 s par evaluation (164,95 s -> 158,83 s), ratio median 1,0458,
+    IC 95 % [1,0247 ; 1,0706] ;
   - mots (candidat) : index des mots par lot (word_index_batch) en un seul
     parcours des jetons, sans listes intermediaires ; memes indices, bit-exact.
 
 Usage dans phase1_train.py : --optimisations "tout" ou liste separee par des
 virgules ("delta-ctm,gru-fusion,stats,paquets,eval-paquets") ou "aucune".
-`tout` designe les leviers PROUVES (accelerateur #1 : delta-ctm, gru-fusion,
-stats).  `paquets`, `eval-paquets` et `mots` restent explicites tant que leur
-gain n'est pas mesure par un banc propre ; `mots` est un candidat sans aucun
-chiffre de vitesse annonce.
+`tout` designe les leviers PROUVES (delta-ctm, gru-fusion, stats, paquets,
+eval-paquets ; decisions de Timothee Denizart du 24/12/2026 apres bancs ABBA :
+paquets +6,0 %, 9/10 blocs ; eval-paquets +4,6 %, 3/3 blocs sur validation
+complete, identite bits).  `mots` reste explicite : candidat sans chiffre de
+vitesse annonce.
 `activer` retourne un contexte a refermer (ou utiliser avec `with`).
 """
 from __future__ import annotations
@@ -37,7 +44,7 @@ import torch
 
 
 LEVIERS = ("delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets", "mots")
-LEVIERS_PROUVES = ("delta-ctm", "gru-fusion", "stats")
+LEVIERS_PROUVES = ("delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets")
 
 
 def parser_leveaux(valeur: str | None) -> tuple[str, ...]:

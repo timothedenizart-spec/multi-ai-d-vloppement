@@ -174,7 +174,7 @@ Résultat sur le worktree `systeme-deux-phases` après fusion : `test_paquets_ev
 
 1. **Fusion faite** : `freebuff/accelerateur-integre` est fusionnée dans `freebuff/systeme-deux-phases` par un commit de fusion propre `b1b0b59` (stratégie `ort`, sans conflit, 30 fichiers, aucun poids, aucun `__pycache__`, aucun fichier de `work/`). Le `phase1_train.py` fusionné porte `--optimisations` ; le défaut `tout` active seulement `delta-ctm,gru-fusion,stats`.
 2. **Les 4 fichiers non commités** : doublons exacts de la branche (3 fichiers + `phase1_train.py`) et ancienne version de `optimisations.py` remplacée par celle de la branche. Conservés dans `git stash` (`stash@{0}`), pas supprimés définitivement ; le worktree est propre. On peut les jeter plus tard si Timothée confirme.
-3. **`paquets`** : l'ancien rejet (+4,5 %, non fiable, mesuré sur 5 paires de 3 pas en machine partagée avec la tranche 2/5 : 2 paires sur 5 négatives) est battu par ce banc ABBA propre : **PROUVE**, +6,0 % de vitesse (IC 95 % [1,0416 ; 1,0820]), 9/10 blocs, identité bit à bit sur 10 blocs et sur le vrai checkpoint (N = 1, 5, 20 + reprise CLI). Conformément au critère écrit dans `tools/lancer_mesures_sprint.py` (« IC 95 % > 0 ET ≥ 8/10 blocs »), `paquets` remplit la condition pour entrer dans `LEVIERS_PROUVES` / `tout`. **Je ne l'ai pas ajouté au défaut** : cette promotion change le comportement par défaut de tous les entraînements et la règle de Timothée était de l'avoir retiré ; elle attend son accord explicite.
+3. **`paquets`** : l'ancien rejet (+4,5 %, non fiable, mesuré sur 5 paires de 3 pas en machine partagée avec la tranche 2/5 : 2 paires sur 5 négatives) est battu par ce banc ABBA propre : **PROUVE**, +6,0 % de vitesse (IC 95 % [1,0416 ; 1,0820]), 9/10 blocs, identité bit à bit sur 10 blocs et sur le vrai checkpoint (N = 1, 5, 20 + reprise CLI). Conformément au critère écrit dans `tools/lancer_mesures_sprint.py` (« IC 95 % > 0 ET ≥ 8/10 blocs »), `paquets` remplit la condition pour entrer dans `LEVIERS_PROUVES` / `tout`. **Je ne l'ai pas ajouté au défaut dans un premier temps** ; Timothée Denizart a donné son accord le 24/12/2026 : voir §5.
 4. **`eval-paquets`** : bit-exact (test complet PASS + chrono A/B identique), gain mesuré +2,5 % sur l'évaluation seulement. Reste un levier explicite, hors `tout` (activé seulement en le nommant).
 5. **`mots`** : reste un candidat, aucun chiffre de vitesse mesuré ici, hors `tout`.
 
@@ -184,4 +184,68 @@ Résultat sur le worktree `systeme-deux-phases` après fusion : `test_paquets_ev
 - **Accélérateur `paquets` : réussi sur le banc ABBA** (+6,0 %, IC 95 % > 0, 9/10 blocs), mais **promotion en attente de Timothée** ; l'ancien chiffre de +4,5 % n'est pas reproduit comme tel (ici 5,99 % de ratio médian).
 - **`eval-paquets` : partiel.** Bit-exact prouvé, gain faible (+2,5 %) et mesuré sur 3 paires de 512 fenêtres seulement.
 - **Limites / non vérifié** : pas de ré-entraînement long de 97 656 pas avec `paquets` activé (trop long ; l'identité bits sur N = 1, 5, 20 pas et la reprise CLI tient lieu de preuve locale) ; une seule machine, charge externe pendant les blocs 8–10 du banc ; incident externe sur `repo/agents/assemblage-v6/{vendor/socle_e1/pulse,assets}` vidé à 14h10:45, restauré depuis le worktree `assemblage-v6` (fichiers identiques, hors branches Git) ; autre entraînement `invention-architecture` (1 thread, 3 graines) laissé intact.
-- **Ce qu'il faut de Timothée** : (a) accorder ou refuser l'ajout de `paquets` à `LEVIERS_PROUVES` / `tout` (défaut) ; (b) dire si le `git stash` des 4 fichiers non commités peut être supprimé (ils doublonnent la branche) ; (c) confirmer si `eval-paquets` mérite un banc ABBA complet sur la validation entière avant décision.
+- **Ce qu'il faut de Timothée** : (a) accorder ou refuser l'ajout de `paquets` à `LEVIERS_PROUVES` / `tout` (défaut) ; (b) dire si le `git stash` des 4 fichiers non commités peut être supprimé (ils doublonnent la branche) ; (c) confirmer si `eval-paquets` mérite un banc ABBA complet sur la validation entière avant décision. → Réponses et suite au §5.
+
+## 5. Suite du 24/12/2026 — décisions de Timothée Denizart et banc ABBA d'`eval-paquets`
+
+### 5.1 Décisions appliquées
+
+1. **`paquets` ajouté au défaut** (décision Timothée du 24/12/2026, justification : identité bit-exacte + banc ABBA du §2.3, +6,0 %, 9 blocs sur 10).
+   - `agents/systeme-deux-phases/src/optimisations.py` : `LEVIERS_PROUVES = ("delta-ctm", "gru-fusion", "stats", "paquets")` puis, après le banc `eval-paquets` ci-dessous, `("delta-ctm", "gru-fusion", "stats", "paquets", "eval-paquets")`.
+   - Aide de `phase1_train.py` et `README.md` mis à jour.
+   - Validations exécutées après le changement : `tools/valider_integration.py` → **PASS** (3 tests bit-exacts) ; `phase1_train.py --steps 1 --optimisations tout` (défaut) → code 0, `optimisations` écrites dans le résultat.
+2. **`stash@{0}` gardé intact** (décision Timothée) : `git stash list` montre toujours `stash@{0}: On freebuff/systeme-deux-phases: avant-fusion-accelerateur-integre`. Aucune suppression.
+3. **Machine partagée** : les autres processus (dont `train_calc.py` / `run_all.py` de l'agent `amelioration-concepts-calcul`) n'ont jamais été tués. Le banc `eval-paquets` a attendu la fin du `run_all.py --phase screen` en cours, puis un autre run (`--phase final`, 2 workers `train_calc.py`) a démarré pendant le banc ; il n'a pas été interrompu. Aucun fichier ou dossier d'un autre agent n'a été restauré cette fois.
+
+### 5.2 Banc ABBA d'`eval-paquets` sur la validation complète
+
+Nouvel outil ajouté : `agents/systeme-deux-phases/tools/bench_eval_abba.py`. Même principe que `bench_abba.py` : blocs A,B,B,A ; A = chemin d'origine de `phase1_train` (préparation refaite à chaque appel), B = `eval-paquets` (lots préparés une fois et gardés en cache entre appels dans le processus, comme pendant un entraînement). Chaque run évalue **toute la validation (7 751 fenêtres)** + `test40` + `test_large` + `test_ext`, 1 thread, lot 16, même modèle (`build_extended(seed=0)`), même corpus (`frwiki_livres_100m`), même garde. Identité bit à bit vérifiée après chaque run : toutes les valeurs (hors `duree_s`) doivent être égales à celles du run A de référence, sinon le banc s'arrête.
+
+Commandes exécutées :
+
+```bash
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python agents/systeme-deux-phases/tools/bench_eval_abba.py \
+  --blocs 3 --debut 1 --fin 3 --full \
+  --out-dir agents/systeme-deux-phases/mesures/accelerateur_paquets/eval_abba_full
+```
+
+Durée : environ 34 min (12 évaluations complètes, 15h05–15h38). Machine partagée avec 2 workers `train_calc.py` d'un autre agent pendant tout le banc (3 threads actifs sur 4 cœurs).
+
+| bloc | moyenne A (s) | moyenne B (s) | gain A−B (s) | ratio A/B |
+|---|---|---|---|---|
+| 1 | 164,9491 | 160,9794 | 3,9697 | 1,0247 |
+| 2 | 166,0943 | 158,8274 | 7,2669 | 1,0458 |
+| 3 | 164,3929 | 153,5514 | 10,8415 | 1,0706 |
+
+Synthèse (`eval_abba_full/resume_eval_abba.json`) :
+
+| grandeur | valeur |
+|---|---|
+| médiane des 3 gains de bloc | **7,2669 s** par évaluation complète |
+| IC 95 % bootstrap des gains (5 000 tirages) | [3,9697 ; 10,8415] s |
+| ratio médian des blocs | **1,0458** (+4,58 %) |
+| IC 95 % bootstrap des ratios | [1,0247 ; 1,0706] |
+| blocs gagnants | **3 / 3** |
+| identité bit à bit (tous les runs des 3 blocs) | **oui** |
+| verdict du script (`IC 95 % > 0` et ≥ 80 % blocs) | **PROUVE** |
+
+Temps par run (secondes, total validation + phrases) :
+- A (origine) : 164,18 ; 165,72 ; 163,81 ; 168,38 ; 168,55 ; 160,23 → médiane **164,95 s**
+- B (`eval-paquets`) : 160,86 ; 161,10 ; 160,41 ; 157,24 ; 155,09 ; 152,01 → médiane **158,83 s**
+- ratio des médianes de runs : 164,95 / 158,83 = **1,0385** (+3,85 %), gain 6,13 s.
+
+Décision : **`eval-paquets` est ajouté à `LEVIERS_PROUVES` et au défaut `tout`**. Le critère de Timothée était de le laisser hors du défaut si le gain restait sous ~4 % **et** non significatif. Ici le ratio médian par bloc est 1,0458 (+4,58 %), les 3 blocs sont gagnants et l'IC 95 % exclut 0. Les deux façons de résumer donnent +3,85 % (médiane des runs brutes) et +4,58 % (médiane des blocs) : c'est proche du seuil de 4 %. Limites : 3 blocs seulement (6 runs A, 6 runs B), machine partagée avec 2 workers externes, temps B qui baissent de bloc 1 à bloc 3 (cache chaud + dérive) alors que A reste stable, donc le gain en régime établi peut se situer entre ~4 % et ~7 %. L'identité bit à bit, elle, est vérifiée sur les 12 évaluations. Si Timothée préfère rester conservateur, retirer `eval-paquets` de `LEVIERS_PROUVES` suffit (une ligne dans `optimisations.py`).
+
+### 5.3 Gain final des leviers par défaut
+
+Défaut `--optimisations tout` = `delta-ctm, gru-fusion, stats, paquets, eval-paquets`.
+
+- **Temps par pas d'entraînement** (banc ABBA 10 blocs du §2.3, 20 pas chronométrés par run, 1 thread, lot 8×128) : avant 3 leviers `delta-ctm, gru-fusion, stats` = **0,5891 s/pas** (médiane des médianes de run, écart-type 0,0443) ; après ajout de `paquets` = **0,5611 s/pas** (écart-type 0,0420) ; gain 0,0335 s/pas, ratio 1,0599 (**+6,0 %**, IC 95 % ratio [1,0416 ; 1,0820], 9 blocs sur 10, identité bits OK). `eval-paquets` ne change pas le pas d'entraînement : il ne s'active que pendant `evaluate_val` / `evaluate_phrases`.
+- **Temps d'évaluation complète** (banc ABBA du §5.2) : avant **164,95 s**, après **158,83 s** (médianes des runs), gain médian par bloc 7,27 s, ratio médian 1,0458 (+4,58 %), 3 blocs sur 3, identité bits OK.
+
+### 5.4 Ce qui reste à décider
+
+- Rien sur `paquets` ni sur `eval-paquets` : les deux sont dans le défaut par décision de Timothée. Point ouvert : si Timothée juge le résultat `eval-paquets` (+3,85 % en médiane de runs, +4,58 % en médiane de blocs, 3 blocs) trop juste pour un défaut, retirer `eval-paquets` de `LEVIERS_PROUVES`.
+- `stash@{0}` reste conservé à sa demande.
+- `mots` reste hors du défaut : aucun chiffre de vitesse mesuré.
+- Pour mémoire : les commits `b1b0b59` (fusion), `9c5637a` (mesures du 1er passage) et le commit de cette mise à jour sont sur `freebuff/systeme-deux-phases`.
