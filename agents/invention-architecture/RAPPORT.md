@@ -187,7 +187,7 @@ Aucun poids, aucun `__pycache__`, aucun fichier de travail n'est versionné dans
 
 ---
 
-## 7. Protocole complet v7 — confirmation ANTI sur 6 graines (en cours)
+## 7. Protocole complet v7 — confirmation ANTI sur 6 graines
 
 Décision de Timothée Denizart : confirmer ANTI sur 6 graines (0–5) avec le protocole
 complet v7 (600 pas conjoints + 800 pas gelés), contrôle apparié `ls005`, éval CE non
@@ -215,21 +215,83 @@ retenus (§4).
   jeton pour le contrôle ; ≈ 634 819,5 + ~1 100 ops par jeton pour ANTI (≈ ×1,002) ;
   même nombre de paramètres et même architecture.
 
-### 7.2 État mesuré au moment de ce commit (graines non finies signalées)
+### 7.2 Résultats par graine (6 graines, appariées)
 
-| graine | contrôle `wiki_ext` | ANTI `wiki_ext` | Δ | contrôle `wiki_large` | ANTI `wiki_large` | Δ | état |
-|---:|---:|---:|---:|---:|---:|---:|---|
-| 0 | 3,275409 | 3,249028 | −0,026381 | 3,034301 | 3,012386 | −0,021915 | **terminé** |
-| 1 | 3,306287 | — | — | 3,084358 | — | — | phase jointe terminée ; phase gelée **non finie** (attente processus externe) |
-| 2 | 3,245433 | — | — | 3,022488 | — | — | non lancé |
-| 3 | 3,323498 | — | — | 3,090173 | — | — | non lancé |
-| 4 | 3,264474 | — | — | 3,039357 | — | — | non lancé |
-| 5 | 3,237851 | — | — | 3,008406 | — | — | non lancé |
+| graine | ctrl `wiki_ext` | ANTI `wiki_ext` | Δ ext | ctrl `wiki_large` | ANTI `wiki_large` | Δ large | train ANTI (s) | RSS ANTI (GiB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3,275409 | 3,249028 | −0,026381 | 3,034301 | 3,012386 | −0,021915 | 524,2 | 0,519 |
+| 1 | 3,306287 | 3,275106 | −0,031181 | 3,084358 | 3,056782 | −0,027576 | 526,8 | 0,523 |
+| 2 | 3,245433 | 3,218911 | −0,026522 | 3,022488 | 3,002342 | −0,020146 | 545,6 | 0,532 |
+| 3 | 3,323498 | 3,295883 | −0,027614 | 3,090173 | 3,065753 | −0,024420 | 554,6 | 0,533 |
+| 4 | 3,264474 | 3,234315 | −0,030160 | 3,039357 | 3,013179 | −0,026178 | 527,2 | 0,533 |
+| 5 | 3,237851 | 3,211352 | −0,026499 | 3,008406 | 2,984612 | −0,023794 | 493,6 | 0,519 |
 
-Coût mesuré graine 0 : entraînement 524,2 s (phases jointes 306,6 s + gelée 212,9 s),
-RSS max 0,519 GiB, `wall_guard_ok_300s` non applicable aux phases séparées (joint 306,6 s
-> 300 s sous charge machine partagée). Temps du contrôle `v7_ls005` : 489,1–520,7 s par
-run (machine partagée, 2 processus en parallèle dans `confirmation-v7`).
+Temps ANTI détaillés (phase jointe + phase gelée, secondes) : s0 306,6+217,5 ;
+s1 301,9+224,9 ; s2 290,4+255,2 ; s3 336,2+218,5 ; s4 304,6+222,6 ; s5 290,4+203,2.
+Temps d'entraînement du contrôle `ls005` (confirmé par `confirmation-v7`) : 489,1 / 490,3 /
+517,3 / 517,0 / 519,6 / 520,7 s ; total avec éval 494,7–526,5 s. RSS max : ANTI 0,533 GiB,
+contrôle 0,546 GiB (garde 5,80 Go jamais déclenchée). Les phases jointes dépassent 300 s
+sous charge machine partagée (290–336 s) ; elles ne sont pas tronquées. Note : le champ
+`eval_seconds` des JSON `v7full_anti_s0..2.json` est invalide (mélange d'horloges
+`time.time()` / `time.monotonic()`), il n'est pas utilisé ; `train_seconds` et les bpc ne
+sont pas affectés. Le champ correct s'appelle `eval_seconds_approx` à partir de s3.
 
-**Ce n'est pas un verdict final.** L'agrégation sur 6 graines, la condition de poursuite
-et le balayage éventuel seront ajoutés dans une mise à jour de cette section.
+### 7.3 Agrégats appariés (n = 6, contrôle `v7_ls005_s0..5.json`)
+
+Δ = ANTI − contrôle ; négatif = ANTI meilleur ; SE appariée (ddof=1)/√6 ; p bilatéral
+Student df = 5 ; gagnantes = Δ < 0.
+
+| banc | ctrl moyen | ANTI moyen | Δ moyen | SE | t | p | gagnantes | % relatif |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `wiki_ext` (critère) | 3,275492 | 3,247432 | **−0,028060** | 0,000856 | −32,79 | **4,957e−07** | **6/6** | −0,857 % |
+| `wiki_large` | 3,046514 | 3,022509 | **−0,024005** | 0,001110 | −21,63 | **3,918e−06** | **6/6** | −0,788 % |
+
+Coût final : **params identiques** 642 978 (37 440 de pont, contrôle et ANTI) ; MACs
+matriciels identiques 36 864 (pont) et 634 819,5 (total par jeton). ANTI ajoute par jeton
+un `argmax` sur 1024 classes (détaché) et une marge ReLU, estimé ≈ +1 100 ops par jeton,
+soit ≈ ×1,002 du total ; ce surcoût est une estimation arithmétique, pas une mesure
+profileur. Mémoire et état ajoutés : 0.
+
+### 7.4 Prédiction initiale vs mesuré
+
+| échéance | prédiction écrite avant mesure | mesuré | verdict |
+|---|---|---|---|
+| 400 pas gelés (première campagne) | H1 `Δ(wiki_ext) ≤ −0,002`, ≥2/3 gagnantes | −0,002135, 2/3, p=0,43 | seuil moyen atteint, non significatif |
+| **protocole complet v7, 6 graines** | H1 `Δ(wiki_ext) ≤ −0,002`, ≥2/3 gagnantes | **−0,028060, 6/6, p=4,96e−7** | **confirmée, dépassée (~13×)** |
+| protocole complet v7, 6 graines | H2 `Δ(wiki_large) ≤ −0,0015`, ≥2/3 | **−0,024005, 6/6, p=3,92e−6** | **confirmée, dépassée (~16×)** |
+| mécanisme (4 phases) | H3 marge active, CE d'entraînement non cassée | marge active sur 80,2–81,3 % des jetons ; jeton faux devant la cible sur 72,0–72,3 % ; CE gelée finale 3,7897–4,0085 (contrôle 3,777–4,096 selon graine) | **confirmée** |
+
+Lecture : sur socle gelé 400 pas, ANTI ne donnait qu'un signal non significatif
+(−0,0021 bpc). En phase conjointe (socle dégelé), l'effet est ~13× plus grand et très
+stable : 6/6 graines sur les deux bancs, p < 1e-5. C'est le même phénomène que pour
+`ls005` (effet amplifié en protocole complet). L'ampleur reste modeste en absolu
+(−0,028 bpc, −0,86 % relatif) : ce n'est pas une hausse « considérable » d'intelligence,
+mais un gain net, reproductible et statistiquement solide sur ce protocole.
+
+### 7.5 Condition de poursuite et balayage
+
+Condition fixée par Timothée : `p < 0,05` et 5/6 ou 6/6 sur au moins un banc, direction
+favorable sur les deux. **Condition atteinte** (6/6 et p < 1e−5 sur les deux bancs) :
+le balayage λ/marge est lancé (`run_sweep.sh`) autour de (λ=0,1 ; marge=0,5), 3 graines
+(0,1,2), une valeur changée à la fois : (0,05 ; 0,5), (0,20 ; 0,5), (0,1 ; 0,25),
+(0,1 ; 1,0). Les résultats du balayage sont ajoutés au §8 au fur et à mesure ; toute
+configuration non finie est signalée comme telle.
+
+**Verdict global ANTI (protocole complet v7)** : **RÉUSSI** sur le critère fixé
+(6/6, p < 0,05, direction favorable sur les deux bancs, coût ≈ ×1,002, mêmes paramètres).
+Réserve honnête : un seul domaine (Wikipédia, 2 bancs), un seul lr, 6 graines, p non
+corrigées pour multiplicité (ici 2 tests, le seuil resterait < 0,001 après correction),
+et le surcoût en temps mural n'a pas été chronométré isolément (même entraînement,
+même nombre de pas ; le terme anti ajoute peu d'ops).
+
+### 7.6 Décision d'intégration restante
+
+Rien n'est intégré dans le défaut v7. À décider par Timothée :
+1. adopter ANTI comme terme d'entraînement par défaut du pont v7 (code de perte dans
+   `train_v7.py` et le harnais de confirmation), avec λ=0,1 et marge=0,5 si le balayage
+   ne montre pas mieux ;
+2. définir le protocole de validation avant intégration définitive : autres domaines
+   (livres Gutenberg `val.txt`, banc E1 copie/rappel), calibration (entropie), et
+   éventuel balayage complémentaire sur 6 graines ;
+3. préciser si le `argmax` détaché doit être recalculé par phase (même comportement
+   en génération libre : c'est un terme d'entraînement seulement, coût nul à l'inférence).

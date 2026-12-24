@@ -17,7 +17,7 @@ from pathlib import Path
 from common import AGENT_DIR, load_json, save_json
 
 METRICS = ("wiki_ext", "wiki_large")
-DEFAULT_CTRL_DIR = AGENT_DIR.parents[1] / "confirmation-v7" / "mesures"
+DEFAULT_CTRL_DIR = AGENT_DIR.parent / "confirmation-v7" / "mesures"
 
 
 def paired(deltas: list[float], base_mean: float) -> dict:

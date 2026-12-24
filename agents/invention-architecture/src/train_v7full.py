@@ -200,7 +200,7 @@ def main() -> int:
             r = evaluate_phrases_batched(model, tok, rows[m], batch_size=16)
             ev[m] = {"bpc": r["test_bpc"], "tokens": r["test_tokens"],
                      "phrases": r["test_phrases"]}
-    eval_seconds = time.time() - started
+    eval_monotonic = time.monotonic() - started
     out = {
         "arm": args.arm, "label": label, "seed": seed,
         "protocol": {
@@ -228,8 +228,8 @@ def main() -> int:
         "bench_sha": bench_sha,
         "stages": stage_log,
         "eval": ev,
-        "eval_seconds": eval_seconds - (sum(s["train_seconds"] for s in stage_log.values())
-                                        if stage_log else 0.0),
+        "eval_seconds_approx": eval_monotonic - (sum(s["train_seconds"] for s in stage_log.values())
+                                                 if stage_log else 0.0),
         "totals": {
             "peak_rss_gib": max(guard.stop(), peak_rss_gib()),
             "wall_seconds": time.monotonic() - started,
