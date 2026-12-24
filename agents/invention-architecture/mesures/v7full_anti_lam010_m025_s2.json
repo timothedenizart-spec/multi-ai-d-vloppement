@@ -1,0 +1,114 @@
+{
+  "arm": "anti",
+  "label": "anti_lam010_m025",
+  "seed": 2,
+  "protocol": {
+    "name": "v7 ordre B",
+    "joint": {
+      "steps": 600,
+      "batches": [
+        3601,
+        4200
+      ],
+      "lr_socle": 0.0015,
+      "lr_bridge": 0.003,
+      "socle_gele": false
+    },
+    "frozen": {
+      "steps": 800,
+      "batches": [
+        2801,
+        3600
+      ],
+      "lr_bridge": 0.003,
+      "socle_gele": true
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05,
+    "base": "base_s2.pt (2800 pas)"
+  },
+  "hyper": {
+    "lam": 0.1,
+    "margin": 0.25
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7": 1.0017,
+    "total_macs_per_token_v7": 634819.5,
+    "anti_extra_ops_est": 1100
+  },
+  "bench_sha": {
+    "wiki_ext.csv": {
+      "sha256": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+      "expected": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+      "ok": true
+    },
+    "wiki_large.csv": {
+      "sha256": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+      "expected": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+      "ok": true
+    }
+  },
+  "stages": {
+    "joint": {
+      "steps": 600,
+      "start_batch": 3600,
+      "train_seconds": 280.40826535224915,
+      "seconds_per_step": 0.46734710892041526,
+      "last_loss": 4.0828657150268555,
+      "last_ce": 3.9034576416015625,
+      "first10_loss_mean": 4.1690178394317625,
+      "last50_loss_mean": 4.041120657920837,
+      "anti_stats": {
+        "ce": 3.8948126276334127,
+        "hinge_mean": 1.7500731964906058,
+        "active_fraction": 0.7748860677083333,
+        "wrong_is_argmax_fraction": 0.7283919270833333
+      }
+    },
+    "frozen": {
+      "steps": 800,
+      "start_batch": 2800,
+      "train_seconds": 195.9227488040924,
+      "seconds_per_step": 0.24490343600511552,
+      "last_loss": 3.9532463550567627,
+      "last_ce": 3.7893738746643066,
+      "first10_loss_mean": 4.007701992988586,
+      "last50_loss_mean": 4.031559047698974,
+      "anti_stats": {
+        "ce": 3.8551284793019294,
+        "hinge_mean": 1.7023186421394347,
+        "active_fraction": 0.77486328125,
+        "wrong_is_argmax_fraction": 0.7223828125
+      }
+    }
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.2185313567979192,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.002378543054956,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "eval_seconds_approx": -274.9100141563431,
+  "totals": {
+    "peak_rss_gib": 0.5280303955078125,
+    "wall_seconds": 201.42099999999846,
+    "wall_guard_ok_300s": true
+  }
+}

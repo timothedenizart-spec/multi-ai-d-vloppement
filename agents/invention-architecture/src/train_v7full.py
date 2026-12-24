@@ -193,6 +193,15 @@ def main() -> int:
               f"rss {out['totals']['peak_rss_gib']:.3f}", flush=True)
         return 0
 
+    # État final sauvé hors dépôt pour les évaluations de validation (val/E1/calibration).
+    final_ckpt = ckpt_dir / f"v7full_{tag}_final.pt"
+    torch.save({
+        "model": model.state_dict(), "seed": seed, "arm": args.arm, "label": label,
+        "lam": args.lam, "margin": args.margin,
+        "stages": stage_log,
+    }, final_ckpt)
+    print(f"[{tag}] état final sauvé (hors dépôt) {final_ckpt.name}", flush=True)
+
     model.eval()
     ev = {}
     with torch.no_grad():

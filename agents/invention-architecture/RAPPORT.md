@@ -298,46 +298,63 @@ Rien n'est intégré dans le défaut v7. À décider par Timothée :
 
 ---
 
-## 8. Balayage λ/marge (3 graines, protocole complet v7) — partiel à la fin du tour
+## 8. Balayage λ/marge (3 graines, protocole complet v7) — terminé
 
-Réglage retenu à confirmer : λ=0,1, marge=0,5 (mesuré ci-dessus : s0–2 donnent
-−0,02803 ext / −0,02321 large en moyenne sur 3 graines). Balayage une valeur changée à
-la fois, graines 0,1,2.
+Réglage de référence : λ=0,1, marge=0,5 (mesuré sur 6 graines au §7). Balayage une
+valeur changée à la fois autour de (0,1 ; 0,5), graines 0,1,2, même protocole complet
+v7, même contrôle apparié `v7_ls005_s0..2.json`. Les 4 bras sont **terminés (3/3
+graines)** : 12 JSON dans `mesures/v7full_anti_lam*_s{0,1,2}.json` + synthèses.
 
-### 8.1 Bras terminé : λ=0,05, marge=0,5 (`anti_lam005_m050`, 3/3 graines)
+### 8.1 Tableau par graine (Δ = bras − contrôle ls005)
 
-| graine | ctrl ext | bras ext | Δ ext | ctrl large | bras large | Δ large | train (s) | RSS (GiB) |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 0 | 3,275409 | 3,261090 | −0,014319 | 3,034301 | 3,022565 | −0,011736 | 490,5 | 0,533 |
-| 1 | 3,306287 | 3,288576 | −0,017710 | 3,084358 | 3,069316 | −0,015042 | 588,2 | 0,533 |
-| 2 | 3,245433 | 3,230884 | −0,014549 | 3,022488 | 3,011969 | −0,010519 | 518,7 | 0,532 |
-| **moyenne** | 3,275710 | 3,260184 | **−0,015526** | 3,047049 | 3,034617 | **−0,012433** | | |
+| bras | graine | Δ `wiki_ext` | Δ `wiki_large` | train (s) | RSS (GiB) |
+|---|---:|---:|---:|---:|---:|
+| λ=0,05 / m=0,5 | 0 | −0,014319 | −0,011736 | 490,5 | 0,533 |
+| | 1 | −0,017710 | −0,015042 | 588,2 | 0,533 |
+| | 2 | −0,014549 | −0,010519 | 518,7 | 0,532 |
+| λ=0,20 / m=0,5 | 0 | −0,045950 | −0,037089 | 508,3 | 0,528 |
+| | 1 | −0,054273 | −0,047150 | 511,0 | 0,536 |
+| | 2 | −0,041593 | −0,032139 | 484,5 | 0,532 |
+| λ=0,10 / m=0,25 | 0 | −0,026113 | −0,021653 | 477,1 | 0,531 |
+| | 1 | −0,031584 | −0,027840 | 475,0 | 0,523 |
+| | 2 | −0,026902 | −0,020110 | 476,3 | 0,528 |
+| λ=0,10 / m=1,00 | 0 | −0,027113 | −0,022620 | 468,7 | 0,523 |
+| | 1 | −0,031357 | −0,027886 | 468,8 | 0,528 |
+| | 2 | −0,025718 | −0,019655 | 465,9 | 0,532 |
 
-Δ appariés n=3 : `wiki_ext` −0,015526 (SE 0,001094, t −14,19, p 0,0049, 3/3,
-−0,474 %) ; `wiki_large` −0,012433 (SE 0,001351, t −9,20, p 0,0116, 3/3, −0,408 %).
-Paramètres 642 978, MACs identiques (≈ ×1,002 comme ANTI).
-**Lecture** : λ=0,05 fonctionne (3/3, significatif) mais fait ~45 % de moins que λ=0,1
-sur les mêmes 3 graines (−0,0155 vs −0,0280 ext ; −0,0124 vs −0,0232 large). Le réglage
-retenu λ=0,1 reste meilleur.
+Rappel λ=0,10 / m=0,50 (sous-ensemble s0–2 du §7) : Δ ext −0,026381 / −0,031181 /
+−0,026522 ; Δ large −0,021915 / −0,027576 / −0,020146. Bpc absolus des 4 bras dans
+les JSON `mesures/synthese_v7full_anti_lam*_vs_ctrl.json`.
 
-### 8.2 Bras non finis à l'heure de ce commit
+### 8.2 Agrégats appariés (n=3, contrôle ls005)
 
-- λ=0,20, marge=0,5 (`anti_lam020_m050`) : **graine 0 terminée** (1/3 seulement, non
-  conclusif) — `wiki_ext` 3,229460 vs 3,275409 → Δ = −0,045950 ; `wiki_large` 2,997212
-  vs 3,034301 → Δ = −0,037089 ; train 508,3 s, RSS 0,528 GiB, params 642 978. La graine 1
-  (phase jointe) était en cours à la fin du tour ; graines 1–2 **non finies**. Signal
-  fort sur cette seule graine, à confirmer sur les 3 graines avant toute conclusion.
-- λ=0,1, marge=0,25 (`anti_lam010_m025`) : non lancé.
-- λ=0,1, marge=1,00 (`anti_lam010_m100`) : non lancé.
+| bras | banc | Δ moyen | SE | t | p | gagnantes | % rel. |
+|---|---|---:|---:|---:|---:|---:|---:|
+| λ=0,05 / m=0,5 | `wiki_ext` | −0,015526 | 0,001094 | −14,19 | 0,00493 | 3/3 | −0,474 % |
+| | `wiki_large` | −0,012433 | 0,001351 | −9,20 | 0,01161 | 3/3 | −0,408 % |
+| λ=0,10 / m=0,5 (s0–2) | `wiki_ext` | −0,028028 | 0,001577 | −17,77 | 0,00315 | 3/3 | −0,856 % |
+| | `wiki_large` | −0,023212 | 0,002241 | −10,36 | 0,00919 | 3/3 | −0,762 % |
+| **λ=0,20 / m=0,5** | `wiki_ext` | **−0,047272** | 0,003720 | −12,71 | 0,00614 | 3/3 | **−1,443 %** |
+| | `wiki_large` | **−0,038793** | 0,004416 | −8,78 | 0,01271 | 3/3 | **−1,273 %** |
+| λ=0,10 / m=0,25 | `wiki_ext` | −0,028200 | 0,001707 | −16,52 | 0,00365 | 3/3 | −0,861 % |
+| | `wiki_large` | −0,023201 | 0,002362 | −9,82 | 0,01021 | 3/3 | −0,761 % |
+| λ=0,10 / m=1,00 | `wiki_ext` | −0,028063 | 0,001696 | −16,55 | 0,00363 | 3/3 | −0,857 % |
+| | `wiki_large` | −0,023387 | 0,002407 | −9,72 | 0,01043 | 3/3 | −0,768 % |
 
-Le script `run_sweep.sh` reste en arrière-plan et enchaîne ces bras avec la même règle
-d'attente des processus d'entraînement externes. Toute graine non finie reste marquée
-non finie ; les JSON terminés seront agrégés et ajoutés ici dans un commit ultérieur.
+Coût : params 642 978 (37 440 pont) et MACs identiques pour tous les bras (même
+architecture, même perte seulement ; surcoût ANTI ≈ ×1,002, non profilé). RSS max
+0,536 GiB ; entraînement 465,9–588,2 s selon charge machine (phases jointes + gelées).
 
-### 8.3 Verdict provisoire du balayage
+### 8.3 Verdict du balayage
 
-Sur les 3 graines complètes, λ=0,05 est plus faible que λ=0,1 (−0,0155 vs −0,0280 ext).
-Mais sur la seule graine 0, λ=0,20 donne −0,0459 ext / −0,0371 large, soit bien mieux que
-λ=0,1 sur la même graine (−0,0264 / −0,0219). C'est un signal intéressant mais **une seule
-graine** : λ=0,20 doit être mesuré sur les 3 graines avant de conclure quoi que ce soit.
-Les bras marge=0,25 et marge=1,0 ne sont pas mesurés à ce commit.
+- **Le meilleur réglage mesuré est λ=0,20, marge=0,5** : −0,047272 ext / −0,038793
+  large, 3/3 graines, ~1,7× l'effet de λ=0,1 sur les mêmes graines, stable (s1 est la
+  plus forte : −0,0543 ext). λ=0,20 **tient sur les 3 graines**.
+- La marge est peu sensible autour de 0,5 : m=0,25 (−0,02820 / −0,02320) et m=1,00
+  (−0,02806 / −0,02339) donnent exactement le niveau de m=0,5. Aucun gain à changer
+  la marge.
+- λ=0,05 est ~45 % plus faible que λ=0,1 : l'effet croît avec λ entre 0,05 et 0,20.
+  La tendance n'est pas testée au-delà de 0,20 (non mesuré, pas d'extrapolation).
+- Limites : n=3 graines pour chaque bras (p-values Student df=2, non corrigées pour
+  multiplicité : 4 bras × 2 bancs = 8 tests) ; un seul domaine (Wikipédia) ; pas de
+  mesure au-delà de λ=0,20.
