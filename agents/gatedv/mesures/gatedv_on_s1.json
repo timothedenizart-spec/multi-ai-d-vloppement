@@ -1,0 +1,95 @@
+{
+  "arm": "on",
+  "gatedv": true,
+  "seed": 1,
+  "v7_variant": "d_mlp384",
+  "protocol": {
+    "name": "v7 ordre B réduit 400 pas",
+    "joint": {
+      "steps": 200,
+      "batches": [
+        3601,
+        3800
+      ],
+      "lr_socle": 0.0015,
+      "lr_pont": 0.003,
+      "socle_degèle": true
+    },
+    "frozen": {
+      "steps": 200,
+      "batches": [
+        2801,
+        3000
+      ],
+      "lr_pont": 0.003,
+      "socle_degèle": false
+    },
+    "adamw_weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05,
+    "base": "base_s1.pt (2800 pas)",
+    "benches": {
+      "wiki_ext": "232 phrases / 10 800 jetons",
+      "wiki_large": "116 phrases / 4 611 jetons"
+    },
+    "control": "gatedv=off (v7 ls005), mêmes graines/lots/pas/lr"
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "gatedv": 0,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "gatedv": true,
+    "socle_macs": 597955.5,
+    "bridge_macs": 36864.0,
+    "v7_linear_macs": 634819.5,
+    "gatedv_linear_macs": 0,
+    "gatedv_elementwise_ops": 192,
+    "total_linear_macs": 634819.5,
+    "total_with_elementwise": 635011.5,
+    "pct_extra_ops_vs_v7": 0.030244817621386866,
+    "ratio_vs_v7_linear": 1.0,
+    "convention": "MACs linéaires forward / jeton, hors biais/norm/activation/softmax ; SiLU compté à 4 ops élémentaires par élément (exp+add+div+mul)"
+  },
+  "stages": {
+    "joint": {
+      "steps": 200,
+      "start_batch": 3600,
+      "train_seconds": 94.09399999999914,
+      "seconds_per_step": 0.4704699999999957,
+      "last_loss": 4.0535454750061035
+    },
+    "frozen": {
+      "steps": 200,
+      "start_batch": 2800,
+      "train_seconds": 49.73399999999856,
+      "seconds_per_step": 0.24866999999999279,
+      "last_loss": 3.9159789085388184
+    }
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.2961481651553903,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.0713656700441567,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "train_seconds": 143.8279999999977,
+  "eval_seconds": 2.313000000000102,
+  "totals": {
+    "seconds": 149.54699999999866,
+    "peak_rss_gib": 0.5606346130371094,
+    "mem_guard_limit_gib": 5.8,
+    "wall_guard_ok_300s": true
+  }
+}

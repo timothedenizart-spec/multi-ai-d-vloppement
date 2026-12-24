@@ -1,0 +1,4 @@
+work/
+mesures/*.pt
+__pycache__/
+*.pyc
