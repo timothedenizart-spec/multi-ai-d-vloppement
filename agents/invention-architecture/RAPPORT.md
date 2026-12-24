@@ -184,3 +184,52 @@ done
 Les checkpoints de base et le corpus tokenisé sont lus hors dépôt dans
 `sprint-ponts/agents/sprint-ponts/work` (ou `--work-root` / `PULSE_WORK_ROOT`).
 Aucun poids, aucun `__pycache__`, aucun fichier de travail n'est versionné dans ce dossier.
+
+---
+
+## 7. Protocole complet v7 — confirmation ANTI sur 6 graines (en cours)
+
+Décision de Timothée Denizart : confirmer ANTI sur 6 graines (0–5) avec le protocole
+complet v7 (600 pas conjoints + 800 pas gelés), contrôle apparié `ls005`, éval CE non
+lissée sur `wiki_ext` / `wiki_large`. BOURGEON et CONSOLIDE sont arrêtés et restent non
+retenus (§4).
+
+### 7.1 Harnais et contrôle de fidélité
+
+- `src/train_v7full.py` : ordre B exact, deux phases séparées (< 5 min visées), lots
+  3601..4200 puis 2801..3600, lr socle 1,5e-3 / pont 3e-3 (phase jointe), lr pont 3e-3
+  (phase gelée), AdamW wd 0,01, clip 1,0, batch 8, séquence 128, 1 thread, lissage 0,05,
+  éval non lissée, garde mémoire 5,80 Go. L'état de la phase jointe est sauvé hors dépôt
+  (`work/ckpt/`) pour reprendre la phase gelée sans changer le protocole (l'optimiseur
+  est recréé au changement de phase dans le protocole v7 d'origine).
+- `run_full.sh` : vérifie avant chaque phase qu'aucun python d'entraînement d'un autre
+  agent ne tourne (`check_python.ps1`, motifs `train|run_all|mesurer|entrain`), attend et
+  réessaie toutes les 5 s, sans jamais tuer de processus. Un seul run lourd à la fois.
+- **Contrôle de fidélité** : le contrôle `ctrl` graine 0 entraîné par ce harnais
+  (`mesures/v7full_ctrl_s0.json`) donne `wiki_ext = 3,2754093142874403` et
+  `wiki_large = 3,0343013244751886`, pertes de phases `3,9589076042175293` (join) et
+  `4,007864475250244` (frozen) : **écart 0,0** avec `confirmation-v7/mesures/v7_ls005_s0.json`.
+  Le contrôle apparié des graines 0–5 est donc les JSON `v7_ls005_s0..5.json` de
+  `confirmation-v7` (mêmes socles, mêmes lots, mêmes pas, même lr, même lissage).
+- Params : bras et contrôle 642 978 p totales (37 440 p de pont). MACs : 634 819,5 par
+  jeton pour le contrôle ; ≈ 634 819,5 + ~1 100 ops par jeton pour ANTI (≈ ×1,002) ;
+  même nombre de paramètres et même architecture.
+
+### 7.2 État mesuré au moment de ce commit (graines non finies signalées)
+
+| graine | contrôle `wiki_ext` | ANTI `wiki_ext` | Δ | contrôle `wiki_large` | ANTI `wiki_large` | Δ | état |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| 0 | 3,275409 | 3,249028 | −0,026381 | 3,034301 | 3,012386 | −0,021915 | **terminé** |
+| 1 | 3,306287 | — | — | 3,084358 | — | — | phase jointe terminée ; phase gelée **non finie** (attente processus externe) |
+| 2 | 3,245433 | — | — | 3,022488 | — | — | non lancé |
+| 3 | 3,323498 | — | — | 3,090173 | — | — | non lancé |
+| 4 | 3,264474 | — | — | 3,039357 | — | — | non lancé |
+| 5 | 3,237851 | — | — | 3,008406 | — | — | non lancé |
+
+Coût mesuré graine 0 : entraînement 524,2 s (phases jointes 306,6 s + gelée 212,9 s),
+RSS max 0,519 GiB, `wall_guard_ok_300s` non applicable aux phases séparées (joint 306,6 s
+> 300 s sous charge machine partagée). Temps du contrôle `v7_ls005` : 489,1–520,7 s par
+run (machine partagée, 2 processus en parallèle dans `confirmation-v7`).
+
+**Ce n'est pas un verdict final.** L'agrégation sur 6 graines, la condition de poursuite
+et le balayage éventuel seront ajoutés dans une mise à jour de cette section.
