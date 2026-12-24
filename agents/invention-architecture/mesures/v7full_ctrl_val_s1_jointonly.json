@@ -1,0 +1,23 @@
+{
+  "arm": "ctrl",
+  "label": "ctrl_val",
+  "seed": 1,
+  "phase_only": "joint",
+  "lam": null,
+  "margin": null,
+  "joint": {
+    "steps": 600,
+    "start_batch": 3600,
+    "train_seconds": 294.95262455940247,
+    "seconds_per_step": 0.4915877075990041,
+    "last_loss": 3.9629828929901123,
+    "last_ce": 3.9629828929901123,
+    "first10_loss_mean": 3.991523098945618,
+    "last50_loss_mean": 3.8500507402420046
+  },
+  "totals": {
+    "peak_rss_gib": 0.527191162109375,
+    "wall_seconds": 298.4840000000004,
+    "wall_guard_ok_300s": true
+  }
+}

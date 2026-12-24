@@ -358,3 +358,103 @@ architecture, même perte seulement ; surcoût ANTI ≈ ×1,002, non profilé). 
 - Limites : n=3 graines pour chaque bras (p-values Student df=2, non corrigées pour
   multiplicité : 4 bras × 2 bancs = 8 tests) ; un seul domaine (Wikipédia) ; pas de
   mesure au-delà de λ=0,20.
+
+---
+
+## 9. Validation avant intégration — ANTI λ=0,20 / marge=0,5 (en cours)
+
+Protocole de validation : réglage retenu λ=0,20 / marge=0,5 (meilleur du §8), graines
+0,1,2, contrôle apparié ls005 (mêmes socles `base_s{seed}.pt`, mêmes lots, mêmes pas,
+mêmes lr, même lissage 0,05). Évaluations (harnais `src/eval_extra.py`) :
+Gutenberg `val.txt` (toutes les fenêtres, seq 128, batch 32, mêmes fenêtres que
+`evaluate_val_batched`), banc E1 copie (`pulse/tasks.py copy_task`, graines tenues à
+l'écart 9 000 000+i, batch 16, longueur 33, 28 symboles, 4 lots ; exactitude
+teacher-forced et génération libre), calibration sur `wiki_ext` / `wiki_large`
+(entropie des logits en nats, ECE 15 bins, exactitude top-1).
+
+### 9.1 Contrôles de fidélité
+
+- Contrôle ls005 s0 (état final rejoué depuis le joint, phase gelée) :
+  `wiki_ext` 3,275409 / `wiki_large` 3,034301 — **écart 0,0** avec `v7_ls005_s0.json`.
+- ANTI λ=0,20 s0, s1, s2 (phase gelée rejouée depuis les joints déjà sauvés) :
+  `wiki_ext` 3,229460 / 3,252014 / 3,203840 et `wiki_large` 2,997212 / 3,037209 /
+  2,990350 — **identiques** aux JSON du §8.
+- Les bpc non lissés recalculés par `eval_extra` sur `wiki_ext` / `wiki_large` sont
+  identiques aux JSON d'entraînement (ex. ANTI s0 3,229460 / 2,997212).
+
+### 9.2 Gutenberg `val.txt` (bpc, plus bas = mieux)
+
+| graine | ctrl ls005 | ANTI λ=0,20 | Δ (ANTI − ctrl) |
+|---:|---:|---:|---:|
+| 0 | 1,916991 | 1,934098 | **+0,017107** (ANTI moins bon) |
+| 1 | **non fini** | 1,937984 | — |
+| 2 | **non fini** | 1,932257 | — |
+
+**Verdict provisoire** : sur la seule graine appariée disponible (s0), ANTI est
+**moins bon** que le contrôle sur le domaine livres Gutenberg (+0,0171 bpc, soit
+~+0,89 %). Les graines 1 et 2 du contrôle n'étaient **pas finies** à l'heure de ce
+commit (protocole complet en cours). Aucune conclusion sur 3 graines ; le gain
+Wikipédia ne se transporte pas nécessairement à Gutenberg.
+
+### 9.3 Calibration sur les bancs Wikipédia (entropie des logits, ECE)
+
+| modèle | graine | entropie `wiki_ext` (nats) | ECE `wiki_ext` | entropie `wiki_large` (nats) | ECE `wiki_large` |
+|---|---:|---:|---:|---:|---:|
+| ctrl ls005 | 0 | 3,9788 | 0,0888 | 3,9564 | 0,0743 |
+| ANTI λ=0,20 | 0 | 4,2579 | 0,0462 | 4,2361 | 0,0405 |
+| ANTI λ=0,20 | 1 | 4,2328 | 0,0437 | 4,2157 | 0,0344 |
+| ANTI λ=0,20 | 2 | 4,2642 | 0,0420 | 4,2535 | 0,0357 |
+| ctrl ls005 | 1 | **non fini** | **non fini** | **non fini** | **non fini** |
+| ctrl ls005 | 2 | **non fini** | **non fini** | **non fini** | **non fini** |
+
+Sur la graine 0 appariée : ANTI augmente l'entropie moyenne des logits de +0,279 nats
+sur `wiki_ext` et +0,280 sur `wiki_large`, et divise l'ECE par ~2 (−0,0425 et −0,0338).
+ANTI est donc **mieux calibré** (moins de surconfiance) tout en ayant un meilleur bpc
+Wikipédia. Les 3 graines ANTI sont stables (entropie 4,23–4,26 ; ECE 0,034–0,046).
+**Verdict provisoire** : favorable sur la calibration, à confirmer sur les graines 1–2
+du contrôle (non finies à ce commit).
+
+### 9.4 Banc E1 copie (exactitude)
+
+Protocole E1 (`experiments/e1_generation.py` de socle-e1) : `copy_task`, 28 symboles,
+longueur 33, 4 lots tenus à l'écart. Cibles = 16 jetons répétés par séquence.
+
+| modèle | graine | teacher_acc | free_acc |
+|---|---:|---:|---:|
+| ctrl ls005 | 0 | 0,0117 | 0,0049 |
+| ANTI λ=0,20 | 0 | 0,0117 | 0,0098 |
+| ANTI λ=0,20 | 1 | 0,0137 | 0,0156 |
+| ANTI λ=0,20 | 2 | 0,0107 | 0,0039 |
+
+**Verdict** : le banc E1 copie **n'est pas informatif ici**. Les deux modèles sont au
+voisinage du hasard (~1 % ; hasard uniforme sur 1024 sorties ≈ 0,1 %, sur 28 symboles
+≈ 3,6 %) et aucune différence nette n'apparaît (s0 : teacher identique 0,0117, free
+0,0098 vs 0,0049 sur 64 × 16 = 1024 positions, soit 5 prédictions utiles d'écart).
+Ce banc sert au modèle jouet entraîné directement sur la copie ; notre modèle de langue
+n'est pas entraîné sur cette tâche. **Test non discriminant** (ni réussi ni échoue pour
+ANTI) ; ne pas l'utiliser comme critère d'intégration.
+
+### 9.5 Terme d'entraînement seul, coût nul à l'inférence
+
+Vérifié dans le code (`src/models_arch.py`, `src/train_v7full.py`, `src/eval_extra.py`) :
+- `anti_loss` n'est appelée que dans la boucle d'entraînement (`train_v7full.py`,
+  phase `joint` et phase `frozen`), jamais dans `forward` ni dans l'évaluation.
+- Le `argmax` du jeton faux est calculé sous `torch.no_grad()` sur `logits.detach()` ;
+  le gradient ne passe que par `z_y` et `z_ŷ` du terme hinge (testé par `test_arch.py`,
+  gradient dans le bon sens, marge nulle quand le bon jeton dépasse déjà).
+- À l'inférence, `PulseArch(arm="anti")` a exactement le même `forward` que le contrôle :
+  mêmes 642 978 paramètres, mêmes 634 819,5 MACs par jeton, aucun état ni paramètre
+  ajouté. `eval_extra` charge le modèle ANTI sans terme anti et retrouve les bpc des JSON
+  d'entraînement (écart 0,0), ce qui confirme que le terme n'agit pas à l'évaluation.
+- Le surcoût d'entraînement (argmax détaché + hinge) reste l'estimation arithmétique
+  ≈ +1 100 ops par jeton (≈ ×1,002), non profilée.
+
+### 9.6 État à la fin du tour
+
+- Terminés : balayage complet 4 bras × 3 graines ; ANTI λ=0,20 3 graines (entraînement
+  + val.txt + calibration + E1) ; contrôle ls005 graine 0 (entraînement + toutes évals).
+- **Non finis** : contrôle ls005 graines 1 et 2 (entraînement protocole complet en cours
+  au moment du commit ; `run_validation.sh` continue en arrière-plan) et donc leurs
+  évaluations val.txt / calibration / E1. Leurs lignes restent marquées « non fini ».
+- Dès que les graines 1–2 du contrôle seront finies, agréger les Δ appariés (val.txt,
+  entropie, ECE) sur 3 graines et mettre à jour ce §9.
