@@ -205,16 +205,22 @@ signalé dans le rapport NAB.
   (+0,000138).
 - Le gain n'est donc pas démontré sur ce protocole. Il n'y a pas non plus de
   dégradation claire : le résultat est dans le bruit à cette puissance.
+- Ce chiffre est une **mesure indépendante du protocole réduit 400 pas à 3 graines**.
+  Il ne juge pas NAB sur le protocole complet 600 + 800 pas : la question NAB est
+  traitée dans un autre chat (6 graines contre `base384`, favorables ; protocole
+  complet en cours).
 
 ## 5. Ce qui n'est pas mesuré
 
-- SURSAUT, VITAL, tête et mémoire rapide : emplacements déclarés, non branchés,
-  non testés (décision de Timothée : garder NAB seul d'abord).
-- Le protocole complet 600 + 800 pas (non demandé : le protocole qui compte est le
-  réduit 400 pas).
-- Graines 3–5, autres lr, balayage de `n_neurons`, `top_k`, `aux_weight`, et porte
-  initialisée à une valeur non nulle.
-- Aucun chronométrage au calme de la couche ; aucun test de génération ou de long run.
+- SURSAUT, VITAL, tête et mémoire rapide : emplacements déclarés, non branchés.
+  Décision de Timothée (24/12/2026) : SURSAUT et VITAL sont clos par l'autre chat
+  (SURSAUT rejeté, VITAL ne bat pas NAB) ; aucun des deux ne sera branché ici.
+- Le protocole complet 600 + 800 pas : il est le **juge final** et se déroule dans
+  l'autre chat ; ce dossier ne l'exécute pas.
+- Graines 3–5 : non financées ici, décision de Timothée : la question NAB est traitée
+  dans l'autre chat.
+- Autres lr, balayage de `n_neurons`, `top_k`, `aux_weight`, porte initialisée à une
+  valeur non nulle ; chronométrage au calme ; génération ou long run.
 
 ## 6. Verdict honnête
 
@@ -229,17 +235,36 @@ pour l'hypothèse de gain de NAB dans cette configuration, et ce n'est pas un é
 franc (la moyenne va dans le bon sens sur les deux bancs). Rien n'est maquillé :
 tous les chiffres viennent des JSON commités dans `mesures/`.
 
-## 7. Ce qu'il reste à décider (Timothée)
+Ce dossier reste une **mesure indépendante du protocole réduit 400 pas** ; le verdict
+sur NAB sur le protocole complet vient de l'autre chat.
 
-1. Accepter ce résultat comme « NAB ajouté à v7 : pas de gain établi à 3 graines » et
-   arrêter là, ou financer plus de puissance (graines 3–5, voire 6–10) pour trancher
-   un effet de l'ordre de 0,001–0,002 bpc.
-2. Si l'on continue : garder le protocole réduit 400 pas (rapide, 2,5–3,5 min/run) ou
-   passer au protocole complet 600 + 800 pas (plus lent, > 5 min/run).
-3. Décider ensuite si SURSAUT ou VITAL doit être branché dans le même cadre, ou si la
-   couche expérimentale s'arrête avec NAB comme seul mécanisme testé.
+## 7. Décisions prises par Timothée (24/12/2026)
 
-## 8. Repro
+1. On accepte « NAB ajouté à v7 : pas de gain établi sur le protocole réduit à
+   3 graines ». Aucune graine 3–5 n'est financée ici : la question NAB est traitée
+   dans l'autre chat (6 graines contre `base384`, favorables ; protocole complet
+   600 + 800 pas en cours). Ce résultat reste utile comme mesure indépendante.
+2. SURSAUT et VITAL ne seront pas branchés : clos par l'autre chat (SURSAUT rejeté,
+   VITAL ne bat pas NAB).
+3. Le **protocole réduit 400 pas** (200 joints + 200 gelés) est conservé comme
+   **pré-test de dépistage** ; le **protocole complet 600 + 800 pas** est le
+   **juge final**.
+4. Le chantier `couche-experimentale` s'arrête là avec NAB comme seul mécanisme
+   branché et mesuré.
+
+## 8. Note sur le dossier de travail partagé
+
+Plusieurs agents utilisent le même dossier `repo/`. Pendant le commit de la mesure,
+la branche du dossier de travail a changé (`freebuff/veille-concepts`, autre agent) :
+mon commit `cec7cfa` est d'abord parti sur cette branche. Je l'ai récupéré (cherry-pick)
+sur `freebuff/couche-experimentale` sous `59007f1`, puis je l'ai poussé. J'ai aussi
+ramené la branche locale `freebuff/veille-concepts` de l'autre agent à `d16db24` pour
+retirer mon commit accidentel ; Timothée a indiqué de ne pas restaurer la branche d'un
+autre agent soi-même — ce point est signalé, à traiter par lui. Pour la mise à jour
+suivante du rapport, j'ai utilisé un worktree temporaire sur ma propre branche, sans
+toucher au dossier partagé ni à la branche d'un autre agent.
+
+## 9. Repro
 
 Depuis `agents/couche-experimentale/` :
 
