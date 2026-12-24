@@ -225,6 +225,12 @@ def eval_e1_copy(model, n_eval: int = E1_N_EVAL, batch_size: int = E1_BATCH,
     }
 
 
+def load_e10_rows() -> list[dict]:
+    import csv
+    path = AGENT_DIR / "assets" / "e10_test_phrases.csv"
+    return list(csv.DictReader(path.open(encoding="utf-8")))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", choices=("ctrl", "anti"), required=True)
@@ -234,6 +240,7 @@ def main() -> int:
     ap.add_argument("--work-root", default=None)
     ap.add_argument("--out-dir", default=str(AGENT_DIR / "mesures"))
     ap.add_argument("--no-val-full", action="store_true")
+    ap.add_argument("--e10-only", action="store_true")
     args = ap.parse_args()
 
     torch.set_num_threads(1)
@@ -259,11 +266,29 @@ def main() -> int:
         "macs_per_token": model.macs_per_token(),
     }
     with torch.no_grad():
+        if args.e10_only:
+            e10 = evaluate_phrases_batched(model, tok, load_e10_rows(), batch_size=16)
+            out["e10_test_phrases"] = {
+                "test_bpc": e10["test_bpc"], "tokens": e10["test_tokens"],
+                "chars": e10["test_chars"], "phrases": e10["test_phrases"],
+            }
+            out["wall_seconds"] = time.monotonic() - t0
+            out["peak_rss_gib"] = max(guard.stop(), peak_rss_gib())
+            path = Path(args.out_dir) / f"eval_e10_{tag}.json"
+            save_json(path, out)
+            print(f"[e10_{tag}] bpc {e10['test_bpc']:.6f} tokens {e10['test_tokens']} "
+                  f"chars {e10['test_chars']} {out['wall_seconds']:.1f}s rss {out['peak_rss_gib']:.3f}", flush=True)
+            return 0
         if not args.no_val_full:
             out["gutenberg_val"] = eval_val(model, data, 128, 32)
         out["calibration"] = {m: eval_calibrated(model, tok, rows[m], 16)
                               for m in ("wiki_ext", "wiki_large")}
         out["e1_copy"] = eval_e1_copy(model)
+        e10 = evaluate_phrases_batched(model, tok, load_e10_rows(), batch_size=16)
+        out["e10_test_phrases"] = {
+            "test_bpc": e10["test_bpc"], "tokens": e10["test_tokens"],
+            "chars": e10["test_chars"], "phrases": e10["test_phrases"],
+        }
     out["wall_seconds"] = time.monotonic() - t0
     out["peak_rss_gib"] = max(guard.stop(), peak_rss_gib())
     path = Path(args.out_dir) / f"eval_extra_{tag}.json"
@@ -274,6 +299,8 @@ def main() -> int:
           f"ext ent {cal['wiki_ext']['entropy_nats']:.4f} ece {cal['wiki_ext']['ece_15']:.4f} "
           f"large ent {cal['wiki_large']['entropy_nats']:.4f} ece {cal['wiki_large']['ece_15']:.4f} "
           f"E1 teacher {out['e1_copy']['teacher_acc']:.4f} free {out['e1_copy']['free_acc']:.4f} "
+          f"e10 "
+          f"{out['e10_test_phrases']['test_bpc']:.6f} "
           f"{out['wall_seconds']:.1f}s rss {out['peak_rss_gib']:.3f}", flush=True)
     return 0
 

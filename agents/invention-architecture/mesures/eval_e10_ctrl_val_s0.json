@@ -1,0 +1,24 @@
+{
+  "arm": "ctrl",
+  "label": "ctrl_val",
+  "seed": 0,
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\invention-architecture\\agents\\invention-architecture\\work\\ckpt\\v7full_ctrl_val_s0_final.pt",
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7": 1.0
+  },
+  "e10_test_phrases": {
+    "test_bpc": 2.1342941183635085,
+    "tokens": 550,
+    "chars": 1620,
+    "phrases": 40
+  },
+  "wall_seconds": 0.25,
+  "peak_rss_gib": 0.3012123107910156
+}

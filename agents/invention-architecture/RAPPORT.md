@@ -482,3 +482,108 @@ Wikipédia n'est donc pas universel : il s'accompagne d'une perte sur un autre d
      au modèle de langue, ou l'abandonner comme critère.
   4. Trancher l'intégration dans le défaut v7 (code de perte dans `train_v7.py` et le
      harnais de confirmation) : rien n'est intégré dans le défaut à ce commit.
+
+
+---
+
+## 10. Compromis Gutenberg — λ=0,10 sur val.txt et troisième domaine E10 (3 graines)
+
+Suite de la validation (§9) : Timothée veut trancher le compromis Gutenberg avec plus
+de mesures. Réglages comparés sur les mêmes graines 0,1,2 et le même contrôle ls005
+(`ctrl_val` s0–2) : ANTI λ=0,10 / marge 0,5 (déjà mesuré sur Wikipédia et 6 graines,
+§7) et ANTI λ=0,20 / marge 0,5 (§8–§9).
+
+### 10.1 λ=0,10 / marge 0,5 sur Gutenberg `val.txt`
+
+Reprise de la phase gelée depuis les joints déjà sauvés (label `anti_lam010_m050`).
+Contrôle de fidélité : `wiki_ext` 3,249028 / 3,275106 / 3,218911 et `wiki_large`
+3,012386 / 3,056782 / 3,002342 — **identiques** aux JSON `v7full_anti_s0..2.json`.
+Évaluation `eval_extra` : val.txt toutes fenêtres, calibration et E10.
+
+| test (n=3, Δ = ANTI − ctrl) | ctrl moyen | ANTI λ=0,10 moyen | Δ moyen | SE | t | p | gagnantes | % rel. |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Gutenberg `val.txt` bpc | 1,917924 | 1,922844 | **+0,004919** | 0,000205 | +24,01 | 0,00173 | 0/3 | +0,257 % |
+| Gutenberg `val.txt` bpc (ANTI λ=0,20, §9) | 1,917924 | 1,934780 | **+0,016855** | 0,000492 | +34,23 | 0,00085 | 0/3 | +0,879 % |
+| entropie `wiki_ext` (nats) | 3,9745 | 4,1218 | +0,1473 | 0,0006 | +252,9 | ~2e−5 | 3/3 | +3,71 % |
+| ECE `wiki_ext` | 0,0878 | 0,0603 | −0,0275 | 0,0017 | −16,49 | 0,0037 | 3/3 | — |
+| entropie `wiki_large` (nats) | 3,9572 | 4,1049 | +0,1477 | 0,0005 | +283,9 | ~1e−5 | 3/3 | +3,73 % |
+| ECE `wiki_large` | 0,0758 | 0,0489 | −0,0269 | 0,0011 | −24,51 | 0,0017 | 3/3 | — |
+
+Détail par graine (`val.txt` ctrl / λ=0,10 / λ=0,20) : s0 1,916991 / 1,922140 /
+1,934098 ; s1 1,922079 / 1,926590 / 1,937984 ; s2 1,914704 / 1,919802 / 1,932257.
+Entraînement λ=0,10 : 485,7–501,8 s ; évaluation : 62,1–62,8 s ; RSS max 0,557 GiB.
+
+**Verdict Gutenberg** : la régression **n'est pas propre à λ=0,20** ; elle existe aussi
+à λ=0,10, significative sur les 3 graines (0/3, p=0,0017), mais **~3,4× plus petite**
+(+0,257 % contre +0,879 %). Effet dose-réponse : λ=0,10 est intermédiaire aussi pour la
+calibration (entropie +0,147 nats contre +0,277 à λ=0,20 ; ECE 0,060 contre 0,044).
+Les gains Wikipédia suivent la même tendance : λ=0,10 −0,0280 / −0,0232 (§7–§8),
+λ=0,20 −0,0473 / −0,0388.
+
+### 10.2 Recherche d'un troisième domaine de texte réel dans le dépôt
+
+Candidats examinés (fichiers existants, aucun banc créé) :
+- `socle-e1/data/corpus/val.txt` (146 963 caractères, 645 lignes) : **rejeté** — c'est
+  un sous-ensemble de `val.txt` Gutenberg (les 584 lignes > 25 caractères y sont
+  toutes, préfixe complet présent) ; pas indépendant.
+- `sprint-ponts/work/val.txt`, `pulse-essaim-axone-couche/work/data/val.txt`,
+  `socle-e1/data/corpus2/val.txt` : même contenu (SHA-256 identique) que le `val.txt`
+  Gutenberg déjà utilisé.
+- `test_ext_v6_clean.csv` / `test_large_v3_clean.csv` : sous-chaînes de `val.txt`
+  (constat déjà documenté par `verification-sprint`), donc non indépendants.
+- `e10_test_phrases.csv` : **retenu**. 40 phrases courtes (1 712 caractères, 550 jetons
+  BPE, 1 620 caractères évalués), champ `held_out = written for E10; 5-gram clean`.
+  SHA-256 `1153f2ff98ed8f64e2b2c0ebefd2359f1995375073cc822156272049315b5c30`, identique
+  dans `socle-e1`, `assemblage-v7` et copié dans `assets/` (fichier existant du dépôt,
+  pas un nouveau banc). Vérifié : 0/40 phrase dans `train.txt` et 0/40 dans `val.txt`.
+  Limite : petit banc (550 jetons), donc p-values peu puissantes.
+
+### 10.3 Banc E10 — ANTI λ=0,20 et λ=0,10 contre contrôle ls005 (3 graines)
+
+Évaluation `evaluate_phrases_batched` (batch 16, bpc non lissé), même protocole.
+
+| modèle | graine 0 | graine 1 | graine 2 | moyenne |
+|---|---:|---:|---:|---:|
+| ctrl ls005 | 2,134294 | 2,129231 | 2,113519 | 2,125681 |
+| ANTI λ=0,10 | 2,125981 | 2,121161 | 2,109422 | 2,118855 |
+| ANTI λ=0,20 | 2,123228 | 2,120787 | 2,112296 | 2,118770 |
+
+| comparaison | Δ moyen | SE | t | p | gagnantes | % rel. |
+|---|---:|---:|---:|---:|---:|---:|
+| λ=0,10 − ctrl | **−0,006826** | 0,001367 | −5,00 | 0,0378 | 3/3 | −0,321 % |
+| λ=0,20 − ctrl | **−0,006911** | 0,002943 | −2,35 | 0,1433 | 3/3 | −0,325 % |
+
+Δ par graine λ=0,10 : −0,008313 / −0,008069 / −0,004097 ; λ=0,20 : −0,011066 /
+−0,008444 / −0,001224. **Verdict E10** : direction **favorable** à ANTI sur ce petit
+banc de phrases courtes (3/3 pour les deux λ), pas de régression ; significatif à
+λ=0,10 (p=0,038, sans correction), non significatif à λ=0,20 (p=0,14) à cause d'une
+variance plus forte entre graines. Banc petit (40 phrases, 550 jetons) : à prendre
+comme signal secondaire, pas comme preuve forte.
+
+### 10.4 Verdict honnête par test (nouveaux tests)
+
+| test | verdict | chiffre clé |
+|---|---|---|
+| λ=0,10 sur Gutenberg `val.txt` (n=3) | **ÉCHOUE** (régression faible) | +0,004919 bpc (0/3, p=0,0017, +0,257 %) |
+| λ=0,20 sur Gutenberg `val.txt` (n=3) | **ÉCHOUE** (régression ~3,4× plus forte) | +0,016855 bpc (0/3, p=0,00085, +0,879 %) |
+| λ=0,10 calibration (n=3) | **RÉUSSI** (intermédiaire) | entropie +0,147 nats ; ECE 0,088→0,060 (ext), 0,076→0,049 (large) |
+| λ=0,20 calibration (n=3) | **RÉUSSI** (le plus fort) | entropie +0,277 nats ; ECE 0,088→0,044 (ext), 0,076→0,037 (large) |
+| ANTI λ=0,10 sur E10 (n=3) | **FAVORABLE, faible** | −0,006826 bpc (3/3, p=0,038) |
+| ANTI λ=0,20 sur E10 (n=3) | **FAVORABLE, non significatif** | −0,006911 bpc (3/3, p=0,14) |
+
+### 10.5 Recommandation d'intégration révisée
+
+Le compromis est un continuum dose-réponse, pas un choix binaire :
+- **λ=0,20** maximise le gain Wikipédia (−1,44 % / −1,27 %) et la calibration, mais
+  coûte **+0,88 %** bpc sur Gutenberg `val.txt` (3/3, p<0,001). E10 légèrement meilleur
+  (3/3, non significatif).
+- **λ=0,10** garde l'essentiel du gain Wikipédia (−0,86 % / −0,76 %, confirmé sur
+  6 graines, p<1e−5), améliore la calibration de moitié (ECE 0,088→0,060) et ne coûte
+  que **+0,26 %** bpc sur Gutenberg (3/3, p=0,0017), avec E10 meilleur (−0,32 %, 3/3,
+  p=0,038).
+- **Recommandation** : si Timothée intègre ANTI dans le pont v7, choisir **λ=0,10 /
+  marge=0,5**, le compromis mesuré le plus équilibré (perte Gutenberg divisée par ~3,4
+  pour ~60 % du gain Wikipédia, validé sur 6 graines). Choisir λ=0,20 seulement si le
+  domaine livres est secondaire au profit de Wikipédia et de la calibration. **Ne pas
+  intégrer** si la règle est zéro régression statistiquement détectable sur `val.txt` :
+  les deux λ en produisent une, significative sur 3 graines.

@@ -1,0 +1,24 @@
+{
+  "arm": "anti",
+  "label": "anti_lam020_m050",
+  "seed": 0,
+  "checkpoint": "C:\\Users\\Camille\\.config\\freebuff-desktop\\local-projects\\434ac42d-4e9e-44b4-bd3d-5d35b5ceee3f\\invention-architecture\\agents\\invention-architecture\\work\\ckpt\\v7full_anti_lam020_m050_s0_final.pt",
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7": 1.0
+  },
+  "e10_test_phrases": {
+    "test_bpc": 2.1232278730366665,
+    "tokens": 550,
+    "chars": 1620,
+    "phrases": 40
+  },
+  "wall_seconds": 0.26599999999962165,
+  "peak_rss_gib": 0.30043792724609375
+}
