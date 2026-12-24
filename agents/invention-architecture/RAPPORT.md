@@ -295,3 +295,44 @@ Rien n'est intégré dans le défaut v7. À décider par Timothée :
    éventuel balayage complémentaire sur 6 graines ;
 3. préciser si le `argmax` détaché doit être recalculé par phase (même comportement
    en génération libre : c'est un terme d'entraînement seulement, coût nul à l'inférence).
+
+---
+
+## 8. Balayage λ/marge (3 graines, protocole complet v7) — partiel à la fin du tour
+
+Réglage retenu à confirmer : λ=0,1, marge=0,5 (mesuré ci-dessus : s0–2 donnent
+−0,02803 ext / −0,02321 large en moyenne sur 3 graines). Balayage une valeur changée à
+la fois, graines 0,1,2.
+
+### 8.1 Bras terminé : λ=0,05, marge=0,5 (`anti_lam005_m050`, 3/3 graines)
+
+| graine | ctrl ext | bras ext | Δ ext | ctrl large | bras large | Δ large | train (s) | RSS (GiB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 3,275409 | 3,261090 | −0,014319 | 3,034301 | 3,022565 | −0,011736 | 490,5 | 0,533 |
+| 1 | 3,306287 | 3,288576 | −0,017710 | 3,084358 | 3,069316 | −0,015042 | 588,2 | 0,533 |
+| 2 | 3,245433 | 3,230884 | −0,014549 | 3,022488 | 3,011969 | −0,010519 | 518,7 | 0,532 |
+| **moyenne** | 3,275710 | 3,260184 | **−0,015526** | 3,047049 | 3,034617 | **−0,012433** | | |
+
+Δ appariés n=3 : `wiki_ext` −0,015526 (SE 0,001094, t −14,19, p 0,0049, 3/3,
+−0,474 %) ; `wiki_large` −0,012433 (SE 0,001351, t −9,20, p 0,0116, 3/3, −0,408 %).
+Paramètres 642 978, MACs identiques (≈ ×1,002 comme ANTI).
+**Lecture** : λ=0,05 fonctionne (3/3, significatif) mais fait ~45 % de moins que λ=0,1
+sur les mêmes 3 graines (−0,0155 vs −0,0280 ext ; −0,0124 vs −0,0232 large). Le réglage
+retenu λ=0,1 reste meilleur.
+
+### 8.2 Bras non finis à l'heure de ce commit
+
+- λ=0,20, marge=0,5 (`anti_lam020_m050`) : phase jointe s0 lancée à 18:08:53 ; graines
+  non finies (phase gelée et graines 1–2 non commencées). Aucun chiffre dans ce rapport.
+- λ=0,1, marge=0,25 (`anti_lam010_m025`) : non lancé.
+- λ=0,1, marge=1,00 (`anti_lam010_m100`) : non lancé.
+
+Le script `run_sweep.sh` reste en arrière-plan et enchaîne ces bras avec la même règle
+d'attente des processus d'entraînement externes. Toute graine non finie reste marquée
+non finie ; les JSON terminés seront agrégés et ajoutés ici dans un commit ultérieur.
+
+### 8.3 Verdict provisoire du balayage
+
+Sur les données disponibles, **λ=0,1 / marge=0,5 reste le meilleur réglage mesuré**
+(comparé à λ=0,05 sur les 3 mêmes graines). Les autres valeurs ne sont pas mesurées à
+ce commit : aucune conclusion sur elles.

@@ -1,0 +1,29 @@
+{
+  "arm": "anti",
+  "label": "anti_lam005_m050",
+  "seed": 0,
+  "phase_only": "joint",
+  "lam": 0.05,
+  "margin": 0.5,
+  "joint": {
+    "steps": 600,
+    "start_batch": 3600,
+    "train_seconds": 282.6923246383667,
+    "seconds_per_step": 0.47115387439727785,
+    "last_loss": 4.068865776062012,
+    "last_ce": 3.9626071453094482,
+    "first10_loss_mean": 4.045600557327271,
+    "last50_loss_mean": 3.9694192838668823,
+    "anti_stats": {
+      "ce": 3.889717620611191,
+      "hinge_mean": 2.068841721812884,
+      "active_fraction": 0.797080078125,
+      "wrong_is_argmax_fraction": 0.7266031901041666
+    }
+  },
+  "totals": {
+    "peak_rss_gib": 0.5258979797363281,
+    "wall_seconds": 286.0470000000005,
+    "wall_guard_ok_300s": true
+  }
+}
