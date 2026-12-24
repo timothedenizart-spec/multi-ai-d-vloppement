@@ -1,0 +1,95 @@
+{
+  "arm": "consolide",
+  "seed": 1,
+  "variant": "consolide",
+  "protocol": {
+    "base": "base_s1.pt (2800 pas, gelé)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05
+  },
+  "hyper": {
+    "rebirth_every": null,
+    "rebirth_start": null,
+    "rebirth_k": null,
+    "lam": null,
+    "margin": null,
+    "eta_m": 0.002,
+    "kappa": 2.0
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7": 1.0
+  },
+  "bench_sha": {
+    "wiki_ext.csv": {
+      "sha256": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+      "expected": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+      "ok": true
+    },
+    "wiki_large.csv": {
+      "sha256": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+      "expected": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+      "ok": true
+    }
+  },
+  "first_step_loss": 4.018050670623779,
+  "first_step_ce": 4.018050670623779,
+  "first10_loss_mean": 3.9766494989395142,
+  "last50_loss_mean": 3.968567328453064,
+  "last_step": {
+    "step": 400,
+    "loss": 3.9463298320770264,
+    "ce": 3.9463298320770264,
+    "grad_norm": 0.07170125097036362
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.355583297069867,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.13374364759726,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "gates": {
+    "mlp_gate_abs_mean": 0.1914198398590088,
+    "mlp_gate_norm": 1.3370822668075562
+  },
+  "rebirths": [],
+  "utility_trace": [],
+  "anti_stats": null,
+  "consolide_stats": {
+    "u_mean": 0.01282204418181209,
+    "u_abs_mean": 0.1368569739535451,
+    "m_std": 0.007834918607404689,
+    "m_min": 0.9930154755711555,
+    "m_max": 1.037718415558338,
+    "m_final_std": 0.01161270122975111,
+    "m_final_min": 0.9807332158088684,
+    "m_final_max": 1.0533702373504639,
+    "frac_below_095": 0.0,
+    "frac_above_105": 0.0026041667442768812
+  },
+  "totals": {
+    "peak_rss_gib": 0.5542335510253906,
+    "wall_seconds": 110.71900000000005,
+    "wall_guard_ok_300s": true
+  }
+}

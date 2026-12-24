@@ -1,0 +1,89 @@
+{
+  "arm": "anti",
+  "seed": 1,
+  "variant": "anti",
+  "protocol": {
+    "base": "base_s1.pt (2800 pas, gelé)",
+    "phase": "frozen bridge only",
+    "start_batch": 2800,
+    "steps": 400,
+    "lr_bridge": 0.003,
+    "weight_decay": 0.01,
+    "clip": 1.0,
+    "batch_size": 8,
+    "seq_len": 128,
+    "threads": 1,
+    "label_smoothing": 0.05
+  },
+  "hyper": {
+    "rebirth_every": null,
+    "rebirth_start": null,
+    "rebirth_k": null,
+    "lam": 0.1,
+    "margin": 0.5,
+    "eta_m": null,
+    "kappa": null
+  },
+  "params": {
+    "base": 605538,
+    "bridge": 37440,
+    "total": 642978
+  },
+  "macs_per_token": {
+    "bridge_macs": 36864,
+    "total_macs_per_token": 634819.5,
+    "ratio_vs_v7": 1.0
+  },
+  "bench_sha": {
+    "wiki_ext.csv": {
+      "sha256": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+      "expected": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+      "ok": true
+    },
+    "wiki_large.csv": {
+      "sha256": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+      "expected": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+      "ok": true
+    }
+  },
+  "first_step_loss": 4.254611492156982,
+  "first_step_ce": 4.018050670623779,
+  "first10_loss_mean": 4.207582235336304,
+  "last50_loss_mean": 4.1905070543289185,
+  "last_step": {
+    "step": 400,
+    "loss": 4.172219753265381,
+    "ce": 3.950309991836548,
+    "grad_norm": 0.0851203128695488
+  },
+  "eval": {
+    "wiki_ext": {
+      "bpc": 3.3527299385587748,
+      "tokens": 10800,
+      "phrases": 232
+    },
+    "wiki_large": {
+      "bpc": 3.1311179788933625,
+      "tokens": 4611,
+      "phrases": 116
+    }
+  },
+  "gates": {
+    "mlp_gate_abs_mean": 0.20363283157348633,
+    "mlp_gate_norm": 1.421251654624939
+  },
+  "rebirths": [],
+  "utility_trace": [],
+  "anti_stats": {
+    "ce": 3.967186679840088,
+    "hinge_mean": 2.223337829709053,
+    "active_fraction": 0.79635498046875,
+    "wrong_is_argmax_fraction": 0.73328125
+  },
+  "consolide_stats": null,
+  "totals": {
+    "peak_rss_gib": 0.5613288879394531,
+    "wall_seconds": 113.42200000000003,
+    "wall_guard_ok_300s": true
+  }
+}

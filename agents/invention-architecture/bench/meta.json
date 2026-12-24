@@ -1,0 +1,36 @@
+{
+  "source": "systeme-deux-phases/agents/systeme-deux-phases/work/shards/frwiki_livres_100m/shards/val/shard_000000",
+  "licence": "GFDL + CC BY-SA 4.0 (Wikimedia Foundation)",
+  "selection_seed": 20261221,
+  "filtre": "absent de train.txt et val.txt ; 0 8-gramme token BPE et 0 8-gramme mot partage",
+  "benchmarks": {
+    "wiki_ext": {
+      "phrases": 232,
+      "tokens_eval": 10800,
+      "tokens_total": 11032,
+      "chars": 24938,
+      "sha256": "d9327479e97c8d0b09a0864ab7a3de424f37ea09260b4bea58ebebce41896a67",
+      "exact_in_train_or_val": 0,
+      "token8_overlap_train_val": 0,
+      "word8_overlap_train_val": 0,
+      "n_min": 17,
+      "n_max": 190,
+      "n_mean": 47.55172413793103
+    },
+    "wiki_large": {
+      "phrases": 116,
+      "tokens_eval": 4611,
+      "tokens_total": 4727,
+      "chars": 11024,
+      "sha256": "cfe99caa5f7f12c2d53c99df7a67d870bff69c2bce177a4af2d33244063eeee1",
+      "exact_in_train_or_val": 0,
+      "token8_overlap_train_val": 0,
+      "word8_overlap_train_val": 0,
+      "n_min": 23,
+      "n_max": 129,
+      "n_mean": 40.75
+    }
+  },
+  "cross_overlap_exact": 0,
+  "cross_overlap_token8": 0
+}
